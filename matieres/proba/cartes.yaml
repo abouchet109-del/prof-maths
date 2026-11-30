@@ -3245,3 +3245,74 @@
   priorite: 2
   tags:
   - preuve
+- id: ex-pro-td2-ex02
+  exercice: pro-td2-ex02
+  notion: proba-n-0030
+  recto: |-
+    <b>Exo pro-td2-ex02 : Changements de variable à partir d'une uniforme</b><br>
+    Soit \(U\) de loi uniforme sur \([0,1]\), de densité \(f(x)=\mathbf 1_{[0,1]}(x)\).<br>
+    1. Soient \(a,b\in\mathbb R\) : déterminer la densité de \(X=aU+b\), ainsi que son espérance et sa variance.<br>
+    2. Déterminer la densité de \(|X|\) pour \(a=3\) et \(b=-2\).<br>
+    3. Déterminer la densité de \(Y=\tan\!\big(|2U-1|\pi/2\big)\). L'espérance de \(Y\) existe-t-elle ?<br>
+    4. Soit \(\lambda>0\). Déterminer la densité de \(Z=-\frac1\lambda\ln U\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> fonction muette. On écrit \(\mathbb E[\varphi(g(U))]=\int_0^1\varphi(g(u))\,du\) pour \(\varphi\) continue bornée, on fait le changement de variable \(y=g(u)\) sur chaque morceau où \(g\) est \(C^1\) bijective (l'intégrande doit être <u>entièrement</u> en \(y\)), et la densité est ce qui multiplie \(\varphi(y)\,dy\). Ou bien la fonction de répartition \(F_Y(t)=\mathbb P(g(U)\le t)\), puis on dérive : <u>découper dès que \([-x,x]\) sort du support</u>.<br>
+    <b>Correction</b> (corrigé officiel) :<br>
+    1. \(\mathbb E[U]=\tfrac12\), \(\mathbb E[U^2]=\tfrac13\), \(\mathrm{Var}(U)=\tfrac1{12}\). Muette : \(\mathbb E[\varphi(aU+b)]=\int_0^1\varphi(au+b)\,du\). Si \(a>0\), \(y=au+b\), \(du=dy/a\) : \(\int_b^{a+b}\varphi(y)\frac{dy}{a}\), donc \(X\sim\mathcal U([b,a+b])\), densité \(\frac1a\mathbf 1_{[b,a+b]}\). Si \(a<0\) : \(\frac1{|a|}\mathbf 1_{[a+b,b]}\). Si \(a=0\), \(X=b\) (pas de densité). \(\mathbb E[X]=\frac a2+b\), \(\mathrm{Var}(X)=\frac{a^2}{12}\).<br>
+    2. \(X\sim\mathcal U([-2,1])\), densité \(\frac13\mathbf 1_{[-2,1]}\). \(\mathbb E[\varphi(|X|)]=\frac13\Big[\int_{-2}^0\varphi(-x)dx+\int_0^1\varphi(x)dx\Big]=\frac13\Big[\int_0^2\varphi+\int_0^1\varphi\Big]\) (\(x\to-x\)). Densité de \(|X|\) : \(\frac23\mathbf 1_{[0,1]}+\frac13\mathbf 1_{[1,2]}\) (masse \(\frac23+\frac13=1\)).<br>
+    3. \(|2U-1|\frac\pi2=|\pi U-\frac\pi2|=|X|\) avec \(a=\pi,\ b=-\frac\pi2\) : \(X\sim\mathcal U([-\frac\pi2,\frac\pi2])\), densité \(\frac1\pi\). \(\mathbb E[\varphi(Y)]=\frac1\pi\int_{-\pi/2}^{\pi/2}\varphi(\tan|x|)dx=\frac2\pi\int_0^{\pi/2}\varphi(\tan x)dx\). Sur \([0,\frac\pi2[\), \(y=\tan x\) est \(C^1\) bijective sur \(\mathbb R_+\), \(dx=\frac{dy}{1+y^2}\) : densité de \(Y\) \(=\dfrac{2}{\pi(1+y^2)}\mathbf 1_{\mathbb R_+}(y)\) (valeur absolue d'une loi de Cauchy). \(\mathbb E[|Y|]=\int_0^{+\infty}\frac{2y}{\pi(1+y^2)}dy\) : positive, équivalente à \(\frac2{\pi y}\) en \(+\infty\), diverge. <b>Pas d'espérance.</b><br>
+    4. \(\mathbb P(Z\le t)=\mathbb P(\ln U\ge-\lambda t)=\mathbb P(U\ge e^{-\lambda t})=1-e^{-\lambda t}\) si \(t\ge0\), \(0\) si \(t<0\). Reconnu : \(Z\sim\mathcal E(\lambda)\), densité \(\lambda e^{-\lambda t}\mathbf 1_{t>0}\). Par la muette : \(x=e^{-\lambda y}\), \(dx=-\lambda e^{-\lambda y}dy\), bornes \(x:0\to1\) donc \(y:+\infty\to0\), d'où \(\int_0^{+\infty}\varphi(y)\lambda e^{-\lambda y}dy\).<br>
+    <b>Piège :</b> \(\mathbb E[U]=\frac12\), pas 1 ; avec \(|X|\) ou \(X^2\), le découpage de l'intervalle ; <u>contrôle systématique : la densité trouvée doit avoir une masse totale 1</u>.<br>
+    <b>Coquilles / points d'attention :</b> (séance du 24/11) Q1 : \(\mathbb E[U]=\frac12\) oublié (écrit \(a+b\) au lieu de \(\frac a2+b\)), cas \(a<0\) non traité, \(du=dy/a\) à écrire dans le bon sens. Q2 : pas de découpage à \(x=1\) (densité \(\frac23\) sur \([0,2]\), de masse \(\frac43\)). Q3 : non conclue, à refaire seul (symétrie, \(y=\tan x\), espérance). Q4 par muette : \(x\) laissé dans \(dx=-\lambda x\,dy\) au lieu de \(e^{-\lambda y}\) (tout l'intégrande en \(y\)). <b>Attention à la méthode</b> : découpage de l'intervalle et masse totale = 1.
+  source: 'Énoncé : proba/td/td2.pdf p.1 (Ex 2). Corrigé officiel : proba/td/td2-corrige.pdf (Ex 2). Erreurs de la séance du 2026-11-24.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-td2-ex03
+  exercice: pro-td2-ex03
+  notion: proba-n-0030
+  recto: |-
+    <b>Exo pro-td2-ex03 : Lois de fonctions d'une variable uniforme</b><br>
+    1. \(X\sim\mathcal U([0,1])\) : loi de \(Y=aX+b\), \(a,b\in\mathbb R\).<br>
+    2. \(X\sim\mathcal U([-1,\frac32])\) : loi de \(Y=X^2\).<br>
+    3. \(X\sim\mathcal U([-1,1])\) : loi de \(Y=\exp\!\big(\frac1X\big)\).<br>
+    4. \(X\sim\mathcal U([0,\pi])\) : loi de \(Y=\sin X\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> fonction muette : \(\mathbb E[\varphi(g(X))]=\int\varphi(g(x))f_X(x)\,dx\), puis changement de variable <u>sur chaque morceau où \(g\) est strictement monotone</u>, et lecture de la densité devant \(\varphi(y)\,dy\). Une fonction non monotone (\(x^2\), \(\sin\), \(e^{1/x}\) autour de 0) impose le découpage.<br>
+    <b>Correction</b> (corrigé officiel) :<br>
+    1. \(\mathbb E[\varphi(aX+b)]=\int_0^1\varphi(ax+b)dx\). \(a>0\) : \(\int_b^{a+b}\varphi(y)\frac{dy}a\), \(Y\sim\mathcal U([b,a+b])\) ; \(a<0\) : \(Y\sim\mathcal U([a+b,b])\) ; \(a=0\) : \(Y=b\).<br>
+    2. Densité de \(X\) : \(\frac25\) sur \([-1,\frac32]\). \(\mathbb E[\varphi(X^2)]=\frac25\Big[\int_{-1}^0\varphi(x^2)dx+\int_0^{3/2}\varphi(x^2)dx\Big]\). \(y=x^2\) est strictement monotone \(C^1\) sur chaque intervalle : \(=\frac25\Big[\int_0^1\varphi(y)\frac{dy}{2\sqrt y}+\int_0^{9/4}\varphi(y)\frac{dy}{2\sqrt y}\Big]\). Densité : \(\dfrac1{5\sqrt y}\big(2\cdot\mathbf 1_{[0,1]}(y)+\mathbf 1_{[1,9/4]}(y)\big)\) (masse \(\frac45+\frac15=1\)).<br>
+    3. Densité de \(X\) : \(\frac12\). \(\mathbb E[\varphi(Y)]=\frac12\int_{-1}^1\varphi(e^{1/x})dx\) (\(x=0\) est négligeable). \(x\mapsto e^{1/x}\) est une bijection décroissante de \([-1,0[\) sur \(]0,\frac1e]\) et de \(]0,1]\) sur \([e,+\infty[\). Avec \(x=\frac1{\ln y}\), \(|dx|=\frac{dy}{y\ln^2y}\) : densité \(\dfrac1{2y\ln^2y}\big(\mathbf 1_{]0,1/e]}(y)+\mathbf 1_{[e,+\infty[}(y)\big)\).<br>
+    4. \(Y\in[0,1]\). \(\mathbb E[\varphi(\sin X)]=\frac1\pi\int_0^\pi\varphi(\sin x)dx=\frac2\pi\int_0^{\pi/2}\varphi(\sin x)dx\) (\(\sin(\pi-x)=\sin x\)). \(y=\sin x\), \(dx=\frac{dy}{\sqrt{1-y^2}}\) : densité \(\dfrac2{\pi\sqrt{1-y^2}}\mathbf 1_{]0,1[}(y)\). (L'arcsinus apparaît dans la <u>fonction de répartition</u> \(F_Y(y)=\frac2\pi\arcsin y\), pas dans la densité.)<br>
+    <b>Piège :</b> avec \(X^2\) ou \(|X|\), l'intervalle \([-\sqrt y,\sqrt y]\) sort du support à gauche pour \(y>1\) : trois zones (\(y<0\), \(0\le y\le1\), \(1\le y\le\frac94\)). Toujours vérifier que la masse totale vaut 1.<br>
+    <b>Coquilles / points d'attention :</b> (séance du 24/11) Q1 non rédigée (déclarée identique à ex02 Q1). Q2 : \(\mathbb P(X^2\le x)=\mathbb P(X\le\sqrt x)\) faux sur \([0,1]\) où \(-\sqrt x\) est dans le support : densité \(\frac1{5\sqrt x}\) de masse \(\frac35\) ; découper à \(x=1\). Q3 non faite (découpage \(]-1,0[\) et \(]0,1]\) connu, calcul non terminé). Q4 : résultat sans calcul, à écrire. <b>Attention à la méthode</b> : découpage de l'intervalle, masse totale = 1.
+  source: 'Énoncé : proba/td/td2.pdf p.1 (Ex 3). Corrigé officiel : proba/td/td2-corrige.pdf (Ex 3). Erreurs de la séance du 2026-11-24.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-td2-ex06
+  exercice: pro-td2-ex06
+  notion: proba-n-0031
+  recto: |-
+    <b>Exo pro-td2-ex06 : Fonction Gamma et loi Gamma</b><br>
+    \(\Gamma(x)=\int_0^{+\infty}t^{x-1}e^{-t}dt\) et, pour \(p,\theta>0\), \(f_{p,\theta}(t)=\dfrac{\theta^p}{\Gamma(p)}e^{-\theta t}t^{p-1}\mathbf 1_{t>0}\).<br>
+    1. Justifier que \(\Gamma\) est bien définie sur \(\mathbb R_+^*\).<br>
+    2. Montrer \(\Gamma(x+1)=x\Gamma(x)\) pour \(x>0\), en déduire \(\Gamma(n+1)=n!\).<br>
+    3. Montrer que \(f_{p,\theta}\) est une densité (loi \(\gamma(p,\theta)\)) ; calculer l'espérance et la variance de \(X\sim\gamma(p,\theta)\).<br>
+    4. \(Z\sim\mathcal N(0,1)\) : densité de \(Z^2\), loi de \(Z^2\) ; montrer \(\Gamma(1/2)=\sqrt\pi\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> Riemann en 0 et en \(+\infty\) pour \(\Gamma\) ; IPP pour la récurrence ; \(u=\theta t\) pour ramener à \(\Gamma\) ; moments de \(X\) par \(\Gamma(p+1)\), \(\Gamma(p+2)\) ; pour \(Z^2\) : parité, muette, \(u=z^2\) ; \(\Gamma(1/2)=\sqrt\pi\) par comparaison des constantes ou intégrale de Gauss.<br>
+    <b>Correction</b> (corrigé officiel) :<br>
+    1. \(t\mapsto t^{x-1}e^{-t}\) est continue sur \(]0,+\infty[\). En 0, elle est équivalente à \(\frac1{t^{1-x}}\), intégrable car \(1-x<1\) (\(x>0\)). En \(+\infty\), elle est \(O(1/t^2)\) (croissances comparées), intégrable (Riemann). Donc \(\Gamma\) est définie sur \(]0,+\infty[\).<br>
+    2. IPP (crochet nul, \(x>0\)) : \(\Gamma(x+1)=\int_0^{+\infty}t^xe^{-t}dt=\big[-t^xe^{-t}\big]_0^{+\infty}+x\int_0^{+\infty}t^{x-1}e^{-t}dt=x\Gamma(x)\). Comme \(\Gamma(1)=\int_0^{+\infty}e^{-t}dt=1=0!\), récurrence : \(\Gamma(n+1)=n\Gamma(n)=n!\).<br>
+    3. \(f_{p,\theta}\ge0\), continue par morceaux ; avec \(u=\theta t\) : \(\int f_{p,\theta}=\frac{1}{\Gamma(p)}\int_0^{+\infty}e^{-u}u^{p-1}du=1\). \(X\ge0\) : l'espérance a un sens dans \([0,+\infty]\) : \(\mathbb E[X]=\frac{\theta^p}{\Gamma(p)}\int_0^{+\infty}e^{-\theta t}t^pdt=\frac{\Gamma(p+1)}{\theta\,\Gamma(p)}=\frac p\theta\). De même \(\mathbb E[X^2]=\frac{\Gamma(p+2)}{\theta^2\Gamma(p)}=\frac{p(p+1)}{\theta^2}\). Donc \(\mathrm{Var}(X)=\frac{p(p+1)-p^2}{\theta^2}=\frac p{\theta^2}\).<br>
+    4. \(\varphi\) continue bornée, parité : \(\mathbb E[\varphi(Z^2)]=2\int_0^{+\infty}\varphi(z^2)\frac{e^{-z^2/2}}{\sqrt{2\pi}}dz\). \(u=z^2\) est une bijection \(C^1\) strictement croissante de \(]0,+\infty[\) sur lui-même, \(dz=\frac{du}{2\sqrt u}\) : \(=\int_0^{+\infty}\varphi(u)\frac{e^{-u/2}u^{-1/2}}{\sqrt{2\pi}}du\). Densité \(\frac{e^{-u/2}u^{-1/2}}{\sqrt{2\pi}}\mathbf 1_{u>0}\) : \(Z^2\sim\gamma(\frac12,\frac12)\) (loi du \(\chi^2\) à 1 degré de liberté). En comparant les constantes, \(\frac{(1/2)^{1/2}}{\Gamma(1/2)}=\frac1{\sqrt{2\pi}}\), donc \(\Gamma(1/2)=\sqrt\pi\). Direct : \(\Gamma(\frac12)=\int_0^{+\infty}t^{-1/2}e^{-t}dt=2\int_0^{+\infty}e^{-u^2}du=\int_{\mathbb R}e^{-u^2}du=\sqrt\pi\) (Gauss).<br>
+    <b>Piège :</b> \(\mathbb P(Z^2\le z)=\mathbb P(-\sqrt z\le Z\le\sqrt z)\) (deux branches), pas \(\mathbb P(Z\le\sqrt z)\) ; ne pas utiliser un résultat à démontrer (la variance de la loi Gamma) pour le démontrer.<br>
+    <b>Coquilles / points d'attention :</b> (séance du 24/11) Q1 : en 0, \(t^{x-1}e^{-t}\) tend vers 1 pour \(x=1\) (pas vers 0) ; vérifier que l'équivalent \(1/t^{1-x}\) est bien noté en 0. Q2 : citer \(\Gamma(1)=1\) pour conclure \(\Gamma(n+1)=n!\). Q3 : variance faite en supposant \(\mathrm{Var}(Y)=p\) (c'est le résultat à démontrer) et avec \(\lambda\) pour \(p\) : calculer \(\mathbb E[Y^2]=\Gamma(p+2)/\Gamma(p)=p(p+1)\). Q4 : \(\mathbb P(Z^2\le z)=\mathbb P(Z\le\sqrt z)\) faux : densité moitié trop petite (\(\frac1{2\sqrt z}f_Z(\sqrt z)\) au lieu de \(\frac1{\sqrt z}f_Z(\sqrt z)\)), l'intégrale ne valait pas 1. <b>Attention à la méthode</b> : les deux branches de \(\pm\sqrt z\).
+  source: 'Énoncé : proba/td/td2.pdf p.2 (Ex 6). Corrigé officiel : proba/td/td2-corrige.pdf (Ex 6). Erreurs de la séance du 2026-11-24.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]

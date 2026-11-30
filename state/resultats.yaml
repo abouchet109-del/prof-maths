@@ -446,3 +446,42 @@
   points:
     Q2: 'tableau faux dans 4 cas sur 5 : alpha>=1 donne X, alpha=-1 donne {f<=-1}'
     Q3: 'leger : dire que chaque ensemble est f^-1 d''un intervalle'
+- date: 2026-11-24
+  exercice: pro-td2-ex02
+  resultat: presque
+  palier_aide: 0
+  note: 'global presque car Q3 fausse ; l''utilisateur juge Q1, Q2, Q4 reussis (tranche) : E(U)=1/2 oublie en Q1, pas de decoupage a |x|=1 en Q2 (aller vite), Q4 par repartition (muette ratee : x non remplace
+    par exp(-lambda y))'
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: presque
+    Q4: reussi
+  points:
+    Q3: 'fausse : changement de variable par morceaux non conclu, esperance non traitee'
+- date: 2026-11-24
+  exercice: pro-td2-ex06
+  resultat: presque
+  palier_aide: 0
+  note: tranche par l'utilisateur (presque) ; Q3 variance supposee connue V(Y)=p au lieu de calculee ; Q4 P(Z^2<=z)=P(Z<=sqrt z) faux, densite moitie trop petite
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: presque
+    Q4: presque
+  points:
+    Q3: 'variance : V(Y)=p supposee, calculer E(Y^2)=p(p+1)'
+    Q4: 'vraie faute : P(-sqrt z<=Z<=sqrt z), densite moitie trop petite'
+- date: 2026-11-24
+  exercice: pro-td2-ex03
+  resultat: presque
+  palier_aide: 0
+  note: Q1 non redigee (identique a ex02 Q1, declaree par l'utilisateur) ; Q2 sans decoupage a x=1 (jugee reussie par l'utilisateur, aller vite) ; Q3 non faite (flemme) ; Q4 resultat illisible, sans calcul
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: non_fait
+    Q4: presque
+  points:
+    Q3: 'non faite : decouper ]-1,0[ et ]0,1], bijection decroissante'
+    Q4: resultat sans calcul, attendu 2/(pi sqrt(1-y^2))

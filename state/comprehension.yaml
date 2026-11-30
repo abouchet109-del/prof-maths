@@ -956,6 +956,108 @@ notions:
       verdict: partiel
       exercice: mes-ex-2526-ex01
     maj: 2026-11-23
+  proba-n-0030:
+    niveau: fragile
+    vision: 'ecrit E[phi(g(X))] par transfert, change de variable pour lire la densite h devant phi(y)dy ; Y=2X : dx=dy/2, bornes [0,2], h=indicatrice/2 (apres guidage)'
+    liens:
+    - vers: proba-n-0048
+      texte: sait que la fonction de repartition est une methode alternative quand g est monotone
+    liens_manquants:
+    - vers: proba-n-0027
+      texte: ne voit pas que phi bornee rend E[phi(Y)] toujours definie, sans condition sur E[X]
+    confusions:
+    - date: 2026-11-24
+      statut: ouverte
+      texte: confond la fonction g et la densite h de Y=g(X) ; croit phi doit etre paire pour utiliser la parite (c'est phi(x^2) qui l'est)
+    - date: 2026-11-24
+      statut: ouverte
+      texte: croit que E[phi(X)] exige que X ait une esperance (faux, phi bornee suffit)
+    - date: 2026-11-24
+      statut: ouverte
+      texte: en exercice, oublie de decouper quand [-x,x] sort du support (ex02 Q2, ex03 Q2) et laisse x dans dx au lieu de l'exprimer en y (ex02 Q4)
+    preuves:
+    - date: 2026-11-24
+      source: cours
+      extrait: 'ne comprenait pas la methode ; apres X+3 et le modele a deux bouts, fait Y=2X : dx=dy/2, bornes, h=1/2 sur [0,2]'
+      verdict: partiel
+    - date: 2026-11-24
+      source: exercice
+      extrait: 'ex02 Q1 et Q4 corrects, Q2 et ex03 Q2 sans decoupage (masse totale 4/3 et 3/5), ex03 Q3 non faite ; juge que ce sont des erreurs de vitesse'
+      verdict: partiel
+      exercice: pro-td2-ex02
+    maj: 2026-11-24
+  proba-n-0048:
+    niveau: fragile
+    vision: 'F_X(t)=P(X<=t), croissante, limites 0 et 1, continue a droite, caracterise la loi ; voit seul que P(X<=t)=P(X<t) n est vrai que sans masse ponctuelle'
+    liens:
+    - vers: proba-n-0030
+      texte: utilise F_Y(t)=P(g(X)<=t) puis derive quand g est monotone
+    liens_manquants:
+    - vers: proba-n-0002
+      texte: preuve de la prop 3.7, melange croissante/decroissante et union/intersection, oublie la condition mesure finie
+    confusions:
+    - date: 2026-11-24
+      statut: ouverte
+      texte: justifie F(-1)=0 par « -1 pas dans le support » au lieu de la masse a gauche de t (sa version par l'evenement vide est juste)
+    - date: 2026-11-24
+      statut: ouverte
+      texte: appelle convergence monotone le theoreme de continuite monotone de la mesure ; inverse union/intersection pour la suite decroissante
+    preuves:
+    - date: 2026-11-24
+      source: question
+      extrait: 'F de Bernoulli(1/2) : F(-1)=0, F(0)=1/2, F(0.5)=1/2, F(1)=1, limite a gauche en 0 = 0 ; corrige seul des inversions gauche/droite'
+      verdict: juste
+    - date: 2026-11-24
+      source: exercice
+      extrait: 'ex06 Q4 : P(Z^2<=z)=P(Z<=sqrt z) sans la branche -sqrt z, densite moitie trop petite ; ex02 Q4 par repartition correct'
+      verdict: partiel
+      exercice: pro-td2-ex06
+    maj: 2026-11-24
+  proba-n-0027:
+    niveau: fragile
+    vision: 'E[X]=integrale de x f(x)dx si E|X| fini ; X=X+ - X- ; transfert pour psi positive ou integrable'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: 2026-11-24
+      statut: ouverte
+      texte: dit que E[X] existe si E[X+] et E[X-] « existent » (il faut finies, E|X|<inf) ; remplace la condition psi>=0 du transfert par « definie sur le support »
+    - date: 2026-11-24
+      statut: ouverte
+      texte: oublie E[U]=1/2 pour l'uniforme sur [0,1] (ecrit a+b au lieu de a/2+b)
+    preuves:
+    - date: 2026-11-24
+      source: cours
+      extrait: 'definition par X+ et X- juste sur le fond, condition du transfert a moitie ; calcul de E[X] pour l uniforme non fini en cours'
+      verdict: partiel
+    - date: 2026-11-24
+      source: exercice
+      extrait: 'ex06 Q3 : E(X)=p/theta correct par Gamma(p+1) ; variance faite en supposant V(Y)=p au lieu de calculer E(Y^2)=p(p+1)'
+      verdict: partiel
+      exercice: pro-td2-ex06
+    maj: 2026-11-24
+  proba-n-0031:
+    niveau: fragile
+    vision: 'avec X^2 : y=x^2 n est pas injective sur R, on coupe en R- et R+ (ou on utilise la parite) ; resultat gamma(1/2,1/2) = chi2(1)'
+    liens:
+    - vers: proba-n-0030
+      texte: voit seul l obstacle (non injective) et le remede (decoupage)
+    liens_manquants: []
+    confusions:
+    - date: 2026-11-24
+      statut: ouverte
+      texte: croit qu'on ne sait pas si l'integrande est pair ; en fait phi(x^2) est pair pour toute phi
+    preuves:
+    - date: 2026-11-24
+      source: cours
+      extrait: 'obstacle et remede trouves seul ; parite d abord refusee a tort ; calcul final donne par Claude, a refaire en ex02/ex03'
+      verdict: partiel
+    - date: 2026-11-24
+      source: exercice
+      extrait: 'ex06 Q4 : densite de Z^2 trouvee par repartition avec P(Z<=sqrt z) : faux, moitie trop petite'
+      verdict: faux
+      exercice: pro-td2-ex06
+    maj: 2026-11-24
 style:
 - pense à voix haute, mélange exemple et cas général (lui redonner le fil) ; comprend par un chiffre concret puis généralise
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
