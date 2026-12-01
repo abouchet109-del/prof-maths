@@ -1127,6 +1127,11 @@ def rediger(ctx, plan, cartes) -> list[str]:
     if rech:
         L += ["- Cartes existantes à revoir, signalées au debrief (paquet filtré, “replanifier” **coché**) :",
               "```", rech, "```"]
+    faits = {r["exercice"] for r in ctx["resultats"]}
+    ce_faits = [c["id"] for c in ctx["cartes"] if est_carte_exercice(c) and c.get("exercice") in faits]
+    if ce_faits:
+        L += [f"- Tous les exercices faits depuis le début, réussis ou non ({len(faits)} faits, {len(ce_faits)} avec "
+              "carte ; paquet filtré, ordre « Ordre d'ajout », “replanifier” décoché) :", "```", _requete(ce_faits), "```"]
     L += ["", "## Échéance"] + echeance(ctx, plan)
     return L
 
@@ -1181,6 +1186,12 @@ def enregistrer_seance(racine, ctx, plan, cartes, maintenant):
     }
     _ecrire(Path(racine) / "state" / "seance.yaml", dict(sorted(donnees.items())),
             "# Journal des séances lancées par `plan.py seance` : ce qui a été proposé (lu par `plan.py bilan`).\n")
+
+
+def nb_lignes(lignes) -> int:
+    """Longueur de NOW.md pour la limite de MAX_LIGNES : la recherche de tous les exercices faits (4 lignes,
+    à copier dans Anki, demandée par l'utilisateur le 01/12/2026) n'y compte pas."""
+    return len(lignes) - (4 if any(l.startswith("- Tous les exercices faits") for l in lignes) else 0)
 
 
 def seance(racine=E.RACINE, maintenant=None, client=None, toutes_reprises=False) -> list[str]:
@@ -1280,7 +1291,7 @@ def main():
         client = None if a.sans_anki else client_anki()
         lignes = seance(racine, client=client, toutes_reprises=a.toutes_reprises)
         print(f"NOW.md écrit pour la séance ({len(lignes)} lignes ; Anki {'lu' if client else 'fermé : cartes estimées'}).")
-        if len(lignes) > MAX_LIGNES and not a.toutes_reprises:
+        if nb_lignes(lignes) > MAX_LIGNES and not a.toutes_reprises:
             print(f"ATTENTION : plus de {MAX_LIGNES} lignes.", file=sys.stderr)
             sys.exit(1)
         return
@@ -1292,7 +1303,7 @@ def main():
     lignes = jour(d, racine, ecrire=a.ecrire)
     print(f"NOW.md écrit pour le {d} ({len(lignes)} lignes)." if a.ecrire
           else "\n".join(lignes) + "\n[simulation] rien n'a été écrit")
-    if len(lignes) > MAX_LIGNES:
+    if nb_lignes(lignes) > MAX_LIGNES:
         print(f"ATTENTION : plus de {MAX_LIGNES} lignes.", file=sys.stderr)
         sys.exit(1)
 

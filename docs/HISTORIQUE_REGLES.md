@@ -15,3 +15,4 @@
 | 24/11/2026 | Règle « deux PC, un seul import » | Cartes Anki |
 | 25/11/2026 | Le poly d'abord : chaque notion du poly de Paris Cité a ses propres cartes | Cartes Anki |
 | 26/11/2026 | Dates retirées de `CLAUDE.md` et déplacées ici (tri du contexte) | — |
+| 01/12/2026 | NOW.md donne la recherche Anki de tous les exercices faits (paquet filtré), hors limite de 60 lignes | Commandes |
