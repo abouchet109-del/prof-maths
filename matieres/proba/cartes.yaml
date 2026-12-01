@@ -3316,3 +3316,46 @@
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
   priorite: 1
   tags: [exercice]
+- id: ex-pro-td1-ex08
+  exercice: pro-td1-ex08
+  notion: proba-n-0019
+  recto: |-
+    <b>Exo pro-td1-ex08 : Gagnants du loto (approximation de Poisson)</b><br>
+    La probabilité d'avoir coché les 6 bons numéros au loto vaut \(7{,}2\cdot10^{-8}\). Le nombre de joueurs qui s'apprêtent à jouer samedi prochain est de 12 millions. Soit \(X\) le nombre de gagnants du gros lot.<br>
+    1. Par quelle loi de probabilité peut-on approcher la loi de \(X\) ?<br>
+    2. Quelle est la probabilité qu'il n'y ait aucun gagnant ? plus de deux gagnants ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(X\) est le nombre de succès parmi \(n=12\cdot10^6\) joueurs indépendants de même probabilité \(p=7{,}2\cdot10^{-8}\) : \(X\sim\mathcal B(n,p)\) ; \(n\) grand, \(p\) petit, \(np\) de l'ordre de 1, donc on approche par une loi de Poisson de paramètre \(\lambda=np\).<br>
+    <b>Correction</b> (corrigé officiel) :<br>
+    1. On suppose les joueurs indépendants : \(X\sim\mathcal B(12\cdot10^6,\,7{,}2\cdot10^{-8})\). On pose \(\lambda=np=12\cdot10^6\times7{,}2\cdot10^{-8}=0{,}864\), de sorte que \(p=\lambda/n\), et on approche la loi de \(X\) par la loi de Poisson \(\mathcal P(\lambda)\).<br>
+    2. \(\mathbb P(X=0)\approx e^{-\lambda}=e^{-0{,}864}\approx0{,}42\) (0,4215). Le corrigé lit « plus de deux » comme \(X\ge2\) : \(\mathbb P(X\ge2)=1-\mathbb P(X=0)-\mathbb P(X=1)\approx1-e^{-\lambda}-\lambda e^{-\lambda}=1-e^{-\lambda}(1+\lambda)\approx0{,}21\) (0,2144).<br>
+    <b>Piège :</b> \(\lambda=np\), pas \(p\) ; passer par le complémentaire pour « au moins 2 » (\(1-\mathbb P(0)-\mathbb P(1)\)), sans sommer une infinité de termes. « Plus de deux » au sens strict (\(X>2\)) donnerait \(1-e^{-\lambda}(1+\lambda+\lambda^2/2)\approx0{,}057\) : dire quelle lecture on prend (le corrigé prend \(X\ge2\)). L'indépendance des joueurs est une hypothèse implicite à écrire.<br>
+    <b>Coquilles / points d'attention :</b> aucune relevée (séance du 10/11 : \(\lambda=0{,}864\) ; 0,421 ; 0,214, justes, exercice réussi seul).
+  source: 'Énoncé : proba/td/td1.pdf p.2 (Ex 8). Corrigé officiel : proba/td/td1-corrige.pdf p.5 (Ex 8). Carte créée le 2026-12-01 pour un exercice fait le 2026-11-10.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-td2-ex07
+  exercice: pro-td2-ex07
+  notion: proba-n-0024
+  recto: |-
+    <b>Exo pro-td2-ex07 : Densité affine sur [-1,2] et loi de |X|</b><br>
+    Soit \(a\) un réel et \(f:\mathbb R\to\mathbb R\) définie par \(f(x)=a(x-2)\mathbf 1_{[-1;2]}(x)\).<br>
+    1. Pour quelle valeur de \(a\), \(f\) est-elle la densité d'une loi de probabilité d'une variable \(X\) ?<br>
+    2. Soit \(Y=|X|\). Déterminer la loi de \(Y\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(a\) se trouve par \(\int f=1\) ; pour \(|X|\), on passe par la fonction de répartition : \(\mathbb P(|X|\le t)=\mathbb P(-t\le X\le t)\), en séparant \(t\in[0,1]\) (\([-t,t]\subset[-1,2]\)) et \(t\in[1,2]\) (\(f\) est nulle en dessous de \(-1\), la borne basse devient \(-1\)).<br>
+    <b>Correction</b> (corrigé officiel, étapes de calcul vérifiées) :<br>
+    1. \(\int_{-1}^{2}(x-2)\,dx=\left[\frac{(x-2)^2}{2}\right]_{-1}^{2}=-\frac92\), donc \(-\frac92a=1\) : \(a=-\frac29\) (alors \(f\ge0\) sur \([-1,2]\) car \(x-2\le0\)).<br>
+    2. \(Y\) est à valeurs dans \([0,2]\) : \(F_Y(t)=0\) pour \(t<0\), \(1\) pour \(t>2\).<br>
+    Pour \(t\in[0,1]\) : \(F_Y(t)=\mathbb P(-t\le X\le t)=-\frac29\int_{-t}^{t}(x-2)\,dx=-\frac29\times(-4t)=\frac89t\).<br>
+    Pour \(t\in[1,2]\) : \(F_Y(t)=\mathbb P(-1\le X\le t)=-\frac29\int_{-1}^{t}(x-2)\,dx=\frac19\left(-t^2+4t+5\right)\).<br>
+    Contrôle : \(F_Y(1)=\frac89\) des deux côtés, \(F_Y(2)=1\). Densité de \(Y\) : \(\frac89\) sur \([0,1]\), \(\frac{4-2t}{9}\) sur \([1,2]\).<br>
+    <b>Piège :</b> pour \(t>1\), ne pas intégrer de \(-t\) à \(t\) : \(f\) est nulle sur \(]-\infty,-1[\). Donner \(F_Y\) sur tout \(\mathbb R\) (0 avant 0, 1 après 2), pas seulement sur \([0,2]\), et vérifier la continuité en \(t=1\).<br>
+    <b>Coquilles / points d'attention :</b> aucune relevée (séance du 10/11 : \(F_Y\) complète, exercice réussi seul).
+  source: 'Énoncé : proba/td/td2.pdf p.2 (Ex 7). Corrigé officiel : proba/td/td2-corrige.pdf p.5 (Ex 7). Carte créée le 2026-12-01 pour un exercice fait le 2026-11-10.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]

@@ -4778,3 +4778,22 @@
   priorite: 2
   tags:
   - definition
+- id: ex-topo-uvsq-td2-ex01q1
+  exercice: topo-uvsq-td2-ex01q1
+  notion: topo-n-0012
+  recto: |-
+    <b>Exo topo-uvsq-td2-ex01q1 : X+Y ouvert si X ouvert</b><br>
+    Soit \(E\) un espace vectoriel normé et \(X,Y\subset E\). On note \(X+Y=\{x+y,\ (x,y)\in X\times Y\}\). Montrer que \(X+Y\) est ouvert si \(X\) est ouvert.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(X+Y=\bigcup_{y\in Y}(X+y)\) : une réunion de translatés de \(X\), et un translaté d'un ouvert est ouvert ; une réunion quelconque d'ouverts est ouverte. Aucune hypothèse sur \(Y\).<br>
+    <b>Correction</b> (vérifiée par Claude, à confirmer) :<br>
+    1. Pour \(y\in E\), la translation \(t_y:x\mapsto x+y\) est bijective, de réciproque \(t_{-y}\), et isométrique (\(\|(x+y)-(x'+y)\|=\|x-x'\|\)) : \(t_y\) et \(t_{-y}\) sont continues. Donc \(X+y=t_y(X)=(t_{-y})^{-1}(X)\) est l'image réciproque d'un ouvert par une application continue : c'est un ouvert.<br>
+    2. \(X+Y=\bigcup_{y\in Y}(X+y)\) : si \(z=x+y\), alors \(z\in X+y\) ; réciproquement, \(z\in X+y\) avec \(y\in Y\) donne \(z\in X+Y\). C'est une réunion d'ouverts, donc un ouvert (si \(Y=\emptyset\), \(X+Y=\emptyset\), ouvert).<br>
+    Variante par les boules : soit \(z=x+y\in X+Y\). \(X\) ouvert : il existe \(r>0\) avec \(B(x,r)\subset X\). Si \(\|w-z\|<r\), alors \(\|(w-y)-x\|<r\), donc \(w-y\in X\) et \(w=(w-y)+y\in X+Y\) : \(B(z,r)\subset X+Y\).<br>
+    <b>Piège :</b> ne pas chercher une condition sur \(Y\) : l'ouverture vient de \(X\) seul. Un ouvert n'est pas une boule : \(X+Y\) n'est pas une boule, c'est une réunion de translatés d'un ouvert (confusion ouvert / boule ouverte, notion topo-n-0012).<br>
+    <b>Coquilles / points d'attention :</b> (séances du 08/11 et du 10/11) rien écrit au 08/11, solution donnée (union de translatés ouverts) ; au 10/11, indice donné, preuve par les boules non rédigée. L'exercice est à refaire sur papier, sans la carte.
+  source: 'Énoncé : uvsq/topologie/Topologie/TD2.pdf p.1 (Ex 1.1). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Carte créée le 2026-12-01 pour une reprise ratée (non_fait, aide 4, 08/11).'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
