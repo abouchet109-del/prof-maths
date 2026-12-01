@@ -1517,3 +1517,10 @@ def test_hors_quota_toutes_servies_sans_compter_comme_notions():
     assert k["plafond"]["cartes_revues"] == 2 and k["plafond"]["notions_requises"] == 2
     L = P.rediger(c, p, k)
     assert any("dont 3 en plus du quota" in x and "dont 2 hors quota" in x for x in L)
+
+
+def test_html_anki_ne_confond_pas_a_inf_b_avec_une_balise():
+    r"""Bug du 01/12/2026 : « \(a<b\) » était lu comme la balise <b> et masquait le texte jusqu'au prochain « > »."""
+    import anki
+    assert anki.html(r"Soient \(a<b\) et \(n>N\)") == r"Soient \(a&lt;b\) et \(n>N\)"
+    assert anki.html("<b>Idée</b><br>u<1") == "<b>Idée</b><br>u&lt;1"

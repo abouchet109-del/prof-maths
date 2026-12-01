@@ -68,7 +68,9 @@ def deck_id(nom: str) -> int:
     return (1 << 30) | (h & ((1 << 30) - 1))
 
 
-BALISE = re.compile(r"<(?!/?(?:br|b|i|u|em|strong|code|pre|sup|sub|div|span|ul|ol|li|p|hr)\b)", re.I)
+# Une vraie balise : nom connu, puis espace, « / » ou « > », et un « > » avant tout antislash. « \(a<b\) » n'en est
+# pas une : « <b » suivi de « \) » masquait tout le texte jusqu'au prochain « > » (bug vu le 01/12/2026, mod-a-080-9).
+BALISE = re.compile(r"<(?!/?(?:br|b|i|u|em|strong|code|pre|sup|sub|div|span|ul|ol|li|p|hr)(?=[\s/>])[^<>\x5c]*>)", re.I)
 
 
 def html(texte: str) -> str:
