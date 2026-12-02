@@ -552,7 +552,8 @@ def notions_requises(ctx, plan) -> set[str]:
     rattaches = prerequis_par_sc(ctx, m)
     for s in scs:
         res |= set(prerequis_de(rattaches, s))
-    items = [(e, g) for e, g in plan["items"] if g.split(" ")[0] in ("bloc", "annale")]
+    # Tous les exercices du jour, reprises comprises (02/12/2026) : une reprise peut citer une notion jamais apprise.
+    items = list(plan["items"])
     cites = {n for e, _ in items for n in e.get("notions") or []}
     ids = {e["id"] for e, _ in items} | cites
     res |= cites | {n["id"] for n in ctx["notions"].values() if est_prerequis(n) and ids & set(n.get("requis_par") or [])}
@@ -789,6 +790,16 @@ def anki(ctx, plan, client=None) -> dict:
     deja = set(nouvelles)
     requises = [i for i in ids + [i for i in cours if i not in set(ids) and i not in hors]
                 if i in a_apprendre and i not in deja and notion_de.get(i) in requis]
+    # 02/12/2026 (annale pro-par2425-ex03 : 15 notions du poly de modélisation apprises, aucune de celles de
+    # l'annale) : celles qui dépassent le quota y comptent quand même ; on retire autant de notions prises
+    # seulement pour suivre l'ordre du poly (les dernières), jamais une notion requise ni une carte « seule ».
+    n_requises = len({notion_de.get(i) for i in requises})
+    if n_requises:
+        libres_poly = [u for u in dict.fromkeys(notion_de.get(i) for i in nouvelles if i not in seules)
+                       if u not in requis and not est_prerequis(ctx["notions"].get(u))]
+        retirees = set(libres_poly[max(0, len(libres_poly) - n_requises):])
+        nouvelles = [i for i in nouvelles if i in seules or notion_de.get(i) not in retirees]
+    d_abord = [i for i in nouvelles + requises if i not in seules and notion_de.get(i) in requis]
     revues = [] if off else [i for i in ids_tous + [i for i in cours if i not in set(ids_tous)]
                              if i in hors and i in a_apprendre]
     if client:
@@ -800,8 +811,8 @@ def anki(ctx, plan, client=None) -> dict:
         exercices = ids_exos[:limite_exos]
         revoir = [c["id"] for c in ctx["cartes"] if c["id"] in avant and c.get("notion") in notions_jour]
     choisis = nouvelles + requises
-    plafond["notions_jour"] = len({notion_de.get(i) for i in nouvelles if i not in seules})
-    plafond["notions_requises"] = len({notion_de.get(i) for i in requises})
+    plafond["notions_jour"] = len({notion_de.get(i) for i in nouvelles if i not in seules and i not in set(d_abord)})
+    plafond["notions_requises"] = len({notion_de.get(i) for i in d_abord})
     plafond["cartes_revues"] = len(revues)
     requises = requises + revues             # même traitement en aval (recherche Anki, anki_plan)
     anciennes = [int(i[4:]) for i in choisis if i.startswith("nid:")]
@@ -810,6 +821,7 @@ def anki(ctx, plan, client=None) -> dict:
     return {
         "nouvelles": nouvelles,
         "requises": requises,          # hors quota, sans plafond : les exercices du jour en ont besoin (23/11/2026)
+        "d_abord": [i for i in d_abord if not i.startswith("nid:")],  # 02/12/2026 : à apprendre en premier
         "exercices": exercices,
         "anciennes": anciennes,       # anciennes notes choisies dans la même file, dans le plafond
         "revoir": revoir,
@@ -1084,17 +1096,21 @@ def rediger(ctx, plan, cartes) -> list[str]:
                  "pour réviser sans perturber le planning Anki.")
     anciennes = cartes.get("anciennes") or []
     req = cartes.get("requises") or []
-    apprendre = cartes["nouvelles"] + req
     nrev = (cartes.get("plafond") or {}).get("cartes_revues", 0)
-    L += ["", f"## Anki — cours, à apprendre ({len(apprendre)} nouvelles"
-              + (f", dont {len(req) - nrev} en plus du quota : les exercices du jour en ont besoin" if len(req) > nrev else "")
+    d_abord = cartes.get("d_abord") or []
+    if d_abord:
+        # 02/12/2026 : paquet filtré à part, à apprendre AVANT le reste et avant les exercices du jour.
+        L += ["", f"## Anki — d'abord : le cours des exercices du jour ({len(d_abord)} nouvelles)",
+              "```", f"(({_requete(d_abord)}) (is:new or (is:learn -is:review))) -is:suspended", "```"]
+    apprendre = [i for i in cartes["nouvelles"] + req if i not in set(d_abord)]
+    L += ["", f"## Anki — cours, à apprendre ensuite ({len(apprendre)} nouvelles"
               + (f", dont {nrev} hors quota à revoir d'un coup (tag `hors_quota`)" if nrev else "")
               + (f" + {len(anciennes)} anciennes" if anciennes else "") + ")"]
     p = cartes.get("plafond")
     if p:
-        L.append(f"Notions du jour : {p.get('notions_jour', 0)} sur un quota de {p['plafond']}"
-                 + (f", plus {p['notions_requises']} dont les exercices du jour ont besoin"
-                    if p.get("notions_requises") else "")
+        L.append((f"Notions du jour : {p['notions_requises']} pour les exercices du jour d'abord, puis "
+                  if p.get("notions_requises") else "Notions du jour : ")
+                 + f"{p.get('notions_jour', 0)} dans l'ordre du poly, sur un quota de {p['plafond']}"
                  + f" (chaque notion avec toutes ses cartes). Il reste {p['restantes']} notions de cours à apprendre "
                  f"(toutes matières) d'ici le {p['fin']}, sur {p['jours']} jours de travail"
                  + (f" (minimum `notions_par_jour` : {p['base']})." if p["plafond"] == p["base"] else "."))

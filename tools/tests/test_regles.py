@@ -1444,7 +1444,7 @@ def test_notions_requises_et_sous_chapitre_sans_exercice():
     assert k["nouvelles"] == ["cA"] and k["requises"] == ["cB1", "cB2", "cC"]    # plafond 1, + 3 requises (pas cD)
     L = P.rediger(c, p, k)
     assert any("sous-chapitre sans exercice" in x and "`n-b`" in x for x in L)
-    assert any("dont 3 en plus du quota" in x for x in L)
+    assert any("d'abord : le cours des exercices du jour (4 nouvelles)" in x for x in L)    # 02/12/2026
     c["comprehension"] = {"notions": {"n-b": {"niveau": "tenue", "maj": "2026-11-03"}}}
     assert P.notions_sans_exercice(c, p) == []                                # déjà tenue : omise
 
@@ -1497,9 +1497,10 @@ def test_requises_sans_plafond_et_notion_entiere():
     k = P.anki(c, p)
     assert k["nouvelles"] == ["cA"]
     assert len(k["requises"]) == 2 + 39 and "cD" not in k["requises"]       # n-b (2) + n-c (39), aucun plafond
-    assert k["plafond"]["notions_jour"] == 1 and k["plafond"]["notions_requises"] == 2
+    # 02/12/2026 : n-a, dans le quota, est elle aussi requise : 3 notions d'abord, aucune pour l'ordre du poly
+    assert k["plafond"]["notions_jour"] == 0 and k["plafond"]["notions_requises"] == 3
     L = "\n".join(P.rediger(c, p, k))
-    assert "Notions du jour : 1 sur un quota de 1, plus 2 dont les exercices du jour ont besoin" in L
+    assert "Notions du jour : 3 pour les exercices du jour d'abord, puis 0 dans l'ordre du poly, sur un quota de 1" in L
     # une carte d'erreur compte seule : elle n'entraîne pas toute sa notion
     assert P.premieres_notions(["e", "x1", "y1", "x2"], {"e", "x1", "y1", "x2"},
                                {"e": "X", "x1": "X", "y1": "Y", "x2": "X"}, 2, {"e"}) == ["e", "x1", "x2"]
@@ -1514,9 +1515,26 @@ def test_hors_quota_toutes_servies_sans_compter_comme_notions():
     k = P.anki(c, p)
     assert k["nouvelles"] == ["cA"]                                  # le quota (1 notion) n'est pas pris par n-d
     assert k["requises"][-2:] == ["cL1", "cL2"] and "cD" not in k["requises"]   # toutes, mais pas cD (n-d normale)
-    assert k["plafond"]["cartes_revues"] == 2 and k["plafond"]["notions_requises"] == 2
+    assert k["plafond"]["cartes_revues"] == 2 and k["plafond"]["notions_requises"] == 3
     L = P.rediger(c, p, k)
-    assert any("dont 3 en plus du quota" in x and "dont 2 hors quota" in x for x in L)
+    assert any("d'abord : le cours des exercices du jour (4 nouvelles)" in x for x in L)
+    assert any("à apprendre ensuite (2 nouvelles" in x and "dont 2 hors quota" in x for x in L)
+
+
+def test_requises_d_une_autre_matiere_comptent_dans_le_quota_et_passent_d_abord():
+    # 02/12/2026 (annale pro-par2425-ex03) : une notion d'une autre matière citée par un exercice du jour prend
+    # la place de la dernière notion prise seulement pour suivre l'ordre du poly, et va dans le paquet « d'abord ».
+    c = ctx_requis(dispo={"notions_par_jour": 4})
+    p = P.plan_jour(c, D(2026, 11, 4))
+    assert P.anki(c, p)["nouvelles"] == ["cA", "cB1", "cB2", "cC", "cD"]     # n-d : ordre du poly
+    c["notions"]["z-z"] = notion("z-z", "Chapitre 3 - Z", "3.5 Z", "mesure")
+    c["cartes"].append(carte("cZ", "z-z"))
+    p = P.plan_jour(c, D(2026, 11, 4))
+    p["items"][1][0]["notions"] = ["n-c", "z-z"]
+    k = P.anki(c, p)
+    assert k["nouvelles"] == ["cA", "cB1", "cB2", "cC"] and k["requises"] == ["cZ"]     # n-d cède sa place
+    assert k["d_abord"] == ["cA", "cB1", "cB2", "cC", "cZ"]
+    assert k["plafond"]["notions_requises"] == 4 and k["plafond"]["notions_jour"] == 0
 
 
 def test_html_anki_ne_confond_pas_a_inf_b_avec_une_balise():

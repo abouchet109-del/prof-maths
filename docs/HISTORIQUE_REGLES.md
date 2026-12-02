@@ -18,3 +18,4 @@
 | 01/12/2026 | NOW.md donne la recherche Anki de tous les exercices faits (paquet filtré), hors limite de 60 lignes | Commandes |
 | 02/12/2026 | Carte Preuve : idée en 3-5 lignes puis preuve détaillée justifiée ; corrections d'exercices une étape par ligne | Cartes Anki |
 | 02/12/2026 | Recto des cartes Preuve : « Montrer que : <énoncé démontré> » sous le nom | Cartes Anki |
+| 02/12/2026 | Cours des exercices du jour d'abord : paquet filtré à part, compté dans le quota (l'ordre du poly complète) ; reprises comprises | PLAN.md (cartes de cours) |
