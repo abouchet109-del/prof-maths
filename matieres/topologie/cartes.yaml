@@ -703,18 +703,24 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> « ouvert » et « fermé » se testent dans l'espace \(X\), et ne sont pas des contraires. Ouvert : chaque point de \(A\) a une boule de \(X\) incluse dans \(A\). Fermé : \(X\setminus A\) est ouvert, ou toute suite de \(A\) qui converge a sa limite dans \(A\).<br>
-    <b>Correction :</b> dans \(X\), la boule est \(B_X(x,r)=B(x,r)\cap X\).<br>
-    1. \(\emptyset\) est ouvert (condition vide) et fermé (\(\mathbb R\setminus\emptyset=\mathbb R\) est ouvert).<br>
-    2. \(A=]0,1]\) dans \(\mathbb R\). Pas ouvert : \(1\in A\) et, pour tout \(r>0\), \(1+r/2\in B(1,r)\) n'est pas dans \(A\). Pas fermé : \(1/n\in A\) et \(1/n\to0\notin A\).<br>
-    3. \(A=]-\infty,1]\). Fermé : \(\mathbb R\setminus A=]1,+\infty[\) est ouvert (pour \(x>1\), \(B(x,x-1)\subset\,]1,+\infty[\)). Pas ouvert : \(1\in A\) et \(1+r/2\notin A\).<br>
-    4. \(A=[0,2[\,\cup\,]1,3]=[0,3]\) (les deux intervalles se recouvrent car \(1<2\)). Fermé : \(\mathbb R\setminus A=]-\infty,0[\,\cup\,]3,+\infty[\) est ouvert. Pas ouvert : \(0\in A\) et \(-r/2\notin A\).<br>
-    5. \(A=]0,1]\) dans \(X=[-1,1]\). Ouvert dans \(X\) : pour \(x\in A\), \(B_X(x,x)=\,]0,2x[\,\cap[-1,1]\subset A\) (c'est aussi \(A=X\cap\,]0,2[\)). Pas fermé dans \(X\) : \(X\setminus A=[-1,0]\) n'est pas ouvert dans \(X\), car pour tout \(r>0\), \(B_X(0,r)\) contient des points de \(]0,1]\) (par exemple \(\min(r,1)/2\)).<br>
-    6. \(A=[1,2]\cup\bigcup_n\{1/n\}\). Pas ouvert : \(2\in A\) et \(2+r/2\notin A\). Pas fermé : \(1/n\in A\), \(1/n\to0\), et \(0\notin A\) (\(0\notin[1,2]\) et \(0\ne1/n\)).<br>
-    7. \(A=[-1,0]\cup\bigcup_n\{1/n\}\). Pas ouvert : \(-1\in A\) et \(-1-r/2\notin A\). Fermé : \(\mathbb R\setminus A=\,]-\infty,-1[\,\cup\,]1,+\infty[\,\cup\bigcup_{n\ge1}\left]\frac1{n+1},\frac1n\right[\), réunion d'ouverts, donc ouvert (un \(x\in]0,1[\) qui n'est pas de la forme \(1/n\) est dans l'intervalle \(\left]\frac1{n+1},\frac1n\right[\) avec \(n=\lfloor1/x\rfloor\)). La différence avec le cas 6 : ici \(0\in A\).<br>
-    8. \(A=]0,+\infty[\times\{0\}\). Pas ouvert : \((1,0)\in A\) et \((1,r/2)\in B((1,0),r)\) n'est pas dans \(A\). Pas fermé : \((1/n,0)\in A\) et \((1/n,0)\to(0,0)\notin A\).<br>
-    9. \(A=[0,+\infty[\times\{0\}\). Fermé : \(\mathbb R^2\setminus A=\{y\ne0\}\cup\{x<0\}\), réunion de deux ouverts (images réciproques d'ouverts de \(\mathbb R\) par les projections, continues). Pas ouvert : \((0,0)\in A\) et \((0,r/2)\notin A\).<br>
-    10. \(A=\{x>0\}\cap\{y>0\}\cap\{xy<1\}\) : intersection finie d'ouverts (images réciproques d'ouverts par \((x,y)\mapsto x\), \(y\), \(xy\), continues), donc ouvert. Pas fermé : \(\left(\frac1{n+1},1\right)\in A\) et converge vers \((0,1)\notin A\) (car \(x=0\)).<br>
-    11. \(A=\{x>0,\ y\ge0,\ xy<1/2\}\). Pas ouvert : \((1,0)\in A\) et \((1,-r/2)\in B((1,0),r)\) n'est pas dans \(A\) (\(y<0\)). Pas fermé : \((1/n,0)\in A\) et converge vers \((0,0)\notin A\) (\(x=0\)).<br>
+    <br>
+    <b>Correction :</b><br>
+    Rappels : dans \(X\), la boule est \(B_X(x,r)=B(x,r)\cap X\). Ouvert : chaque point de \(A\) a une boule de \(X\) incluse dans \(A\). Fermé : \(X\setminus A\) ouvert, ou toute suite de \(A\) convergente a sa limite dans \(A\).<br>
+    1. \(\emptyset\) : ouvert (la condition « pour tout \(x\in A\) » est vide) et fermé (\(\mathbb R\setminus\emptyset=\mathbb R\) est ouvert).<br>
+    2. \(]0,1]\) dans \(\mathbb R\). Pas ouvert : \(1\in A\) et pour tout \(r>0\), \(1+\frac r2\in B(1,r)\setminus A\). Pas fermé : \(\frac1n\in A\), \(\frac1n\to0\notin A\).<br>
+    3. \(]-\infty,1]\). Fermé : \(\mathbb R\setminus A=]1,+\infty[\) est ouvert (pour \(x>1\), \(B(x,x-1)\subset]1,+\infty[\)). Pas ouvert : \(1\in A\) et \(1+\frac r2\notin A\).<br>
+    4. \([0,2[\cup]1,3]=[0,3]\) (les intervalles se recouvrent, \(1<2\)). Fermé : \(\mathbb R\setminus A=]-\infty,0[\cup]3,+\infty[\) ouvert. Pas ouvert : \(0\in A\) et \(-\frac r2\notin A\).<br>
+    5. \(]0,1]\) dans \(X=[-1,1]\). Ouvert dans \(X\) : pour \(x\in A\), \(B_X(x,x)=]0,2x[\cap[-1,1]\subset A\) (ou : \(A=X\cap]0,2[\)).<br>
+    Pas fermé dans \(X\) : \(X\setminus A=[-1,0]\) n'est pas ouvert dans \(X\), car toute \(B_X(0,r)\) contient \(\frac{\min(r,1)}2\in]0,1]\).<br>
+    6. \([1,2]\cup\{\frac1n\}\). Pas ouvert : \(2\in A\), \(2+\frac r2\notin A\). Pas fermé : \(\frac1n\in A\), \(\frac1n\to0\), et \(0\notin A\) (\(0\notin[1,2]\), \(0\ne\frac1n\)).<br>
+    7. \([-1,0]\cup\{\frac1n\}\). Pas ouvert : \(-1\in A\), \(-1-\frac r2\notin A\). Fermé : le complémentaire<br>
+    \[\mathbb R\setminus A=]-\infty,-1[\ \cup\ ]1,+\infty[\ \cup\ \bigcup_{n\ge1}\Big]\frac1{n+1},\frac1n\Big[\]<br>
+    est une réunion d'ouverts (un \(x\in]0,1[\) qui n'est pas un \(\frac1n\) est dans \(]\frac1{n+1},\frac1n[\) avec \(n=\lfloor1/x\rfloor\)). Différence avec 6 : ici \(0\in A\).<br>
+    8. \(]0,+\infty[\times\{0\}\) dans \(\mathbb R^2\). Pas ouvert : \((1,\frac r2)\in B((1,0),r)\setminus A\). Pas fermé : \((\frac1n,0)\in A\), \(\to(0,0)\notin A\).<br>
+    9. \([0,+\infty[\times\{0\}\). Fermé : \(\mathbb R^2\setminus A=\{y\ne0\}\cup\{x<0\}\), réunion de deux ouverts (images réciproques d'ouverts par les projections, continues). Pas ouvert : \((0,\frac r2)\notin A\).<br>
+    10. \(A=\{x>0\}\cap\{y>0\}\cap\{xy<1\}\) : intersection finie d'ouverts (images réciproques d'ouverts par \(x\), \(y\), \(xy\), continues), donc ouvert. Pas fermé : \((\frac1{n+1},1)\in A\) tend vers \((0,1)\notin A\).<br>
+    11. \(A=\{x>0,\ y\ge0,\ xy<\frac12\}\). Pas ouvert : \((1,-\frac r2)\in B((1,0),r)\setminus A\) (\(y<0\)). Pas fermé : \((\frac1n,0)\in A\), \(\to(0,0)\notin A\).<br>
+    <br>
     <b>Piège :</b> cas 3 : \(]-\infty,1]\) est fermé, pas ouvert. Cas 5 : l'ambiant est \([-1,1]\), pas \(\mathbb R\). Cas 6 contre 7 : tout tient à \(0\in A\) ou non. Cas 8-9 : une boule de \(\mathbb R^2\) sort toujours de l'axe \(y=0\).
   source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 4). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer. Erreurs de la séance du 2026-11-07 (cas 3, 5, 8-9).'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -733,11 +739,18 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> \(x\in\mathring A\iff\exists r>0,\ B(x,r)\subset A\). C'est la boule entière qui doit être dans \(A\), pas seulement son centre. Pour exclure un point : trouver, dans toute boule autour de lui, un point hors de \(A\).<br>
+    <br>
     <b>Correction :</b><br>
-    1. Soit \(x\in\mathbb R\) et \(r>0\). L'intervalle \(]x-r,x+r[\) contient un irrationnel (\(\mathbb R\setminus\mathbb Q\) est dense), donc n'est pas inclus dans \(\mathbb Q\). Aucun point n'est intérieur : \(\mathring{\mathbb Q}=\emptyset\).<br>
-    2. Posons \(B=\{z\mid0<|z|<1\}\). \(B\subset\mathring A\) : pour \(z\in B\), soit \(r=\min(|z|,1-|z|)>0\) ; si \(|w-z|<r\), alors \(|w|\ge|z|-|w-z|>0\) et \(|w|\le|z|+|w-z|<1\), donc \(w\in B\subset A\). Réciproquement, \(0\notin A\), et si \(|z|=1\) : pour tout \(r>0\), \(w=(1+r/2)z\) vérifie \(|w-z|=r/2<r\) et \(|w|=1+r/2>1\), donc \(w\in B(z,r)\setminus A\) et \(z\) n'est pas intérieur. Donc \(\mathring A=B\).<br>
-    3. Posons \(F=\{1/n\mid n\ge1\}\), \(A=\mathbb R\setminus F\). Un point \(x\) est intérieur à \(A\) si et seulement si une boule autour de \(x\) ne rencontre pas \(F\), c'est-à-dire si \(x\notin\overline F\). Or \(\overline F=F\cup\{0\}\) : \(0\) est limite de \(1/n\) (toute boule \(]-r,r[\) contient \(1/n\) dès que \(n>1/r\)), et tout autre \(x\notin F\) a un voisinage sans point de \(F\) (si \(x<0\) ou \(x>1\), évident ; si \(0<x<1\) et \(x\ne1/n\), l'intervalle \(\left]\frac1{n+1},\frac1n\right[\ni x\) ne rencontre pas \(F\)). Donc \(\mathring A=\mathbb R\setminus(\{0\}\cup F)\) : le point \(0\) est dans \(A\) mais n'est pas intérieur.<br>
-    4. Soit \(x=(x_1,f(x_1))\in A\) et \(r>0\). Le point \(y=(x_1,f(x_1)+r/2)\) vérifie \(d(x,y)=r/2<r\), donc \(y\in B(x,r)\), mais \(y_2\ne f(y_1)=f(x_1)\), donc \(y\notin A\). Aucun point n'est intérieur : \(\mathring A=\emptyset\), quelle que soit \(f\).<br>
+    <i>1.</i> Soient \(x\in\mathbb R\), \(r>0\). \(]x-r,x+r[\) contient un irrationnel (\(\mathbb R\setminus\mathbb Q\) est dense), donc n'est pas inclus dans \(\mathbb Q\). Aucun point n'est intérieur : \(\mathring{\mathbb Q}=\emptyset\).<br>
+    <i>2.</i> Résultat : \(\mathring A=B:=\{z:0<|z|<1\}\).<br>
+    \(B\subset\mathring A\) : pour \(z\in B\), \(r=\min(|z|,1-|z|)>0\). Si \(|w-z|<r\), l'inégalité triangulaire donne \(|w|\ge|z|-|w-z|>0\) et \(|w|\le|z|+|w-z|<1\) : \(w\in B\subset A\).<br>
+    \(0\notin A\), donc pas intérieur. Si \(|z|=1\) : pour tout \(r>0\), \(w=(1+\frac r2)z\) vérifie \(|w-z|=\frac r2<r\) et \(|w|>1\), donc \(w\in B(z,r)\setminus A\) : \(z\) n'est pas intérieur.<br>
+    <i>3.</i> \(F=\{\frac1n\}\), \(A=\mathbb R\setminus F\). \(x\) est intérieur à \(A\) \(\iff\) une boule autour de \(x\) évite \(F\) \(\iff x\notin\overline F\).<br>
+    \(\overline F=F\cup\{0\}\) : 0 est limite de \(\frac1n\) (\(]-r,r[\) contient \(\frac1n\) dès que \(n>\frac1r\)) ; tout autre \(x\notin F\) a un voisinage sans point de \(F\) (\(x<0\) ou \(x>1\) : évident ; \(0<x<1\) : \(]\frac1{n+1},\frac1n[\ni x\)).<br>
+    Donc \(\mathring A=\mathbb R\setminus(\{0\}\cup F)\) : 0 est dans \(A\) mais n'est pas intérieur.<br>
+    <i>4.</i> Soient \(x=(x_1,f(x_1))\in A\) et \(r>0\). \(y=(x_1,f(x_1)+\frac r2)\) vérifie \(d(x,y)=\frac r2<r\), mais \(y_2\ne f(y_1)\), donc \(y\in B(x,r)\setminus A\).<br>
+    Aucun point n'est intérieur : \(\mathring A=\emptyset\), quelle que soit \(f\).<br>
+    <br>
     <b>Piège :</b> conclure « \(\mathbb Q\) est ouvert » en ne regardant que les rationnels. Il faut penser à \(\mathbb R\setminus\mathbb Q\), dense.
   source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 6). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer. Erreur de la séance du 2026-11-07 (Q1) ; Q3 et Q4 non faites.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -832,13 +845,17 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> pour \(x\ne a\), la boule \(B(x,d(x,a))\) est dans \(X\setminus\{a\}\) (inégalité stricte). Ensuite, \(A=\bigcap_{a\notin A}(X\setminus\{a\})\) : on retire un à un les points qui ne sont pas dans \(A\).<br>
+    <br>
     <b>Correction :</b><br>
-    1. <u>\(X\setminus\{a\}\) est ouvert.</u> Soit \(x\in X\setminus\{a\}\) et \(r=d(x,a)\). Comme \(x\ne a\), \(r>0\). Montrons \(B(x,r)\subset X\setminus\{a\}\) : si \(y\in B(x,r)\), alors \(d(x,y)<r=d(x,a)\), donc \(y\ne a\) (sinon on aurait \(d(x,a)<d(x,a)\)). Chaque point de \(X\setminus\{a\}\) a donc une boule ouverte incluse dans \(X\setminus\{a\}\) : c'est un ouvert.<br>
-    2. <u>\(\{a\}\) est fermé</u> car son complémentaire \(X\setminus\{a\}\) est ouvert.<br>
-    3. <u>Tout \(A\subset X\) est une intersection d'ouverts.</u> Posons \(I=X\setminus A\) et montrons \(A=\bigcap_{a\in I}\left(X\setminus\{a\}\right)\) (chaque \(X\setminus\{a\}\) est ouvert par 1).<br>
-    \(\subset\) : soit \(x\in A\) et \(a\in I\). Alors \(x\ne a\) (car \(x\in A\), \(a\notin A\)), donc \(x\in X\setminus\{a\}\). Ainsi \(x\) est dans tous les \(X\setminus\{a\}\), \(a\in I\).<br>
-    \(\supset\) : soit \(x\) dans l'intersection. Si \(x\notin A\), alors \(x\in I\) et \(x\in X\setminus\{x\}\), ce qui est absurde. Donc \(x\in A\).<br>
-    Cas \(A=X\) : alors \(I=\emptyset\) et l'intersection vide vaut \(X\) par convention ; de toute façon \(X\) est un ouvert, donc c'est l'intersection de la famille \(\{X\}\). Le résultat reste vrai.<br>
+    <i>1. \(X\setminus\{a\}\) est ouvert.</i> Soit \(x\ne a\) et \(r=d(x,a)\) ; \(r>0\) par séparation.<br>
+    Si \(y\in B(x,r)\), alors \(d(x,y)<r=d(x,a)\), donc \(y\ne a\) (sinon \(d(x,a)<d(x,a)\)). Ainsi \(B(x,r)\subset X\setminus\{a\}\) : c'est un ouvert.<br>
+    <i>2.</i> \(\{a\}\) est fermé, car son complémentaire est ouvert.<br>
+    <i>3. Tout \(A\subset X\) est une intersection d'ouverts.</i> Avec \(I=X\setminus A\), on montre :<br>
+    \[A=\bigcap_{a\in I}\big(X\setminus\{a\}\big),\quad\text{chaque }X\setminus\{a\}\text{ étant ouvert (point 1).}\]<br>
+    \(\subset\) : si \(x\in A\) et \(a\in I\), alors \(x\ne a\) (\(x\in A\), \(a\notin A\)), donc \(x\in X\setminus\{a\}\).<br>
+    \(\supset\) : si \(x\) est dans l'intersection et \(x\notin A\), alors \(x\in I\), donc \(x\in X\setminus\{x\}\) : absurde. Donc \(x\in A\).<br>
+    Cas \(A=X\) : \(I=\emptyset\) ; l'intersection vide vaut \(X\) par convention, et de toute façon \(X\) est ouvert.<br>
+    <br>
     <b>Piège :</b> ne pas oublier le cas \(A=X\) (famille d'indices vide), ni l'inclusion \(\bigcap\subset A\) (c'est elle qui utilise que \(x\) lui-même est exclu quand \(x\notin A\)). Une intersection <i>infinie</i> d'ouverts n'est pas ouverte en général : par exemple \(\{a\}=\bigcap_{b\ne a}(X\setminus\{b\})\) n'est pas ouvert dans \(\mathbb R\).
   source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 5). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-04.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -856,10 +873,18 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> les seules distances sont 0 et 1, donc tout se joue sur \(r<1\), \(r=1\), \(r>1\). Le singleton \(\{a\}=B(a,1)\) est ouvert, donc toute partie est ouverte et fermée.<br>
+    <br>
     <b>Correction :</b><br>
-    1. Positivité, séparation (\(d(x,y)=0\Leftrightarrow x=y\) par définition) et symétrie sont immédiates. Triangulaire \(d(x,y)\le d(x,z)+d(z,y)\) : si \(x=y\), le membre de gauche vaut 0. Si \(x\ne y\) : soit \(z\ne x\), alors \(d(x,z)=1\ge d(x,y)\) ; soit \(z=x\), alors \(d(x,z)+d(z,y)=0+d(x,y)\).<br>
-    2. <u>Boules ouvertes.</u> Le centre est toujours dans sa boule : \(d(a,a)=0<r\). Si \(y\ne a\), \(d(a,y)=1\). Donc \(B(a,r)=\{a\}\) si \(0<r\le1\) et \(B(a,r)=X\) si \(r>1\). <u>Boules fermées</u> : \(\bar B(a,r)=\{a\}\) si \(r<1\) et \(\bar B(a,r)=X\) si \(r\ge1\) (en particulier \(\bar B(a,1)=X\)). <u>Ouverts</u> : \(\{x\}=B(x,1)\) est ouvert, et toute partie \(A=\bigcup_{x\in A}\{x\}\) est ouverte (réunion d'ouverts). <u>Fermés</u> : le complémentaire d'une partie est une partie, donc toute partie est fermée.<br>
-    3. Une partie étant fermée, \(\overline{B(a,r)}=B(a,r)\). Si \(r<1\) : \(B=\{a\}=\bar B\), égalité. Si \(r>1\) : \(B=\bar B=X\), égalité. Si \(r=1\) : \(\overline{B(a,1)}=\{a\}\) et \(\bar B(a,1)=X\) : égalité si et seulement si \(X=\{a\}\) ; si \(b\ne a\), \(b\in\bar B(a,1)\) mais \(b\notin\{a\}\).<br>
+    <i>1.</i> Positivité, séparation (\(d(x,y)=0\iff x=y\), par définition) et symétrie : immédiates.<br>
+    Inégalité triangulaire \(d(x,y)\le d(x,z)+d(z,y)\). Si \(x=y\) : le membre de gauche vaut 0. Si \(x\ne y\) : ou bien \(z\ne x\), et \(d(x,z)=1\ge d(x,y)\) ; ou bien \(z=x\), et le membre de droite vaut \(0+d(x,y)\).<br>
+    <i>2. Boules ouvertes.</i> \(d(a,a)=0<r\) : le centre est toujours dans sa boule ; si \(y\ne a\), \(d(a,y)=1\). Donc \(B(a,r)=\{a\}\) si \(0<r\le1\), \(B(a,r)=X\) si \(r>1\).<br>
+    <i>Boules fermées.</i> \(\bar B(a,r)=\{a\}\) si \(r<1\), \(\bar B(a,r)=X\) si \(r\ge1\) (en particulier \(\bar B(a,1)=X\)).<br>
+    <i>Ouverts.</i> \(\{x\}=B(x,1)\) est ouvert ; toute partie \(A=\bigcup_{x\in A}\{x\}\) est une réunion d'ouverts : toute partie est ouverte.<br>
+    <i>Fermés.</i> Le complémentaire d'une partie est une partie, donc ouvert : toute partie est fermée.<br>
+    <i>3.</i> Toute partie étant fermée, \(\overline{B(a,r)}=B(a,r)\).<br>
+    \(r<1\) : \(B=\{a\}=\bar B\), égalité. \(r>1\) : \(B=\bar B=X\), égalité.<br>
+    \(r=1\) : \(\overline{B(a,1)}=\{a\}\) et \(\bar B(a,1)=X\). Égalité seulement si \(X=\{a\}\) ; si \(b\ne a\), \(b\in\bar B(a,1)\) mais \(b\notin\{a\}\).<br>
+    <br>
     <b>Piège :</b> un ouvert n'est pas une boule ouverte (c'est une réunion de boules) : les ouverts sont toutes les parties, pas \(\{\{a\},X,\emptyset\}\). Le centre est toujours dans sa boule, donc une boule n'est jamais vide. \(\bar B(a,1)=X\), pas \(\{a\}\).
   source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 8). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-08.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -876,9 +901,19 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> une courbe et son asymptote (ou deux suites qui partent à l'infini sans s'accumuler). Pour \(\inf=0\), on n'a pas besoin de calculer l'inf : \(d\ge0\) donne \(\inf\ge0\), et on exhibe des couples à distance \(1/n\to0\).<br>
+    <br>
     <b>Correction :</b><br>
-    1. \(A=\{(x,y):xy=1\}\), \(B=\{(x,0):x\in\mathbb R\}\). <u>Fermés :</u> \(A\) est l'image réciproque de \(\{1\}\) par \((x,y)\mapsto xy\) continue, \(B\) celle de \(\{0\}\) par \((x,y)\mapsto y\). <u>Disjoints :</u> \(xy=1\) impose \(y\ne0\). <u>Distance :</u> \((n,1/n)\in A\), \((n,0)\in B\), à distance \(1/n\), donc \(0\le d(A,B)\le1/n\) pour tout \(n\) : \(d(A,B)=0\).<br>
-    2. \(A=\mathbb N^*\), \(B=\{n+1/n:n\ge2\}\). <u>Disjoints :</u> \(0<1/n<1\), donc \(n+1/n\in\,]n,n+1[\) n'est pas entier. <u>Fermés :</u> deux points distincts de \(A\) sont à distance \(\ge1\), deux points de \(B\) à distance \(\ge5/6\) (car \((n+1)+\frac1{n+1}-n-\frac1n=1-\frac1{n(n+1)}\ge\frac56\)). Soit \(\delta\) cet écart et \(x_k\to\ell\) dans l'ensemble : pour \(k\ge N\), \(|x_k-\ell|<\delta/2\), donc \(|x_k-x_m|<\delta\), donc \(x_k=x_m\). La suite est stationnaire et \(\ell\) est dans l'ensemble : il est fermé. <u>Distance :</u> \(d(n,n+1/n)=1/n\to0\).<br>
+    Pour montrer \(d(A,B)=0\) : \(d\ge0\) donne \(d(A,B)\ge0\) ; il suffit d'exhiber des couples \((a_n,b_n)\in A\times B\) avec \(d(a_n,b_n)\to0\).<br>
+    <i>1.</i> \(A=\{(x,y):xy=1\}\), \(B=\{(x,0):x\in\mathbb R\}\).<br>
+    Fermés : \(A\) est l'image réciproque du fermé \(\{1\}\) par \((x,y)\mapsto xy\), continue ; \(B\) celle de \(\{0\}\) par \((x,y)\mapsto y\).<br>
+    Disjoints : \(xy=1\) impose \(y\ne0\).<br>
+    Distance : \((n,\frac1n)\in A\), \((n,0)\in B\), à distance \(\frac1n\) : \(0\le d(A,B)\le\frac1n\) pour tout \(n\), donc \(d(A,B)=0\).<br>
+    <i>2.</i> \(A=\mathbb N^*\), \(B=\{n+\frac1n:n\ge2\}\).<br>
+    Disjoints : \(0<\frac1n<1\), donc \(n+\frac1n\in]n,n+1[\) n'est pas entier.<br>
+    Points écartés : deux points distincts de \(A\) sont à distance \(\ge1\) ; deux points consécutifs de \(B\) à distance \(1-\frac1{n(n+1)}\ge\frac56\). Soit \(\delta>0\) cet écart minimal.<br>
+    Fermés : si \(x_k\to\ell\) avec \(x_k\) dans l'ensemble, pour \(k,m\ge N\), \(|x_k-x_m|\le|x_k-\ell|+|\ell-x_m|<\delta\), donc \(x_k=x_m\) : la suite est stationnaire et \(\ell\) est dans l'ensemble.<br>
+    Distance : \(d(n,n+\frac1n)=\frac1n\to0\), donc \(d(A,B)=0\).<br>
+    <br>
     <b>Piège :</b> \(\{(1/n,0)\}\) n'est pas fermé (\(0\) est dans l'adhérence mais pas dans l'ensemble) : les points qui se rapprochent ne doivent pas s'accumuler. Un fermé se prouve par image réciproque d'un fermé par une application continue, ou par suites. L'écart minimal \(\delta>0\) fait défaut pour \(\{1/n\}\).
   source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 9). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-08.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -893,11 +928,15 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> homogénéité et inégalité triangulaire sont vraies pour tout \(g\) ; seule la séparation (\(N(f)=0\Rightarrow f=0\)) impose une condition : \(\{g\ne0\}\) dense dans \([0,1]\), c'est-à-dire \(g\) n'est identiquement nulle sur aucun intervalle \(]a,b[\) (\(a<b\)).<br>
+    <br>
     <b>Correction :</b><br>
-    1. \(N(\lambda f)=|\lambda|N(f)\) et \(N(f+h)\le N(f)+N(h)\) car \(\|\cdot\|_\infty\) est une norme.<br>
-    2. Posons \(U=\{g\ne0\}\). \(N(f)=0\Leftrightarrow fg=0\Leftrightarrow f=0\) sur \(U\). <u>Si \(U\) est dense :</u> pour \(t_0\in[0,1]\), il existe \(t_n\in U\), \(t_n\to t_0\) ; \(f(t_n)=0\) et \(f\) est continue, donc \(f(t_0)=0\) : \(f=0\).<br>
-    3. <u>Si \(g=0\) sur \(]a,b[\)</u> : \(f(t)=\max(0,\min(t-a,b-t))\) est continue, non nulle, et \(fg=0\). Alors \(N(f)=0\) avec \(f\ne0\) : séparation en échec.<br>
+    1. Homogénéité et inégalité triangulaire viennent de \(\|\cdot\|_\infty\) : \(N(\lambda f)=\|\lambda fg\|_\infty=|\lambda|N(f)\), \(N(f+h)=\|fg+hg\|_\infty\le N(f)+N(h)\). Vrai pour tout \(g\).<br>
+    2. Reste la séparation. Avec \(U=\{g\ne0\}\) : \(N(f)=0\iff fg=0\iff f=0\) sur \(U\).<br>
+    3. Si \(U\) est dense : pour \(t_0\in[0,1]\), il existe \(t_n\in U\) avec \(t_n\to t_0\). \(f(t_n)=0\) et \(f\) est continue, donc \(f(t_0)=0\) : \(f=0\). \(N\) est une norme.<br>
+    4. Si \(g=0\) sur un \(]a,b[\) (\(a<b\)) : \(f(t)=\max(0,\min(t-a,b-t))\) est continue, non nulle, nulle hors de \(]a,b[\), donc \(fg=0\) : \(N(f)=0\) avec \(f\ne0\). Pas une norme.<br>
+    5. CNS : \(\{g\ne0\}\) dense, c'est-à-dire \(g\) n'est identiquement nulle sur aucun intervalle ouvert non vide.<br>
     Exemples : \(g(t)=t\), \((t-\frac12)^2\), \(\sin(2\pi t)\) donnent des normes ; \(g(t)=\max(0,t-\frac12)\) non.<br>
+    <br>
     <b>Piège :</b> la séparation est \(N(f)=0\Rightarrow f=0\) (pas \(f=0\Rightarrow N(f)=0\), vrai pour tout \(g\)). « \(g\) non nulle » ne suffit pas ; « \(g\) ne s'annule jamais » n'est pas nécessaire. La continuité de \(f\) sert à rattraper les points de l'adhérence de \(U\) où \(g=0\).
   source: 'Énoncé : uvsq/topologie/Topologie/TD1_Topologie.pdf p.2 (Ex 3.1). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-08.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -912,10 +951,15 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> pour montrer \(x\in\bar A\), construire une suite d'éléments de \(A\) qui tend vers \(x\) (ou tester les boules : \(B(x,r)\cap A\ne\emptyset\) pour tout \(r\)).<br>
+    <br>
     <b>Correction :</b><br>
-    1. \(\mathbb Q\) est dense dans \(\mathbb R\) : \(\bar A=\mathbb R\).<br>
-    2. \(A\subset D=\{|z|\le1\}\), fermé, donc \(\bar A\subset D\). Et \(0=\lim 1/n\) avec \(1/n\in A\), donc \(0\in\bar A\). Comme \(D=A\cup\{0\}\), \(\bar A=D\).<br>
-    3. \(A\subset\bar A\) (dont \(0\), car \(0\ne1/n\)). Pour \(x=1/n\notin A\) : \(x_k=\frac1n+\frac{\sqrt2}{k}\) est irrationnel (rationnel + irrationnel), donc différent de tous les \(1/m\), donc dans \(A\), et \(x_k\to1/n\). Donc \(1/n\in\bar A\) et \(\bar A=\mathbb R\). Raccourci : \(A\) contient tous les irrationnels, qui sont denses.<br>
+    <i>1.</i> \(\mathbb Q\) est dense dans \(\mathbb R\) : \(\bar A=\mathbb R\).<br>
+    <i>2.</i> \(A\subset D=\{|z|\le1\}\), fermé, donc \(\bar A\subset D\) (l'adhérence est le plus petit fermé contenant \(A\)).<br>
+    \(0=\lim\frac1n\) avec \(\frac1n\in A\), donc \(0\in\bar A\). Comme \(D=A\cup\{0\}\), \(\bar A=D\).<br>
+    <i>3.</i> \(A\subset\bar A\) (0 compris, car \(0\ne\frac1n\)). Reste les points \(\frac1n\notin A\).<br>
+    \(x_k=\frac1n+\frac{\sqrt2}k\) est irrationnel (rationnel plus irrationnel), donc différent de tous les \(\frac1m\) : \(x_k\in A\), et \(x_k\to\frac1n\). Donc \(\frac1n\in\bar A\) et \(\bar A=\mathbb R\).<br>
+    Raccourci : \(A\) contient tous les irrationnels, qui sont denses.<br>
+    <br>
     <b>Piège :</b> \(0<|z|\) est une inégalité <i>stricte</i> : \(A\) est le disque fermé privé de \(0\), il n'est pas fermé. \(1/n\to0\) montre que \(0\) est adhérent à \(\{1/n\}\), pas que \(1/n\in\bar A\). On a \(A\subset\bar A\), jamais l'inverse en général.
   source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 7, exemples de l''Ex 6). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-08.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -930,10 +974,14 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> \(\mathring{(A^c)}=X\setminus\bar A\), donc \(S=A\cup(X\setminus\bar A)\) et \(\bar S\supset\bar A\cup(X\setminus\bar A)=X\).<br>
+    <br>
     <b>Correction :</b><br>
-    1. \(x\in\mathring{(A^c)}\Leftrightarrow\exists r>0,\ B(x,r)\subset A^c\Leftrightarrow\exists r>0,\ B(x,r)\cap A=\emptyset\Leftrightarrow x\notin\bar A\). Donc \(\mathring{(A^c)}=X\setminus\bar A\).<br>
-    2. Posons \(S=A\cup(X\setminus\bar A)\). \(A\subset S\) donne \(\bar A\subset\bar S\) (croissance de l'adhérence). \(X\setminus\bar A\subset S\subset\bar S\). Donc \(\bar S\supset\bar A\cup(X\setminus\bar A)=X\).<br>
-    Variante par les boules : soit \(x\in X\), \(r>0\). Si \(B(x,r)\cap A\ne\emptyset\), c'est fini. Sinon \(B(x,r)\subset A^c\) ; la boule étant ouverte, \(B(x,r)\subset\mathring{(A^c)}\), et \(x\in B(x,r)\) (car \(d(x,x)=0<r\)), donc \(B(x,r)\cap S\ne\emptyset\).<br>
+    1. Intérieur du complémentaire : \(x\in\mathring{(A^c)}\iff\exists r>0,\ B(x,r)\subset A^c\iff\exists r>0,\ B(x,r)\cap A=\emptyset\iff x\notin\bar A\). Donc \(\mathring{(A^c)}=X\setminus\bar A\).<br>
+    2. Posons \(S=A\cup(X\setminus\bar A)\). \(A\subset S\) donne \(\bar A\subset\bar S\) (l'adhérence est croissante).<br>
+    3. \(X\setminus\bar A\subset S\subset\bar S\).<br>
+    4. Donc \(\bar S\supset\bar A\cup(X\setminus\bar A)=X\) : \(S\) est dense.<br>
+    Variante par les boules : soient \(x\in X\), \(r>0\). Si \(B(x,r)\cap A\ne\emptyset\), fini. Sinon \(B(x,r)\subset A^c\) ; la boule est ouverte, donc \(B(x,r)\subset\mathring{(A^c)}\), et \(x\in B(x,r)\) : \(B(x,r)\cap S\ne\emptyset\).<br>
+    <br>
     <b>Piège :</b> le test de densité est \(B(x,r)\cap S\ne\emptyset\) (pas \(B(x,r)\cap\bar S\)). \(A\subset\bar A\) (jamais l'inverse). Un point d'une boule ouverte n'est pas intérieur à \(A\) pour autant : la boule n'est pas incluse dans \(A\).
   source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 13). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-08.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -950,11 +998,19 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> une partie \(D\) est dense si et seulement si elle rencontre tout ouvert non vide ; on enchaîne les deux densités, et l'ouverture de \(A\) permet de réutiliser la densité de \(B\) sur l'ouvert \(A\cap U\).<br>
+    <br>
     <b>Correction :</b><br>
-    0. Lemme : \(D\) dense dans \(X\) \(\Leftrightarrow\) \(D\) rencontre tout ouvert non vide. (\(\Rightarrow\)) Soit \(U\) ouvert non vide, \(x\in U\), \(B(x,r)\subset U\) ; \(x\in\bar D\) donne \(B(x,r)\cap D\neq\emptyset\), donc \(U\cap D\neq\emptyset\). (\(\Leftarrow\)) Soit \(x\in X\), \(r>0\) : \(B(x,r)\) est un ouvert non vide, il rencontre \(D\), donc \(x\in\bar D\).<br>
-    1. Soit \(U\) un ouvert non vide. \(A\) est dense, donc \(A\cap U\neq\emptyset\) ; c'est un ouvert (intersection de deux ouverts) non vide. \(B\) est dense, donc \(B\cap(A\cap U)\neq\emptyset\), c'est-à-dire \((A\cap B)\cap U\neq\emptyset\). Donc \(A\cap B\) rencontre tout ouvert non vide : il est dense.<br>
-    2. Non. Dans \(X=\mathbb R\), \(A=\mathbb Q\) et \(B=\mathbb R\setminus\mathbb Q\) sont denses, mais \(A\cap B=\emptyset\) n'est pas dense (\(\overline\emptyset=\emptyset\neq\mathbb R\)).<br>
+    <i>0. Lemme</i> : \(D\) dense dans \(X\iff D\) rencontre tout ouvert non vide.<br>
+    (\(\Rightarrow\)) Soit \(U\) ouvert non vide, \(x\in U\), \(B(x,r)\subset U\) (\(U\) ouvert). \(x\in\bar D\) donne \(B(x,r)\cap D\ne\emptyset\), donc \(U\cap D\ne\emptyset\).<br>
+    (\(\Leftarrow\)) Soient \(x\in X\), \(r>0\) : \(B(x,r)\) est un ouvert non vide, il rencontre \(D\) ; donc \(x\in\bar D\).<br>
+    <i>1.</i> Soit \(U\) un ouvert non vide.<br>
+    \(A\) dense : \(A\cap U\ne\emptyset\). Et \(A\cap U\) est ouvert (intersection de deux ouverts, c'est là que sert « \(A\) ouvert »).<br>
+    \(B\) dense, appliqué à l'ouvert non vide \(A\cap U\) : \(B\cap(A\cap U)\ne\emptyset\), soit \((A\cap B)\cap U\ne\emptyset\).<br>
+    \(A\cap B\) rencontre tout ouvert non vide : il est dense (lemme).<br>
+    <i>2.</i> Non. Dans \(\mathbb R\), \(A=\mathbb Q\) et \(B=\mathbb R\setminus\mathbb Q\) sont denses, mais \(A\cap B=\emptyset\), et \(\overline\emptyset=\emptyset\ne\mathbb R\).<br>
+    <br>
     <b>Piège :</b> « \(B\) dense » ne s'applique qu'à un <b>ouvert</b> non vide ; si \(A\) n'est pas ouvert (\(\mathbb Q\) ne l'est pas), \(A\cap U\) n'en est plus un et l'argument tombe. Dire que la densité de \(A\) rend \(A\cap U\) non vide avant d'invoquer celle de \(B\).<br>
+    <br>
     <b>Coquilles / points d'attention :</b> rédaction perdue, non revue. À l'oral : pour la question 1, il n'a pas dit que la densité de \(A\) rend \(A\cap U\) non vide ; ne pas confondre « \(D\) dense » (rencontre tout ouvert non vide) et « \(D\) rencontre un ouvert ». Il a dit avoir refait l'exercice le lendemain de tête (indice de palier 1 la première fois).
   source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 14). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Séance du 2026-11-21.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -969,12 +1025,16 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> \(A=\varphi^{-1}(\{0\})\) avec \(\varphi(x,y)=x-y\) continue : fermé ; aucune boule centrée sur \(A\) ne reste dans \(A\) : intérieur vide ; non borné donc non compact ; fermé dans le complet \(\mathbb R^2\), donc complet.<br>
+    <br>
     <b>Correction :</b><br>
-    1. \(A\) n'est pas ouvert : pour \(u=(x,x)\in A\) et \(\varepsilon>0\), la boule \(B(u,\varepsilon)\) contient \((x,x+\varepsilon/2)\notin A\) (distance \(\varepsilon/2<\varepsilon\)). Aucun point de \(A\) n'est donc intérieur : \(\mathring A=\emptyset\).<br>
-    2. \(A\) est fermé : image réciproque du fermé \(\{0\}\) de \(\mathbb R\) par l'application continue \((x,y)\mapsto x-y\). Donc \(\bar A=A\).<br>
-    3. \(A\) n'est pas borné : \(d((n,n),(0,0))=n\sqrt2\) n'est pas borné quand \(n\to\infty\). Donc \(A\) n'est pas compact (dans \(\mathbb R^2\), compact \(\Leftrightarrow\) fermé borné).<br>
-    4. \(A\) est un fermé du complet \(\mathbb R^2\), donc \(A\) est complet.<br>
+    (Corrigé officiel.)<br>
+    1. Pas ouvert : pour \(u=(x,x)\in A\) et \(\varepsilon>0\), \((x,x+\frac\varepsilon2)\in B(u,\varepsilon)\) (distance \(\frac\varepsilon2\)) mais n'est pas dans \(A\). Aucun point n'est intérieur : \(\mathring A=\emptyset\).<br>
+    2. Fermé : \(A\) est l'image réciproque du fermé \(\{0\}\) par \((x,y)\mapsto x-y\), continue. Donc \(\bar A=A\).<br>
+    3. Pas compact : \(d((n,n),(0,0))=n\sqrt2\) n'est pas borné, donc \(A\) n'est pas borné ; dans \(\mathbb R^2\), compact \(\iff\) fermé borné. (Le corrigé écrit \(n\) au lieu de \(n\sqrt2\), sans conséquence.)<br>
+    4. Complet : \(A\) est un fermé du complet \(\mathbb R^2\) (une suite de Cauchy de \(A\) converge dans \(\mathbb R^2\), et sa limite est dans \(A\) fermé).<br>
+    <br>
     <b>Piège :</b> « \(x\) est dans la boule » n'est pas « la boule est dans \(A\) » : pour montrer qu'un point n'est pas intérieur, on exhibe un point de la boule qui sort de \(A\). Ne pas dire que \((x,x)\) « se comporte comme \(x\) » pour la complétude sans le prouver : passer par « fermé dans un complet ».<br>
+    <br>
     <b>Coquilles / points d'attention :</b> rédaction perdue, non revue. À l'oral, tous les résultats étaient justes (non ouvert par une boule, fermé, non borné donc non compact, complet, intérieur vide, adhérence \(A\)). Il a démontré la complétude directement par une suite de Cauchy \((x_n,x_n)\) et la complétude de \(\mathbb R\) (valable aussi). Un coup de pouce de cours sur la définition de « borné » (pas une aide).
   source: 'Énoncé et corrigé officiel : topologie/dm/dm-2020-21.pdf p.1 (Ex 1). Le corrigé écrit d((n,n),(0,0))=n : c''est n\sqrt2 pour la distance euclidienne (sans conséquence sur la conclusion). Séance du 2026-11-21.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -989,11 +1049,15 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> \(F\) est fermé car image réciproque de \(\{0\}\) par les évaluations \(f\mapsto f(0)\) et \(f\mapsto f(1)\), qui sont continues (1-lipschitziennes pour la norme sup) ; son intérieur est vide car on sort de \(F\) en ajoutant une petite constante.<br>
+    <br>
     <b>Correction :</b><br>
-    1. Posons \(\varphi_0(f)=f(0)\) et \(\varphi_1(f)=f(1)\). Pour \(f,g\in\mathcal C([0,1])\), \(|\varphi_0(f)-\varphi_0(g)|=|f(0)-g(0)|\le\|f-g\|_\infty\), donc \(\varphi_0\) est continue (on prend \(\alpha=\varepsilon\)) ; de même \(\varphi_1\).<br>
-    2. \(F=\varphi_0^{-1}(\{0\})\cap\varphi_1^{-1}(\{0\})\) est une intersection de deux fermés, donc fermé. Ainsi \(\bar F=F\).<br>
-    3. Intérieur : soit \(f\in F\) et \(\varepsilon>0\). La fonction \(g=f+\varepsilon/2\) (constante ajoutée) vérifie \(\|g-f\|_\infty=\varepsilon/2<\varepsilon\), donc \(g\in B(f,\varepsilon)\), mais \(g(0)=\varepsilon/2\neq0\), donc \(g\notin F\). Aucune boule centrée en un point de \(F\) n'est dans \(F\) : \(\mathring F=\emptyset\).<br>
+    1. Évaluations \(\varphi_0(f)=f(0)\), \(\varphi_1(f)=f(1)\). Pour \(f,g\in\mathcal C([0,1])\), \(|\varphi_0(f)-\varphi_0(g)|=|f(0)-g(0)|\le\|f-g\|_\infty\) : \(\varphi_0\) est 1-lipschitzienne, donc continue (\(\alpha=\varepsilon\)). De même \(\varphi_1\).<br>
+    2. \(F=\varphi_0^{-1}(\{0\})\cap\varphi_1^{-1}(\{0\})\) : intersection de deux images réciproques du fermé \(\{0\}\) par des applications continues, donc fermé. Ainsi \(\bar F=F\).<br>
+    3. Intérieur : soient \(f\in F\), \(\varepsilon>0\). \(g=f+\frac\varepsilon2\) (constante ajoutée) vérifie \(\|g-f\|_\infty=\frac\varepsilon2<\varepsilon\), donc \(g\in B(f,\varepsilon)\), mais \(g(0)=\frac\varepsilon2\ne0\), donc \(g\notin F\).<br>
+    4. Aucune boule centrée en un point de \(F\) n'est incluse dans \(F\) : \(\mathring F=\emptyset\).<br>
+    <br>
     <b>Piège :</b> la boule de la norme sup autour de \(f\) est un « tube » de largeur \(\varepsilon\) : une fonction très proche de \(f\) peut ne pas s'annuler en \(0\). Même si \(F\) est un sous-espace, il n'est pas ouvert. La continuité entre espaces métriques se prouve par la définition \(\varepsilon\)-\(\alpha\) (poly p.16) : ici \(\alpha=\varepsilon\).<br>
+    <br>
     <b>Coquilles / points d'attention :</b> rédaction perdue, non revue. La continuité d'une application entre espaces métriques n'était pas connue avant le 21/11 (hors programme ECG) ; il a eu des indices de palier 1 à 3. Il a trouvé seul \(\mathring F=\emptyset\) après un indice et rappelé que \(\mathring A=\emptyset\Leftrightarrow A^c\) dense.
   source: 'Énoncé : uvsq/topologie/Topologie/TD1_Topologie.pdf p.3 (Ex 15.1). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Séance du 2026-11-21.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1008,11 +1072,17 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> pour \(F\) fermé non vide, \(U_n=\{x:\ d(x,F)<1/n\}\) est un ouvert (réunion de boules de rayon \(1/n\) centrées sur \(F\)) et \(\bigcap_nU_n=\{d(x,F)=0\}=\bar F=F\) ; le deuxième énoncé s'en déduit par passage au complémentaire.<br>
+    <br>
     <b>Correction :</b><br>
-    1. Soit \(F\) un fermé non vide. Pour \(n\ge1\), \(U_n=\{x\in E:\ d(x,F)<1/n\}\). Comme \(d(x,F)=\inf_{y\in F}d(x,y)<1/n\Leftrightarrow\exists y\in F,\ d(x,y)<1/n\), on a \(U_n=\bigcup_{y\in F}B(y,1/n)\) : réunion d'ouverts, donc ouvert.<br>
-    2. \(F\subset U_n\) pour tout \(n\). Réciproquement, si \(x\in\bigcap_nU_n\), alors \(d(x,F)<1/n\) pour tout \(n\), donc \(d(x,F)=0\) : il existe \(y_n\in F\) avec \(d(x,y_n)<1/n\), donc \(y_n\to x\) et \(x\in\bar F=F\). Donc \(F=\bigcap_{n\ge1}U_n\). (Si \(F=\emptyset\), c'est un ouvert, intersection de la famille constante \(\emptyset\).)<br>
-    3. Soit \(O\) ouvert, \(F=O^c\) fermé : \(F=\bigcap_nU_n\), donc \(O=F^c=\bigcup_nU_n^c\), réunion dénombrable de fermés (complémentaires d'ouverts).<br>
+    1. Soit \(F\) fermé non vide. Pour \(n\ge1\), \(U_n=\{x\in E:d(x,F)<\frac1n\}\).<br>
+    2. \(U_n\) est ouvert : \(d(x,F)=\inf_{y\in F}d(x,y)<\frac1n\iff\exists y\in F,\ d(x,y)<\frac1n\) (définition de l'inf), donc \(U_n=\bigcup_{y\in F}B(y,\frac1n)\), réunion d'ouverts.<br>
+    3. \(F\subset U_n\) pour tout \(n\) (\(d(x,F)=0\) si \(x\in F\)), donc \(F\subset\bigcap_nU_n\).<br>
+    4. Réciproquement, si \(x\in\bigcap_nU_n\) : pour tout \(n\), il existe \(y_n\in F\) avec \(d(x,y_n)<\frac1n\). Donc \(y_n\to x\), et \(x\in\bar F=F\) (\(F\) fermé).<br>
+    5. Donc \(F=\bigcap_{n\ge1}U_n\). (Si \(F=\emptyset\) : c'est un ouvert, intersection de la famille constante \(\emptyset\).)<br>
+    6. Soit \(O\) ouvert : \(F=O^c\) est fermé, \(F=\bigcap_nU_n\), donc par De Morgan \(O=\bigcup_nU_n^c\), réunion dénombrable de fermés (complémentaires d'ouverts).<br>
+    <br>
     <b>Piège :</b> écrire \(F=\bigcap_{y\notin F}(E\setminus\{y\})\) est vrai mais l'intersection n'est pas dénombrable ; \(U_n\) n'est pas une boule centrée en \(x\) : c'est le « \(1/n\)-voisinage » de \(F\). Le résultat vaut dans tout espace métrique (pas seulement normé).<br>
+    <br>
     <b>Coquilles / points d'attention :</b> rédaction perdue, non revue. Il a écrit \(F=\bigcap_{y\in F^c}(X\setminus\{y\})\) (juste mais non dénombrable) puis a eu la méthode (palier 3). À l'oral, il a décrit \(U_n\) comme « une boule centrée en \(x\) de rayon \(1/n\) », ce qui est faux : sans \(F\) dans la définition de \(U_n\), l'intersection n'a plus de sens. Rappel : « fermé » se définit comme complémentaire d'un ouvert dans le poly.
   source: 'Énoncé : uvsq/topologie/Topologie/TD1_Topologie.pdf p.2 (Ex 8). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Séance du 2026-11-21.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1027,11 +1097,18 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> \(F=K\times[0,1]\) avec \(K=\{0\}\cup\{1/n:n\ge1\}\) ; \(K\) est fermé dans \(\mathbb R\) (\(1/n\to0\) et \(0\in K\)), et un produit de fermés est fermé (par suites).<br>
+    <br>
     <b>Correction :</b><br>
-    1. \(F=K\times[0,1]\) : chaque \(F_n=\{1/n\}\times[0,1]\) et \(A=\{0\}\times[0,1]\).<br>
-    2. \(K\) est fermé dans \(\mathbb R\) : son complémentaire \(]-\infty,0[\,\cup\,]1,+\infty[\,\cup\bigcup_{n\ge1}]\tfrac1{n+1},\tfrac1n[\) est une réunion d'ouverts. (Par suites : une suite de \(K\) qui converge a pour limite l'une de ses valeurs \(1/n\) si elle prend une valeur une infinité de fois, ou \(0\) sinon.)<br>
-    3. Soit \((x_j,y_j)\in F\) qui converge vers \((x,y)\) dans \(\mathbb R^2\). Alors \(|x_j-x|\le d((x_j,y_j),(x,y))\to0\), donc \(x_j\to x\) et \(x\in K\) (fermé) ; de même \(y_j\to y\) et \(y\in[0,1]\) (fermé). Donc \((x,y)\in K\times[0,1]=F\) : \(F\) est fermé (caractérisation séquentielle).<br>
+    1. \(F=K\times[0,1]\) avec \(K=\{0\}\cup\{\frac1n:n\ge1\}\) : chaque \(F_n=\{\frac1n\}\times[0,1]\) et \(A=\{0\}\times[0,1]\).<br>
+    2. \(K\) est fermé dans \(\mathbb R\) : son complémentaire<br>
+    \[\mathbb R\setminus K=]-\infty,0[\ \cup\ ]1,+\infty[\ \cup\ \bigcup_{n\ge1}\Big]\frac1{n+1},\frac1n\Big[\]<br>
+    est une réunion d'ouverts. (Par suites : une suite de \(K\) qui converge a pour limite l'une de ses valeurs \(\frac1n\) si elle la prend une infinité de fois, sinon 0 ; dans les deux cas dans \(K\).)<br>
+    3. Soit \((x_j,y_j)\in F\) qui converge vers \((x,y)\) dans \(\mathbb R^2\). \(|x_j-x|\le d((x_j,y_j),(x,y))\to0\), donc \(x_j\to x\), et \(x\in K\) (fermé).<br>
+    4. De même \(y_j\to y\), et \(y\in[0,1]\) (fermé).<br>
+    5. Donc \((x,y)\in K\times[0,1]=F\) : \(F\) est fermé (caractérisation séquentielle).<br>
+    <br>
     <b>Piège :</b> une réunion <b>infinie</b> de fermés n'est pas fermée en général : les \(F_n\) s'accumulent en \(\{0\}\times[0,1]\) et il faut ajouter \(A\). Le fait « un produit de fermés est fermé » n'est pas dans le poly de Paris Cité : il faut le redémontrer (preuve par suites ci-dessus). \(1/n\to0\) ne suffit pas : encore faut-il que \(0\in K\).<br>
+    <br>
     <b>Coquilles / points d'attention :</b> rédaction perdue, non revue. Il a utilisé « un produit de fermés est fermé » sans preuve en se demandant si c'était au cours (il n'y est pas) : à rédiger. Palier 2 donné (\(F=K\times[0,1]\)).
   source: 'Énoncé : uvsq/topologie/Topologie/TD1_Topologie.pdf p.2 (Ex 9.2). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Séance du 2026-11-21.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1046,11 +1123,17 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> \(P\) est ouvert (une fonction continue strictement positive sur le compact \([0,1]\) a un minimum \(m>0\), et la boule \(B(f,m)\) reste dans \(P\)) ; son adhérence est \(\{f\ge0\}\) (on remonte \(f\ge0\) en \(f+\tfrac1n\)).<br>
+    <br>
     <b>Correction :</b><br>
-    1. Intérieur. Soit \(f\in P\). \(f\) est continue sur le compact \([0,1]\), donc atteint son minimum \(m=\min f>0\). Si \(\|g-f\|_\infty<m\), alors pour tout \(x\), \(g(x)\ge f(x)-\|g-f\|_\infty>f(x)-m\ge0\), donc \(g\in P\). Ainsi \(B(f,m)\subset P\), \(P\) est ouvert et \(\mathring P=P\).<br>
-    2. Adhérence, \(\subset\). \(\{f\ge0\}\) est fermé : si \(f_n\to f\) uniformément avec \(f_n\ge0\), alors \(f_n(x)\to f(x)\) pour tout \(x\), donc \(f(x)\ge0\). Il contient \(P\), donc \(\bar P\subset\{f\ge0\}\).<br>
-    3. Adhérence, \(\supset\). Si \(f\ge0\), alors \(f+\tfrac1n\in P\) et \(\|f+\tfrac1n-f\|_\infty=\tfrac1n\to0\), donc \(f\in\bar P\). Donc \(\bar P=\{f\in\mathcal C([0,1]):\ f\ge0\}\).<br>
+    <i>1. Intérieur.</i> Soit \(f\in P\). \(f\) est continue sur le compact \([0,1]\), donc atteint son minimum \(m=\min f\), et \(m>0\) car \(f>0\) partout.<br>
+    Si \(\|g-f\|_\infty<m\), alors pour tout \(x\), \(g(x)\ge f(x)-\|g-f\|_\infty>f(x)-m\ge0\) : \(g\in P\).<br>
+    Donc \(B(f,m)\subset P\) : \(P\) est ouvert, \(\mathring P=P\).<br>
+    <i>2. Adhérence, \(\subset\).</i> \(\{f\ge0\}\) est fermé : si \(f_n\to f\) uniformément avec \(f_n\ge0\), alors \(f_n(x)\to f(x)\) pour tout \(x\), donc \(f(x)\ge0\). Il contient \(P\), donc \(\bar P\subset\{f\ge0\}\).<br>
+    <i>3. Adhérence, \(\supset\).</i> Si \(f\ge0\) : \(f+\frac1n\in P\) et \(\|(f+\frac1n)-f\|_\infty=\frac1n\to0\), donc \(f\in\bar P\).<br>
+    Donc \(\bar P=\{f\in\mathcal C([0,1]):f\ge0\}\).<br>
+    <br>
     <b>Piège :</b> « strictement positive en chaque point » ne donne pas \(\inf f>0\) sans la compacité (sur \(]0,1]\), \(x\mapsto x\) est strictement positive d'infimum \(0\)) : c'est la continuité sur un <b>compact</b> qui fournit le minimum atteint. Ne pas confondre \(g(x)\ge f(x)-\|g-f\|\) (inégalité de bande) avec une égalité.<br>
+    <br>
     <b>Coquilles / points d'attention :</b> rédaction perdue, non revue. Paliers 1 et 2 donnés (pistes \(B(f,\min f)\) et \(f+1/n\), puis l'inégalité de bande). À l'oral, il avait prouvé que \(\{f\ge0\}\) est fermé par caractérisation séquentielle et qu'il contient \(P\) (juste) ; il lui restait l'inclusion \(\supset\) (\(f+1/n\)) et la preuve que \(P\) est ouvert.
   source: 'Énoncé : uvsq/topologie/Topologie/TD1_Topologie.pdf p.3 (Ex 15.2). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Séance du 2026-11-21.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1065,12 +1148,18 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> \(\partial A=\bar A\setminus A^\circ\) et \(A^\circ\) est ouvert, donc \(\partial(A^\circ)=\overline{A^\circ}\setminus A^\circ\) ; comme \(A^\circ\subset A\), on a \(\overline{A^\circ}\subset\bar A\), d'où l'inclusion.<br>
-    <b>Correction (corrigé officiel) :</b><br>
-    1. \(\partial A=\bar A\setminus A^\circ\) par définition, donc \(A^\circ\cup\partial A=\bar A\).<br>
-    2. Soit \(x\in\partial(A^\circ)=\overline{A^\circ}\setminus(A^\circ)^\circ=\overline{A^\circ}\setminus A^\circ\) (l'intérieur est ouvert : \((A^\circ)^\circ=A^\circ\)). Donc \(x\notin A^\circ\).<br>
-    3. Supposons \(x\notin\partial A\). Comme \(A^\circ\cup\partial A=\bar A\), on aurait \(x\notin\bar A\). Or \(A^\circ\subset A\subset\bar A\) et \(\bar A\) est fermé, donc \(\overline{A^\circ}\subset\bar A\), donc \(x\in\bar A\) : contradiction. Donc \(x\in\partial A\).<br>
-    Version directe : \(x\in\overline{A^\circ}\subset\bar A\) et \(x\notin A^\circ\), donc \(x\in\bar A\setminus A^\circ=\partial A\).<br>
+    <br>
+    <b>Correction :</b><br>
+    (Corrigé officiel.)<br>
+    1. Par définition \(\partial A=\bar A\setminus A^\circ\), et \(A^\circ\subset\bar A\), donc \(A^\circ\cup\partial A=\bar A\).<br>
+    2. L'intérieur est ouvert : \((A^\circ)^\circ=A^\circ\). Donc \(\partial(A^\circ)=\overline{A^\circ}\setminus A^\circ\).<br>
+    3. Soit \(x\in\partial(A^\circ)\) : \(x\in\overline{A^\circ}\) et \(x\notin A^\circ\).<br>
+    4. \(A^\circ\subset A\subset\bar A\) et \(\bar A\) est fermé : \(\overline{A^\circ}\subset\bar A\) (l'adhérence est le plus petit fermé contenant). Donc \(x\in\bar A\).<br>
+    5. \(x\in\bar A\) et \(x\notin A^\circ\) : \(x\in\bar A\setminus A^\circ=\partial A\).<br>
+    (Le corrigé officiel rédige les étapes 4-5 par l'absurde : si \(x\notin\partial A\), alors \(x\notin\bar A\) par 1, ce qui contredit \(x\in\overline{A^\circ}\subset\bar A\).)<br>
+    <br>
     <b>Piège :</b> ne pas confondre \(\overline{A^\circ}\) (adhérence de l'intérieur) et \(\overline A\) ; l'inclusion \(\overline{A^\circ}\subset\bar A\) vient de \(A^\circ\subset A\) et de la croissance de l'adhérence. L'inclusion inverse est fausse en général (\(A=[0,1]\cap\mathbb Q\) : \(\partial(A^\circ)=\emptyset\), \(\partial A=[0,1]\)).<br>
+    <br>
     <b>Coquilles / points d'attention :</b> rédaction perdue, non revue. Il a dit avoir passé vite sur cet exercice et ne pas l'avoir réussi ; à reprendre avec le corrigé officiel (aucun indice reçu).
   source: 'Énoncé et corrigé officiel : uvsq/topologie/Topologie/CC1_2024_2025_corrige.pdf p.4 (Ex 3.3). Séance du 2026-11-21.'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -4787,11 +4876,17 @@
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> \(X+Y=\bigcup_{y\in Y}(X+y)\) : une réunion de translatés de \(X\), et un translaté d'un ouvert est ouvert ; une réunion quelconque d'ouverts est ouverte. Aucune hypothèse sur \(Y\).<br>
-    <b>Correction</b> (vérifiée par Claude, à confirmer) :<br>
-    1. Pour \(y\in E\), la translation \(t_y:x\mapsto x+y\) est bijective, de réciproque \(t_{-y}\), et isométrique (\(\|(x+y)-(x'+y)\|=\|x-x'\|\)) : \(t_y\) et \(t_{-y}\) sont continues. Donc \(X+y=t_y(X)=(t_{-y})^{-1}(X)\) est l'image réciproque d'un ouvert par une application continue : c'est un ouvert.<br>
-    2. \(X+Y=\bigcup_{y\in Y}(X+y)\) : si \(z=x+y\), alors \(z\in X+y\) ; réciproquement, \(z\in X+y\) avec \(y\in Y\) donne \(z\in X+Y\). C'est une réunion d'ouverts, donc un ouvert (si \(Y=\emptyset\), \(X+Y=\emptyset\), ouvert).<br>
-    Variante par les boules : soit \(z=x+y\in X+Y\). \(X\) ouvert : il existe \(r>0\) avec \(B(x,r)\subset X\). Si \(\|w-z\|<r\), alors \(\|(w-y)-x\|<r\), donc \(w-y\in X\) et \(w=(w-y)+y\in X+Y\) : \(B(z,r)\subset X+Y\).<br>
+    <br>
+    <b>Correction :</b><br>
+    (Vérifiée par Claude, à confirmer.)<br>
+    1. Translation \(t_y:x\mapsto x+y\) : bijective, de réciproque \(t_{-y}\), isométrique (\(\|(x+y)-(x'+y)\|=\|x-x'\|\)), donc \(t_y\) et \(t_{-y}\) sont continues.<br>
+    2. \(X+y=t_y(X)=(t_{-y})^{-1}(X)\) : image réciproque d'un ouvert par une application continue, donc ouvert.<br>
+    3. \(X+Y=\bigcup_{y\in Y}(X+y)\) : si \(z=x+y\), \(z\in X+y\) ; réciproquement, \(z\in X+y\) avec \(y\in Y\) donne \(z\in X+Y\).<br>
+    4. Réunion (quelconque) d'ouverts : \(X+Y\) est ouvert. (Si \(Y=\emptyset\), \(X+Y=\emptyset\), ouvert.)<br>
+    Variante par les boules : soit \(z=x+y\in X+Y\) ; \(X\) ouvert donne \(r>0\) avec \(B(x,r)\subset X\). Si \(\|w-z\|<r\), alors \(\|(w-y)-x\|<r\), donc \(w-y\in X\) et \(w=(w-y)+y\in X+Y\) : \(B(z,r)\subset X+Y\).<br>
+    <br>
     <b>Piège :</b> ne pas chercher une condition sur \(Y\) : l'ouverture vient de \(X\) seul. Un ouvert n'est pas une boule : \(X+Y\) n'est pas une boule, c'est une réunion de translatés d'un ouvert (confusion ouvert / boule ouverte, notion topo-n-0012).<br>
+    <br>
     <b>Coquilles / points d'attention :</b> (séances du 08/11 et du 10/11) rien écrit au 08/11, solution donnée (union de translatés ouverts) ; au 10/11, indice donné, preuve par les boules non rédigée. L'exercice est à refaire sur papier, sans la carte.
   source: 'Énoncé : uvsq/topologie/Topologie/TD2.pdf p.1 (Ex 1.1). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Carte créée le 2026-12-01 pour une reprise ratée (non_fait, aide 4, 08/11).'
   chapitre: 'Chapitre 1 - Espace métrique'
