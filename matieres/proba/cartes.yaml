@@ -3476,3 +3476,60 @@
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
   priorite: 1
   tags: [exercice]
+- id: ex-pro-par2425-ex03
+  exercice: pro-par2425-ex03
+  notion: proba-n-0048
+  recto: |-
+    <b>Exo pro-par2425-ex03 : Maximum et minimum de variables exponentielles i.i.d. (annale partiel 2024-25)</b><br>
+    \((X_i)_{i\ge1}\) i.i.d. de loi exponentielle de paramètre 1, de densité \(e^{-x}\mathbf 1_{\mathbb R_+}(x)\). Les questions 1 et 2 sont indépendantes.<br>
+    <b>1.</b> \(M_n=\max(X_1,\dots,X_n)\).<br>
+    a) Fonction de répartition de \(M_n\).<br>
+    b) Densité de \(M_n\) ; justifier que \(M_n\) a des moments de tous ordres.<br>
+    c) Par intégrations par parties successives : \(\phi_{M_n}(t)=\dfrac{n!}{\prod_{k=1}^n(k-it)}\) pour tout \(t\in\mathbb R\).<br>
+    d) En déduire \(\mathbb E[M_n]\).<br>
+    e) \(S_n=X_1+\frac{X_2}2+\dots+\frac{X_n}n\) : montrer que \(S_n\) et \(M_n\) ont la même loi.<br>
+    f) Retrouver \(\mathbb E[M_n]\) et calculer \(\mathrm{Var}(M_n)\).<br>
+    <b>2.</b> \(I_n=1+\min([X_1],\dots,[X_n])\), où \([\cdot]\) est la partie entière.<br>
+    a) \(\mathbb P(I_n\le k)\) pour \(k\in\mathbb N\).<br>
+    b) \(\mathbb P(I_n=k)\) pour \(k\ge1\) ; quelle est la loi de \(I_n\) ?<br>
+    c) \(\mathbb E[I_n]\) et \(\mathrm{Var}(I_n)\) (sans calcul).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> le maximum se règle par la fonction de répartition (\(\{M_n\le x\}\) = tous les \(X_i\le x\)). La fonction caractéristique de \(M_n\) est un produit de facteurs \(\frac{k}{k-it}\), et c'est aussi celle de la somme indépendante \(S_n\) : deux variables de même fonction caractéristique ont la même loi. Le minimum des parties entières se règle par \(\mathbb P(I_n>k)\) (tous les \(X_i\ge k\)).<br>
+    <br>
+    <b>Correction :</b><br>
+    <b>1.a</b> \(\{M_n\le x\}=\{X_1\le x,\dots,X_n\le x\}\) (le max est \(\le x\) ssi tous les termes le sont).<br>
+    Indépendance : \(\mathbb P(M_n\le x)=\prod_i\mathbb P(X_i\le x)\). D'où \(F_{M_n}(x)=0\) pour \(x<0\) et \(F_{M_n}(x)=(1-e^{-x})^n\) pour \(x\ge0\).<br>
+    <b>1.b</b> On dérive (sauf en 0) :<br>
+    \[f_{M_n}(x)=n\,e^{-x}(1-e^{-x})^{n-1}\mathbf 1_{\mathbb R_+}(x).\]<br>
+    Moments : pour \(x\ge0\), \((1-e^{-x})^{n-1}\le1\), donc \(0\le x^kf_{M_n}(x)\le n\,x^ke^{-x}\), d'intégrale \(n\,k!<+\infty\). Les termes sont positifs : la comparaison s'applique, \(\mathbb E[M_n^k]<+\infty\) pour tout \(k\).<br>
+    <b>1.c</b> On pose \(z=1-it\) (partie réelle \(1>0\)) et \(H_m(z)=\int_0^{+\infty}e^{-zx}(1-e^{-x})^m\,dx\). Alors \(\phi_{M_n}(t)=n\,H_{n-1}(z)\), et \(H_0(z)=\frac1z\).<br>
+    Une intégration par parties (\(m\ge1\)) avec \(u=(1-e^{-x})^m\), \(v'=e^{-zx}\) :<br>
+    \[H_m(z)=\Big[-\tfrac{(1-e^{-x})^m e^{-zx}}{z}\Big]_0^{+\infty}+\frac mz\int_0^{+\infty}e^{-(z+1)x}(1-e^{-x})^{m-1}dx=\frac mz\,H_{m-1}(z+1).\]<br>
+    Le terme de bord est nul : en 0 car \(m\ge1\), en \(+\infty\) car \(|e^{-zx}|=e^{-x}\to0\) et \((1-e^{-x})^m\le1\).<br>
+    On répète \(m\) fois : \(H_m(z)=\dfrac{m!}{z(z+1)\cdots(z+m)}\). Avec \(m=n-1\) :<br>
+    \[\phi_{M_n}(t)=\frac{n\,(n-1)!}{\prod_{j=0}^{n-1}(1-it+j)}=\frac{n!}{\prod_{k=1}^n(k-it)}.\]<br>
+    (Le corrigé officiel fait le même calcul en écrivant \(e^{(it-1)x}\) et en intégrant par parties \(n-1\) fois.)<br>
+    <b>1.d</b> \(M_n\) est intégrable, donc \(\phi_{M_n}'(0)=i\,\mathbb E[M_n]\) (règle du cours : \(\phi_X'(0)=i\,\mathbb E[X]\) dès que \(X\) est intégrable).<br>
+    \(\phi_{M_n}\) ne s'annule pas et \(\phi_{M_n}(0)=1\). Dérivée logarithmique :<br>
+    \[\frac{\phi_{M_n}'(t)}{\phi_{M_n}(t)}=\sum_{k=1}^n\frac{i}{k-it}\quad\Rightarrow\quad\phi_{M_n}'(0)=i\sum_{k=1}^n\frac1k.\]<br>
+    Donc \(\mathbb E[M_n]=\sum_{k=1}^n\frac1k\).<br>
+    <b>1.e</b> \(\phi_{aX}(t)=\phi_X(at)\), et \(\phi_{X_1}(u)=\frac1{1-iu}\) (c'est 1.c avec \(n=1\)). Les \(X_k/k\) sont indépendantes : la fonction caractéristique d'une somme est le produit.<br>
+    \[\phi_{S_n}(t)=\prod_{k=1}^n\phi_{X_k}\!\Big(\frac tk\Big)=\prod_{k=1}^n\frac{1}{1-\frac{it}{k}}=\prod_{k=1}^n\frac{k}{k-it}=\phi_{M_n}(t).\]<br>
+    La fonction caractéristique caractérise la loi : \(S_n\) et \(M_n\) ont la même loi.<br>
+    <b>1.f</b> Même loi, donc même espérance et même variance. \(\mathbb E[M_n]=\mathbb E[S_n]=\sum_k\frac{1}{k}\).<br>
+    Variance : les \(X_k/k\) sont indépendantes, donc les variances s'ajoutent, et \(\mathrm{Var}(X_k/k)=\frac{1}{k^2}\) car \(\mathrm{Var}(X_k)=1\) :<br>
+    \[\mathrm{Var}(M_n)=\mathrm{Var}(S_n)=\sum_{k=1}^n\frac1{k^2}.\]<br>
+    <b>2.a</b> On passe au complémentaire. Pour \(k\) entier, \([x]\ge k\iff x\ge k\), et \(\mathbb P(X_i\ge k)=e^{-k}\). Indépendance :<br>
+    \[\mathbb P(I_n>k)=\mathbb P(X_1\ge k,\dots,X_n\ge k)=e^{-nk},\qquad \mathbb P(I_n\le k)=1-e^{-nk}.\]<br>
+    <b>2.b</b> Pour \(k\ge1\) : \(\mathbb P(I_n=k)=\mathbb P(I_n\le k)-\mathbb P(I_n\le k-1)=e^{-n(k-1)}-e^{-nk}=(e^{-n})^{k-1}(1-e^{-n})\).<br>
+    C'est la loi géométrique sur \(\mathbb N^*\) de paramètre \(p_n=1-e^{-n}\).<br>
+    <b>2.c</b> \(\mathbb E[I_n]=\frac{1}{p_n}=\frac1{1-e^{-n}}\) et \(\mathrm{Var}(I_n)=\frac{1-p_n}{p_n^2}=\frac{e^{-n}}{(1-e^{-n})^2}\).<br>
+    <br>
+    <b>Piège :</b> en 1.c, dire pourquoi le terme de bord est nul (en 0 à cause de \(m\ge1\), en \(+\infty\) à cause de \(|e^{-zx}|=e^{-x}\)). En 1.e, citer que la fonction caractéristique détermine la loi. En 1.f, \(\mathrm{Var}(X_k/k)=\mathrm{Var}(X_k)/k^2\), pas \(/k\). En 2.a, passer par \(\mathbb P(I_n>k)\).<br>
+    <br>
+    <b>Coquilles / points d'attention :</b> (d'après son compte rendu oral du 02/12/2026, rédaction non relue) calculs avec des nombres complexes mal assurés en 1.c (intégrale de \(e^{(it-1)x}\), puissances de \(e^{it}\)). Règle \(\phi_X'(0)=i\,\mathbb E[X]\) pas connue au départ pour 1.d : il a dû la chercher dans le cours (la fonction caractéristique n'avait pas encore été vue). Petite erreur de calcul en 2.a. Les autres questions étaient correctes.
+  source: 'Énoncé : proba/annales/partiel-2024-25.pdf p.1 (Ex 3). Corrigé officiel : proba/annales/partiel-2024-25-corrige.pdf p.3-4 (Ex 3). Carte créée le 2026-12-02 pour un exercice fait le 2026-12-02.'
+  chapitre: 'Chapitre 3 - Caractériser une loi'
+  priorite: 1
+  tags: [exercice]
