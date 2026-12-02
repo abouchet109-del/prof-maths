@@ -1497,3 +1497,67 @@
   chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
   priorite: 1
   tags: [exercice]
+- id: ex-mod-td1-ex07
+  exercice: mod-td1-ex07
+  notion: mod-n-0014
+  recto: |-
+    <b>Exo mod-td1-ex07 : Galton-Watson à loi géométrique, binomiale B(2,p) et B(3,p)</b><br>
+    \((X_{n,k})\) indépendantes, de loi géométrique <i>sur \(\mathbb N\)</i> de paramètre \(p\in]0,1[\) : \(\mathbb P(X_{n,k}=l)=p(1-p)^l\) pour \(l\ge0\). \(Z_0=1\), \(Z_{n+1}=\sum_{k=1}^{Z_n}X_{n,k}\).<br>
+    1. Loi de \(Z_1\), puis de \(Z_2\).<br>
+    2. \(\mathbb E[Z_n]\) pour tout \(n\ge1\).<br>
+    3. Probabilité d'extinction de \(Z\), en fonction de \(p\).<br>
+    4. Mêmes questions avec une loi binomiale \(\mathcal B(2,p)\).<br>
+    5. Mêmes questions avec une loi binomiale \(\mathcal B(3,p)\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(Z_1\) a la loi de \(X\), et \(G_n=\varphi^{\circ n}\) (composition, jamais un produit). La moyenne est \(m=\varphi'(1)\), et \(\mathbb E[Z_n]=m^n\). Pour l'extinction : deux cas selon \(m\). Si \(m\le1\) (avec \(X\) non constante égale à 1), la probabilité vaut 1. Si \(m>1\), c'est la plus petite racine dans \([0,1]\) de \(\varphi(s)=s\). Cette équation est un polynôme dont \(s=1\) est toujours racine (car \(\varphi(1)=1\)) : on factorise \((s-1)\) et on résout ce qui reste.<br>
+    <br>
+    <b>Correction :</b><br>
+    (Pas de corrigé officiel : vérifiée par Claude, à confirmer. Les formules ont été recoupées numériquement, en itérant \(\varphi\) depuis 0 et par la somme des probabilités de \(Z_2\).)<br>
+    On note \(q=1-p\).<br>
+    <b>1. Géométrique sur \(\mathbb N\).</b><br>
+    \(Z_0=1\) donc \(Z_1=X_{0,1}\) : \(\mathbb P(Z_1=l)=p\,q^l\), \(l\ge0\).<br>
+    Fonction génératrice (attention, pas de facteur \(s\) : \(\mathbb P(X=0)=p\), et on doit avoir \(\varphi(1)=1\)) :<br>
+    \[\varphi(s)=\sum_{l\ge0}p\,q^ls^l=\frac{p}{1-qs}.\]<br>
+    \(G_2=\varphi\circ\varphi\) :<br>
+    \[G_2(s)=\frac{p}{1-q\frac{p}{1-qs}}=\frac{p(1-qs)}{(1-pq)-qs}.\]<br>
+    On pose \(a=1-pq\), \(b=\frac qa\), et on développe en série : \(G_2(s)=\frac pa(1-qs)\sum_{l\ge0}b^ls^l\).<br>
+    Coefficient de \(s^0\) : \(\mathbb P(Z_2=0)=\frac{p}{1-pq}\). Pour \(l\ge1\), \(\mathbb P(Z_2=l)=\frac pab^{l-1}(b-q)\) avec \(b-q=\frac{pq^2}{a}\) :<br>
+    \[\mathbb P(Z_2=l)=\frac{p^2q^2}{(1-pq)^2}\Big(\frac{q}{1-pq}\Big)^{l-1},\quad l\ge1.\]<br>
+    Ce n'est pas une géométrique : le terme en 0 est à part. Contrôle : la somme vaut \(\frac{p+q^2}{1-pq}=1\), car \(1-pq=p+q^2\).<br>
+    <b>2.</b> \(m=\varphi'(1)=\frac qp=\frac{1-p}{p}\). Prop. 1.4 : \(\mathbb E[Z_{n+1}]=m\,\mathbb E[Z_n]\), \(\mathbb E[Z_0]=1\), donc \(\mathbb E[Z_n]=\big(\frac{1-p}{p}\big)^n\).<br>
+    <b>3. Extinction.</b><br>
+    \(m>1\iff q>p\iff p<\frac12\). Si \(p\ge\frac12\) : \(m\le1\) et \(X\) n'est pas constante égale à 1 (\(\mathbb P(X=0)=p>0\)), donc l'extinction est presque sûre : probabilité 1.<br>
+    Si \(p<\frac12\) : plus petite racine dans \([0,1]\) de \(\varphi(s)=s\). Sur \([0,1]\), \(1-qs>0\), donc<br>
+    \[\frac{p}{1-qs}=s\iff qs^2-s+p=0.\]<br>
+    Racine connue : \(s=1\) (\(q-1+p=0\)). On factorise, en utilisant \(p+q=1\) :<br>
+    \[qs^2-s+p=(s-1)(qs-p).\]<br>
+    Les racines sont \(1\) et \(\frac pq\). Pour \(p<\frac12\), \(\frac pq<1\) : c'est la plus petite.<br>
+    \[\mathbb P(\text{extinction})=\begin{cases}\frac{p}{1-p}&p<\frac12\\1&p\ge\frac12\end{cases}\]<br>
+    Contrôles : les deux cas se raccordent en \(p=\frac12\). Pour \(p=\frac13\), la probabilité vaut \(\frac12\), et \(\mathbb P(Z_2=0)=\frac37\approx0{,}43\) reste en dessous (la suite \(\mathbb P(Z_n=0)\) croît vers la limite).<br>
+    <b>4. \(\mathcal B(2,p)\).</b> \(\varphi(s)=(q+ps)^2\), \(m=2p\).<br>
+    \(Z_1\sim\mathcal B(2,p)\) : \(\mathbb P(Z_1=k)=\binom2kp^kq^{2-k}\), \(k=0,1,2\).<br>
+    \(G_2(s)=\big(q+p(q+ps)^2\big)^2=(A+Bs+Cs^2)^2\) avec \(A=q+pq^2\), \(B=2p^2q\), \(C=p^3\). Les coefficients de \(Z_2\), de \(s^0\) à \(s^4\), sont \(A^2\), \(2AB\), \(B^2+2AC\), \(2BC\), \(C^2\). Contrôle : \(A+B+C=q+p(q+p)^2=1\).<br>
+    \(\mathbb E[Z_n]=(2p)^n\).<br>
+    Extinction : \(m>1\iff p>\frac12\). Si \(p\le\frac12\) : probabilité 1 (pour \(p=\frac12\), \(m=1\) et \(\mathbb P(X=1)=\frac12\), donc \(X\) n'est pas constante égale à 1). Si \(p>\frac12\) :<br>
+    \[(q+ps)^2=s\iff p^2s^2+(2pq-1)s+q^2=0\iff(s-1)(p^2s-q^2)=0.\]<br>
+    (Vérification de la factorisation : \(2pq-1=-(p^2+q^2)\), car \((p+q)^2=1\).) Racines \(1\) et \(\frac{q^2}{p^2}\), et \(\frac{q^2}{p^2}<1\) car \(q<p\) :<br>
+    \[\mathbb P(\text{extinction})=\begin{cases}\big(\frac{1-p}{p}\big)^2&p>\frac12\\1&p\le\frac12\end{cases}\]<br>
+    <b>5. \(\mathcal B(3,p)\).</b> \(\varphi(s)=(q+ps)^3\), \(m=3p\).<br>
+    \(Z_1\sim\mathcal B(3,p)\). \(G_2(s)=\big(q+p(q+ps)^3\big)^3=(A+Bs+Cs^2+Ds^3)^3\) avec \(A=q+pq^3\), \(B=3p^2q^2\), \(C=3p^3q\), \(D=p^4\). Par exemple \(\mathbb P(Z_2=0)=A^3\) et \(\mathbb P(Z_2=9)=D^3=p^{12}\).<br>
+    \(\mathbb E[Z_n]=(3p)^n\).<br>
+    Extinction : \(m>1\iff p>\frac13\). Si \(p\le\frac13\) : probabilité 1. Si \(p>\frac13\) : on développe \((q+ps)^3=s\) :<br>
+    \[p^3s^3+3p^2qs^2+(3pq^2-1)s+q^3=0\iff(s-1)\big(p^3s^2+p^2(p+3q)s-q^3\big)=0.\]<br>
+    (On vérifie le coefficient en \(s\) avec \((p+q)^3=1\).) Le facteur de degré 2 a pour discriminant \(\Delta=p^3(4-3p)\), en utilisant \(p+3q=3-2p\). Ses racines sont<br>
+    \[s_\pm=\frac{-p(3-2p)\pm\sqrt{p(4-3p)}}{2p^2}.\]<br>
+    Le produit des racines vaut \(-\frac{q^3}{p^3}<0\) : \(s_-<0\) est hors de \([0,1]\), et \(s_+>0\). On a \(s_+<1\iff p>\frac13\). Donc<br>
+    \[\mathbb P(\text{extinction})=\begin{cases}\dfrac{-p(3-2p)+\sqrt{p(4-3p)}}{2p^2}&p>\frac13\\[2mm]1&p\le\frac13\end{cases}\]<br>
+    Contrôles : en \(p=\frac13\), \(s_+=1\) (raccord). En \(p=\frac12\), \(s_+=\sqrt5-2\approx0{,}236\), et \((q+ps_+)^3=s_+\) (testé).<br>
+    <br>
+    <b>Piège :</b> la géométrique « sur \(\mathbb N\) » (\(\mathbb P(X=l)=pq^l\), \(l\ge0\)) a pour fonction génératrice \(\frac{p}{1-qs}\), et non \(\frac{ps}{1-qs}\), qui est celle de la géométrique sur \(\mathbb N^*\). Test immédiat : \(\varphi(0)=\mathbb P(X=0)\) et \(\varphi(1)=1\). Autre piège : \(G_2=\varphi\circ\varphi\), pas \(\varphi\cdot\varphi\). Et dans les trois cas, séparer le cas \(m\le1\) (probabilité 1) du cas \(m>1\), puis factoriser \((s-1)\) dans l'équation \(\varphi(s)=s\).<br>
+    <br>
+    <b>Coquilles / points d'attention :</b> (séance du 02/12/2026, d'après ses messages ; rédaction non relue) a d'abord pris \(\varphi(s)=\frac{ps}{1-qs}\) (convention de la géométrique sur \(\mathbb N^*\)) au lieu de \(\frac{p}{1-qs}\). La question 3 a été faite avec aide : méthode du théorème 1.1 donnée, puis solution complète. Les binomiales (questions 4 et 5) n'ont pas été rédigées ce soir ; il dit avoir compris la méthode (disjonction de cas, puis polynôme dont on factorise \(s-1\)).
+  source: 'Énoncé : modelisation/td/td1-galton-watson.pdf p.2 (Ex 7). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Carte créée le 2026-12-02 pour un exercice fait le 2026-12-02.'
+  chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
+  priorite: 1
+  tags: [exercice]
