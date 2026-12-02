@@ -102,10 +102,10 @@ Annales, vitaux et importants : environ 116 h sur 158 h d'exercices, ce qui lais
 
 **Points ouverts :** poly de mesure Paris Cité au-delà du chapitre 1 (attendu ; en attendant, le cours UVSQ de M. Boulakia, séances 1 à 11, est fiché en entier depuis le 25/11/2026 : 55 cartes, 15 notions nouvelles, sans refaire ce que le poly UPC couvre déjà. Quand le poly UPC arrivera, ses cartes passeront en premier) ; 3 notions de mesure sans carte faute de source (mesure extérieure et Carathéodory, intégrales contre comptage, Dirac et densité, intégrale de Gauss) ; aucun TD sur le processus de Poisson ; annales de probas de l'UVSQ non extraites ; le poly de modélisation contient deux erreurs (PageRank p. 21, apériodicité p. 9), corrigées dans les cartes.
 
-**02/12/2026 : cartes Preuve et corrections d'exercices réécrites** (règle du 02/12, `docs/FORMATS.md`) : les 102 cartes Preuve de modélisation (39) et de probabilités (63) suivent le format « Idée en 3-5 lignes, puis preuve détaillée justifiée », et les corrections des 43 cartes d'exercices (4 matières) sont écrites une étape par ligne. Tout est réexporté (même GUID) et importé sur ce PC.
+**02/12/2026 : cartes Preuve et corrections d'exercices réécrites** (règle du 02/12, `docs/FORMATS.md`) : les cartes Preuve de modélisation (39), de probabilités (63), de mesure (11) et des chapitres 1-2 de topologie (26 + 17) suivent le format « Idée en 3-5 lignes, puis preuve détaillée justifiée », et les corrections des 43 cartes d'exercices (4 matières) sont écrites une étape par ligne. Tout est réexporté (même GUID) et importé sur ce PC.
 
 **Reste à réécrire au nouveau format :**
-- les cartes Preuve de mesure (11) et de topologie (169 : ch. 1 : 25, ch. 2 : 17, ch. 3 : 15, ch. 4 : 23, ch. 5 : 39, ch. 6 : 28, ch. 7 : 17, plus 1 prérequis). On les réécrit chapitre par chapitre, avant que le plan ne donne ce chapitre (poly ouvert à la page de la source, ajouts marqués « complément (vérifié par Claude) ») ;
+- les cartes Preuve de topologie des chapitres 3 à 7 (126 : ch. 3 : 15, ch. 4 : 23, ch. 5 : 40, ch. 6 : 29, ch. 7 : 19). On les réécrit chapitre par chapitre, avant que le plan ne donne ce chapitre (poly ouvert à la page de la source, ajouts marqués « complément (vérifié par Claude) ») ;
 - en priorité absolue : toute carte (Preuve ou exercice) sur laquelle l'utilisateur bloque en séance est réécrite au nouveau format au debrief, quelle que soit sa matière.
 
 **Coût observé :** environ 250 000 tokens par agent pour les tâches lourdes ; une limite de session atteinte une fois, reprise sans perte.
