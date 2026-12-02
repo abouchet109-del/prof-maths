@@ -3533,3 +3533,183 @@
   chapitre: 'Chapitre 3 - Caractériser une loi'
   priorite: 1
   tags: [exercice]
+- id: proba-a-155-1
+  notion: proba-p-0008
+  recto: 'Déf : nombre complexe, partie réelle, partie imaginaire'
+  verso: 'Un nombre complexe s''écrit de façon unique \(z=x+iy\), avec \(x,y\) réels et \(i^2=-1\).<br>\(x=\mathrm{Re}\,z\) est sa partie réelle, \(y=\mathrm{Im}\,z\) sa partie imaginaire (un <b>réel</b>, sans le \(i\)).<br>\(z\) est réel ssi \(\mathrm{Im}\,z=0\) ; imaginaire pur ssi \(\mathrm{Re}\,z=0\).<br>Deux complexes sont égaux ssi ils ont même partie réelle et même partie imaginaire.<br>Image : \(z\) est le point \((x,y)\) du plan.'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - definition
+- id: proba-a-155-2
+  notion: proba-p-0008
+  recto: 'Prop. : somme et produit de deux complexes'
+  verso: '\((a+ib)+(c+id)=(a+c)+i(b+d)\).<br>\((a+ib)(c+id)=(ac-bd)+i(ad+bc)\).<br>Méthode : on développe comme dans \(\mathbb R\), puis on remplace \(i^2\) par \(-1\).<br>Exemple : \((1+i)^2=1+2i+i^2=2i\) ; \((it-1)(it-1)=-t^2-2it+1\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - propriete
+- id: proba-a-155-3
+  notion: proba-p-0008
+  recto: 'Prop. : inverse et quotient d''un complexe (forme algébrique)'
+  verso: 'Pour \(a+ib\neq0\) : \(\dfrac1{a+ib}=\dfrac{a-ib}{a^2+b^2}\).<br>Méthode : multiplier en haut et en bas par le conjugué du dénominateur ; en bas, \((a+ib)(a-ib)=a^2+b^2\) est réel.<br>Exemple : \(\dfrac1{1-it}=\dfrac{1+it}{1+t^2}\), donc \(\mathrm{Re}=\frac1{1+t^2}\) et \(\mathrm{Im}=\frac t{1+t^2}\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - propriete
+- id: proba-a-155-4
+  notion: proba-p-0008
+  recto: 'Déf : conjugué et module d''un complexe ; règles de calcul'
+  verso: 'Pour \(z=x+iy\) : \(\bar z=x-iy\) (symétrique par rapport à l''axe réel) et \(|z|=\sqrt{x^2+y^2}\) (distance de \(z\) à \(0\)).<br>\(|z|^2=z\bar z\) ; \(\mathrm{Re}\,z=\frac{z+\bar z}2\), \(\mathrm{Im}\,z=\frac{z-\bar z}{2i}\).<br>\(\overline{z+w}=\bar z+\bar w\), \(\overline{zw}=\bar z\,\bar w\), \(|zw|=|z|\,|w|\), \(\left|\frac1z\right|=\frac1{|z|}\).<br>Attention : \(|z+w|\neq|z|+|w|\) en général, seulement \(|z+w|\le|z|+|w|\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - definition
+- id: proba-a-156-1
+  notion: proba-p-0009
+  recto: 'Déf : exponentielle complexe \(e^z\)'
+  verso: 'Pour \(z=x+iy\) (\(x,y\) réels) : \(e^z=e^x(\cos y+i\sin y)\).<br>En particulier, pour \(\theta\) réel, \(e^{i\theta}=\cos\theta+i\sin\theta\) : le point du cercle unité d''angle \(\theta\).<br>\(\mathrm{Re}(e^{i\theta})=\cos\theta\), \(\mathrm{Im}(e^{i\theta})=\sin\theta\).<br>Exemples : \(e^{i\pi}=-1\), \(e^{i\pi/2}=i\), \(e^{2i\pi}=1\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064, proba-n-0069
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - definition
+- id: proba-a-156-2
+  notion: proba-p-0009
+  recto: 'Prop. : module de \(e^z\)'
+  verso: 'Pour tout \(z\in\mathbb C\) : \(|e^z|=e^{\mathrm{Re}\,z}\). Seule la partie réelle compte ; la partie imaginaire fait seulement tourner.<br><b>Preuve :</b> avec \(z=x+iy\), \(|e^z|=e^x\,|\cos y+i\sin y|=e^x\sqrt{\cos^2y+\sin^2y}=e^x\).<br>Conséquences : \(|e^{itX}|=1\) pour \(t,X\) réels ; \(|e^{(it-1)x}|=e^{-x}\) ; \(|e^{-(\theta-it)x}|=e^{-\theta x}\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064, proba-n-0069
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - propriete
+- id: proba-a-156-3
+  notion: proba-p-0009
+  recto: 'Prop. : formules d''Euler et de Moivre'
+  verso: 'Pour \(\theta\) réel : \(\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2\) et \(\sin\theta=\dfrac{e^{i\theta}-e^{-i\theta}}{2i}\) (Euler).<br>Pour \(n\in\mathbb Z\) : \((e^{i\theta})^n=e^{in\theta}\), c''est-à-dire \((\cos\theta+i\sin\theta)^n=\cos(n\theta)+i\sin(n\theta)\) (Moivre).<br>\(e^{i\theta}=1\iff\theta\in2\pi\mathbb Z\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064, proba-n-0069
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 2
+  tags:
+  - prerequis-l1l2
+  - propriete
+- id: proba-a-156-4
+  notion: proba-p-0009
+  recto: 'Prop. : inverse et conjugué de \(e^z\)'
+  verso: 'Pour tout \(z\in\mathbb C\) : \(e^z\neq0\) et \(\dfrac1{e^z}=e^{-z}\) (car \(e^ze^{-z}=e^0=1\)).<br>\(\overline{e^z}=e^{\bar z}\) ; en particulier \(\overline{e^{i\theta}}=e^{-i\theta}=\dfrac1{e^{i\theta}}\) pour \(\theta\) réel.<br>Usage : \(\overline{\varphi_X(t)}=E[e^{-itX}]=\varphi_X(-t)\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064, proba-n-0069
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 2
+  tags:
+  - prerequis-l1l2
+  - propriete
+- id: proba-a-157-1
+  notion: proba-p-0010
+  recto: 'Déf : dérivée et intégrale d''une fonction de \(\mathbb R\) dans \(\mathbb C\)'
+  verso: 'On écrit \(f(x)=u(x)+iv(x)\), avec \(u=\mathrm{Re}\,f\) et \(v=\mathrm{Im}\,f\) réelles.<br>\(f\) est dérivable ssi \(u\) et \(v\) le sont, et \(f''=u''+iv''\).<br>\(\int_a^bf=\int_a^bu+i\int_a^bv\) ; \(f\) est intégrable sur un intervalle ssi \(|f|\) l''est.<br>Tout ce qui se démontre sur \(u\) et \(v\) séparément reste vrai : linéarité (les constantes complexes sortent de l''intégrale), Chasles, intégration par parties, changement de variable réel, limite d''une intégrale \(\int_0^A\) quand \(A\to+\infty\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064, proba-n-0069
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - definition
+- id: proba-a-157-2
+  notion: proba-p-0010
+  recto: 'Prop. : dérivée et primitive de \(x\mapsto e^{ax}\), \(a\) complexe'
+  verso: 'Pour \(a\in\mathbb C\) et \(x\) réel : \(\dfrac d{dx}e^{ax}=a\,e^{ax}\), exactement comme pour \(a\) réel.<br>Donc, si \(a\neq0\), \(x\mapsto\dfrac{e^{ax}}a\) est une primitive de \(e^{ax}\).<br><b>Preuve :</b> \(a=\alpha+i\beta\), \(e^{ax}=e^{\alpha x}(\cos\beta x+i\sin\beta x)\). On dérive \(u\) et \(v\) : \(e^{\alpha x}\big[\alpha(\cos\beta x+i\sin\beta x)+\beta(-\sin\beta x+i\cos\beta x)\big]\), et \(-\sin\beta x+i\cos\beta x=i(\cos\beta x+i\sin\beta x)\), d''où \((\alpha+i\beta)e^{ax}\).<br>Exemple : \(\int_0^Ae^{(it-1)x}\,dx=\dfrac{e^{(it-1)A}-1}{it-1}\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064, proba-n-0069
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - propriete
+- id: proba-a-157-3
+  notion: proba-p-0010
+  recto: 'Prop. : module d''une intégrale complexe'
+  verso: 'Si \(f\) est intégrable à valeurs complexes : \(\left|\int f\right|\le\int|f|\) (comme dans \(\mathbb R\)).<br>Attention : on ne peut <b>pas</b> écrire \(\int f\le\int g\) entre complexes (pas d''ordre dans \(\mathbb C\)) : on compare des modules.<br>Usage : \(|\varphi_X(t)|=|E[e^{itX}]|\le E[|e^{itX}|]=1\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0064, proba-n-0065
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 2
+  tags:
+  - prerequis-l1l2
+  - propriete
+- id: proba-a-158-1
+  notion: proba-p-0011
+  recto: 'Prop. : limite de \(e^{-zx}\) quand \(x\to+\infty\)'
+  verso: 'Un complexe tend vers \(0\) ssi son module tend vers \(0\).<br>Si \(\mathrm{Re}\,z>0\) : \(|e^{-zx}|=e^{-(\mathrm{Re}\,z)x}\to0\), donc \(e^{-zx}\to0\).<br>Si \(\mathrm{Re}\,z=0\) et \(z\neq0\) : \(|e^{-zx}|=1\), le point tourne sur le cercle et n''a pas de limite.<br>Plus généralement, \(|x^ke^{-zx}|=x^ke^{-(\mathrm{Re}\,z)x}\to0\) (croissances comparées) si \(\mathrm{Re}\,z>0\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0069
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - propriete
+- id: proba-a-158-2
+  notion: proba-p-0011
+  recto: 'Prop. : \(\int_0^{+\infty}e^{-zx}\,dx\) pour \(\mathrm{Re}\,z>0\)'
+  verso: '<b>Idée :</b> même calcul que pour \(z\) réel ; la limite en \(+\infty\) se justifie par le module.<br><br><b>Énoncé :</b> si \(\mathrm{Re}\,z>0\), \(\int_0^{+\infty}e^{-zx}\,dx=\dfrac1z\).<br><br><b>Preuve détaillée :</b><br>1. Intégrabilité : \(|e^{-zx}|=e^{-(\mathrm{Re}\,z)x}\), intégrable sur \(\mathbb R_+\) car \(\mathrm{Re}\,z>0\).<br>2. Primitive : \(z\neq0\) (car \(\mathrm{Re}\,z>0\)), donc \(-\dfrac{e^{-zx}}z\) est une primitive de \(e^{-zx}\) (dérivée de \(e^{ax}\) avec \(a=-z\)).<br>3. Sur \([0,A]\) : \(\int_0^Ae^{-zx}\,dx=\dfrac{1-e^{-zA}}z\).<br>4. \(|e^{-zA}|=e^{-(\mathrm{Re}\,z)A}\to0\), donc \(e^{-zA}\to0\) et l''intégrale tend vers \(\dfrac1z\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0069
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - propriete
+- id: proba-a-158-3
+  notion: proba-p-0011
+  recto: 'Exemple : fonction caractéristique de la loi exponentielle, par le calcul'
+  verso: '\(X\sim\mathcal E(\theta)\), densité \(\theta e^{-\theta x}\mathbf 1_{\mathbb R_+}(x)\).<br>1. Formule de transfert : \(\varphi_X(t)=E[e^{itX}]=\int_0^{+\infty}e^{itx}\,\theta e^{-\theta x}\,dx\).<br>2. On regroupe les exponentielles : \(e^{itx}e^{-\theta x}=e^{-(\theta-it)x}\).<br>3. \(z=\theta-it\) a pour partie réelle \(\theta>0\) : \(\int_0^{+\infty}e^{-zx}\,dx=\dfrac1z\).<br>4. \(\varphi_X(t)=\dfrac\theta{\theta-it}\) ; pour \(\theta=1\) : \(\dfrac1{1-it}\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03, proba-n-0069
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - exemple
+- id: proba-a-159-1
+  notion: proba-p-0012
+  recto: 'Prop. : intégration par parties pour des fonctions à valeurs complexes'
+  verso: 'Si \(u,v:[a,b]\to\mathbb C\) sont de classe \(C^1\) : \(\int_a^bu\,v''=\big[uv\big]_a^b-\int_a^bu''\,v\).<br>Pourquoi : on écrit \(u=u_1+iu_2\), \(v=v_1+iv_2\), on développe \(uv''\) en parties réelle et imaginaire, et on applique l''IPP réelle à chacun des quatre morceaux.<br>Sur \([0,+\infty[\) : on intègre sur \([0,A]\) puis \(A\to+\infty\) ; le terme de bord en \(A\) se traite <b>au module</b>.'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - propriete
+- id: proba-a-159-2
+  notion: proba-p-0012
+  recto: 'Méthode : calculer \(\int_0^{+\infty}x^ke^{-(1-it)x}\,dx\) par intégrations par parties'
+  verso: '<b>Idée :</b> IPP en dérivant \(x^k\) ; le terme de bord est nul (module) ; on obtient \(I_k=\frac k{1-it}I_{k-1}\), d''où \(I_k=\dfrac{k!}{(1-it)^{k+1}}\).<br><br><b>Calcul détaillé :</b><br>1. On pose \(a=1-it\) ; \(\mathrm{Re}\,a=1>0\) et \(a\neq0\).<br>2. \(u=x^k\), \(v''=e^{-ax}\), donc \(u''=kx^{k-1}\), \(v=-\dfrac{e^{-ax}}a\) (primitive de \(e^{ax}\) avec \(-a\)).<br>3. Sur \([0,A]\) : \(\int_0^Ax^ke^{-ax}\,dx=\Big[-\dfrac{x^ke^{-ax}}a\Big]_0^A+\dfrac ka\int_0^Ax^{k-1}e^{-ax}\,dx\).<br>4. Terme de bord, pour \(k\ge1\) : nul en \(0\) ; en \(A\), \(\Big|\dfrac{A^ke^{-aA}}a\Big|=\dfrac{A^ke^{-A}}{|a|}\to0\) (croissances comparées).<br>5. \(A\to+\infty\) : \(I_k=\dfrac kaI_{k-1}\), et \(I_0=\dfrac1a\) (intégrale de \(e^{-ax}\)).<br>6. Par récurrence : \(I_k=\dfrac{k!}{a^{k+1}}=\dfrac{k!}{(1-it)^{k+1}}\).<br>Contrôle en \(t=0\) : \(I_k=k!=E[X^k]\) pour \(X\sim\mathcal E(1)\).'
+  source: Prérequis L1-L2 (énoncé standard), utilisé dans pro-par2425-ex03
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - methode
+- id: proba-a-040-5
+  notion: proba-n-0075
+  recto: 'Méthode : espérance et variance lues sur la fonction caractéristique'
+  verso: 'Complément (vérifié par Claude), conséquence de la Prop. 3.32 (\(\varphi_X^{(p)}(0)=i^pE[X^p]\)).<br>Si \(X\) a un moment d''ordre 1 : \(\varphi_X''(0)=iE[X]\), donc \(E[X]=\dfrac{\varphi_X''(0)}i=-i\,\varphi_X''(0)\).<br>Si \(X\) a un moment d''ordre 2 : \(\varphi_X''''(0)=i^2E[X^2]=-E[X^2]\), donc \(\mathrm{Var}(X)=-\varphi_X''''(0)+\varphi_X''(0)^2\).<br>Exemple : \(\varphi(t)=\dfrac1{1-it}\), \(\varphi''(t)=\dfrac i{(1-it)^2}\), \(\varphi''(0)=i\), donc \(E[X]=1\).'
+  source: Complément (vérifié par Claude) à la Prop. 3.32, Poly Probabilités 5, ch. 3, p. 39 (PDF)
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - prerequis-l1l2
+  - methode
+- id: proba-a-033-3
+  notion: proba-n-0068
+  recto: 'Prop. : fonction caractéristique d''une variable à valeurs dans \(\mathbb N\) et fonction génératrice'
+  verso: 'Complément (vérifié par Claude). Si \(X\) est à valeurs dans \(\mathbb N\), de fonction génératrice \(G_X(s)=E[s^X]=\sum_kP(X=k)s^k\) (\(|s|\le1\)) :<br>\(\varphi_X(t)=E[e^{itX}]=E[(e^{it})^X]=G_X(e^{it})\), car \(|e^{it}|=1\) et la série converge absolument sur le cercle unité.<br>Exemples : Poisson, \(G(s)=e^{\lambda(s-1)}\) donne \(\varphi(t)=e^{\lambda(e^{it}-1)}\) ; géométrique, \(G(s)=\dfrac{ps}{1-(1-p)s}\) donne \(\varphi(t)=\dfrac{pe^{it}}{1-(1-p)e^{it}}\).'
+  source: Complément (vérifié par Claude), Poly Probabilités 5, ch. 3, p. 36 (PDF)
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 2
+  tags:
+  - prerequis-l1l2
+  - propriete

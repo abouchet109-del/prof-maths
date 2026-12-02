@@ -1220,7 +1220,11 @@
   - proba-m-01
   notions:
   - proba-n-0048
+  - proba-n-0064
+  - proba-n-0065
+  - proba-n-0069
   - proba-n-0072
+  - proba-n-0075
   - proba-n-0095
   importance: vital
   justification: annale ; max et min par FdR, FC d'une somme indépendante

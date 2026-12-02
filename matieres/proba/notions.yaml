@@ -1219,7 +1219,7 @@
   enonce: 'Pour $z=x+iy$ : $\bar z=x-iy$, $|z|^2=z\bar z=x^2+y^2$, $|z+w|\le|z|+|w|$, $|zw|=|z||w|$. $e^{x+iy}=e^x(\cos y+i\sin y)$, $e^{z+w}=e^ze^w$, $|e^{i\theta}|=1$, $\overline{e^{i\theta}}=e^{-i\theta}$.'
   source: {etab: l1-l2}
   essentiel: true
-  requis_par: [proba-n-0064, proba-n-0065, proba-n-0073, mes-td6-ex04, mod-n-0046]
+  requis_par: [pro-par2425-ex03, proba-n-0064, proba-n-0065, proba-n-0073, mes-td6-ex04, mod-n-0046]
 - id: proba-p-0007
   titre: Limite de $(1+z_n/n)^n$ dans $\mathbb C$
   type: prerequis
@@ -1274,3 +1274,65 @@
     fichier: proba/cours/poly-probabilites-5.pdf
     page: 36
   essentiel: true
+# Rattrapage nombres complexes pour la fonction caractéristique (02/12/2026, demandé par l'utilisateur)
+- id: proba-p-0008
+  titre: 'Nombres complexes : forme algébrique, conjugué, module'
+  type: prerequis
+  chapitre: Chapitre 3 - Caractériser une loi
+  sous_chapitre: 3.5.1 Définition et premières propriétés
+  enonce: $z=x+iy$ avec $i^2=-1$, $x=\mathrm{Re}\,z$, $y=\mathrm{Im}\,z$ ; on calcule comme dans $\mathbb R$ en remplaçant $i^2$ par $-1$ ; $\bar z=x-iy$, $|z|=\sqrt{x^2+y^2}$, $|z|^2=z\bar z$ ; $\frac1{a+ib}=\frac{a-ib}{a^2+b^2}$.
+  source:
+    etab: l1-l2
+  essentiel: true
+  requis_par:
+  - pro-par2425-ex03
+  - proba-n-0064
+- id: proba-p-0009
+  titre: 'Exponentielle complexe : module, formules d''Euler et de Moivre'
+  type: prerequis
+  chapitre: Chapitre 3 - Caractériser une loi
+  sous_chapitre: 3.5.1 Définition et premières propriétés
+  enonce: $e^{x+iy}=e^x(\cos y+i\sin y)$ ; $|e^z|=e^{\mathrm{Re}\,z}$ ; $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$, $\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$ ; $(e^{i\theta})^n=e^{in\theta}$ ; $e^z\neq0$, $\frac1{e^z}=e^{-z}$.
+  source:
+    etab: l1-l2
+  essentiel: true
+  requis_par:
+  - pro-par2425-ex03
+  - proba-n-0064
+  - proba-n-0069
+- id: proba-p-0010
+  titre: Dérivée, primitive et intégrale d'une fonction à valeurs complexes
+  type: prerequis
+  chapitre: Chapitre 3 - Caractériser une loi
+  sous_chapitre: 3.5.1 Définition et premières propriétés
+  enonce: 'Pour $f=u+iv$ : $f''=u''+iv''$, $\int f=\int u+i\int v$ ; pour $a\in\mathbb C$, $(e^{ax})''=ae^{ax}$ et, si $a\neq0$, $\frac{e^{ax}}a$ est une primitive ; linéarité avec constantes complexes ; $\left|\int f\right|\le\int|f|$.'
+  source:
+    etab: l1-l2
+  essentiel: true
+  requis_par:
+  - pro-par2425-ex03
+  - proba-n-0064
+  - proba-n-0069
+- id: proba-p-0011
+  titre: Limite et intégrale de $e^{-zx}$ sur $\mathbb R_+$ quand $\mathrm{Re}\,z>0$
+  type: prerequis
+  chapitre: Chapitre 3 - Caractériser une loi
+  sous_chapitre: 3.5.1 Définition et premières propriétés
+  enonce: 'Si $\mathrm{Re}\,z>0$ : $|e^{-zx}|=e^{-(\mathrm{Re}\,z)x}\to0$ quand $x\to+\infty$, et $\int_0^{+\infty}e^{-zx}\,dx=\frac1z$ ; d''où $\varphi_X(t)=\frac\theta{\theta-it}$ pour $X\sim\mathcal E(\theta)$.'
+  source:
+    etab: l1-l2
+  essentiel: true
+  requis_par:
+  - pro-par2425-ex03
+  - proba-n-0069
+- id: proba-p-0012
+  titre: Intégration par parties avec une exponentielle complexe
+  type: prerequis
+  chapitre: Chapitre 3 - Caractériser une loi
+  sous_chapitre: 3.5.1 Définition et premières propriétés
+  enonce: 'L''intégration par parties vaut pour $u,v$ de classe $C^1$ à valeurs complexes ; en $+\infty$, le terme de bord se traite au module : $|x^ke^{(it-1)x}|=x^ke^{-x}\to0$. Exemple : $\int_0^{+\infty}x^ke^{-(1-it)x}\,dx=\frac{k!}{(1-it)^{k+1}}$.'
+  source:
+    etab: l1-l2
+  essentiel: true
+  requis_par:
+  - pro-par2425-ex03
