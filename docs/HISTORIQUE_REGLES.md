@@ -16,3 +16,4 @@
 | 25/11/2026 | Le poly d'abord : chaque notion du poly de Paris Cité a ses propres cartes | Cartes Anki |
 | 26/11/2026 | Dates retirées de `CLAUDE.md` et déplacées ici (tri du contexte) | — |
 | 01/12/2026 | NOW.md donne la recherche Anki de tous les exercices faits (paquet filtré), hors limite de 60 lignes | Commandes |
+| 02/12/2026 | Carte Preuve : idée en 3-5 lignes puis preuve détaillée justifiée ; corrections d'exercices une étape par ligne | Cartes Anki |

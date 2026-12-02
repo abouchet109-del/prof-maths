@@ -168,7 +168,12 @@ Règles de rédaction (format demandé par l'utilisateur le 07/11/2026, celui de
   - recto = type et nom de l'énoncé : `Déf : <nom>`, `Prop. <n°> : <nom>`, `Thm <n°> : <nom>`, `Lemme`, `Cor.`, `Exemple : <nom>` ou `Preuve : <nom>`, avec le numéro et le nom du poly quand il y en a ;
   - verso = l'énoncé du poly recopié fidèlement, avec son cadre et toutes ses hypothèses ;
   - si l'énoncé a plusieurs points, une carte par point, chacune recopiée fidèlement avec son cadre ;
-  - une carte `Preuve :` donne l'idée de la preuve du poly en 2 à 5 lignes ;
+  - une carte `Preuve :` (format du 02/12/2026) doit se comprendre seule, sans prof : l'utilisateur la lit aussi pour découvrir une notion. Verso en deux parties :
+    - `<b>Idée :</b>` en 3 à 5 lignes, ce qu'il faut retrouver de tête en révision ;
+    - `<b>Preuve détaillée :</b>` en étapes numérotées (`1.`, `2.`…, une par ligne), une idée par étape, qui suit la preuve du poly en ajoutant les sous-étapes qu'il saute, sans en inventer une autre ;
+    - chaque passage est justifié (pourquoi c'est permis : positivité, borne, continuité d'une somme finie, hypothèse utilisée), les hypothèses sont nommées au moment où elles servent, les formules longues vont en bloc `\[ ... \]`, aucune étape n'est sautée ; longueur libre, tant que chaque ligne sert ;
+    - un ajout absent du poly porte la mention « complément (vérifié par Claude) » ;
+    - gabarit (une ligne `<b>Cadre :</b>` facultative en tête rappelle les hypothèses) : `<b>Idée :</b> …<br><br><b>Preuve détaillée :</b><br>1. … (justification)<br>2. …<br>\[ … \]<br>3. …` ;
 - **cartes d'erreurs** (`*-eNNN`, tag `erreur`) et **prérequis** (tag `prerequis-l1l2`) : une question précise au recto, un verso court. Depuis le 08/11/2026, le debrief ne crée plus de carte d'erreur : une confusion va dans `state/comprehension.yaml` et les cartes existantes de la notion repassent ; les cartes d'erreurs déjà créées restent ;
 - maths en MathJax : `\( ... \)` en ligne, `\[ ... \]` en bloc ; pas de liste à apprendre en bloc, la découper ;
 - un théorème : hypothèses complètes et conclusion ; une carte à part pour un contre-exemple ou un piège utile ;
@@ -189,7 +194,7 @@ Une carte par exercice **nouveau** (première tentative), réussi ou pas (règle
     <b>Exo topo-td1-ex06 : <titre></b><br> énoncé condensé, avec toutes les hypothèses et tous les symboles<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> une ligne<br> <b>Correction :</b> toutes les étapes rédigées<br> <b>Piège :</b> le piège de l'exercice<br> <b>Coquilles / points d'attention :</b> ses erreurs d'inattention et les endroits où sa rédaction prend un risque
+    <b>Idée clé :</b> une ligne<br><br><b>Correction :</b><br>1. une étape, avec sa justification<br>2. étape suivante<br>\[ formule longue en bloc \]<br>3. …<br><br><b>Piège :</b> le piège de l'exercice<br> <b>Coquilles / points d'attention :</b> ses erreurs d'inattention et les endroits où sa rédaction prend un risque
   source: 'Énoncé : fichier p.N (Ex k). Corrigé officiel : fichier p.N.'   # ou « Pas de corrigé officiel : vérifiée par Claude, à confirmer »
   chapitre: 'Chapitre 1 - Espace métrique'     # exactement le chapitre des cartes de cours ; l'export ajoute `::Exercices`
   priorite: 1
@@ -199,7 +204,7 @@ Une carte par exercice **nouveau** (première tentative), réussi ou pas (règle
 Règles :
 - **Quand :** tout exercice fait pour la première fois, `reussi` compris ; `non_fait` seulement s'il a été travaillé et le corrigé vu. Une reprise ratée : compléter la carte existante (ou la créer).
 - **Coquilles / points d'attention :** tiré de la correction rapide de sa rédaction : coquilles, oublis de justification, notations risquées, même quand ce ne sont pas des pièges de l'exercice. « Aucune » si la rédaction était propre.
-- **Verso :** l'idée clé en une ligne, puis la correction complète (toutes les étapes rédigées, fidèle au corrigé officiel), puis le piège éventuel. La référence du corrigé (fichier, page) est dans `source`.
+- **Verso :** l'idée clé en une ligne (courte), puis la correction complète, fidèle au corrigé officiel, puis le piège éventuel. Depuis le 02/12/2026, la correction se lit seule : une étape par ligne (numérotée), chacune justifiée (hypothèse ou résultat utilisé), formules longues en bloc `\[ ... \]`, jamais de chaîne d'égalités sur plusieurs lignes dans un paragraphe ; aucune étape sautée. `Piège` et `Coquilles / points d'attention` ne changent pas. La référence du corrigé (fichier, page) est dans `source`.
 - **Justesse à 100 % :** le verso vient du corrigé officiel (page du PDF ouverte), sinon d'une solution résolue et vérifiée étape par étape, avec la mention « vérifiée par Claude, à confirmer ».
 - **Rangement :** sous-paquet `tg::Maths::L3 Paris Cité::<matière>::<chapitre>::Exercices` (le nom du chapitre est celui des cartes de cours). Le tag `exercice` reste sur la carte. `check.py` refuse un chapitre que les cartes de cours n'utilisent pas.
 - **Déjà une carte ?** Ne pas en créer une seconde. Si l'erreur du jour est nouvelle, compléter le verso, puis `python -I tools/anki.py --reexporter <id>`. Dans tous les cas, ajouter `{pour: <lendemain>, id: <id>, raison: ...}` à `state/a_revoir.yaml`.
