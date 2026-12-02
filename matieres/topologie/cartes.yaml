@@ -76,7 +76,7 @@
   tags: [propriete]
 - id: topo-a-004-2
   notion: topo-n-0014
-  recto: 'Preuve : une boule ouverte est ouverte (Prop. 5)'
+  recto: 'Preuve : une boule ouverte est ouverte (Prop. 5)<br>Montrer que : dans un espace métrique, une boule ouverte est ouverte.'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique ; \(B(x,r)=\{y:d(x,y)<r\}\), \(\overline B(x,r)=\{y:d(x,y)\le r\}\). On montre que \(B(x,r)\) est ouverte (Prop. 5).<br><br><b>Idée :</b> autour d''un point \(y\) de la boule, il reste la marge \(\epsilon=r-d(x,y)>0\).<br>Par l''inégalité triangulaire, la petite boule \(B(y,\epsilon)\) reste dans \(B(x,r)\).<br><br><b>Preuve détaillée :</b><br>1. But : pour tout \(y\in B(x,r)\), trouver \(\epsilon>0\) avec \(B(y,\epsilon)\subset B(x,r)\) (définition d''un ouvert, Prop. 4).<br>2. Soit \(y\in B(x,r)\) : \(d(x,y)<r\). On pose \(\epsilon=r-d(x,y)>0\).<br>3. Soit \(z\in B(y,\epsilon)\) : \(d(y,z)<\epsilon\). Inégalité triangulaire :<br>\[d(x,z)\le d(x,y)+d(y,z)<(r-\epsilon)+\epsilon=r.\]<br>4. Donc \(z\in B(x,r)\) : \(B(y,\epsilon)\subset B(x,r)\), et la boule ouverte est un ouvert.'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 5'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -84,7 +84,7 @@
   tags: [propriete]
 - id: topo-a-004-3
   notion: topo-n-0014
-  recto: 'Preuve : une boule fermée est fermée (Prop. 5)'
+  recto: 'Preuve : une boule fermée est fermée (Prop. 5)<br>Montrer que : dans un espace métrique, une boule fermée est fermée.'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique ; \(B(x,r)=\{y:d(x,y)<r\}\), \(\overline B(x,r)=\{y:d(x,y)\le r\}\). On montre que \(\overline B(x,r)\) est fermée (Prop. 5).<br><br><b>Idée :</b> on montre que le complémentaire \(\{z:d(x,z)>r\}\) est ouvert.<br>Autour d''un point \(y\) avec \(d(x,y)>r\), la marge \(\epsilon=d(x,y)-r\) convient : l''inégalité triangulaire « à l''envers » garde \(d(x,z)>r\).<br><br><b>Preuve détaillée :</b><br>1. Si \(\overline B(x,r)=X\), son complémentaire est vide, donc ouvert. Sinon, soit \(y\) dans le complémentaire : \(d(x,y)>r\).<br>2. On pose \(\epsilon=d(x,y)-r>0\), de sorte que \(d(x,y)=r+\epsilon\).<br>3. Soit \(z\in B(y,\epsilon)\). De \(d(x,y)\le d(x,z)+d(z,y)\) on tire \(d(x,z)\ge d(x,y)-d(y,z)\) :<br>\[d(x,z)\ge d(x,y)-d(y,z)>(r+\epsilon)-\epsilon=r.\]<br>(Le poly écrit \((r-\epsilon)-\epsilon\) : coquille, car \(d(x,y)=r+\epsilon\).)<br>4. Donc \(B(y,\epsilon)\subset(\overline B(x,r))^c\) : le complémentaire est ouvert, la boule fermée est fermée (définition d''un fermé).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 5'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -127,7 +127,7 @@
   tags: [definition]
 - id: topo-a-007-2
   notion: topo-n-0031
-  recto: 'Preuve : boule d''un sous-espace métrique (Prop. 15)'
+  recto: 'Preuve : boule d''un sous-espace métrique (Prop. 15)<br>Montrer que : si \((X,d)\) est un espace métrique, \(Y\in\mathcal P(X)\) non vide et \(x\in Y\), la boule de \((Y,d)\) est \(B_Y(x,r_x)=\{y\in Y/d(x,y)<r_x\}=B(x,r_x)\cap Y\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \(Y\subset X\) non vide muni de la distance induite (restriction de \(d\) à \(Y\times Y\)), \(x\in Y\), \(r_x>0\). On montre \(B_Y(x,r_x)=B(x,r_x)\cap Y\) (dans la preuve de la Prop. 15).<br><br><b>Idée :</b> dans \(Y\), on mesure avec la même distance \(d\) ; seuls les points de \(Y\) sont permis.<br><br><b>Preuve détaillée :</b><br>1. Par définition, la boule de \((Y,d)\) est \(B_Y(x,r_x)=\{y\in Y:d(x,y)<r_x\}\) (\(d\) restreinte à \(Y\)).<br>2. \(\{y\in Y:d(x,y)<r_x\}=\{y\in X:d(x,y)<r_x\}\cap Y=B(x,r_x)\cap Y\).<br>3. Usage : un ouvert de \(Y\) est une réunion de telles boules, ce qui donne la Prop. 15 (ouverts de \(Y\) = traces des ouverts de \(X\)).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 9'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -298,7 +298,7 @@
   tags: [theoreme]
 - id: topo-a-018-2
   notion: topo-n-0064
-  recto: 'Preuve : définition du prolongement \(\tilde f\) (Thm 1)'
+  recto: 'Preuve : définition du prolongement \(\tilde f\) (Thm 1)<br>Montrer que : si \((X,d)\), \((Y,\delta)\) sont des espaces métriques, \(Y\) complet, \(A\) dense dans \(X\) et \(f:A\to Y\) uniformément continue, alors \(f\) possède un unique prolongement continu sur \(X\), et ce prolongement est uniformément continu.'
   verso: '<b>Cadre :</b> \((X,d)\), \((Y,\delta)\) espaces métriques, \(Y\) complet, \(A\) dense dans \(X\), \(f:A\to Y\) uniformément continue. Thm 1 (prolongement) : \(f\) a un unique prolongement continu \(\tilde f\) à \(X\), uniformément continu. Ici : définition de \(\tilde f(x)\).<br><br><b>Idée :</b> \(x\) est limite d''une suite \((u_n)\) de \(A\) (densité). Elle est de Cauchy ; l''uniforme continuité transporte « de Cauchy » à \((f(u_n))\), qui converge (\(Y\) complet).<br>La limite ne dépend pas de la suite choisie : on la note \(\tilde f(x)\). Sur \(A\), \(\tilde f=f\) (continuité).<br><br><b>Preuve détaillée :</b><br>1. Uniforme continuité : pour \(\epsilon>0\), il existe \(\alpha>0\) avec, pour \(x'',x''''\in A\), \(d(x'',x'''')<\alpha\Rightarrow\delta(f(x''),f(x''''))<\epsilon\). (2.2)<br>2. Soit \(x\in X\). \(A\) est dense : il existe \((u_n)\) dans \(A\) avec \(u_n\to x\) (Prop. 22).<br>3. \((u_n)\) converge, donc est de Cauchy : il existe \(n\) avec \(d(u_p,u_q)<\alpha\) pour \(p,q\ge n\). Par (2.2), \(\delta(f(u_p),f(u_q))<\epsilon\) : \((f(u_n))\) est de Cauchy dans \(Y\).<br>4. \(Y\) est complet : \(f(u_n)\to y\in Y\).<br>5. \(y\) ne dépend pas de la suite : si \(u_n\to x\) et \(v_n\to x\), pour \(n\) grand \(d(x,u_n),d(x,v_n)<\frac\alpha2\), donc \(d(u_n,v_n)<\alpha\) et \(\delta(f(u_n),f(v_n))<\epsilon\). Les deux suites d''images ont donc la même limite.<br>6. On pose \(\tilde f(x)=y\). Si \(x\in A\), on peut prendre \(u_n=x\) (ou utiliser la continuité de \(f\)) : \(\tilde f(x)=f(x)\). \(\tilde f\) prolonge \(f\).<br>7. Uniforme continuité de \(\tilde f\) (fin de la preuve du poly) : si \(d(x'',x'''')<\alpha\), on prend \(u_n\to x''\), \(v_n\to x''''\) dans \(A\) ; pour \(n\) grand, \(d(u_n,v_n)<\alpha\), donc \(\delta(f(u_n),f(v_n))<\epsilon\), et à la limite \(\delta(\tilde f(x''),\tilde f(x''''))\le\epsilon\).'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 5'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -332,7 +332,7 @@
   tags: [methode]
 - id: topo-a-020-2
   notion: topo-n-0068
-  recto: 'Preuve : la suite \((u_n)\) est de Cauchy (Thm 2)'
+  recto: 'Preuve : la suite \((u_n)\) est de Cauchy (Thm 2)<br>Montrer que : toute application contractante d''un espace métrique complet dans lui-même possède un unique point fixe. Ici : pour \(u_0\in X\) et \(u_{n+1}=f(u_n)\), la suite \((u_n)\) est de Cauchy.'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique complet non vide, \(f:X\to X\) contractante de rapport \(C\in]0,1[\) : \(d(f(x),f(y))\le C\,d(x,y)\). Thm 2 (Picard) : \(f\) a un unique point fixe. On part de \(u_0\in X\) et \(u_{n+1}=f(u_n)\). Étape 1 : \((u_n)\) est de Cauchy.<br><br><b>Idée :</b> chaque pas est au plus \(C\) fois le précédent : \(d(u_{n+1},u_n)\le C^nd(u_1,u_0)\).<br>La distance entre \(u_q\) et \(u_p\) est majorée par la somme des pas, donc par le reste d''une série géométrique, \(\frac{C^q}{1-C}d(u_1,u_0)\to0\).<br><br><b>Preuve détaillée :</b><br>1. Contraction : \(d(u_{n+1},u_n)=d(f(u_n),f(u_{n-1}))\le C\,d(u_n,u_{n-1})\). Par récurrence, \(d(u_{n+1},u_n)\le C^nd(u_1,u_0)\).<br>2. Pour \(p>q\), inégalité triangulaire le long des pas, puis étape 1 et majoration par la série géométrique complète :<br>\[d(u_p,u_q)\le\sum_{n=q}^{p-1}d(u_{n+1},u_n)\le\Big(\sum_{n=q}^{p-1}C^n\Big)d(u_1,u_0)\le\frac{C^q}{1-C}d(u_1,u_0).\]<br>3. \(C\in]0,1[\), donc \(C^q\to0\) : pour \(\epsilon>0\), il existe \(N\) avec \(\frac{C^q}{1-C}d(u_1,u_0)<\epsilon\) pour \(q\ge N\).<br>4. Pour \(p,q\ge N\) (le poly écrit \(p,q\le N\) : coquille), \(d(u_p,u_q)<\epsilon\) : \((u_n)\) est de Cauchy.'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 7'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -340,7 +340,7 @@
   tags: [methode]
 - id: topo-a-020-3
   notion: topo-n-0068
-  recto: 'Preuve : la limite est un point fixe (Thm 2)'
+  recto: 'Preuve : la limite est un point fixe (Thm 2)<br>Montrer que : toute application contractante d''un espace métrique complet dans lui-même possède un unique point fixe. Ici : la limite de \(u_{n+1}=f(u_n)\) est un point fixe de \(f\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique complet non vide, \(f:X\to X\) contractante de rapport \(C\in]0,1[\) : \(d(f(x),f(y))\le C\,d(x,y)\). Thm 2 (Picard) : \(f\) a un unique point fixe. On part de \(u_0\in X\) et \(u_{n+1}=f(u_n)\). Étape 2 : la limite de \((u_n)\) est un point fixe.<br><br><b>Idée :</b> \((u_n)\) est de Cauchy dans \(X\) complet : elle converge vers \(a\).<br>\(f\) est continue (contractante, donc lipschitzienne) : on passe à la limite dans \(u_{n+1}=f(u_n)\), d''où \(a=f(a)\).<br><br><b>Preuve détaillée :</b><br>1. \((u_n)\) est de Cauchy (étape 1) et \(X\) est complet : il existe \(a\in X\) avec \(u_n\to a\).<br>2. \(f\) est continue : \(d(f(x),f(y))\le C\,d(x,y)\), donc \(f\) est \(C\)-lipschitzienne (prendre \(\alpha=\epsilon/C\)).<br>3. Continuité séquentielle (Prop. 26) : \(f(u_n)\to f(a)\).<br>4. Or \(f(u_n)=u_{n+1}\to a\). Unicité de la limite : \(f(a)=a\).'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 7'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -348,7 +348,7 @@
   tags: [methode]
 - id: topo-a-020-4
   notion: topo-n-0068
-  recto: 'Preuve : unicité du point fixe (Thm 2)'
+  recto: 'Preuve : unicité du point fixe (Thm 2)<br>Montrer que : toute application contractante d''un espace métrique complet dans lui-même possède un unique point fixe. Ici : le point fixe est unique.'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique complet non vide, \(f:X\to X\) contractante de rapport \(C\in]0,1[\) : \(d(f(x),f(y))\le C\,d(x,y)\). Thm 2 (Picard) : \(f\) a un unique point fixe. On part de \(u_0\in X\) et \(u_{n+1}=f(u_n)\). Étape 3 : unicité du point fixe.<br><br><b>Idée :</b> deux points fixes sont à distance \(d\) vérifiant \(d\le Cd\) avec \(C<1\) : donc \(d=0\).<br><br><b>Preuve détaillée :</b><br>1. Soient \(a_1,a_2\) deux points fixes : \(f(a_1)=a_1\), \(f(a_2)=a_2\).<br>2. Contraction : \(d(a_1,a_2)=d(f(a_1),f(a_2))\le C\,d(a_1,a_2)\).<br>3. Donc \((1-C)\,d(a_1,a_2)\le0\) avec \(1-C>0\) : \(d(a_1,a_2)=0\), et \(a_1=a_2\) (séparation).<br>4. Remarque du poly : « \(|f(x)-f(y)|<|x-y|\) » ne suffit pas : \(f(x)=\sqrt{1+x^2}\) sur \(\mathbb R\) n''a pas de point fixe (\(1+a^2=a^2\) est impossible).'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 7'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -375,7 +375,7 @@
 
 - id: topo-a-023-1
   notion: topo-n-0071
-  recto: 'Preuve : Baire, début de la construction (Thm 3)'
+  recto: 'Preuve : Baire, début de la construction (Thm 3)<br>Montrer que : pour toute famille dénombrable \((O_n)_{n\in\mathbb N}\) d''ouverts denses dans un espace métrique complet \((X,d)\), l''ensemble \(\bigcap_nO_n\) est dense dans \(X\). Ici : premier pas, \(u_0\in O_0\cap V\) et \(r_0>0\) avec \(\overline B(u_0,r_0)\subset O_0\cap V\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique complet, \((O_n)_{n\in\mathbb N}\) ouverts denses. Thm 3 (Baire) : \(\bigcap_nO_n\) est dense. Il suffit de montrer \(\big(\bigcap_nO_n\big)\cap V\ne\emptyset\) pour tout ouvert \(V\) non vide (une partie dense rencontre tout ouvert non vide, et réciproquement). Début de la construction.<br><br><b>Idée :</b> \(O_0\) dense rencontre l''ouvert \(V\) ; dans l''ouvert \(O_0\cap V\), on place une boule fermée \(\overline B(u_0,r_0)\). On va emboîter des boules fermées de plus en plus petites, chacune dans un \(O_n\).<br><br><b>Preuve détaillée :</b><br>1. Soit \(V\) un ouvert non vide. \(O_0\) est dense, donc rencontre l''ouvert non vide \(V\) : on choisit \(u_0\in O_0\cap V\).<br>2. \(O_0\cap V\) est ouvert (intersection finie d''ouverts) : il existe \(\rho>0\) avec \(B(u_0,\rho)\subset O_0\cap V\).<br>3. On prend \(r_0=\frac\rho2\) : \(\overline B(u_0,r_0)\subset B(u_0,\rho)\subset O_0\cap V\) (complément, vérifié par Claude : une boule fermée de rayon plus petit est dans la boule ouverte).'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 8'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -383,7 +383,7 @@
   tags: [demonstration]
 - id: topo-a-023-2
   notion: topo-n-0071
-  recto: 'Preuve : Baire, récurrence sur les boules (Thm 3)'
+  recto: 'Preuve : Baire, récurrence sur les boules (Thm 3)<br>Montrer que : pour toute famille dénombrable \((O_n)_{n\in\mathbb N}\) d''ouverts denses dans un espace métrique complet \((X,d)\), l''ensemble \(\bigcap_nO_n\) est dense dans \(X\). Ici : construction des boules fermées emboîtées \(\overline B(u_n,r_n)\subset O_n\cap B(u_{n-1},r_{n-1})\), \(r_n\le\frac1n\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique complet, \((O_n)_{n\in\mathbb N}\) ouverts denses. Thm 3 (Baire) : \(\bigcap_nO_n\) est dense. Il suffit de montrer \(\big(\bigcap_nO_n\big)\cap V\ne\emptyset\) pour tout ouvert \(V\) non vide (une partie dense rencontre tout ouvert non vide, et réciproquement). Récurrence : \(u_{n-1}\) et \(r_{n-1}>0\) étant construits, on construit \(u_n\), \(r_n\).<br><br><b>Idée :</b> \(O_n\) dense rencontre l''ouvert \(B(u_{n-1},r_{n-1})\) ; dans cette intersection ouverte, on place une boule fermée \(\overline B(u_n,r_n)\) de rayon \(\le\frac1n\).<br>Les boules fermées sont ainsi emboîtées, et chacune est dans le \(O_n\) correspondant.<br><br><b>Preuve détaillée :</b><br>1. \(O_n\) est dense et \(B(u_{n-1},r_{n-1})\) est un ouvert non vide : \(O_n\cap B(u_{n-1},r_{n-1})\ne\emptyset\). On y choisit \(u_n\).<br>2. Cette intersection est ouverte : comme à l''étape précédente, on choisit \(r_n\in]0,\frac1n]\) avec \(\overline B(u_n,r_n)\subset O_n\cap B(u_{n-1},r_{n-1})\).<br>3. Emboîtement : \(\overline B(u_n,r_n)\subset B(u_{n-1},r_{n-1})\subset\overline B(u_{n-1},r_{n-1})\). La suite des boules fermées est décroissante.<br>4. Et \(\overline B(u_n,r_n)\subset O_n\), avec \(r_n\le\frac1n\to0\).'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 8'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -391,7 +391,7 @@
   tags: [demonstration]
 - id: topo-a-023-3
   notion: topo-n-0071
-  recto: 'Preuve : Baire, conclusion (Thm 3)'
+  recto: 'Preuve : Baire, conclusion (Thm 3)<br>Montrer que : pour toute famille dénombrable \((O_n)_{n\in\mathbb N}\) d''ouverts denses dans un espace métrique complet \((X,d)\), l''ensemble \(\bigcap_nO_n\) est dense dans \(X\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique complet, \((O_n)_{n\in\mathbb N}\) ouverts denses. Thm 3 (Baire) : \(\bigcap_nO_n\) est dense. Il suffit de montrer \(\big(\bigcap_nO_n\big)\cap V\ne\emptyset\) pour tout ouvert \(V\) non vide (une partie dense rencontre tout ouvert non vide, et réciproquement). Conclusion : avec les boules fermées emboîtées \(\overline B(u_n,r_n)\subset O_n\cap V\), \(r_n\to0\).<br><br><b>Idée :</b> boules fermées emboîtées, non vides, de diamètre \(\le2r_n\to0\), dans un complet : leur intersection n''est pas vide (Prop. 30).<br>Un point de cette intersection est dans chaque \(O_n\) et dans \(V\).<br><br><b>Preuve détaillée :</b><br>1. Chaque \(\overline B(u_n,r_n)\) est fermée (Prop. 5), non vide (elle contient \(u_n\)), et la suite décroît (étape de récurrence).<br>2. \(\operatorname{diam}\overline B(u_n,r_n)\le2r_n\) (inégalité triangulaire en passant par \(u_n\)), et \(2r_n\le\frac2n\to0\).<br>3. \(X\) est complet : par la Prop. 30, \(\bigcap_n\overline B(u_n,r_n)\ne\emptyset\).<br>4. Pour \(n\ge1\), \(\overline B(u_n,r_n)\subset O_n\cap B(u_{n-1},r_{n-1})\subset O_n\cap\overline B(u_0,r_0)\subset O_n\cap V\) (emboîtement), et pour \(n=0\) aussi.<br>5. Donc \(\emptyset\ne\bigcap_n\overline B(u_n,r_n)\subset\bigcap_n(O_n\cap V)=\big(\bigcap_nO_n\big)\cap V\).<br>6. \(\bigcap_nO_n\) rencontre tout ouvert non vide : il est dense.'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 8'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -408,7 +408,7 @@
   tags: [propriete]
 - id: topo-a-024-2
   notion: topo-n-0072
-  recto: 'Preuve : Cor. 3 à partir de Baire'
+  recto: 'Preuve : Cor. 3 à partir de Baire<br>Montrer que : pour toute famille dénombrable \((F_n)_{n\in\mathbb N}\) de fermés d''intérieur vide d''un espace métrique complet \((X,d)\), l''ensemble \(\bigcup_nF_n\) est d''intérieur vide.'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique complet, \((F_n)_{n\in\mathbb N}\) fermés d''intérieur vide. Cor. 3 : \(\bigcup_nF_n\) est d''intérieur vide.<br><br><b>Idée :</b> on passe au complémentaire : \(O_n=F_n^c\) est un ouvert dense (intérieur vide \(\iff\) complémentaire dense).<br>Baire : \(\bigcap O_n\) est dense, et son complémentaire \(\bigcup F_n\) est d''intérieur vide.<br><br><b>Preuve détaillée :</b><br>1. \(O_n=X\setminus F_n\) est ouvert (\(F_n\) fermé).<br>2. Prop. 9 : \(\overline{O_n}=\overline{F_n^c}=(\mathring F_n)^c=\emptyset^c=X\). \(O_n\) est dense.<br>3. Baire (Thm 3) : \(\bigcap_nO_n\) est dense, \(\overline{\bigcap_nO_n}=X\).<br>4. De Morgan : \(\bigcap_nO_n=\big(\bigcup_nF_n\big)^c\). Prop. 9 : \(\big(\bigcup_nF_n\big)^\circ=\Big(\overline{(\bigcup_nF_n)^c}\Big)^c=X^c=\emptyset\).'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 9'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -425,7 +425,7 @@
   tags: [propriete]
 - id: topo-a-025-2
   notion: topo-n-0073
-  recto: 'Preuve : Cor. 4 par contraposée'
+  recto: 'Preuve : Cor. 4 par contraposée<br>Montrer que : si \((F_n)_{n\in\mathbb N}\) est une famille dénombrable de fermés d''un espace métrique complet \((X,d)\) telle que \(\bigcup_nF_n=X\), il existe \(n\in\mathbb N\) tel que \(\mathring F_n\ne\emptyset\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique complet non vide, \((F_n)_{n\in\mathbb N}\) fermés avec \(\bigcup_nF_n=X\). Cor. 4 : il existe \(n\) avec \(\mathring F_n\ne\emptyset\).<br><br><b>Idée :</b> par contraposée : si tous les \(F_n\) sont d''intérieur vide, leur réunion l''est (Cor. 3), donc ne peut pas être \(X\), dont l''intérieur est \(X\ne\emptyset\).<br><br><b>Preuve détaillée :</b><br>1. Contraposée : on suppose \(\mathring F_n=\emptyset\) pour tout \(n\), et on montre \(\bigcup_nF_n\ne X\).<br>2. Cor. 3 : \(\big(\bigcup_nF_n\big)^\circ=\emptyset\).<br>3. \(\mathring X=X\) (\(X\) est ouvert) et \(X\ne\emptyset\) : \(\mathring X\ne\emptyset\).<br>4. Les intérieurs diffèrent, donc \(\bigcup_nF_n\ne X\).'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 9'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -766,7 +766,7 @@
   tags: [prerequis-l1l2, definition]
 - id: topo-a-039-2
   notion: topo-p-0003
-  recto: 'Preuve : \(\mathbb R\) n''est pas dénombrable (segments emboîtés)'
+  recto: 'Preuve : \(\mathbb R\) n''est pas dénombrable (segments emboîtés)<br>Montrer que : \(\mathbb R\) n''est pas dénombrable.'
   verso: '<b>Cadre :</b> prérequis L1-L2 (énoncé standard, pas dans le poly) : \(\mathbb R\) n''est pas dénombrable. Preuve par segments emboîtés (complément, vérifié par Claude).<br><br><b>Idée :</b> à toute suite \((x_n)\) de réels, on oppose un réel \(c\) qu''elle n''atteint jamais.<br>On construit des segments emboîtés \(I_{n+1}\subset I_n\) avec \(x_n\notin I_{n+1}\) (on garde un tiers qui évite \(x_n\)) ; leur intersection contient un \(c\), différent de tous les \(x_n\).<br>Donc aucune suite n''est surjective : \(\mathbb R\) n''est pas dénombrable.<br><br><b>Preuve détaillée :</b><br>1. Soit \((x_n)_{n\ge0}\) une suite de réels. On pose \(I_0=[0,1]\).<br>2. \(I_n\) construit, on le coupe en trois segments de même longueur. Le premier et le dernier tiers sont disjoints : l''un des deux ne contient pas \(x_n\). On l''appelle \(I_{n+1}\).<br>3. \(I_n=[a_n,b_n]\) : \(I_{n+1}\subset I_n\) donne \((a_n)\) croissante, \((b_n)\) décroissante, et \(b_n-a_n=3^{-n}\to0\) : suites adjacentes, de limite commune \(c\).<br>4. Pour tout \(n\), \(a_n\le c\le b_n\), donc \(c\in I_n\).<br>5. \(c\in I_{n+1}\) et \(x_n\notin I_{n+1}\), donc \(c\ne x_n\), pour tout \(n\).<br>6. Aucune suite ne prend toutes les valeurs réelles : il n''existe pas de surjection \(\mathbb N\to\mathbb R\), donc \(\mathbb R\) n''est pas au plus dénombrable. (topo-td3-ex09 le redémontre par Baire.)'
   source: 'Prérequis L1-L2 (énoncé standard), utilisé dans topo-td3-ex09, topo-n-0070'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1356,7 +1356,7 @@
   tags: [propriete]
 - id: topo-a-046-2
   notion: topo-n-0012
-  recto: 'Preuve : \(\tau\) est stable par intersection finie et par union quelconque (Prop. 4)'
+  recto: 'Preuve : \(\tau\) est stable par intersection finie et par union quelconque (Prop. 4)<br>Montrer que : si \((X,d)\) est un espace métrique, \(\tau=\{A\in\mathcal P(X)/A=\emptyset\text{ ou }\forall x\in A,\exists r>0,B(x,r)\subset A\}\) contient \(\emptyset\) et \(X\), et est stable par intersection finie et par union quelconque.'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \(\tau=\{A\subset X:A=\emptyset\text{ ou }\forall x\in A,\exists r>0,B(x,r)\subset A\}\). On montre que \(\tau\) est une topologie (Prop. 4) : \(\emptyset,X\in\tau\), stable par intersection finie et par réunion quelconque.<br><br><b>Idée :</b> intersection finie : on prend le plus petit des rayons, qui reste \(>0\) parce qu''il y en a un nombre fini.<br>Réunion quelconque : un point de la réunion est dans l''un des \(A_i\), et la boule de cet \(A_i\) suffit.<br><br><b>Preuve détaillée :</b><br>1. \(\emptyset\in\tau\) par définition, et \(X\in\tau\) : toute boule est incluse dans \(X\).<br>2. Intersection finie : soient \(A_1,\dots,A_n\in\tau\) et \(x\in\bigcap_kA_k\). Pour chaque \(k\), \(A_k\in\tau\) donne \(r_k>0\) avec \(B(x,r_k)\subset A_k\).<br>3. \(r=\min_kr_k>0\) : c''est le minimum d''un nombre <i>fini</i> de réels \(>0\) (avec une infinité, l''inf pourrait être 0).<br>4. \(r\le r_k\) donne \(B(x,r)\subset B(x,r_k)\subset A_k\) pour tout \(k\), donc \(B(x,r)\subset\bigcap_kA_k\) : \(\bigcap_kA_k\in\tau\).<br>5. Réunion quelconque : soient \((A_i)_{i\in I}\) dans \(\tau\) et \(x\in\bigcup_iA_i\). Il existe \(i_0\) avec \(x\in A_{i_0}\), puis \(r>0\) avec \(B(x,r)\subset A_{i_0}\subset\bigcup_iA_i\) : \(\bigcup_iA_i\in\tau\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 4'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1365,7 +1365,7 @@
 
 - id: topo-a-047-1
   notion: topo-n-0013
-  recto: 'Preuve : la topologie associée à une distance est séparée (Prop. 4)'
+  recto: 'Preuve : la topologie associée à une distance est séparée (Prop. 4)<br>Montrer que : la topologie \(\tau\) associée à une distance \(d\) sur \(X\) est séparée.'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \(\tau\) la topologie associée. On montre qu''elle est séparée : deux points distincts ont des voisinages ouverts disjoints (Prop. 4).<br><br><b>Idée :</b> pour \(x\ne y\), les boules de rayon \(r=\frac{d(x,y)}2\) autour de \(x\) et de \(y\) sont disjointes (inégalité triangulaire), et ce sont des ouverts (Prop. 5).<br><br><b>Preuve détaillée :</b><br>1. Soient \(x\ne y\). Séparation de la distance : \(d(x,y)>0\). On pose \(r=\frac{d(x,y)}2>0\).<br>2. Soit \(z\in B(x,r)\) : \(d(x,z)<r\). De \(d(x,y)\le d(x,z)+d(z,y)\) :<br>\[d(y,z)\ge d(x,y)-d(x,z)>d(x,y)-\frac{d(x,y)}2=r,\]<br>donc \(z\notin B(y,r)\).<br>3. De même (rôles échangés), \(z\in B(y,r)\Rightarrow z\notin B(x,r)\). Donc \(B(x,r)\cap B(y,r)=\emptyset\).<br>4. Ces boules sont des ouverts (Prop. 5) contenant respectivement \(x\) et \(y\) : l''espace est séparé.'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 4'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1415,7 +1415,7 @@
   tags: [propriete]
 - id: topo-a-049-3
   notion: topo-n-0017
-  recto: 'Preuve : propriétés des voisinages (Prop. 6)'
+  recto: 'Preuve : propriétés des voisinages (Prop. 6)<br>Montrer que : si \((X,\tau)\) est un espace topologique et \(x\in X\) : (i) \(\forall V_1,V_2\in\mathcal V_x\), \(V_1\cap V_2\in\mathcal V_x\) et \(V_1\cup V_2\in\mathcal V_x\) ; (ii) \(\forall V\in\mathcal V_x,\forall A\in\mathcal P(X)\), \(V\subset A\Rightarrow A\in\mathcal V_x\).'
   verso: '<b>Cadre :</b> \((X,\tau)\) espace topologique, \(x\in X\) ; \(V\) est un voisinage de \(x\) s''il existe un ouvert \(O\) avec \(x\in O\subset V\). Prop. 6 : (i) \(V_1,V_2\in\mathcal V_x\Rightarrow V_1\cap V_2,\ V_1\cup V_2\in\mathcal V_x\) ; (ii) \(V\in\mathcal V_x\), \(V\subset A\Rightarrow A\in\mathcal V_x\).<br><br><b>Idée :</b> on revient à la définition : chaque voisinage contient un ouvert autour de \(x\).<br>Pour l''intersection, on prend l''intersection des deux ouverts (ouverte, car finie) ; pour la réunion et le sur-ensemble, l''ouvert de départ suffit.<br><br><b>Preuve détaillée :</b><br>1. (i) Par définition, il existe \(O_1,O_2\in\tau\) avec \(x\in O_1\subset V_1\) et \(x\in O_2\subset V_2\).<br>2. \(O_1\cap O_2\) est ouvert (intersection finie d''ouverts) et \(x\in O_1\cap O_2\subset V_1\cap V_2\) : \(V_1\cap V_2\in\mathcal V_x\).<br>3. \(x\in O_1\subset V_1\subset V_1\cup V_2\) : \(V_1\cup V_2\in\mathcal V_x\).<br>4. (ii) Il existe \(O\in\tau\) avec \(x\in O\subset V\subset A\) : \(A\in\mathcal V_x\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 5'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1456,7 +1456,7 @@
   tags: [propriete]
 - id: topo-a-050-5
   notion: topo-n-0020
-  recto: 'Preuve : \((A\cap B)^\circ=\mathring A\cap\mathring B\) (Prop. 8 (iii))'
+  recto: 'Preuve : \((A\cap B)^\circ=\mathring A\cap\mathring B\) (Prop. 8 (iii))<br>Montrer que : pour tous \(A,B\in\mathcal P(X)\), \((A\cap B)^\circ=\mathring A\cap\mathring B\).'
   verso: '<b>Cadre :</b> \((X,\tau)\) espace topologique, \(A,B\in\mathcal P(X)\) ; \(\mathring A\) = points dont \(A\) est un voisinage, \(\overline A\) = points dont tout voisinage rencontre \(A\), \(\partial A=\overline A\setminus\mathring A\). On montre \((A\cap B)^\circ=\mathring A\cap\mathring B\) (Prop. 8 (iii)).<br><br><b>Idée :</b> \(\subset\) : l''intérieur est croissant, et \(A\cap B\) est inclus dans \(A\) et dans \(B\).<br>\(\supset\) : un ouvert autour de \(x\) dans \(A\), un autre dans \(B\) ; leur intersection (ouverte) est dans \(A\cap B\).<br><br><b>Preuve détaillée :</b><br>1. Croissance (Prop. 8 (i)) : \(A\cap B\subset A\) donne \((A\cap B)^\circ\subset\mathring A\) ; de même \((A\cap B)^\circ\subset\mathring B\). Donc \((A\cap B)^\circ\subset\mathring A\cap\mathring B\).<br>2. Réciproquement, soit \(x\in\mathring A\cap\mathring B\) : il existe des ouverts \(O_1,O_2\) avec \(x\in O_1\subset A\) et \(x\in O_2\subset B\).<br>3. \(O=O_1\cap O_2\) est ouvert (intersection finie) et \(x\in O\subset A\cap B\) : \(A\cap B\) est un voisinage de \(x\), donc \(x\in(A\cap B)^\circ\).<br>4. Attention : pour la réunion, seulement \(\mathring A\cup\mathring B\subset(A\cup B)^\circ\) (dans \(\mathbb R\), avec \([-1,0]\) et \([0,1]\)).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 6'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1515,7 +1515,7 @@
   tags: [propriete]
 - id: topo-a-053-3
   notion: topo-n-0023
-  recto: 'Preuve : \((\overline A)^c=(A^c)^\circ\) (Prop. 9)'
+  recto: 'Preuve : \((\overline A)^c=(A^c)^\circ\) (Prop. 9)<br>Montrer que : pour tout \(A\in\mathcal P(X)\), \((\overline A)^c=(A^c)^\circ\) et \((\mathring A)^c=\overline{A^c}\).'
   verso: '<b>Cadre :</b> \((X,\tau)\) espace topologique, \(A,B\in\mathcal P(X)\) ; \(\mathring A\) = points dont \(A\) est un voisinage, \(\overline A\) = points dont tout voisinage rencontre \(A\), \(\partial A=\overline A\setminus\mathring A\). On montre \((\overline A)^c=(A^c)^\circ\) et \((\mathring A)^c=\overline{A^c}\) (Prop. 9).<br><br><b>Idée :</b> ne pas être adhérent à \(A\), c''est avoir un voisinage qui évite \(A\), c''est-à-dire un voisinage inclus dans \(A^c\) : être intérieur à \(A^c\).<br>La seconde formule s''obtient en appliquant la première à \(A^c\).<br><br><b>Preuve détaillée :</b><br>1. Négation de la définition de l''adhérence : \(x\notin\overline A\iff\exists V\in\mathcal V_x,\ V\cap A=\emptyset\).<br>2. \(V\cap A=\emptyset\iff V\subset A^c\).<br>3. « Il existe un voisinage de \(x\) inclus dans \(A^c\) » \(\iff A^c\) est un voisinage de \(x\) (Prop. 6 (ii) pour \(\Rightarrow\)) \(\iff x\in(A^c)^\circ\). En résumé :<br>\[x\in(\overline A)^c\iff\exists V\in\mathcal V_x,\ V\cap A=\emptyset\iff\exists V\in\mathcal V_x,\ V\subset A^c\iff x\in(A^c)^\circ.\]<br>4. On applique ce résultat à \(A^c\) : \((\overline{A^c})^c=\mathring A\) ; en passant au complémentaire, \(\overline{A^c}=(\mathring A)^c\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 7'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1606,7 +1606,7 @@
   tags: [propriete]
 - id: topo-a-056-2
   notion: topo-n-0026
-  recto: 'Preuve : \(\partial A=\partial(A^c)\) (Prop. 10)'
+  recto: 'Preuve : \(\partial A=\partial(A^c)\) (Prop. 10)<br>Montrer que : pour tout \(A\in\mathcal P(X)\), \(\partial A=\partial(A^c)\).'
   verso: '<b>Cadre :</b> \((X,\tau)\) espace topologique, \(A,B\in\mathcal P(X)\) ; \(\mathring A\) = points dont \(A\) est un voisinage, \(\overline A\) = points dont tout voisinage rencontre \(A\), \(\partial A=\overline A\setminus\mathring A\). On montre \(\partial A=\partial(A^c)\) (Prop. 10).<br><br><b>Idée :</b> on écrit \(\partial(A^c)=\overline{A^c}\setminus(A^c)^\circ\) et on remplace les deux termes par la Prop. 9 : on retombe sur \(\overline A\setminus\mathring A\).<br><br><b>Preuve détaillée :</b><br>1. Définition : \(\partial(A^c)=\overline{A^c}\setminus(A^c)^\circ\).<br>2. Prop. 9 : \(\overline{A^c}=(\mathring A)^c\) et \((A^c)^\circ=(\overline A)^c\).<br>3. \(E\setminus F=E\cap F^c\), avec \(F=(\overline A)^c\), donc \(F^c=\overline A\) :<br>\[\partial(A^c)=(\mathring A)^c\setminus(\overline A)^c=(\mathring A)^c\cap\overline A=\overline A\setminus\mathring A=\partial A.\]'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 8'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1622,7 +1622,7 @@
   tags: [propriete]
 - id: topo-a-056-4
   notion: topo-n-0026
-  recto: 'Preuve : \(X=\mathring A\cup(A^c)^\circ\cup\partial A\) (Prop. 11)'
+  recto: 'Preuve : \(X=\mathring A\cup(A^c)^\circ\cup\partial A\) (Prop. 11)<br>Montrer que : pour tout \(A\in\mathcal P(X)\), \(X=\mathring A\cup(A^c)^\circ\cup\partial A\), où les trois ensembles sont disjoints.'
   verso: '<b>Cadre :</b> \((X,\tau)\) espace topologique, \(A,B\in\mathcal P(X)\) ; \(\mathring A\) = points dont \(A\) est un voisinage, \(\overline A\) = points dont tout voisinage rencontre \(A\), \(\partial A=\overline A\setminus\mathring A\). On montre \(X=\mathring A\cup(A^c)^\circ\cup\partial A\), réunion de trois ensembles disjoints (Prop. 11).<br><br><b>Idée :</b> \(X=\overline A\cup(\overline A)^c\). On coupe \(\overline A\) en \(\mathring A\) et \(\partial A=\overline A\setminus\mathring A\), et \((\overline A)^c=(A^c)^\circ\) (Prop. 9).<br><br><b>Preuve détaillée :</b><br>1. \(X=\overline A\cup(\overline A)^c\), réunion disjointe.<br>2. \(\mathring A\subset A\subset\overline A\), donc \(\overline A=\mathring A\cup(\overline A\setminus\mathring A)=\mathring A\cup\partial A\), réunion disjointe.<br>3. Prop. 9 : \((\overline A)^c=(A^c)^\circ\).<br>4. Donc \(X=\mathring A\cup\partial A\cup(A^c)^\circ\). Les trois sont disjoints : les deux premiers sont dans \(\overline A\) et disjoints entre eux (étape 2), le troisième est hors de \(\overline A\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 8'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1746,7 +1746,7 @@
   tags: [propriete]
 - id: topo-a-060-3
   notion: topo-n-0030
-  recto: 'Preuve : \(\tau_Y\) est une topologie sur \(Y\) (Prop. 12)'
+  recto: 'Preuve : \(\tau_Y\) est une topologie sur \(Y\) (Prop. 12)<br>Montrer que : si \((X,\tau)\) est un espace topologique et \(Y\in\mathcal P(X)\) non vide, \(\tau_Y=\{A\cap Y/A\in\tau\}\) est une topologie sur \(Y\).'
   verso: '<b>Cadre :</b> \((X,\tau)\) espace topologique, \(Y\subset X\) non vide, \(\tau_Y=\{A\cap Y:A\in\tau\}\). On montre que \(\tau_Y\) est une topologie sur \(Y\) (Prop. 12).<br><br><b>Idée :</b> on vérifie les trois axiomes ; chaque fois, on remonte aux ouverts \(B_k\) de \(X\) dont les éléments de \(\tau_Y\) sont les traces, et l''intersection (ou la réunion) commute avec « \(\cap Y\) ».<br><br><b>Preuve détaillée :</b><br>1. \(\emptyset=\emptyset\cap Y\in\tau_Y\) et \(Y=X\cap Y\in\tau_Y\) (\(\emptyset,X\in\tau\)).<br>2. Intersection finie : soient \(A_1,\dots,A_n\in\tau_Y\), \(A_k=B_k\cap Y\) avec \(B_k\in\tau\). Alors<br>\[\bigcap_{k=1}^n(B_k\cap Y)=\Big(\bigcap_{k=1}^nB_k\Big)\cap Y\in\tau_Y,\quad\text{car }\bigcap_kB_k\in\tau.\]<br>3. Réunion quelconque : \(A_i=B_i\cap Y\), \(B_i\in\tau\). Alors \(\bigcup_i(B_i\cap Y)=\big(\bigcup_iB_i\big)\cap Y\in\tau_Y\), car \(\bigcup_iB_i\in\tau\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 8'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1763,7 +1763,7 @@
   tags: [propriete]
 - id: topo-a-061-2
   notion: topo-n-0032
-  recto: 'Preuve : topologie de la distance induite (Prop. 15)'
+  recto: 'Preuve : topologie de la distance induite (Prop. 15)<br>Montrer que : si \((X,d)\) est un espace métrique et \(Y\in\mathcal P(X)\) non vide, \(A\in\mathcal P(Y)\) est ouvert dans \((Y,d)\) si et seulement s''il existe \(B\) ouvert de \((X,d)\) tel que \(A=B\cap Y\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \(Y\subset X\) non vide avec la distance induite. On montre (Prop. 15) : \(A\subset Y\) est ouvert dans \((Y,d)\iff A=B\cap Y\) avec \(B\) ouvert de \((X,d)\).<br><br><b>Idée :</b> une boule de \(Y\) est la trace d''une boule de \(X\) : \(B_Y(x,r)=B(x,r)\cap Y\).<br>(\(\Rightarrow\)) \(A\) est la réunion de ses boules, donc la trace de la réunion des boules de \(X\), qui est ouverte. (\(\Leftarrow\)) La trace de la boule de \(B\) autour de \(x\) est une boule de \(Y\) dans \(A\).<br><br><b>Preuve détaillée :</b><br>1. Rappel : \(B_Y(x,r)=\{y\in Y:d(x,y)<r\}=B(x,r)\cap Y\).<br>2. (\(\Rightarrow\)) \(A\) ouvert dans \(Y\) : pour tout \(x\in A\), il existe \(r_x>0\) avec \(B_Y(x,r_x)\subset A\). Comme \(x\in B_Y(x,r_x)\),<br>\[A=\bigcup_{x\in A}B_Y(x,r_x)=\bigcup_{x\in A}\big(B(x,r_x)\cap Y\big)=\Big(\bigcup_{x\in A}B(x,r_x)\Big)\cap Y.\]<br>3. \(B=\bigcup_{x\in A}B(x,r_x)\) est une réunion de boules ouvertes, donc un ouvert de \(X\) (Prop. 5 et 4).<br>4. (\(\Leftarrow\)) \(A=B\cap Y\), \(B\) ouvert de \(X\), \(x\in A\subset B\) : il existe \(r>0\) avec \(B(x,r)\subset B\), donc \(B_Y(x,r)=B(x,r)\cap Y\subset B\cap Y=A\). \(A\) est ouvert dans \(Y\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 9'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1804,7 +1804,7 @@
   tags: [propriete]
 - id: topo-a-062-2
   notion: topo-n-0033
-  recto: 'Preuve : \(d=\sum_kd_k\) est une distance sur le produit (Prop. 16)'
+  recto: 'Preuve : \(d=\sum_kd_k\) est une distance sur le produit (Prop. 16)<br>Montrer que : si \(((X_k,d_k))_{k\in\{1,\dots,n\}}\) sont des espaces métriques et \(X=\prod_kX_k\), alors \(d(x,y)=\sum_{k=1}^nd_k(x_k,y_k)\) est une distance sur \(X\).'
   verso: '<b>Cadre :</b> \((X_k,d_k)\), \(k=1,\dots,n\), espaces métriques, \(X=\prod_kX_k\), \(d(x,y)=\sum_{k=1}^nd_k(x_k,y_k)\). On montre que \(d\) est une distance (Prop. 16).<br><br><b>Idée :</b> chaque axiome se vérifie coordonnée par coordonnée : une somme de termes \(\ge0\) est nulle si et seulement si chaque terme l''est, et les inégalités triangulaires s''additionnent.<br><br><b>Preuve détaillée :</b><br>1. Positivité : chaque \(d_k(x_k,y_k)\ge0\), donc \(d(x,y)\ge0\).<br>2. Séparation : une somme de termes positifs est nulle si et seulement si chaque terme est nul ; puis séparation de chaque \(d_k\) :<br>\[d(x,y)=0\iff d_k(x_k,y_k)=0\ \forall k\iff x_k=y_k\ \forall k\iff x=y.\]<br>3. Symétrie : \(\sum_kd_k(x_k,y_k)=\sum_kd_k(y_k,x_k)\) (symétrie de chaque \(d_k\)).<br>4. Inégalité triangulaire : pour chaque \(k\), \(d_k(x_k,y_k)\le d_k(x_k,z_k)+d_k(z_k,y_k)\) ; on somme sur \(k\) :<br>\[d(x,y)\le\sum_k\big(d_k(x_k,z_k)+d_k(z_k,y_k)\big)=d(x,z)+d(z,y).\]'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 10'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1821,7 +1821,7 @@
   tags: [theoreme]
 - id: topo-a-063-2
   notion: topo-n-0035
-  recto: 'Preuve : équivalence topologique et même topologie (Prop. 17)'
+  recto: 'Preuve : équivalence topologique et même topologie (Prop. 17)<br>Montrer que : deux distances sont topologiquement équivalentes si et seulement si elles sont associées à la même topologie.'
   verso: '<b>Cadre :</b> \(d\), \(\delta\) deux distances sur \(X\), de topologies \(\tau_d\), \(\tau_\delta\). Topologiquement équivalentes : pour tous \(x\) et \(\epsilon>0\), il existe \(\alpha>0\) avec \(d(x,y)<\alpha\Rightarrow\delta(x,y)<\epsilon\) et \(\delta(x,y)<\alpha\Rightarrow d(x,y)<\epsilon\). On montre : équivalentes \(\iff\tau_d=\tau_\delta\) (Prop. 17).<br><br><b>Idée :</b> l''équivalence topologique dit exactement : toute boule pour l''une contient une boule de même centre pour l''autre.<br>(\(\Rightarrow\)) les ouverts, définis par des boules, sont les mêmes. (\(\Leftarrow\)) une boule pour \(d\) est un ouvert, donc un ouvert pour \(\delta\), et contient une \(\delta\)-boule de même centre.<br><br><b>Preuve détaillée :</b><br>1. Traduction : « \(\delta(x,y)<\alpha\Rightarrow d(x,y)<\epsilon\) pour tout \(y\) » s''écrit \(B_\delta(x,\alpha)\subset B_d(x,\epsilon)\).<br>2. (\(\Rightarrow\)) Soit \(A\in\tau_d\) et \(x\in A\) : il existe \(\epsilon>0\) avec \(B_d(x,\epsilon)\subset A\). L''équivalence donne \(\alpha>0\) avec \(B_\delta(x,\alpha)\subset B_d(x,\epsilon)\subset A\). Donc \(A\in\tau_\delta\) : \(\tau_d\subset\tau_\delta\).<br>3. Par symétrie des rôles, \(\tau_\delta\subset\tau_d\), d''où \(\tau_d=\tau_\delta\).<br>4. (\(\Leftarrow\)) Soient \(x\in X\), \(\epsilon>0\). \(B_d(x,\epsilon)\in\tau_d=\tau_\delta\) (Prop. 5) et contient \(x\) : il existe \(\alpha_1>0\) avec \(B_\delta(x,\alpha_1)\subset B_d(x,\epsilon)\), soit \(\delta(x,y)<\alpha_1\Rightarrow d(x,y)<\epsilon\).<br>5. Par symétrie, \(\alpha_2>0\) avec \(d(x,y)<\alpha_2\Rightarrow\delta(x,y)<\epsilon\).<br>6. \(\alpha=\min(\alpha_1,\alpha_2)>0\) vérifie les deux implications (un rayon plus petit garde les inclusions) : \(d\) et \(\delta\) sont topologiquement équivalentes.'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 11'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1838,7 +1838,7 @@
   tags: [exemple]
 - id: topo-a-064-2
   notion: topo-n-0037
-  recto: 'Preuve : \(\delta=\frac{d}{1+d}\) est une distance'
+  recto: 'Preuve : \(\delta=\frac{d}{1+d}\) est une distance<br>Montrer que : si \(d\) est une distance sur \(X\), alors \(\delta=\frac d{1+d}\) est une distance sur \(X\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \(\delta=\frac d{1+d}\). On montre que \(\delta\) est une distance (exemple après la Prop. 18).<br><br><b>Idée :</b> positivité, symétrie, séparation passent de \(d\) à \(\delta\).<br>Pour l''inégalité triangulaire : \(f(t)=\frac t{1+t}\) est croissante, puis on coupe la fraction en deux et on diminue chaque dénominateur (ce qui augmente chaque fraction).<br><br><b>Preuve détaillée :</b><br>1. \(\delta\ge0\) et \(\delta(x,y)=\delta(y,x)\) : immédiat, car \(d\) l''est.<br>2. Séparation : \(\frac{d}{1+d}=0\iff d=0\iff x=y\).<br>3. \(f(t)=\frac t{1+t}\) est croissante sur \(\mathbb R_+\) : \(f''(t)=\frac1{(1+t)^2}>0\).<br>4. Inégalité triangulaire pour \(d\), puis croissance de \(f\) : \(\delta(x,y)=f(d(x,y))\le f\big(d(x,z)+d(z,y)\big)\).<br>5. On coupe la fraction, puis on diminue chaque dénominateur (\(1+d(x,z)+d(z,y)\ge1+d(x,z)\), etc.) :<br>\[f\big(d(x,z)+d(z,y)\big)=\frac{d(x,z)}{1+d(x,z)+d(z,y)}+\frac{d(z,y)}{1+d(x,z)+d(z,y)}\le\frac{d(x,z)}{1+d(x,z)}+\frac{d(z,y)}{1+d(z,y)}.\]<br>6. Le membre de droite est \(\delta(x,z)+\delta(z,y)\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 12'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1846,7 +1846,7 @@
   tags: [exemple]
 - id: topo-a-064-3
   notion: topo-n-0037
-  recto: 'Preuve : \(\delta=\frac{d}{1+d}\) est uniformément équivalente à \(d\)'
+  recto: 'Preuve : \(\delta=\frac{d}{1+d}\) est uniformément équivalente à \(d\)<br>Montrer que : si \(d\) est une distance sur \(X\), alors \(\delta=\frac d{1+d}\) est uniformément équivalente à \(d\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \(\delta=\frac d{1+d}\). Uniformément équivalentes : pour tout \(\epsilon>0\), il existe \(\alpha>0\) tel que, pour tous \(x,y\), \(d(x,y)<\alpha\Rightarrow\delta(x,y)<\epsilon\) et \(\delta(x,y)<\alpha\Rightarrow d(x,y)<\epsilon\). On montre que \(d\) et \(\delta\) le sont.<br><br><b>Idée :</b> \(\delta=f(d)\) avec \(f(t)=\frac t{1+t}\), bijection strictement croissante de \(\mathbb R_+\) sur \([0,1[\), d''inverse \(f^{-1}(t)=\frac t{1-t}\).<br>Une fonction strictement croissante transforme \(d<\alpha\) en \(\delta<f(\alpha)\), et réciproquement avec \(f^{-1}\). Le seuil \(\alpha\) ne dépend que de \(\epsilon\) : c''est uniforme.<br><br><b>Preuve détaillée :</b><br>1. \(f\) est strictement croissante (\(f''>0\)), \(f(0)=0\), \(f(t)\to1\) : bijection de \(\mathbb R_+\) sur \([0,1[\), d''inverse \(f^{-1}(t)=\frac t{1-t}\) (on résout \(s=\frac t{1+t}\)).<br>2. Fixons \(\epsilon>0\), \(\epsilon''=\min(\epsilon;0{,}9)\) (\(f^{-1}\) n''est défini que sur \([0,1[\)) et \(\alpha=\min\big(f(\epsilon),f^{-1}(\epsilon'')\big)>0\).<br>3. \(d(x,y)<\alpha\Rightarrow\delta(x,y)<\epsilon\) : \(d(x,y)<f^{-1}(\epsilon'')\), et \(f\) croissante donne \(\delta(x,y)=f(d(x,y))<\epsilon''\le\epsilon\).<br>4. \(\delta(x,y)<\alpha\Rightarrow d(x,y)<\epsilon\) : \(f(d(x,y))<f(\epsilon)\), et \(f\) strictement croissante donne \(d(x,y)<\epsilon\).<br>5. \(\alpha\) ne dépend que de \(\epsilon\), pas de \(x,y\) : \(d\) et \(\delta\) sont uniformément équivalentes. (Pas Lipschitz-équivalentes en général : \(\delta<1\) alors que \(d\) peut être non bornée ; complément, vérifié par Claude.)'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 12'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1872,7 +1872,7 @@
   tags: [propriete]
 - id: topo-a-066-2
   notion: topo-n-0040
-  recto: 'Preuve : convergence dans un espace métrique (Prop. 20)'
+  recto: 'Preuve : convergence dans un espace métrique (Prop. 20)<br>Montrer que : une suite \((u_n)\) d''un espace métrique \((X,d)\) converge vers \(x\in X\) si et seulement si \(\forall\epsilon>0,\exists N\in\mathbb N/\forall n\in\mathbb N,(n\ge N\Rightarrow d(u_n,x)<\epsilon)\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \((u_n)\) suite de \(X\), \(x\in X\). Définition topologique : \(u_n\to x\) si tout voisinage \(V\) de \(x\) contient \(u_n\) à partir d''un rang. On montre (Prop. 20) : \(u_n\to x\iff\forall\epsilon>0,\ \exists N,\ \forall n\ge N,\ d(u_n,x)<\epsilon\).<br><br><b>Idée :</b> les boules \(B(x,\epsilon)\) sont des voisinages de \(x\), et tout voisinage de \(x\) contient une telle boule : « tout voisinage » et « toute boule » reviennent au même.<br><br><b>Preuve détaillée :</b><br>1. (\(\Rightarrow\)) \(B(x,\epsilon)\) est un ouvert contenant \(x\) (Prop. 5), donc un voisinage de \(x\). La suite y est à partir d''un rang \(N\) : \(d(u_n,x)<\epsilon\) pour \(n\ge N\).<br>2. (\(\Leftarrow\)) On suppose la condition en \(\epsilon\) (le poly écrit « supposons que la suite converge » : coquille). Soit \(V\) un voisinage de \(x\) : il existe \(\epsilon>0\) avec \(B(x,\epsilon)\subset V\) (voisinage dans un espace métrique).<br>3. La condition donne \(N\) avec \(u_n\in B(x,\epsilon)\subset V\) pour \(n\ge N\) : \(u_n\to x\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 13'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1898,7 +1898,7 @@
   tags: [propriete]
 - id: topo-a-068-2
   notion: topo-n-0042
-  recto: 'Preuve : suite et suites extraites (Prop. 21)'
+  recto: 'Preuve : suite et suites extraites (Prop. 21)<br>Montrer que : une suite \((u_n)\) converge si et seulement si toute suite extraite de \((u_n)\) converge.'
   verso: '<b>Cadre :</b> \((X,\tau)\) espace topologique, \((u_n)\) une suite. Suite extraite : \(u_{\varphi(n)}\) avec \(\varphi:\mathbb N\to\mathbb N\) strictement croissante. On montre (Prop. 21) : \((u_n)\) converge \(\iff\) toute suite extraite converge.<br><br><b>Idée :</b> \(\varphi(n)\ge n\) : à partir du rang \(N\), les termes extraits sont aussi des termes de rang \(\ge N\).<br>La réciproque est immédiate : \((u_n)\) est sa propre suite extraite.<br><br><b>Preuve détaillée :</b><br>1. (\(\Rightarrow\)) \(u_n\to x\) : pour tout \(V\in\mathcal V_x\), il existe \(N\) avec \(u_n\in V\) pour \(n\ge N\).<br>2. \(\varphi\) strictement croissante de \(\mathbb N\) dans \(\mathbb N\) donne \(\varphi(n)\ge n\) (récurrence : \(\varphi(0)\ge0\), et \(\varphi(n+1)>\varphi(n)\ge n\) donne \(\varphi(n+1)\ge n+1\) ; complément, vérifié par Claude).<br>3. Pour \(n\ge N\), \(\varphi(n)\ge n\ge N\), donc \(u_{\varphi(n)}\in V\) : \(u_{\varphi(n)}\to x\) (même limite).<br>4. (\(\Leftarrow\)) \(\varphi(n)=n\) est strictement croissante : \((u_n)\) est une suite extraite d''elle-même, donc elle converge.'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 14'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1923,7 +1923,7 @@
   tags: [theoreme]
 - id: topo-a-069-3
   notion: topo-n-0043
-  recto: 'Preuve : caractérisation séquentielle de l''adhérence (Prop. 22 (i))'
+  recto: 'Preuve : caractérisation séquentielle de l''adhérence (Prop. 22 (i))<br>Montrer que : si \((X,d)\) est un espace métrique, \(A\in\mathcal P(X)\) et \(x\in X\) : \(x\in\overline A\iff\) il existe une suite \((u_n)\) dans \(A\) telle que \(x=\lim u_n\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \(A\subset X\), \(x\in X\). Dans un espace métrique, \(x\in\overline A\iff\forall\epsilon>0,\ B(x,\epsilon)\cap A\ne\emptyset\). On montre (Prop. 22 (i)) : \(x\in\overline A\iff\) il existe une suite de \(A\) qui converge vers \(x\).<br><br><b>Idée :</b> (\(\Rightarrow\)) on prend un point de \(A\) dans chaque boule \(B(x,\frac1n)\) : on obtient une suite de \(A\) avec \(d(x,u_n)<\frac1n\to0\).<br>(\(\Leftarrow\)) une suite de \(A\) qui tend vers \(x\) finit dans chaque boule \(B(x,\epsilon)\), qui rencontre donc \(A\).<br><br><b>Preuve détaillée :</b><br>1. (\(\Rightarrow\)) \(x\in\overline A\) : pour tout \(n\ge1\), \(B(x,\frac1n)\cap A\ne\emptyset\). On choisit \(u_n\) dans cette intersection.<br>2. \((u_n)\) est dans \(A\), et \(d(x,u_n)<\frac1n\to0\) : \(u_n\to x\) (Prop. 20).<br>3. (\(\Leftarrow\)) Soit \((u_n)\) dans \(A\) avec \(u_n\to x\), et \(\epsilon>0\). Il existe \(n\) avec \(d(x,u_n)<\epsilon\) (Prop. 20).<br>4. \(u_n\in B(x,\epsilon)\cap A\), donc cette intersection n''est pas vide, pour tout \(\epsilon\) : \(x\in\overline A\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 14'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1931,7 +1931,7 @@
   tags: [theoreme]
 - id: topo-a-069-4
   notion: topo-n-0043
-  recto: 'Preuve : caractérisation séquentielle des fermés (Prop. 22 (ii))'
+  recto: 'Preuve : caractérisation séquentielle des fermés (Prop. 22 (ii))<br>Montrer que : si \((X,d)\) est un espace métrique et \(A\in\mathcal P(X)\) : \(A\) est fermé \(\iff\) toute suite convergente d''éléments de \(A\) a sa limite dans \(A\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \(A\subset X\). On montre (Prop. 22 (ii)) : \(A\) fermé \(\iff\) toute suite convergente d''éléments de \(A\) a sa limite dans \(A\).<br><br><b>Idée :</b> on combine (i) (les limites de suites de \(A\) sont exactement les points de \(\overline A\)) avec « \(A\) fermé \(\iff\overline A=A\) ».<br><br><b>Preuve détaillée :</b><br>1. Rappel (Cor. 1 (vi)) : \(A\) est fermé \(\iff\overline A=A\).<br>2. (\(\Rightarrow\)) \(A\) fermé, \((u_n)\) dans \(A\), \(u_n\to x\in X\). Par (i), \(x\in\overline A=A\).<br>3. (\(\Leftarrow\)) Soit \(x\in\overline A\). Par (i), il existe une suite de \(A\) qui converge vers \(x\) ; par hypothèse, sa limite est dans \(A\) : \(x\in A\).<br>4. Donc \(\overline A\subset A\), et \(A\subset\overline A\) toujours : \(\overline A=A\), \(A\) est fermé.'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 14'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1982,7 +1982,7 @@
   tags: [theoreme]
 - id: topo-a-072-2
   notion: topo-n-0048
-  recto: 'Preuve : (i) \(\Leftrightarrow\) (ii) (Prop. 26)'
+  recto: 'Preuve : (i) \(\Leftrightarrow\) (ii) (Prop. 26)<br>Montrer que : si \((X,d)\), \((Y,\delta)\) sont des espaces métriques, \(f:X\to Y\) et \(x\in X\) : (i) \(f\) est continue en \(x\) \(\iff\) (ii) \(\forall\epsilon>0,\exists\alpha>0/\forall x''\in X,(d(x,x'')<\alpha\Rightarrow\delta(f(x),f(x''))<\epsilon)\).'
   verso: '<b>Cadre :</b> \((X,d)\), \((Y,\delta)\) espaces métriques, \(f:X\to Y\), \(x\in X\). Prop. 26 : (i) \(f\) continue en \(x\) (pour tout voisinage \(V\) de \(f(x)\), il existe un voisinage \(U\) de \(x\) avec \(f(U)\subset V\)) ; (ii) \(\forall\epsilon>0,\exists\alpha>0,\ d(x,x'')<\alpha\Rightarrow\delta(f(x),f(x''))<\epsilon\). On montre (i) \(\iff\) (ii).<br><br><b>Idée :</b> comme pour les suites (Prop. 20) : les boules sont des voisinages, et tout voisinage contient une boule de même centre.<br>(ii) dit exactement \(f(B_d(x,\alpha))\subset B_\delta(f(x),\epsilon)\).<br><br><b>Preuve détaillée :</b><br>1. Traduction : (ii) s''écrit \(\forall\epsilon>0,\ \exists\alpha>0,\ f\big(B_d(x,\alpha)\big)\subset B_\delta(f(x),\epsilon)\).<br>2. (i) \(\Rightarrow\) (ii) : \(V=B_\delta(f(x),\epsilon)\) est un voisinage de \(f(x)\) ; (i) donne un voisinage \(U\) de \(x\) avec \(f(U)\subset V\) ; \(U\) contient une boule \(B_d(x,\alpha)\), donc \(f(B_d(x,\alpha))\subset V\).<br>3. (ii) \(\Rightarrow\) (i) : soit \(V\) un voisinage de \(f(x)\) ; il contient une boule \(B_\delta(f(x),\epsilon)\). (ii) donne \(\alpha\) avec \(f(B_d(x,\alpha))\subset B_\delta(f(x),\epsilon)\subset V\), et \(U=B_d(x,\alpha)\) est un voisinage de \(x\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 16'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -1990,7 +1990,7 @@
   tags: [theoreme]
 - id: topo-a-072-3
   notion: topo-n-0048
-  recto: 'Preuve : (ii) \(\Leftrightarrow\) (iii) (Prop. 26)'
+  recto: 'Preuve : (ii) \(\Leftrightarrow\) (iii) (Prop. 26)<br>Montrer que : si \((X,d)\), \((Y,\delta)\) sont des espaces métriques, \(f:X\to Y\) et \(x\in X\) : (ii) \(\forall\epsilon>0,\exists\alpha>0/\forall x''\in X,(d(x,x'')<\alpha\Rightarrow\delta(f(x),f(x''))<\epsilon)\) \(\iff\) (iii) pour toute suite \(u_n\to x\), \(f(u_n)\to f(x)\).'
   verso: '<b>Cadre :</b> \((X,d)\), \((Y,\delta)\) espaces métriques, \(f:X\to Y\), \(x\in X\). Prop. 26 : (ii) \(\forall\epsilon>0,\exists\alpha>0,\ d(x,x'')<\alpha\Rightarrow\delta(f(x),f(x''))<\epsilon\) ; (iii) pour toute suite \(u_n\to x\), \(f(u_n)\to f(x)\). On montre (ii) \(\iff\) (iii).<br><br><b>Idée :</b> (ii) \(\Rightarrow\) (iii) : si \(u_n\) finit à distance \(<\alpha\) de \(x\), \(f(u_n)\) finit à distance \(<\epsilon\) de \(f(x)\).<br>(iii) \(\Rightarrow\) (ii) par contraposée : si (ii) échoue pour un \(\epsilon\), on prend \(\alpha=\frac1n\) et on fabrique une suite \(u_n\to x\) avec \(\delta(f(x),f(u_n))\ge\epsilon\).<br><br><b>Preuve détaillée :</b><br>1. (ii) \(\Rightarrow\) (iii). Soit \(u_n\to x\) et \(\epsilon>0\). (ii) donne \(\alpha\) ; la convergence donne \(N\) avec \(d(x,u_n)<\alpha\) pour \(n\ge N\).<br>2. Pour \(n\ge N\), (ii) donne \(\delta(f(x),f(u_n))<\epsilon\) : \(f(u_n)\to f(x)\) (Prop. 20).<br>3. (iii) \(\Rightarrow\) (ii), par contraposée. Négation de (ii) : il existe \(\epsilon>0\) tel que, pour tout \(\alpha>0\), il existe \(x''\) avec \(d(x,x'')<\alpha\) et \(\delta(f(x),f(x''))\ge\epsilon\).<br>4. Avec \(\alpha=\frac1n\) : il existe \(u_n\in B(x,\frac1n)\) avec \(\delta(f(x),f(u_n))\ge\epsilon\).<br>5. \(d(x,u_n)<\frac1n\to0\), donc \(u_n\to x\) ; mais \(\delta(f(x),f(u_n))\ge\epsilon\) pour tout \(n\), donc \(f(u_n)\not\to f(x)\) : (iii) est fausse.'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 16'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -2007,7 +2007,7 @@
   tags: [theoreme]
 - id: topo-a-073-2
   notion: topo-n-0049
-  recto: 'Preuve : (i) \(\Rightarrow\) (ii) \(\Rightarrow\) (iii) (Prop. 27)'
+  recto: 'Preuve : (i) \(\Rightarrow\) (ii) \(\Rightarrow\) (iii) (Prop. 27)<br>Montrer que : si \((X,d)\), \((Y,\delta)\) sont des espaces métriques et \(f:X\to Y\), sont équivalents : (i) \(f\) continue ; (ii) \(f^{-1}(U)\) ouvert pour tout ouvert \(U\) de \(Y\) ; (iii) \(f^{-1}(F)\) fermé pour tout fermé \(F\) de \(Y\) ; (iv) \(f(\overline A)\subset\overline{f(A)}\) pour toute \(A\in\mathcal P(X)\). Ici : (i) \(\Rightarrow\) (ii) \(\Rightarrow\) (iii).'
   verso: '<b>Cadre :</b> \((X,d)\), \((Y,\delta)\) espaces métriques, \(f:X\to Y\). Prop. 27 : (i) \(f\) continue ; (ii) \(f^{-1}(U)\) ouvert pour tout ouvert \(U\) de \(Y\) ; (iii) \(f^{-1}(F)\) fermé pour tout fermé \(F\) ; (iv) \(f(\overline A)\subset\overline{f(A)}\) pour tout \(A\subset X\). On montre (i) \(\Rightarrow\) (ii) \(\Rightarrow\) (iii).<br><br><b>Idée :</b> (i) \(\Rightarrow\) (ii) : autour de \(x\in f^{-1}(U)\), une boule autour de \(f(x)\) dans \(U\), et la continuité ramène une boule autour de \(x\) dans \(f^{-1}(U)\).<br>(ii) \(\Rightarrow\) (iii) : passer au complémentaire, \(f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)\).<br><br><b>Preuve détaillée :</b><br>1. (i) \(\Rightarrow\) (ii). Soit \(U\) ouvert de \(Y\). Si \(f^{-1}(U)=\emptyset\), il est ouvert. Sinon, soit \(x\in f^{-1}(U)\).<br>2. \(f(x)\in U\) ouvert : il existe \(\epsilon>0\) avec \(B_\delta(f(x),\epsilon)\subset U\).<br>3. Continuité de \(f\) en \(x\) (Prop. 26 (ii)) : il existe \(\alpha>0\) avec \(d(x,x'')<\alpha\Rightarrow\delta(f(x),f(x''))<\epsilon\).<br>4. Pour \(x''\in B_d(x,\alpha)\) : \(f(x'')\in B_\delta(f(x),\epsilon)\subset U\), donc \(x''\in f^{-1}(U)\). Ainsi \(B_d(x,\alpha)\subset f^{-1}(U)\) : \(f^{-1}(U)\) est ouvert.<br>5. (ii) \(\Rightarrow\) (iii). Soit \(F\) fermé de \(Y\) : \(Y\setminus F\) est ouvert, donc \(f^{-1}(Y\setminus F)\) est ouvert par (ii).<br>6. \(f^{-1}(Y\setminus F)=\{x:f(x)\notin F\}=X\setminus f^{-1}(F)\) : le complémentaire de \(f^{-1}(F)\) est ouvert, donc \(f^{-1}(F)\) est fermé.'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 17'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -2015,7 +2015,7 @@
   tags: [theoreme]
 - id: topo-a-073-3
   notion: topo-n-0049
-  recto: 'Preuve : (iii) \(\Rightarrow\) (iv) (Prop. 27)'
+  recto: 'Preuve : (iii) \(\Rightarrow\) (iv) (Prop. 27)<br>Montrer que : si \((X,d)\), \((Y,\delta)\) sont des espaces métriques et \(f:X\to Y\), sont équivalents : (i) \(f\) continue ; (ii) \(f^{-1}(U)\) ouvert pour tout ouvert \(U\) de \(Y\) ; (iii) \(f^{-1}(F)\) fermé pour tout fermé \(F\) de \(Y\) ; (iv) \(f(\overline A)\subset\overline{f(A)}\) pour toute \(A\in\mathcal P(X)\). Ici : (iii) \(\Rightarrow\) (iv).'
   verso: '<b>Cadre :</b> \((X,d)\), \((Y,\delta)\) espaces métriques, \(f:X\to Y\). Prop. 27 : (i) \(f\) continue ; (ii) \(f^{-1}(U)\) ouvert pour tout ouvert \(U\) de \(Y\) ; (iii) \(f^{-1}(F)\) fermé pour tout fermé \(F\) ; (iv) \(f(\overline A)\subset\overline{f(A)}\) pour tout \(A\subset X\). On montre (iii) \(\Rightarrow\) (iv).<br><br><b>Idée :</b> \(f^{-1}(\overline{f(A)})\) est un fermé (par (iii)) qui contient \(A\) ; il contient donc \(\overline A\), le plus petit fermé contenant \(A\).<br>En appliquant \(f\) : \(f(\overline A)\subset\overline{f(A)}\).<br><br><b>Preuve détaillée :</b><br>1. Soit \(A\subset X\). Tout \(a\in A\) vérifie \(f(a)\in f(A)\subset\overline{f(A)}\) : \(A\subset f^{-1}(f(A))\subset f^{-1}\big(\overline{f(A)}\big)\).<br>2. \(\overline{f(A)}\) est fermé, donc par (iii), \(f^{-1}\big(\overline{f(A)}\big)\) est fermé.<br>3. \(\overline A\) est le plus petit fermé contenant \(A\) (Cor. 1 (v)) : \(\overline A\subset f^{-1}\big(\overline{f(A)}\big)\).<br>4. On applique \(f\) : \(f(\overline A)\subset f\big(f^{-1}(\overline{f(A)})\big)=f(X)\cap\overline{f(A)}\subset\overline{f(A)}\).'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 17'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -2023,7 +2023,7 @@
   tags: [theoreme]
 - id: topo-a-073-4
   notion: topo-n-0049
-  recto: 'Preuve : (iv) \(\Rightarrow\) (i) (Prop. 27)'
+  recto: 'Preuve : (iv) \(\Rightarrow\) (i) (Prop. 27)<br>Montrer que : si \((X,d)\), \((Y,\delta)\) sont des espaces métriques et \(f:X\to Y\), sont équivalents : (i) \(f\) continue ; (ii) \(f^{-1}(U)\) ouvert pour tout ouvert \(U\) de \(Y\) ; (iii) \(f^{-1}(F)\) fermé pour tout fermé \(F\) de \(Y\) ; (iv) \(f(\overline A)\subset\overline{f(A)}\) pour toute \(A\in\mathcal P(X)\). Ici : (iv) \(\Rightarrow\) (i).'
   verso: '<b>Cadre :</b> \((X,d)\), \((Y,\delta)\) espaces métriques, \(f:X\to Y\). Prop. 27 : (i) \(f\) continue ; (ii) \(f^{-1}(U)\) ouvert pour tout ouvert \(U\) de \(Y\) ; (iii) \(f^{-1}(F)\) fermé pour tout fermé \(F\) ; (iv) \(f(\overline A)\subset\overline{f(A)}\) pour tout \(A\subset X\). On montre (iv) \(\Rightarrow\) (i), par contraposée.<br><br><b>Idée :</b> si \(f\) n''est pas continue en \(x\), on fabrique \(u_n\to x\) avec \(f(u_n)\) restant à distance \(\ge\epsilon\) de \(f(x)\).<br>Pour \(A=\{u_n\}\) : \(x\in\overline A\), mais \(f(x)\notin\overline{f(A)}\) (la boule \(B(f(x),\epsilon)\) évite \(f(A)\)). Donc (iv) est fausse.<br><br><b>Preuve détaillée :</b><br>1. Supposons \(f\) non continue en un point \(x\) : il existe \(\epsilon>0\) tel que, pour tout \(\alpha>0\), il existe \(x''\) avec \(d(x,x'')<\alpha\) et \(\delta(f(x),f(x''))\ge\epsilon\) (négation de la Prop. 26 (ii)).<br>2. Avec \(\alpha=\frac1n\) : il existe \(u_n\in B(x,\frac1n)\) avec \(\delta(f(x),f(u_n))\ge\epsilon\).<br>3. \(A=\{u_n:n\in\mathbb N\}\). \(u_n\to x\) (\(d(x,u_n)<\frac1n\)), donc \(x\in\overline A\) (Prop. 22 (i)), et \(f(x)\in f(\overline A)\).<br>4. Tous les \(f(u_n)\) sont à distance \(\ge\epsilon\) de \(f(x)\) : \(B(f(x),\epsilon)\cap f(A)=\emptyset\), donc \(f(x)\notin\overline{f(A)}\) (caractérisation de l''adhérence par les boules).<br>5. \(f(x)\in f(\overline A)\) mais \(f(x)\notin\overline{f(A)}\) : \(f(\overline A)\not\subset\overline{f(A)}\), (iv) est fausse.'
   source: 'Poly de topologie Paris Cité, ch. 1, p. 17'
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -2047,7 +2047,7 @@
   tags: [propriete]
 - id: topo-a-075-2
   notion: topo-n-0054
-  recto: 'Preuve : Prop. 28'
+  recto: 'Preuve : Prop. 28<br>Montrer que : toute suite convergente est de Cauchy.'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique. Suite de Cauchy : \(\forall\epsilon>0,\ \exists n,\ \forall p,q\ge n,\ d(u_p,u_q)<\epsilon\) ; \(X\) est complet si toute suite de Cauchy converge. On montre : toute suite convergente est de Cauchy (Prop. 28).<br><br><b>Idée :</b> si tous les termes sont proches de la limite \(x\) (à \(\frac\epsilon2\)), ils sont proches entre eux (à \(\epsilon\)), par l''inégalité triangulaire en passant par \(x\).<br><br><b>Preuve détaillée :</b><br>1. Soit \(u_n\to x\) et \(\epsilon>0\). Définition de la limite avec \(\frac\epsilon2\) : il existe \(n\) tel que \(d(u_p,x)<\frac\epsilon2\) pour tout \(p\ge n\).<br>2. Pour \(p,q\ge n\), inégalité triangulaire en passant par \(x\) :<br>\[d(u_p,u_q)\le d(u_p,x)+d(x,u_q)<\frac\epsilon2+\frac\epsilon2=\epsilon.\]<br>3. Donc \((u_n)\) est de Cauchy. (La réciproque est fausse si \(X\) n''est pas complet.)'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 1'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -2063,7 +2063,7 @@
   tags: [propriete]
 - id: topo-a-076-2
   notion: topo-n-0055
-  recto: 'Preuve : Prop. 29'
+  recto: 'Preuve : Prop. 29<br>Montrer que : toute suite de Cauchy ayant une valeur d''adhérence \(x\) converge vers \(x\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique. Suite de Cauchy : \(\forall\epsilon>0,\ \exists n,\ \forall p,q\ge n,\ d(u_p,u_q)<\epsilon\) ; \(X\) est complet si toute suite de Cauchy converge. \(x\) est valeur d''adhérence de \((u_n)\) si \(\forall\epsilon>0,\ \forall N,\ \exists m\ge N,\ d(u_m,x)<\epsilon\). On montre : une suite de Cauchy qui a une valeur d''adhérence \(x\) converge vers \(x\) (Prop. 29).<br><br><b>Idée :</b> à partir d''un rang \(n\), tous les termes sont proches entre eux (Cauchy) ; l''un d''eux, \(u_m\) avec \(m\ge n\), est proche de \(x\) (valeur d''adhérence).<br>Donc tous les termes après \(n\) sont proches de \(x\) : on passe par \(u_m\).<br><br><b>Preuve détaillée :</b><br>1. Soit \(\epsilon>0\). Cauchy avec \(\frac\epsilon2\) : il existe \(n\) avec \(d(u_p,u_q)<\frac\epsilon2\) pour tous \(p,q\ge n\).<br>2. Ce \(n\) étant fixé, valeur d''adhérence (avec \(N=n\)) : il existe \(m\ge n\) avec \(d(u_m,x)<\frac\epsilon2\).<br>3. Pour tout \(p\ge n\), inégalité triangulaire en passant par \(u_m\) (et \(p,m\ge n\)) :<br>\[d(u_p,x)\le d(u_p,u_m)+d(u_m,x)<\frac\epsilon2+\frac\epsilon2=\epsilon.\]<br>4. Donc \(u_n\to x\).'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 1'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -2127,7 +2127,7 @@
   tags: [theoreme]
 - id: topo-a-079-3
   notion: topo-n-0059
-  recto: 'Preuve : Prop. 30, \(X\) complet \(\Rightarrow\) intersection non vide'
+  recto: 'Preuve : Prop. 30, \(X\) complet \(\Rightarrow\) intersection non vide<br>Montrer que : si l''espace métrique \(X\) est complet, pour toute suite décroissante \((A_n)\) de fermés non vides de \(X\) telle que \(\lim\operatorname{diam}(A_n)=0\), on a \(\bigcap_nA_n\ne\emptyset\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \(\operatorname{diam}(A)=\sup_{a,b\in A}d(a,b)\). Suite de Cauchy : \(\forall\epsilon>0,\ \exists n,\ \forall p,q\ge n,\ d(u_p,u_q)<\epsilon\) ; \(X\) est complet si toute suite de Cauchy converge. Prop. 30 (sens direct) : si \(X\) est complet et \((A_n)\) est une suite décroissante de fermés non vides avec \(\operatorname{diam}(A_n)\to0\), alors \(\bigcap_nA_n\ne\emptyset\).<br><br><b>Idée :</b> on choisit un point \(u_n\) dans chaque \(A_n\). Les \(A_n\) étant emboîtés et de diamètre \(\to0\), la suite est de Cauchy, donc converge vers \(x\).<br>La queue \((u_p)_{p\ge n}\) reste dans le fermé \(A_n\), donc \(x\in A_n\) pour tout \(n\).<br><br><b>Preuve détaillée :</b><br>1. Pour tout \(n\), on choisit \(u_n\in A_n\) (\(A_n\) non vide).<br>2. Soit \(\epsilon>0\) : il existe \(n\) avec \(\operatorname{diam}(A_n)<\epsilon\). Pour \(p,q\ge n\), \(u_p\in A_p\subset A_n\) et \(u_q\in A_n\) (suite décroissante), donc \(d(u_p,u_q)\le\operatorname{diam}(A_n)<\epsilon\).<br>3. \((u_n)\) est de Cauchy, et \(X\) est complet : \(u_n\to x\in X\).<br>4. Fixons \(n\). Pour \(p\ge n\), \(u_p\in A_n\), et \(A_n\) est fermé : la limite de la suite \((u_p)_{p\ge n}\) est dans \(A_n\) (caractérisation séquentielle des fermés). Donc \(x\in A_n\).<br>5. Vrai pour tout \(n\) : \(x\in\bigcap_nA_n\), qui n''est donc pas vide.'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 2'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -2135,7 +2135,7 @@
   tags: [theoreme]
 - id: topo-a-079-4
   notion: topo-n-0059
-  recto: 'Preuve : Prop. 30, réciproque (et singleton)'
+  recto: 'Preuve : Prop. 30, réciproque (et singleton)<br>Montrer que : si, pour toute suite décroissante \((A_n)\) de fermés non vides de \(X\) avec \(\lim\operatorname{diam}(A_n)=0\), \(\bigcap_nA_n\ne\emptyset\), alors \(X\) est complet ; et il existe alors \(x\in X\) tel que \(\bigcap_nA_n=\{x\}\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique. Suite de Cauchy : \(\forall\epsilon>0,\ \exists n,\ \forall p,q\ge n,\ d(u_p,u_q)<\epsilon\) ; \(X\) est complet si toute suite de Cauchy converge. Prop. 30 (réciproque) : si toute suite décroissante de fermés non vides de diamètre \(\to0\) a une intersection non vide, alors \(X\) est complet ; et cette intersection est un singleton.<br><br><b>Idée :</b> à une suite de Cauchy \((u_n)\), on associe les boules fermées \(\overline B(u_n,r_n)\) qui contiennent toute la queue de la suite, avec \(r_n\to0\).<br>On les rend emboîtées en les intersectant ; l''hypothèse donne un point \(x\) dans toutes, et \(d(x,u_n)\le r_n\to0\) : \(u_n\to x\).<br>Singleton : deux points de l''intersection sont à distance \(\le2r_n\to0\).<br><br><b>Preuve détaillée :</b><br>1. Soit \((u_n)\) de Cauchy. On pose \(r_n=\sup_{p\ge n}d(u_n,u_p)\) (le poly écrit max ; le sup est fini, car une suite de Cauchy est bornée : complément, vérifié par Claude).<br>2. Pour \(p\ge n\), \(u_p\in\overline B(u_n,r_n)\). Et \(r_n\to0\) : pour \(\epsilon>0\), Cauchy donne \(N\) avec \(d(u_n,u_p)<\epsilon\) pour \(n,p\ge N\), donc \(r_n\le\epsilon\) pour \(n\ge N\).<br>3. \(A_0=\overline B(u_0,r_0)\), \(A_n=\overline B(u_n,r_n)\cap A_{n-1}\) : suite décroissante de fermés (boules fermées, Prop. 5, et intersections). Non vides : \(u_p\in\overline B(u_k,r_k)\) pour tous \(k\le p\), donc \(u_n\in A_n\) (complément, vérifié par Claude).<br>4. \(A_n\subset\overline B(u_n,r_n)\), donc \(\operatorname{diam}(A_n)\le2r_n\to0\) (inégalité triangulaire en passant par \(u_n\)).<br>5. Hypothèse : il existe \(x\in\bigcap_nA_n\). Pour tout \(n\), \(x\in\overline B(u_n,r_n)\), donc \(d(x,u_n)\le r_n\to0\) : \(u_n\to x\). Toute suite de Cauchy converge : \(X\) est complet.<br>6. Singleton (pour toute suite de fermés comme dans l''énoncé) : si \(x,y\in\bigcap_nA_n\), alors \(d(x,y)\le\operatorname{diam}(A_n)\to0\), donc \(x=y\).'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 2'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -2159,7 +2159,7 @@
   tags: [propriete]
 - id: topo-a-080-3
   notion: topo-n-0060
-  recto: 'Preuve : Prop. 31 (1)'
+  recto: 'Preuve : Prop. 31 (1)<br>Montrer que : si \((X,d)\) est un espace métrique, \(Y\) une partie non vide de \(X\) et le sous-espace métrique \((Y,d)\) est complet, alors \(Y\) est fermé dans \(X\).'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique, \(Y\subset X\) non vide. Prop. 31 (1) : si le sous-espace \((Y,d)\) est complet, alors \(Y\) est fermé dans \(X\).<br><br><b>Idée :</b> caractérisation séquentielle des fermés : une suite de \(Y\) qui converge dans \(X\) est de Cauchy, donc converge dans \(Y\) complet ; par unicité de la limite, la limite est dans \(Y\).<br><br><b>Preuve détaillée :</b><br>1. On montre : toute suite de \(Y\) convergente dans \(X\) a sa limite dans \(Y\) (Prop. 22 (ii)).<br>2. Soit \((u_n)\) dans \(Y\) avec \(u_n\to x\in X\). Elle est convergente, donc de Cauchy (Prop. 28) ; c''est une suite de Cauchy de \((Y,d)\) (même distance).<br>3. \((Y,d)\) est complet : \(u_n\to y\in Y\).<br>4. Unicité de la limite dans \(X\) (espace métrique, donc séparé) : \(x=y\in Y\). Donc \(Y\) est fermé.'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 3'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -2167,7 +2167,7 @@
   tags: [propriete]
 - id: topo-a-080-4
   notion: topo-n-0060
-  recto: 'Preuve : Prop. 31 (2), \(Y\) fermé \(\Rightarrow\) \(Y\) complet'
+  recto: 'Preuve : Prop. 31 (2), \(Y\) fermé \(\Rightarrow\) \(Y\) complet<br>Montrer que : si \((X,d)\) est un espace métrique complet et \(Y\) une partie non vide fermée de \(X\), alors \(Y\) est complet.'
   verso: '<b>Cadre :</b> \((X,d)\) espace métrique complet, \(Y\subset X\) non vide. Prop. 31 (2) : \(Y\) fermé \(\Rightarrow(Y,d)\) complet (avec (1) : \(Y\) complet \(\iff Y\) fermé).<br><br><b>Idée :</b> une suite de Cauchy de \(Y\) converge dans \(X\) (complet) ; \(Y\) étant fermé, sa limite reste dans \(Y\).<br><br><b>Preuve détaillée :</b><br>1. Soit \((u_n)\) de Cauchy dans \(Y\). C''est aussi une suite de Cauchy de \(X\) (même distance).<br>2. \(X\) est complet : \(u_n\to x\in X\).<br>3. \(Y\) est fermé et \((u_n)\) est dans \(Y\) : par la caractérisation séquentielle des fermés, \(x\in Y\).<br>4. Toute suite de Cauchy de \(Y\) converge dans \(Y\) : \(Y\) est complet.'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 3'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -2199,7 +2199,7 @@
   tags: [theoreme]
 - id: topo-a-081-4
   notion: topo-n-0063
-  recto: 'Preuve : Prop. 33 (1), \(\mathcal B(X,Y)\) est complet'
+  recto: 'Preuve : Prop. 33 (1), \(\mathcal B(X,Y)\) est complet<br>Montrer que : si \((Y,\delta)\) est complet, alors \((\mathcal B(X,Y),D)\), avec \(D(f,g)=\sup_{x\in X}\delta(f(x),g(x))\), est complet.'
   verso: '<b>Cadre :</b> \((X,d)\), \((Y,\delta)\) espaces métriques, \(Y\) complet ; \(\mathcal B(X,Y)\) applications bornées, \(D(f,g)=\sup_{x\in X}\delta(f(x),g(x))\). Prop. 33 (1) : \((\mathcal B(X,Y),D)\) est complet.<br><br><b>Idée :</b> une suite de Cauchy pour \(D\) est de Cauchy point par point : on définit \(f(x)=\lim f_n(x)\) (\(Y\) complet).<br>On passe à la limite \(q\to\infty\) dans l''inégalité de Cauchy, uniforme en \(x\) : \(\delta(f_p(x),f(x))\le\epsilon\) pour tout \(x\). C''est la convergence uniforme, \(D(f_p,f)\to0\).<br><br><b>Preuve détaillée :</b><br>1. \((f_n)\) de Cauchy pour \(D\) :<br>\[\forall\epsilon>0,\ \exists n,\ \forall p,q\ge n,\ \sup_{x\in X}\delta(f_p(x),f_q(x))<\epsilon.\]<br>2. Pour \(x\) fixé, \(\delta(f_p(x),f_q(x))\le D(f_p,f_q)\) : \((f_n(x))\) est de Cauchy dans \(Y\), complet. On pose \(f(x)=\lim_nf_n(x)\).<br>3. Inégalité triangulaire : pour \(p,q\ge n\) et tout \(x\), \(\delta(f_p(x),f(x))\le\delta(f_p(x),f_q(x))+\delta(f_q(x),f(x))<\epsilon+\delta(f_q(x),f(x))\).<br>4. \(q\to+\infty\), \(p\) et \(x\) fixés : \(\delta(f_q(x),f(x))\to0\), et l''inégalité large passe à la limite : \(\delta(f_p(x),f(x))\le\epsilon\) pour tous \(p\ge n\), \(x\in X\).<br>5. \(f\) est bornée : elle est à distance \(\le\epsilon\) de \(f_n\), qui est bornée (complément, vérifié par Claude). Donc \(f\in\mathcal B(X,Y)\), et \(D(f_p,f)\le\epsilon\) pour \(p\ge n\) : \(f_p\to f\) pour \(D\).'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 4'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -2207,7 +2207,7 @@
   tags: [theoreme]
 - id: topo-a-081-5
   notion: topo-n-0063
-  recto: 'Preuve : Prop. 33 (2), \(\mathcal C_b(X,Y)\) est fermé dans \(\mathcal B(X,Y)\)'
+  recto: 'Preuve : Prop. 33 (2), \(\mathcal C_b(X,Y)\) est fermé dans \(\mathcal B(X,Y)\)<br>Montrer que : si \((Y,\delta)\) est complet, alors \((\mathcal C_b(X,Y),D)\) est complet (\(\mathcal C_b(X,Y)\) est fermé dans \((\mathcal B(X,Y),D)\)).'
   verso: '<b>Cadre :</b> \((X,d)\), \((Y,\delta)\) espaces métriques, \(Y\) complet ; \(\mathcal C_b(X,Y)\) applications continues bornées, distance \(D(f,g)=\sup_x\delta(f(x),g(x))\). Prop. 33 (2) : \(\mathcal C_b(X,Y)\) est complet.<br><br><b>Idée :</b> \(\mathcal B(X,Y)\) est complet (Prop. 33 (1)), et un fermé d''un complet est complet : il suffit que \(\mathcal C_b\) soit fermé.<br>Une limite uniforme de fonctions continues est continue : « \(\frac\epsilon3\) » (proche de \(f_n\) en \(x\), \(f_n\) continue, proche de \(f_n\) en \(x''\)).<br><br><b>Preuve détaillée :</b><br>1. Prop. 31 (2) : un fermé du complet \((\mathcal B(X,Y),D)\) est complet. On montre que \(\mathcal C_b(X,Y)\) est fermé, par la caractérisation séquentielle.<br>2. Soit \((f_n)\) dans \(\mathcal C_b\) avec \(D(f_n,f)\to0\), \(f\in\mathcal B(X,Y)\). Fixons \(x\in X\), \(\epsilon>0\).<br>3. Il existe \(n\) avec \(D(f_n,f)<\frac\epsilon3\), donc \(\delta(f(z),f_n(z))<\frac\epsilon3\) pour <i>tout</i> \(z\) (c''est un sup).<br>4. \(f_n\) est continue en \(x\) : il existe \(\alpha>0\) avec \(d(x,x'')<\alpha\Rightarrow\delta(f_n(x),f_n(x''))<\frac\epsilon3\).<br>5. Pour \(d(x,x'')<\alpha\), inégalité triangulaire en passant par \(f_n(x)\) et \(f_n(x'')\) :<br>\[\delta(f(x),f(x''))\le\delta(f(x),f_n(x))+\delta(f_n(x),f_n(x''))+\delta(f_n(x''),f(x''))<\frac\epsilon3+\frac\epsilon3+\frac\epsilon3=\epsilon.\]<br>6. \(f\) est continue (et bornée) : \(f\in\mathcal C_b\). \(\mathcal C_b\) est fermé, donc complet.'
   source: 'Poly de topologie Paris Cité, ch. 2, p. 5'
   chapitre: 'Chapitre 2 - Espace complet'
