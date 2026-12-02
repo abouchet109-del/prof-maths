@@ -17,3 +17,4 @@
 | 26/11/2026 | Dates retirées de `CLAUDE.md` et déplacées ici (tri du contexte) | — |
 | 01/12/2026 | NOW.md donne la recherche Anki de tous les exercices faits (paquet filtré), hors limite de 60 lignes | Commandes |
 | 02/12/2026 | Carte Preuve : idée en 3-5 lignes puis preuve détaillée justifiée ; corrections d'exercices une étape par ligne | Cartes Anki |
+| 02/12/2026 | Recto des cartes Preuve : « Montrer que : <énoncé démontré> » sous le nom | Cartes Anki |
