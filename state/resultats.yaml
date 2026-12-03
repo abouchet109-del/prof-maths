@@ -450,8 +450,9 @@
   exercice: pro-td2-ex02
   resultat: reussi
   palier_aide: 0
-  note: 'reussi forcé le 01/12 sur demande de l''utilisateur (tranché par l''utilisateur ; détail par question retiré pour que le global puisse être reussi). Détail d''origine : Q1, Q2, Q4 reussi (tranché), Q3 presque (fausse : changement de variable par morceaux non conclu, espérance non traitée) ; E(U)=1/2 oublie en Q1, pas de decoupage a |x|=1 en Q2 (aller vite), Q4 par repartition (muette ratee : x non remplace
-    par exp(-lambda y))'
+  note: 'reussi forcé le 01/12 sur demande de l''utilisateur (tranché par l''utilisateur ; détail par question retiré pour que le global puisse être reussi). Détail d''origine : Q1, Q2, Q4 reussi (tranché),
+    Q3 presque (fausse : changement de variable par morceaux non conclu, espérance non traitée) ; E(U)=1/2 oublie en Q1, pas de decoupage a |x|=1 en Q2 (aller vite), Q4 par repartition (muette ratee : x
+    non remplace par exp(-lambda y))'
 - date: 2026-11-24
   exercice: pro-td2-ex06
   resultat: presque
@@ -469,7 +470,9 @@
   exercice: pro-td2-ex03
   resultat: reussi
   palier_aide: 0
-  note: 'reussi forcé le 01/12 sur demande de l''utilisateur (tranché par l''utilisateur ; détail par question retiré pour que le global puisse être reussi). Détail d''origine : Q1 reussi (non redigee, identique a ex02 Q1), Q2 reussi (sans decoupage a x=1, jugee reussie par l''utilisateur), Q3 non_fait (decouper ]-1,0[ et ]0,1], bijection decroissante), Q4 presque (resultat sans calcul, attendu 2/(pi sqrt(1-y^2)))'
+  note: 'reussi forcé le 01/12 sur demande de l''utilisateur (tranché par l''utilisateur ; détail par question retiré pour que le global puisse être reussi). Détail d''origine : Q1 reussi (non redigee,
+    identique a ex02 Q1), Q2 reussi (sans decoupage a x=1, jugee reussie par l''utilisateur), Q3 non_fait (decouper ]-1,0[ et ]0,1], bijection decroissante), Q4 presque (resultat sans calcul, attendu 2/(pi
+    sqrt(1-y^2)))'
 - date: 2026-11-26
   exercice: mes-td3-ex04
   resultat: reussi
@@ -519,3 +522,41 @@
   questions:
     Q2: reussi
     Q3: reussi
+- date: 2026-12-02
+  exercice: pro-par2425-ex03
+  resultat: aide
+  palier_aide: 3
+  note: fonction caractéristique pas encore vue en cours ; rédaction non relue, résultats d'après son compte rendu ; verdict Q2a tranché par l'utilisateur
+  questions:
+    Q1a: reussi
+    Q1b: reussi
+    Q1c: aide
+    Q1d: aide
+    Q1e: reussi
+    Q1f: reussi
+    Q2a: presque
+    Q2b: reussi
+    Q2c: reussi
+  complet: true
+  points:
+    Q1c: 'IPP avec exposant complexe e^{(it-1)x} : calculs hésitants'
+    Q1d: règle phi'(0)=iE[X] cherchée dans le cours
+    Q2a: 'léger : petite erreur de calcul'
+- date: 2026-12-02
+  exercice: mod-td1-ex07
+  resultat: aide
+  palier_aide: 4
+  note: Q4-Q5 à refaire seul ; pas de corrigé officiel (vérifié par Claude)
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: aide
+    Q4: non_fait
+    Q5: non_fait
+  complet: true
+  points:
+    Q1: corrigé donné avant la rédaction
+    Q2: corrigé donné avant la rédaction
+    Q3: méthode puis solution données ; confusion géométrique N/N*
+    Q4: pas rédigée, méthode comprise
+    Q5: pas rédigée, méthode comprise

@@ -576,14 +576,20 @@ notions:
       source: cours
       extrait: 'preuve de la convergence normale : a eu besoin du palier 2 (multiplier-diviser par rho^n)'
       verdict: partiel
-    maj: 2026-11-11
+    - date: '2026-12-03'
+      source: cours
+      extrait: normale sur tout compact de ]-R,R[ et dérivation terme à terme dans le rayon, cités à froid
+      verdict: juste
+    maj: '2026-12-03'
   mod-p-0005:
     niveau: fragile
     vision: normale = la série des sup |f_n| converge ; ça entraîne uniforme et simple ; n'avait jamais appris ces définitions ni les cartes mod-a-080-*
     liens:
     - vers: mod-p-0003
       texte: relie la convergence normale d'une série entière au rayon de convergence (sup de |a_n| r^n)
-    liens_manquants: []
+    liens_manquants:
+    - vers: mod-n-0006
+      texte: 'termes positifs : normale équivaut à convergence en 1 et donne l''uniforme ; croit la normale « beaucoup plus dure » que l''uniforme'
     confusions:
     - date: 2026-11-11
       texte: écrit « simple ⇒ absolue » dans l'enchaînement (la normale entraîne l'absolue et l'uniforme, pas la simple)
@@ -593,7 +599,11 @@ notions:
       source: cours
       extrait: 'sup |x^n/n^2| sur [-1,1] = 1/n^2, série de Riemann : normale, trouvé seul'
       verdict: juste
-    maj: 2026-11-11
+    - date: '2026-12-03'
+      source: cours
+      extrait: thm de dérivation terme à terme énoncé à froid ; normale implique uniforme
+      verdict: juste
+    maj: '2026-12-03'
   mod-n-0001:
     niveau: fragile
     vision: phi_X(z)=somme P(X=k) z^k ; R >= 1 parce que (a_k * 1^k) est bornée par 1 (a_k est une probabilité)
@@ -609,11 +619,14 @@ notions:
       verdict: partiel
     maj: 2026-11-11
   mod-n-0002:
-    niveau: tenue
-    vision: binomiale (binôme), Poisson (série de l'exponentielle), géométrique (série géométrique, R = 1/(1-p)) calculées seul
+    niveau: fragile
+    vision: 'binomiale (Newton) et Poisson (série exponentielle) justes à froid ; géométrique : confond N et N* (écrit ps/(1-qs) pour la loi sur N), domaine déjà faux le 11/11'
     liens: []
     liens_manquants: []
-    confusions: []
+    confusions:
+    - date: '2026-12-02'
+      texte: 'géométrique sur N : écrit ps/(1-qs) (convention N*) au lieu de p/(1-qs) ; tests G(0)=P(X=0) et G(1)=1'
+      statut: ouverte
     preuves:
     - date: 2026-11-11
       source: exercice
@@ -625,7 +638,16 @@ notions:
       exercice: mod-td1-ex02
       extrait: 'géométrique : domaine écrit ∀z∈R à tort'
       verdict: partiel
-    maj: 2026-11-11
+    - date: '2026-12-03'
+      source: cours
+      extrait: binomiale (binôme) et Poisson (série exponentielle) justes à froid, mécanisme expliqué
+      verdict: juste
+    - date: '2026-12-02'
+      source: exercice
+      exercice: mod-td1-ex07
+      extrait: phi(s)=ps/(1-qs) pour la géométrique sur N
+      verdict: partiel
+    maj: '2026-12-03'
   mod-n-0003:
     niveau: fragile
     vision: mêmes fonctions génératrices sur [-1,1] donnent la même loi (unicité des coefficients)
@@ -718,8 +740,8 @@ notions:
       verdict: partiel
     maj: 2026-11-11
   mod-n-0011:
-    niveau: recitee
-    vision: sait que G_n = composée de phi, mais ne l'a pas mobilisée seul pour E[Z_n]
+    niveau: fragile
+    vision: 'G_{n+1}=G_n∘phi (hésite sur l''ordre puis se corrige) ; pas de produit direct car nombre aléatoire de termes : système complet ; arguments clés retrouvés après enseignement'
     liens: []
     liens_manquants:
     - vers: mod-n-0005
@@ -734,7 +756,15 @@ notions:
       exercice: mod-td1-ex05
       extrait: hérédité absente ; hérédité rédigée par Claude (palier 4)
       verdict: faux
-    maj: 2026-11-11
+    - date: '2026-12-03'
+      source: cours
+      extrait: G_{n+1}=G_n∘phi ; raison du système complet donnée ; le produit de dérivées écarté (composition)
+      verdict: partiel
+    - date: '2026-12-03'
+      source: cours
+      extrait: 'après enseignement : coalitions, indépendance, interversion E/somme identifiées'
+      verdict: juste
+    maj: '2026-12-03'
   topo-p-0006:
     niveau: inconnue
     vision: dit n'avoir jamais vu les applications linéaires continues ni la norme d'opérateur (ni en ECG ni dans ses paquets)
@@ -1058,6 +1088,182 @@ notions:
       verdict: faux
       exercice: pro-td2-ex06
     maj: 2026-11-24
+  mod-n-0009:
+    niveau: fragile
+    vision: E[Z_n]=m^n par récurrence en conditionnant sur {Z_n=k} ; Var(Z_n) pour m≠1 retenue ; le pas d'indépendance Z_n / X_{n,j} (lemme des coalitions) manquait à froid, bien restitué après
+    liens:
+    - vers: mod-n-0011
+      texte: même schéma de preuve (système complet, coalitions, produit) pour G_{n+1}=G_n∘phi
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-03'
+      source: cours
+      extrait: E[Z_n]=m^n, Var(Z_n) justes à froid ; ne voit pas pourquoi on sort l'espérance de la somme
+      verdict: partiel
+    - date: '2026-12-03'
+      source: cours
+      extrait: 'après enseignement : coalitions et système complet bien restitués ; relève l''interversion E/somme non justifiée'
+      verdict: juste
+    maj: '2026-12-03'
+  mod-n-0014:
+    niveau: fragile
+    vision: extinction = union des {Z_n=0}, suite croissante (somme vide), continuité croissante de P, P(E)=1-lim P(Z_n>=1) ; théorème 1.1 énoncé de façon incomplète
+    liens: []
+    liens_manquants:
+    - vers: mod-n-0015
+      texte: 'cas limites : P(X=0)=0 donne extinction nulle ; m=1 avec X=1 p.s. donne extinction nulle'
+    confusions:
+    - date: '2026-12-03'
+      texte: 'dit « m>1 : extinction strictement positive » (faux si P(X=0)=0) et oublie m=1 avec X=1 p.s.'
+      statut: ouverte
+    preuves:
+    - date: '2026-12-03'
+      source: cours
+      extrait: 'événement d''extinction, croissance par somme vide, continuité croissante de P : justes à froid'
+      verdict: juste
+    - date: '2026-12-03'
+      source: cours
+      extrait: théorème 1.1 énoncé incomplet (m>1 « strictement positive », cas m=1 non distingué)
+      verdict: partiel
+    - date: '2026-12-03'
+      source: cours
+      extrait: 'P(X=2)=1 : extinction nulle trouvée par intuition (P(X=0)=0), pas par phi(s)=s'
+      verdict: partiel
+    - date: '2026-12-02'
+      source: exercice
+      exercice: mod-td1-ex07
+      extrait: 'Q3 géométrique : méthode puis solution données (aide 4)'
+      verdict: partiel
+    maj: '2026-12-03'
+  mod-n-0006:
+    niveau: fragile
+    vision: 'G''(1)=E[X] : dérivation terme à terme dans le rayon ; voit seul que s=1 est au bord (R=1) ; sait qu''il faut la convergence uniforme de la série des dérivées sur [0,1]'
+    liens:
+    - vers: mod-p-0003
+      texte: dérivation terme à terme dans le rayon de convergence
+    - vers: mod-p-0005
+      texte: théorème de dérivation terme à terme (un point + dérivées uniformément)
+    liens_manquants:
+    - vers: mod-p-0005
+      texte: 'termes positifs : normale = convergence en 1 = uniforme sur [0,1] (reste de série) ; demande comment avoir l''uniforme sans la normale'
+    confusions: []
+    preuves:
+    - date: '2026-12-03'
+      source: cours
+      extrait: 'G''(1)=E[X] : voit seul que s=1 est au bord du rayon, énonce le thm de dérivation terme à terme'
+      verdict: juste
+    - date: '2026-12-03'
+      source: cours
+      extrait: ne voit pas pourquoi la normale suffit ici (série à termes positifs)
+      verdict: partiel
+    maj: '2026-12-03'
+  proba-n-0064:
+    niveau: fragile
+    vision: phi_X(t)=E[e^{itX}] utilisée pour M_n en 1.3 mais calcul complexe hésitant ; définition pas vue en cours avant l'annale
+    liens: []
+    liens_manquants:
+    - vers: proba-p-0006
+      texte: 'bégaie devant les complexes : IPP avec e^{(it-1)x}, terme de bord'
+    confusions: []
+    preuves:
+    - date: '2026-12-02'
+      source: exercice
+      exercice: pro-par2425-ex03
+      extrait: '1.3 : phi_{M_n} par IPP, calculs complexes hésitants'
+      verdict: partiel
+    maj: '2026-12-03'
+  proba-n-0065:
+    niveau: fragile
+    vision: phi_{aX}(t)=phi_X(at) et produit pour une somme indépendante utilisés en 1.5, propriétés vues le soir même
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-02'
+      source: exercice
+      exercice: pro-par2425-ex03
+      extrait: '1.5 : phi_{S_n}=produit des phi(t/k) juste'
+      verdict: juste
+    maj: '2026-12-03'
+  proba-n-0069:
+    niveau: fragile
+    vision: phi(t)=1/(1-it) de l'exponentielle obtenue par la question 1.3 puis réutilisée en 1.5
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-02'
+      source: exercice
+      exercice: pro-par2425-ex03
+      extrait: '1.5 : utilise phi_{X_1}(u)=1/(1-iu) juste'
+      verdict: juste
+    maj: '2026-12-03'
+  proba-n-0072:
+    niveau: fragile
+    vision: même fonction caractéristique donne même loi, utilisé pour S_n et M_n (1.5)
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-02'
+      source: exercice
+      exercice: pro-par2425-ex03
+      extrait: '1.5 : conclut S_n et M_n de même loi par la fonction caractéristique'
+      verdict: juste
+    maj: '2026-12-03'
+  proba-n-0075:
+    niveau: recitee
+    vision: 'phi''(0)=iE[X] : règle pas connue, cherchée dans le cours puis appliquée en 1.4'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-02'
+      source: exercice
+      exercice: pro-par2425-ex03
+      extrait: '1.4 : règle cherchée dans le cours, appliquée ensuite'
+      verdict: partiel
+    maj: '2026-12-03'
+  proba-n-0095:
+    niveau: fragile
+    vision: fonction caractéristique d'une somme de variables indépendantes = produit, utilisée en 1.5
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-02'
+      source: exercice
+      exercice: pro-par2425-ex03
+      extrait: '1.5 : produit des fonctions caractéristiques juste'
+      verdict: juste
+    maj: '2026-12-03'
+  proba-p-0006:
+    niveau: inconnue
+    vision: 'complexes jamais vus (pas en ECG) : bégaie sur e^{it} et l''IPP avec exposant complexe'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-02'
+      source: exercice
+      exercice: pro-par2425-ex03
+      extrait: '1.3 : intégrale de e^{(it-1)x} et terme de bord hésitants'
+      verdict: partiel
+    maj: '2026-12-03'
+  proba-p-0012:
+    niveau: inconnue
+    vision: IPP avec exposant complexe (int x^k e^{-(1-it)x}) pas maîtrisée avant le rattrapage
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-02'
+      source: exercice
+      exercice: pro-par2425-ex03
+      extrait: '1.3 : récurrence d''IPP complexe hésitante'
+      verdict: partiel
+    maj: '2026-12-03'
 style:
 - pense à voix haute, mélange exemple et cas général (lui redonner le fil) ; comprend par un chiffre concret puis généralise
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
