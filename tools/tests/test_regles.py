@@ -287,6 +287,18 @@ def test_rotation_jour_planifie_mais_non_travaille():
     assert p["matiere"] == "topologie"
 
 
+def test_rotation_seance_finie_le_lendemain():
+    # 03/12/2026 : bloc modélisation du 01/12, séance finie le 02/12 (résultats datés du 02) : le 03, topologie
+    exos = [ex("t1", "topologie"), ex("p1", "proba"), ex("o1", "modelisation"), ex("o2", "modelisation")]
+    blocs = {"2026-11-24": {"matiere": "proba", "sous_chapitre": "S1"},
+             "2026-12-01": {"matiere": "modelisation", "sous_chapitre": "S1"}}
+    r = [res("2026-11-24", "p1"), res("2026-12-02", "o1")]
+    assert P.plan_jour(ctx(exos, r, blocs=blocs), D(2026, 12, 3))["matiere"] == "topologie"
+    # mais un bloc sans aucun résultat avant le bloc suivant reste non travaillé
+    blocs2 = {**blocs, "2026-12-02": {"matiere": "topologie", "sous_chapitre": "S1"}}
+    assert P.plan_jour(ctx(exos, [res("2026-11-24", "p1")], blocs=blocs2), D(2026, 12, 3))["matiere"] == "modelisation"
+
+
 # ------------------------------------------------------- plafond des reprises
 def test_plafond_des_reprises():
     exos = [ex(f"r{i}", "topologie", sc=sc("1.1"), t=20) for i in range(3)] + [ex("n1", sc=sc("1.2"), t=20)]

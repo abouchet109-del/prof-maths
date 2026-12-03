@@ -246,8 +246,12 @@ def matiere_du_jour(blocs, resultats, d: dt.date, a_planifier) -> str | None:
     """Rotation : matière suivante dans E.CYCLE après celle du dernier bloc effectivement travaillé
     (date antérieure à `d` avec au moins un résultat). On saute une matière sans rien à planifier."""
     travaillees = {E.en_date(r["date"]) for r in resultats}
+    # Une séance peut finir le lendemain (01/12/2026 : bloc du 01, résultats datés du 02) : un bloc est travaillé
+    # s'il y a un résultat entre sa date et le bloc suivant (ou `d`), pas seulement le jour même.
+    dates = sorted(E.en_date(k) for k in (blocs or {}) if E.en_date(k) < d)
+    suivant = {k: (dates[i + 1] if i + 1 < len(dates) else d) for i, k in enumerate(dates)}
     anterieurs = [(E.en_date(k), v) for k, v in (blocs or {}).items()
-                  if E.en_date(k) < d and E.en_date(k) in travaillees]
+                  if E.en_date(k) < d and any(E.en_date(k) <= t < suivant[E.en_date(k)] for t in travaillees)]
     debut = 0
     if anterieurs:
         m = max(anterieurs, key=lambda t: t[0])[1].get("matiere")
