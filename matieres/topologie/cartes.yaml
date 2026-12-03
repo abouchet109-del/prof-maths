@@ -4892,3 +4892,107 @@
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
   tags: [exercice]
+- id: ex-topo-uvsq-cc1-2025-ex02q1
+  exercice: topo-uvsq-cc1-2025-ex02q1
+  notion: topo-n-0030
+  recto: |-
+    <b>Exo topo-uvsq-cc1-2025-ex02q1 : Intérieur, adhérence, frontière de ]0,1[ dans ]0,1[∪]2,3[</b><br>
+    On considère l'ensemble \(E=]0,1[\,\cup\,]2,3[\). Déterminer, en justifiant, l'intérieur, l'adhérence et la frontière du sous-ensemble \(]0,1[\) de \(E\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> l'espace ambiant est \(E\) avec la distance induite : \(]0,1[\) y est à la fois ouvert et fermé, donc égal à son intérieur et à son adhérence, et sa frontière est vide.<br>
+    <br>
+    <b>Correction :</b><br>
+    (Corrigé officiel.)<br>
+    1. On se place dans \(E\) muni de la distance induite par \(\mathbb R\) : intérieur, adhérence et frontière se calculent dans \(E\).<br>
+    2. \(]0,1[\,=E\cap\,]0,1[\) : intersection de \(E\) avec un ouvert de \(\mathbb R\), donc ouvert de \(E\) (topologie induite). Donc \(\mathrm{int}\,]0,1[\,=\,]0,1[\) (Prop. 7 (ii)).<br>
+    3. \(]0,1[\,=E\cap[0,1]\) : intersection de \(E\) avec un fermé de \(\mathbb R\), donc fermé de \(E\). Donc \(\overline{]0,1[}=\,]0,1[\) dans \(E\) (Cor. 1 (vi)).<br>
+    4. Frontière : \(\partial\,]0,1[\,=\overline{]0,1[}\setminus\mathrm{int}\,]0,1[\,=\emptyset\).<br>
+    <br>
+    <b>Piège :</b> calculer dans \(\mathbb R\) (adhérence \([0,1]\), frontière \(\{0,1\}\)) : \(0\) et \(1\) ne sont pas dans \(E\), donc ne sont pas adhérents à \(]0,1[\) dans \(E\).<br>
+    <b>Coquilles / points d'attention :</b> il a demandé dans quel espace on se place (\(E\), pas \(\mathbb R\)) : l'écrire en tête de rédaction ; rédaction non relue (résultat « réussi » d'après lui).
+  source: 'Énoncé : uvsq/topologie/Topologie/Corrige_CC1_2025.pdf p.1 (Ex 2.1). Corrigé officiel : même fichier p.2. Séance du 2026-12-03.'
+  chapitre: Chapitre 1 - Espace métrique
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-cc1-2024-ex03q2
+  exercice: topo-uvsq-cc1-2024-ex03q2
+  notion: topo-n-0025
+  recto: |-
+    <b>Exo topo-uvsq-cc1-2024-ex03q2 : Frontière de l'adhérence incluse dans la frontière</b><br>
+    Soit \(E\) un espace métrique et \(A\subset E\). Montrer que \(\partial(\overline A)\subset\partial A\) (avec \(\partial A=\overline A\setminus A^\circ\)).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(\overline A\) est fermé, donc \(\partial(\overline A)=\overline A\setminus\mathrm{int}(\overline A)\) ; comme \(\mathrm{int}\,A\subset\mathrm{int}\,\overline A\) (croissance de l'intérieur, \(A\subset\overline A\)), on retire plus que pour \(\partial A\), d'où l'inclusion.<br>
+    <br>
+    <b>Correction :</b><br>
+    (Corrigé officiel, par l'absurde.)<br>
+    1. \(\mathrm{int}\,A\subset\overline A\), donc \(\mathrm{int}\,A\cup\partial A=\overline A\) (car \(\partial A=\overline A\setminus\mathrm{int}\,A\)).<br>
+    2. \(\overline A\) est fermé : \(\overline{\overline A}=\overline A\). Donc \(\partial(\overline A)=\overline A\setminus\mathrm{int}(\overline A)\).<br>
+    3. Soit \(x\in\partial(\overline A)\) : en particulier \(x\in\overline A\) et \(x\notin\mathrm{int}(\overline A)\). Supposons \(x\notin\partial A\).<br>
+    4. Par 1, \(x\in\overline A=\mathrm{int}\,A\cup\partial A\) et \(x\notin\partial A\) : donc \(x\in\mathrm{int}\,A\).<br>
+    5. \(\mathrm{int}\,A\) est un ouvert contenu dans \(A\subset\overline A\) : c'est un ouvert inclus dans \(\overline A\), donc \(\mathrm{int}\,A\subset\mathrm{int}(\overline A)\) (plus grand ouvert inclus). Donc \(x\in\mathrm{int}(\overline A)\).<br>
+    6. Contradiction avec \(x\notin\mathrm{int}(\overline A)\). Donc \(x\in\partial A\).<br>
+    <br>
+    <b>Piège :</b> l'inclusion inverse est fausse (\(A=[0,1]\cap\mathbb Q\) : \(\partial A=[0,1]\) et \(\partial(\overline A)=\{0,1\}\)). Raisonner sur les points mène vite à \(\overline A\) au lieu de \(\mathrm{int}(\overline A)\) : passer par la croissance de l'intérieur sur les ensembles.<br>
+    <b>Coquilles / points d'attention :</b> indice de palier 1 demandé (« réécrire \(\partial(\overline A)\) et comparer ; quelle inclusion entre \(\mathrm{int}\,A\) et \(\mathrm{int}\,\overline A\) ? ») ; rédaction non reçue.
+  source: 'Énoncé : uvsq/topologie/Topologie/CC1_2024_2025_corrige.pdf p.2 (Ex 3.2). Corrigé officiel : même fichier p.4. Séance du 2026-12-03.'
+  chapitre: Chapitre 1 - Espace métrique
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-cc1-2025-ex03q1
+  exercice: topo-uvsq-cc1-2025-ex03q1
+  notion: topo-n-0025
+  recto: |-
+    <b>Exo topo-uvsq-cc1-2025-ex03q1 : Frontière de la frontière incluse dans la frontière</b><br>
+    Soit \(A\) un sous-ensemble d'un espace métrique \((E,d)\), \(\partial A\) sa frontière. Montrer que \(\partial(\partial A)\subset\partial A\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(\partial A\) est fermé (intersection de deux fermés), donc \(\overline{\partial A}=\partial A\) et \(\partial(\partial A)=\partial A\setminus\mathrm{int}(\partial A)\subset\partial A\).<br>
+    <br>
+    <b>Correction :</b><br>
+    (Corrigé officiel.)<br>
+    1. \(\partial A=\overline A\setminus\mathrm{int}\,A=\overline A\cap(\mathrm{int}\,A)^c\).<br>
+    2. \(\overline A\) est fermé, et \((\mathrm{int}\,A)^c\) est fermé (complémentaire de l'ouvert \(\mathrm{int}\,A\)) : \(\partial A\) est fermé, intersection de deux fermés.<br>
+    3. Un fermé est égal à son adhérence : \(\overline{\partial A}=\partial A\).<br>
+    4. \(\partial(\partial A)=\overline{\partial A}\setminus\mathrm{int}(\partial A)=\partial A\setminus\mathrm{int}(\partial A)\subset\partial A\).<br>
+    <br>
+    <b>Piège :</b> l'égalité \(\partial(\partial A)=\partial A\) n'a lieu que si \(\partial A\) est d'intérieur vide (vrai si \(A\) est fermé). Contre-exemple : \(A=\mathbb Q\), \(\partial A=\mathbb R\), \(\partial(\partial A)=\emptyset\neq\mathbb R\).<br>
+    <b>Coquilles / points d'attention :</b> indice de palier 1 demandé (« la nature de \(\partial A\) : ouvert, fermé ? ») ; rédaction non reçue.
+  source: 'Énoncé : uvsq/topologie/Topologie/Corrige_CC1_2025.pdf p.1 (Ex 3.1). Corrigé officiel : même fichier p.3-4. Séance du 2026-12-03.'
+  chapitre: Chapitre 1 - Espace métrique
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-td1-ex12
+  exercice: topo-uvsq-td1-ex12
+  notion: topo-n-0020
+  recto: |-
+    <b>Exo topo-uvsq-td1-ex12 : Douze propriétés adhérence / intérieur : lesquelles sont vraies ?</b><br>
+    \(A,B\subset X\), \((X,d)\) espace normé. Vraies ou fausses (preuve ou contre-exemple) ?<br>
+    1. \(\overline{A\cup B}=\overline A\cup\overline B\) · 2. \(\overline{A\cap B}=\overline A\cap\overline B\) · 3. \(A\cap\overline B\subset\overline{A\cap B}\) · 4. \(\overline{A\cap\overline B}=\overline{A\cap B}\)<br>
+    5. \(\mathring{\mathring A}=\mathring A\) · 6. \(\overline{\overline A}=\overline A\) · 7. \(A\subset\mathring{\overline A}\) si \(A\) est ouvert · 8. \(\overline{\mathring B}\subset B\) si \(B\) est fermé<br>
+    9. \(\mathring{\overline{\mathring{\overline A}}}=\mathring{\overline A}\) · 10. \(\overline{\mathring{\overline{\mathring B}}}=\overline{\mathring B}\) · 11. \(\mathring{(A\cap B)}=\mathring A\cap\mathring B\) · 12. \(\partial(A\cap B)\subset\partial A\cup\partial B\)<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> tout vient de la croissance (\(A\subset B\Rightarrow\mathring A\subset\mathring B\) et \(\overline A\subset\overline B\)), de \(\mathring A\) ouvert et \(\overline A\) fermé. Les égalités qui échouent sont celles qui mélangent intersection et adhérence (2, 3, 4) : contre-exemple avec deux ensembles qui se touchent.<br>
+    <br>
+    <b>Correction :</b> (vraies : 1, 5, 6, 7, 8, 9, 10, 11, 12 ; fausses : 2, 3, 4)<br>
+    1. Vraie. \(\supset\) par croissance (\(A,B\subset A\cup B\)). \(\subset\) : si \(x\notin\overline A\) et \(x\notin\overline B\), il existe \(\varepsilon_1,\varepsilon_2\) avec \(B(x,\varepsilon_i)\) disjointe de \(A\), de \(B\) ; avec \(\varepsilon=\min\), \(B(x,\varepsilon)\cap(A\cup B)=\emptyset\), donc \(x\notin\overline{A\cup B}\).<br>
+    2. Fausse (seule l'inclusion \(\subset\) est vraie). \(A=]0,1[\), \(B=]1,2[\) : \(\overline{A\cap B}=\emptyset\), \(\overline A\cap\overline B=\{1\}\).<br>
+    3. Fausse. \(A=\{0\}\), \(B=]0,1[\) : \(A\cap\overline B=\{0\}\), \(\overline{A\cap B}=\overline\emptyset=\emptyset\). (Vraie si \(A\) est ouvert.)<br>
+    4. Fausse, même contre-exemple : \(\overline{A\cap\overline B}=\{0\}\), \(\overline{A\cap B}=\emptyset\). (Vraie si \(A\) est ouvert ; l'inclusion \(\supset\) est toujours vraie.)<br>
+    5. Vraie : \(\mathring A\) est ouvert, donc égal à son intérieur (Prop. 7 (ii)).<br>
+    6. Vraie : \(\overline A\) est fermé, donc égal à son adhérence.<br>
+    7. Vraie : \(A\) ouvert donne \(A=\mathring A\), et \(A\subset\overline A\) donne \(\mathring A\subset\mathring{\overline A}\) (croissance).<br>
+    8. Vraie : \(\mathring B\subset B\) donne \(\overline{\mathring B}\subset\overline B=B\) (\(B\) fermé).<br>
+    9. Vraie. Posons \(U=\mathring{\overline A}\) (ouvert). \(\supset\) : par 7, \(U\subset\mathring{\overline U}\). \(\subset\) : \(U\subset\overline A\) donne \(\overline U\subset\overline A\), puis \(\mathring{\overline U}\subset\mathring{\overline A}=U\).<br>
+    10. Vraie. Posons \(F=\mathring B\) (ouvert) : il faut \(\overline{\mathring{\overline F}}=\overline F\). \(\subset\) : \(\mathring{\overline F}\subset\overline F\), donc \(\overline{\mathring{\overline F}}\subset\overline{\overline F}=\overline F\). \(\supset\) : par 7, \(F\subset\mathring{\overline F}\), donc \(\overline F\subset\overline{\mathring{\overline F}}\).<br>
+    11. Vraie. \(\subset\) par croissance. \(\supset\) : \(x\in\mathring A\cap\mathring B\), \(B(x,\varepsilon_1)\subset A\), \(B(x,\varepsilon_2)\subset B\) ; avec \(\varepsilon=\min\), \(B(x,\varepsilon)\subset A\cap B\).<br>
+    12. Vraie. \(x\in\partial(A\cap B)=\overline{A\cap B}\setminus\mathring{(A\cap B)}\). Par 2 (inclusion), \(x\in\overline A\cap\overline B\) ; par 11, \(x\notin\mathring A\) ou \(x\notin\mathring B\). Si \(x\notin\mathring A\) : \(x\in\overline A\setminus\mathring A=\partial A\) ; sinon \(x\in\partial B\).<br>
+    <br>
+    <b>Piège :</b> croire fausses les 9 et 10 (elles sont vraies : \(\mathring{\overline{\ \cdot\ }}\) d'un ouvert contient l'ouvert). Un contre-exemple de 12 avec \(A\cap B=\emptyset\) ne marche pas : \(\partial\emptyset=\emptyset\).<br>
+    <b>Coquilles / points d'attention :</b> « hors des deux » dit pour \(x\notin U\cap V\) (De Morgan : hors de l'un <b>ou</b> de l'autre) ; indices de palier 1 demandés sur 1, 4, 9, 11 et 12 ; rédaction non reçue.
+  source: 'Énoncé : uvsq/topologie/Topologie/TD1_Topologie.pdf p.3 (Ex 12). Pas de corrigé officiel : vérifiée par Claude, à confirmer (chaque propriété vérifiée à la main). Séance du 2026-12-03.'
+  chapitre: Chapitre 1 - Espace métrique
+  priorite: 1
+  tags: [exercice]

@@ -252,6 +252,9 @@ notions:
     - date: 2026-11-08
       texte: 'densité de {g != 0} <=> g non nulle sur aucun intervalle : lit « ne s''annule sur aucun intervalle » comme « ne s''annule jamais »'
       statut: ouverte
+    - date: &id001 2026-12-03
+      texte: 'énonce « A dense dans X => int A vide » (faux : R est dense dans R et son intérieur est R) ; le juste est A dense <=> int(A^c) vide (Prop. 9) ; il applique ensuite juste à Q et R\Q'
+      statut: ouverte
     preuves:
     - date: 2026-11-08
       source: exercice
@@ -272,7 +275,11 @@ notions:
       exercice: topo-td1-ex14
       extrait: 'ex14 oral : U ouvert non vide, U inter A ouvert, B dense ; oublie que A dense rend U inter A non vide ; contre-exemple Q / Q^c juste'
       verdict: partiel
-    maj: 2026-11-23
+    - date: *id001
+      source: cours
+      extrait: conjecture fausse sur la densité et l'intérieur ; corrigée par le contre-exemple R ; bon usage de Prop. 9 pour int(R\Q)
+      verdict: partiel
+    maj: *id001
   topo-n-0023:
     niveau: fragile
     vision: 'int(A^c) = X \ adhérence(A) : complémentaire de l''adhérence = intérieur du complémentaire'
@@ -779,17 +786,20 @@ notions:
     maj: 2026-11-17
   topo-p-0003:
     niveau: fragile
-    vision: dénombrable = pouvoir compter = bijection avec N ; au plus dénombrable = fini ou dénombrable ; sait construire une injection dans N par cas (Z avec la parité, N x N avec 2^m 3^n donné) et que Q est dénombrable par composition d'injections
+    vision: dénombrable = bijection avec N ; au plus dénombrable = injection dans N ; sait construire Z->N (parité, f(n)=2n puis -2n+1) et vu seul le cas mixte pair/impair ; idée 2^p 3^q pour les couples trouvée seul ; comprend après enseignement que h(x)=g(forme irréductible) doit être bien définie
     liens:
     - vers: topo-n-0028
       texte: Q est dense dans R ET dénombrable (partie dense dénombrable)
     liens_manquants: []
     confusions:
     - date: 2026-11-19
-      texte: 'forme irréductible de p/r : dit que c''est pour éviter 4=2x2 ; le vrai rôle est que l''application soit bien définie sur Q (1/2 et 2/4 sont le même rationnel)'
+      texte: 'forme irréductible de p/q : dit que c''est pour éviter 4=2x2 (19/11) ; le 03/12 voit le vrai rôle (1/2 et 2/4 donneraient deux valeurs) seulement après qu''on le lui montre ; dans h(-6/8) a pris f (Z->N) pour la forme irréductible et répondu 2^6 3^8 au lieu de 2^7 3^4'
       statut: ouverte
     - date: 2026-11-19
       texte: 'R non dénombrable : « il y a plus de points que N » n''est pas une preuve ; ne connaît pas la preuve par segments emboîtés (carte topo-a-039-2)'
+      statut: ouverte
+    - date: *id001
+      texte: 'exposant p de Z dans 2^p : propose |p| (g(1,2)=g(-1,2), perd le signe) avant de reprendre f ; formules successives 2n+1, 2n+2, 2n+3 pour les négatifs corrigées par test sur un chiffre'
       statut: ouverte
     preuves:
     - date: 2026-11-19
@@ -804,7 +814,19 @@ notions:
       source: cours
       extrait: 'N x N : ne trouve pas 2^m 3^n seul ; décodage de 72 : répond (5,2) au lieu de (3,2) (compte tous les facteurs)'
       verdict: partiel
-    maj: 2026-11-23
+    - date: *id001
+      source: cours
+      extrait: 'Z->N : f(n)=2n+1 pour n<0 (négatif), puis 2n+2, 2n+3 ; trouve -2n+1 seul après test sur un chiffre ; cas mixte pair/impair vu seul'
+      verdict: partiel
+    - date: *id001
+      source: cours
+      extrait: 'N x N / Z x N* : trouve seul 2^p 3^q et l''unicité de la décomposition ; oublie que p est dans Z'
+      verdict: partiel
+    - date: *id001
+      source: cours
+      extrait: 'Q->N : bien défini seulement après qu''on lui a montré 1/2 et 2/4 ; h(-6/8) : oublie f et la réduction'
+      verdict: faux
+    maj: *id001
   topo-n-0018:
     niveau: fragile
     vision: intérieur = plus grand ouvert contenu dans A = réunion des boules ouvertes contenues dans A ; x intérieur si une boule ENTIERE autour de x est dans A
@@ -830,20 +852,38 @@ notions:
       verdict: juste
     maj: 2026-11-23
   topo-n-0020:
-    niveau: recitee
-    vision: stabilités connues (intersection finie d'ouverts, réunion quelconque ; l'inverse pour les fermés) ; int(A inter B)=int A inter int B ; int A U int B inclus dans int(A U B), contre-exemple pas trouvé seul
+    niveau: fragile
+    vision: 'intérieur = plus grand ouvert inclus dans A = réunion des ouverts inclus ; int[0,1]=]0,1[, int Q=vide (boule contient un irrationnel) ; int(A inter B)=int A inter int B ; int A U int B inclus dans int(A U B) mais inclusion stricte possible : [0,1] et [1,2] trouvé seul'
     liens: []
     liens_manquants: []
     confusions:
     - date: 2026-11-19
-      texte: contre-exemple de l'inclusion stricte cherché avec deux OUVERTS (donne l'égalité) ; voit ensuite qu'il faut des fermés qui se touchent mais ne calcule pas
+      texte: contre-exemple de l'inclusion stricte cherché avec deux OUVERTS (donne l'égalité) ; voit ensuite qu'il faut des fermés qui se touchent mais ne calcule pas ; le 03/12 trouve seul [0,1] et [1,2] après un premier essai avec deux ouverts, qu'il explique (égalité)
+      statut: reparee
+    - date: *id001
+      texte: 'dit « intersection de toutes les boules ouvertes incluses dans A » (faux : c''est la réunion, intersection vide sur ]0,1[) ; sa raison (intersection infinie d''ouverts non ouverte) est valable mais pas suffisante'
+      statut: ouverte
+    - date: *id001
+      texte: 'preuve de int A U int B inclus dans int(A U B) : raisonne sur les points et conclut dans A U B au lieu de int(A U B) (deux fois) ; la croissance int A inclus dans int(A U B) n''est trouvée qu''après indication'
       statut: ouverte
     preuves:
     - date: 2026-11-19
       source: cours
       extrait: 'inclusion stricte int A U int B / int(A U B) : essaie ]0,1[ et ]1,2[ (égalité) ; puis [0,1] et [1,2] sans calculer'
       verdict: partiel
-    maj: 2026-11-23
+    - date: *id001
+      source: cours
+      extrait: 'int Q : invoque la densité de Q (mauvais sens) ; preuve par la boule trouvée seul ensuite ; boule contient un irrationnel : q*sqrt2 donné'
+      verdict: partiel
+    - date: *id001
+      source: cours
+      extrait: 'int(R\Q) : applique correctement la Prop. 9 (complémentaire de l''adhérence de Q) et trouve vide'
+      verdict: juste
+    - date: *id001
+      source: cours
+      extrait: contre-exemple [0,1] et [1,2] seul, calcule les trois ensembles ; ouverts ]0,1[,]1,2[ donnent l'égalité (expliqué)
+      verdict: juste
+    maj: *id001
   topo-n-0025:
     niveau: recitee
     vision: frontière = adhérence privée de l'intérieur ; adh(A) = int A U frontière (union disjointe)
@@ -1012,13 +1052,13 @@ notions:
       verdict: partiel
     - date: 2026-11-24
       source: exercice
-      extrait: 'ex02 Q1 et Q4 corrects, Q2 et ex03 Q2 sans decoupage (masse totale 4/3 et 3/5), ex03 Q3 non faite ; juge que ce sont des erreurs de vitesse'
+      extrait: ex02 Q1 et Q4 corrects, Q2 et ex03 Q2 sans decoupage (masse totale 4/3 et 3/5), ex03 Q3 non faite ; juge que ce sont des erreurs de vitesse
       verdict: partiel
       exercice: pro-td2-ex02
     maj: 2026-11-24
   proba-n-0048:
     niveau: fragile
-    vision: 'F_X(t)=P(X<=t), croissante, limites 0 et 1, continue a droite, caracterise la loi ; voit seul que P(X<=t)=P(X<t) n est vrai que sans masse ponctuelle'
+    vision: F_X(t)=P(X<=t), croissante, limites 0 et 1, continue a droite, caracterise la loi ; voit seul que P(X<=t)=P(X<t) n est vrai que sans masse ponctuelle
     liens:
     - vers: proba-n-0030
       texte: utilise F_Y(t)=P(g(X)<=t) puis derive quand g est monotone
@@ -1045,7 +1085,7 @@ notions:
     maj: 2026-11-24
   proba-n-0027:
     niveau: fragile
-    vision: 'E[X]=integrale de x f(x)dx si E|X| fini ; X=X+ - X- ; transfert pour psi positive ou integrable'
+    vision: E[X]=integrale de x f(x)dx si E|X| fini ; X=X+ - X- ; transfert pour psi positive ou integrable
     liens: []
     liens_manquants: []
     confusions:
@@ -1058,7 +1098,7 @@ notions:
     preuves:
     - date: 2026-11-24
       source: cours
-      extrait: 'definition par X+ et X- juste sur le fond, condition du transfert a moitie ; calcul de E[X] pour l uniforme non fini en cours'
+      extrait: definition par X+ et X- juste sur le fond, condition du transfert a moitie ; calcul de E[X] pour l uniforme non fini en cours
       verdict: partiel
     - date: 2026-11-24
       source: exercice
@@ -1080,7 +1120,7 @@ notions:
     preuves:
     - date: 2026-11-24
       source: cours
-      extrait: 'obstacle et remede trouves seul ; parite d abord refusee a tort ; calcul final donne par Claude, a refaire en ex02/ex03'
+      extrait: obstacle et remede trouves seul ; parite d abord refusee a tort ; calcul final donne par Claude, a refaire en ex02/ex03
       verdict: partiel
     - date: 2026-11-24
       source: exercice
@@ -1264,10 +1304,44 @@ notions:
       extrait: '1.3 : récurrence d''IPP complexe hésitante'
       verdict: partiel
     maj: '2026-12-03'
+  topo-n-0021:
+    niveau: fragile
+    vision: 'intérieur d''une union plus grand que l''union des intérieurs : un point commun de bord comme 1 dans [0,1] U [1,2] est intérieur à l''union sans l''être pour chacun ; deux ouverts donnent toujours l''égalité'
+    liens:
+    - vers: topo-n-0020
+      texte: voit que pour casser l'égalité il faut deux fermés qui se touchent
+    liens_manquants: []
+    confusions:
+    - date: *id001
+      texte: écrit que l'inclusion int A U int B dans int(A U B) se prouve point par point en passant par A U B ; ne passe par la croissance (A inclus dans A U B) qu'après indication
+      statut: ouverte
+    preuves:
+    - date: *id001
+      source: cours
+      extrait: '[0,1] et [1,2] : int de l''union ]0,2[ contient 1, union des int ne le contient pas ; trouvé seul après essai ]0,1[,]1,2['
+      verdict: juste
+    maj: *id001
+  topo-n-0024:
+    niveau: fragile
+    vision: 'adh(A U B)=adh A U adh B (égalité) et adh(A inter B) inclus dans adh A inter adh B (inclusion), dualité avec l''intérieur par complémentaire (Prop. 9) ; contre-exemple : deux ouverts qui se touchent ]0,1[ et ]1,2['
+    liens:
+    - vers: topo-n-0020
+      texte: applique la Prop. 9 (int A = complémentaire de l'adhérence du complémentaire) correctement sur R\Q
+    liens_manquants: []
+    confusions:
+    - date: *id001
+      texte: 'contre-exemple de adh(A inter B) strictement inclus dans adh A inter adh B : propose ]0,1[ et ]1/2,2[ (égalité) avant d''avoir deux ensembles qui se touchent sans point commun'
+      statut: ouverte
+    preuves:
+    - date: *id001
+      source: cours
+      extrait: 'énonce à froid : union égalité, intersection inclusion ; contre-exemple ]0,1[ et ]1,2[ trouvé après un premier essai en égalité et mon indication'
+      verdict: partiel
+    maj: *id001
 style:
-- pense à voix haute, mélange exemple et cas général (lui redonner le fil) ; comprend par un chiffre concret puis généralise
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
 - 'bloque plus sur la redaction ecrite que sur l''idee ; saute les justifications qu''il juge ''immediates'' (vide dans T_n, denombrabilite, bien defini) : lui faire ecrire la sous-partie manquante'
 - 'dit « inattention » ou « c''est l''oral » pour des confusions de fond (ouvert/boule ouverte, point dans la boule / boule dans l''ensemble, ponctuel/uniforme) : trancher cas par cas, lui faire écrire la définition avant d''appliquer'
 - 'bon réflexe : retrouve seul des identités et fait des liens (sup dans l''adhérence) ; en fin de séance, fatigué, il bâcle et écrit faux (exo 5) : lui faire relire les ensembles calculés'
+- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice'

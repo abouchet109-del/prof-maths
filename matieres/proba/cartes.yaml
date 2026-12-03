@@ -3713,3 +3713,29 @@
   tags:
   - prerequis-l1l2
   - propriete
+- id: ex-pro-exa2425-ex01
+  exercice: pro-exa2425-ex01
+  notion: proba-n-0142
+  recto: |-
+    <b>Exo pro-exa2425-ex01 : TLC et simulation en R (annale examen 2024-25)</b><br>
+    1. Énoncer le théorème limite central pour des variables aléatoires réelles.<br>
+    2. Soit \(k\in\mathbb N^*\) et \(p\in]0,1[\). On considère la fonction R :<br>
+    <code>T&lt;-function(k,p){ x&lt;-rbinom(1,1,p); n&lt;-1; while(sum(x)&lt;k){n&lt;-n+1; x=c(x,rbinom(1,1,p))}; print(n) }</code><br>
+    Expliquer ce que cette fonction permet de simuler. Si \(k=1\), quelle est la loi de la variable obtenue en sortie ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> 1. le TLC dit que la moyenne centrée et réduite tend en loi vers une gaussienne. 2. La boucle répète des épreuves de Bernoulli(\(p\)) jusqu'au \(k\)-ième succès : <code>n</code> est le rang du \(k\)-ième succès (loi binomiale négative), et pour \(k=1\) c'est la loi géométrique de paramètre \(p\).<br>
+    <br>
+    <b>Correction :</b><br>
+    1. Soit \((X_n)_{n\ge1}\) une suite de variables aléatoires réelles indépendantes, de même loi, de moment d'ordre 2 : \(\mu=E[X_1]\), \(\sigma^2=\mathrm{var}(X_1)\), \(\bar X_n=\frac1n\sum_{i=1}^nX_i\). Alors \(\sqrt n(\bar X_n-\mu)\xrightarrow{L}Z\), \(Z\) gaussienne centrée de variance \(\sigma^2\) (Thm 5.34).<br>
+    2. <code>rbinom(1,1,p)</code> est une épreuve de Bernoulli(\(p\)) ; <code>x</code> contient les résultats des épreuves déjà faites, <code>n</code> leur nombre.<br>
+    3. La boucle <code>while(sum(x)&lt;k)</code> ajoute une épreuve tant que le nombre de succès est \(&lt;k\) : elle s'arrête exactement au rang du \(k\)-ième succès.<br>
+    4. La fonction simule donc \(T_k\) : \(P(T_k=n)=\binom{n-1}{k-1}p^k(1-p)^{n-k}\) pour \(n\ge k\) (\(k-1\) succès parmi les \(n-1\) premières épreuves, puis un succès à l'épreuve \(n\), indépendance). C'est la loi binomiale négative (qui compte les épreuves, pas les échecs).<br>
+    5. Pour \(k=1\) : \(P(T_1=n)=p(1-p)^{n-1}\), \(n\ge1\) : loi géométrique de paramètre \(p\) sur \(\mathbb N^*\).<br>
+    <br>
+    <b>Piège :</b> <code>rnbinom</code> de R compte les échecs avant le \(k\)-ième succès, soit \(T_k-k\) ; ne pas oublier \(\sigma^2\) dans la limite gaussienne et l'hypothèse de moment d'ordre 2.<br>
+    <b>Coquilles / points d'attention :</b> énoncé du TLC donné d'après le cours appris le jour même ; R non maîtrisé d'après lui (verdict « presque » tranché par l'utilisateur) ; rédaction non relue.
+  source: 'Énoncé : proba/annales/exam-2024-25.pdf p.2 (Ex 1). Le corrigé officiel (exam-2024-25-corrige.pdf) ne traite pas l''exercice 1 : solution rédigée et vérifiée par Claude (TLC : poly Probabilités 5 Thm 5.34 p.81), à confirmer. Séance du 2026-12-03.'
+  chapitre: Chapitre 5 - Convergences
+  priorite: 1
+  tags: [exercice]
