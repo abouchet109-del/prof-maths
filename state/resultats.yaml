@@ -560,3 +560,47 @@
     Q3: méthode puis solution données ; confusion géométrique N/N*
     Q4: pas rédigée, méthode comprise
     Q5: pas rédigée, méthode comprise
+- date: 2026-12-03
+  exercice: pro-par2425-ex03
+  resultat: aide
+  palier_aide: 4
+  note: reprise ; rédaction non relue, résultats d'après son compte rendu ; Q1c refaite avec le corrigé en vérification (récurrence) ; Q2b paramètre de la géométrique inversé à l'oral, corrigé, verdict
+    tranché par l'utilisateur
+  questions:
+    Q1a: reussi
+    Q1b: reussi
+    Q1c: reussi
+    Q1d: aide
+    Q1e: reussi
+    Q1f: reussi
+    Q2a: reussi
+    Q2b: reussi
+    Q2c: reussi
+  complet: true
+  points:
+    Q1d: 'règle phi''(0)=iE[X] et dérivation du produit : pas comprise'
+- date: 2026-12-03
+  exercice: topo-uvsq-cc1-2025-ex02q1
+  resultat: reussi
+  palier_aide: 0
+  note: rédaction non relue, d'après son compte rendu ; espace ambiant E demandé (lecture d'énoncé, pas un palier)
+- date: 2026-12-03
+  exercice: topo-uvsq-cc1-2024-ex03q2
+  resultat: aide
+  palier_aide: 1
+  note: rédaction non reçue ; palier 1 demandé
+- date: 2026-12-03
+  exercice: topo-uvsq-cc1-2025-ex03q1
+  resultat: aide
+  palier_aide: 1
+  note: rédaction non reçue ; palier 1 demandé
+- date: 2026-12-03
+  exercice: topo-uvsq-td1-ex12
+  resultat: aide
+  palier_aide: 1
+  note: rédaction non reçue ; palier 1 sur les propriétés 1, 4, 9, 11, 12 ; 9 et 10 crues fausses (elles sont vraies)
+- date: 2026-12-03
+  exercice: pro-exa2425-ex01
+  resultat: presque
+  palier_aide: 0
+  note: tranché par l'utilisateur ; énoncé du TLC donné, R non maîtrisé ; rédaction non relue
