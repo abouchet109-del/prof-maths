@@ -282,9 +282,17 @@ def test_rotation_jour_planifie_mais_non_travaille():
     # le 10/11 était planifié (mesure) mais aucun résultat ce jour-là : le dernier bloc travaillé est celui du 09/11
     p = P.plan_jour(ctx(exos, [res("2026-11-09", "t1")], blocs=blocs), D(2026, 11, 11))
     assert p["matiere"] == "mesure"
-    # un résultat du jour même ou d'un jour postérieur ne compte pas
+    # 04/12/2026 : deuxième séance du 10 (bloc mesure déjà travaillé ce jour-là, plus rien en mesure) : on part de la
+    # mesure, donc proba
     p = P.plan_jour(ctx(exos, [res("2026-11-10", "m1")], blocs=blocs), D(2026, 11, 10))
-    assert p["matiere"] == "topologie"
+    assert p["matiere"] == "proba"
+    # deuxième séance du jour, la matière du jour a encore à faire : on la garde
+    exos2 = exos + [ex("m2", "mesure")]
+    p = P.plan_jour(ctx(exos2, [res("2026-11-10", "m1")], blocs=blocs), D(2026, 11, 10))
+    assert p["matiere"] == "mesure"
+    # séance du 10 finie après minuit (résultat daté du 11), nouvelle séance le 11 : la mesure compte, donc proba
+    p = P.plan_jour(ctx(exos2, [res("2026-11-09", "t1"), res("2026-11-11", "m1")], blocs=blocs), D(2026, 11, 11))
+    assert p["matiere"] == "proba"
 
 
 def test_annales_a_la_fin_puis_elles_remplissent_la_seance():
@@ -300,6 +308,20 @@ def test_annales_a_la_fin_puis_elles_remplissent_la_seance():
     p = P.plan_jour(ctx(exos, r, dispo=dispo), D(2026, 11, 5))
     assert p["phase_annales"] is True
     assert [e["id"] for e, g in p["items"] if g.startswith("annale")] == ["a1", "a2"]   # plus d'une par jour
+
+
+def test_jour_d_annales_leurs_notions_passent_d_abord_et_pas_de_bloc_fantome():
+    # relecture du 04/12/2026 : bloc vide un jour d'annales -> matière None, notions des annales « d'abord »
+    exos = [ex("v1", "topologie", t=200),
+            dict(ex("a1", "proba", t=120), annale_prioritaire=True, annale={"nature": "exam", "annee": "2024-25"},
+                 notions=["n-b"])]
+    notions = {"n-b": notion("n-b", "Chapitre 4 - Z", "4.1 Z", "proba")}
+    c = ctx(exos, [res("2026-11-04", "v1")], dispo={"annales_a_la_fin": True, "premier_passage": True},
+            notions=notions, cartes=[carte("cB", "n-b")])
+    p = P.plan_jour(c, D(2026, 11, 5))
+    assert [e["id"] for e, _ in p["items"]] == ["a1"] and p["matiere"] is None
+    assert P.anki(c, p)["d_abord"] == ["cB"]
+    assert any("Bloc du jour : annales" in x for x in P.rediger(c, p, P.anki(c, p)))
 
 
 def test_calibrage_du_temps_d_exercices():
@@ -329,6 +351,17 @@ def test_premier_passage_le_plan_ne_gere_que_les_exercices_jamais_vus():
     assert p["bilan"]["total"] == 30
     sans = P.plan_jour(ctx(exos, r), D(2026, 11, 20))
     assert "v1" in [e["id"] for e, _ in sans["items"]]                        # sans la clé : reprise avec Claude
+
+
+def test_quota_de_notions_continue_sur_les_autres_matieres():
+    # 04/12/2026 (simulation jusqu'au 03/01 : 42 notions jamais servies) : la matière du bloc épuisée, le quota
+    # passe aux autres matières dans l'ordre du cycle
+    exos = [ex("t1", "topologie", sc="Chapitre 1 - X > 1.1 A")]
+    notions = {"n-t": notion("n-t", "Chapitre 1 - X", "1.1 A"),
+               "n-m": notion("n-m", "Chapitre 1 - Y", "1.1 B", "mesure")}
+    c = ctx(exos, notions=notions, cartes=[carte("cT", "n-t"), carte("cM", "n-m")], dispo={"notions_par_jour": 5})
+    p = P.plan_jour(c, D(2026, 11, 4))
+    assert p["matiere"] == "topologie" and P.anki(c, p)["nouvelles"] == ["cT", "cM"]
 
 
 def test_rotation_seance_finie_le_lendemain():
@@ -1173,7 +1206,8 @@ def test_d_prerequis_servi_aussi_au_premier_sous_chapitre_de_chaque_matiere_qui_
     c["exercices"] = [e for e in c["exercices"] if e["matiere"] == "mesure"]
     p = P.plan_jour(c, D(2026, 11, 4))
     assert p["matiere"] == "mesure" and p["sous_chapitre"] == sc("1.2")
-    assert anki_ids(c, p) == ["cm1", "cp", "cm2", "cm3"]         # pas de doublon, pas en tête de matière
+    # pas de doublon, pas en tête de matière ; puis (04/12/2026) les autres matières complètent le quota
+    assert anki_ids(c, p)[:4] == ["cm1", "cp", "cm2", "cm3"] and anki_ids(c, p).count("cp") == 1
     # anciennes notes
     c["couverture"] = {"topo-p": {"statut": "couverte", "notes": [7]}, "m-n2": {"statut": "couverte", "notes": [8]},
                        "m-n1": {"statut": "couverte", "notes": [6]}}

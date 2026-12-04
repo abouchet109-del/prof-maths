@@ -257,12 +257,21 @@ def matiere_du_jour(blocs, resultats, d: dt.date, a_planifier) -> str | None:
     """Rotation : matière suivante dans E.CYCLE après celle du dernier bloc effectivement travaillé
     (date antérieure à `d` avec au moins un résultat). On saute une matière sans rien à planifier."""
     travaillees = {E.en_date(r["date"]) for r in resultats}
-    # Une séance peut finir le lendemain (01/12/2026 : bloc du 01, résultats datés du 02) : un bloc est travaillé
-    # s'il y a un résultat entre sa date et le bloc suivant (ou `d`), pas seulement le jour même.
-    dates = sorted(E.en_date(k) for k in (blocs or {}) if E.en_date(k) < d)
-    suivant = {k: (dates[i + 1] if i + 1 < len(dates) else d) for i, k in enumerate(dates)}
-    anterieurs = [(E.en_date(k), v) for k, v in (blocs or {}).items()
-                  if E.en_date(k) < d and any(E.en_date(k) <= t < suivant[E.en_date(k)] for t in travaillees)]
+    # Deuxième séance du même jour (relecture du 04/12/2026) : on garde la matière déjà choisie ce jour-là, sinon
+    # les résultats de la première séance feraient changer la matière.
+    aujourd_hui = next((v.get("matiere") for k, v in (blocs or {}).items() if E.en_date(k) == d), None)
+    if aujourd_hui and d in travaillees:
+        if a_planifier.get(aujourd_hui):
+            return aujourd_hui
+        anterieurs = [(d, {"matiere": aujourd_hui})]          # bloc du jour travaillé et épuisé : on part de lui
+    else:
+        # Une séance peut finir le lendemain (01/12/2026 : bloc du 01, résultats datés du 02) : un bloc est travaillé
+        # s'il y a un résultat entre sa date et le bloc suivant ; pour le dernier, jusqu'à `d` inclus (séance
+        # finie après minuit et nouvelle séance le même jour).
+        dates = sorted(E.en_date(k) for k in (blocs or {}) if E.en_date(k) < d)
+        suivant = {k: (dates[i + 1] if i + 1 < len(dates) else d + dt.timedelta(1)) for i, k in enumerate(dates)}
+        anterieurs = [(E.en_date(k), v) for k, v in (blocs or {}).items()
+                      if E.en_date(k) < d and any(E.en_date(k) <= t < suivant[E.en_date(k)] for t in travaillees)]
     debut = 0
     if anterieurs:
         m = max(anterieurs, key=lambda t: t[0])[1].get("matiere")
@@ -300,9 +309,12 @@ def bilan(ctx, d: dt.date, exos, etats, info=None) -> dict:
     # la charge restante divisée par le nombre de jours de travail restants, pour tout finir avant `fin`.
     jours = sum(1 for m in minutes if m > 0)
     besoin = math.ceil(total / jours) if dispo.get("calibrer_exercices") and jours else 0
+    besoin_brut = besoin
+    if dispo.get("minutes_exercices_max"):           # relecture du 04/12/2026 : plafond, avec alerte au-delà
+        besoin = min(besoin, dispo["minutes_exercices_max"])
     capacite = sum(max(m, besoin) if m > 0 else 0 for m in minutes)
     return {"par": par, "total": total, "capacite": capacite, "marge": capacite - total, "fin": fin,
-            "besoin_jour": besoin}
+            "besoin_jour": besoin, "besoin_brut": besoin_brut}
 
 
 # ------------------------------------------------------------------ plan du jour
@@ -437,7 +449,13 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
             break   # hors période quota : une annale par jour au plus
 
     # (c) le bloc : ligne principale du sous-chapitre courant de la matière du jour, puis des suivants
-    m = matiere_du_jour(ctx.get("blocs"), resultats, d, cands)
+    # Relecture du 04/12/2026 : avec l'objectif calibré, la rotation ne prend que les matières qui ont encore de
+    # l'objectif (ligne principale) ; le secondaire et l'exotique seulement quand il n'y en a plus nulle part.
+    objectif = {k: v for k, v in cands.items() if courants.get(k) is not None}
+    rotation = objectif if (fin_annales or ctx["dispo"].get("calibrer_exercices")) and objectif else cands
+    if fin_annales and plan["phase_annales"] and restant < min((e["temps_min"] for e in exos), default=0):
+        rotation = {}
+    m = matiere_du_jour(ctx.get("blocs"), resultats, d, rotation)
     if m:
         # un exercice qui ne tient pas est sauté, mais le bloc ne saute pas à un sous-chapitre plus loin
         butee = None
@@ -448,8 +466,9 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
                 butee = e.get("sous_chapitre")
         bloc = [e for e, g in plan["items"] if g == "bloc"]
         sc = bloc[0].get("sous_chapitre") if bloc else courants[m]
-        plan["matiere"], plan["sous_chapitre"] = m, sc
-        plan["vitaux"] = vitaux_acquis(par_sc[m].get(sc, []), etats)
+        if bloc or sc:      # relecture du 04/12/2026 : pas de matière du jour si rien n'a été placé au bloc
+            plan["matiere"], plan["sous_chapitre"] = m, sc
+            plan["vitaux"] = vitaux_acquis(par_sc[m].get(sc, []), etats)
     return plan
 
 
@@ -581,16 +600,17 @@ def notions_requises(ctx, plan) -> set[str]:
     dont une notion préalable n'a pas été vue) : dans la matière du bloc, toutes les notions du poly et tous les
     prérequis rattachés (règle d) des sous-chapitres jusqu'au plus avancé des exercices du bloc ; plus les notions
     citées par les exercices du bloc et de l'annale, et leurs prérequis (`requis_par`)."""
-    if not plan.get("sous_chapitre"):
-        return set()
-    m, fin = plan["matiere"], E.cle_sc(sc_max_du_jour(plan))
-    scs = [s for s in _sc_matiere(ctx, plan) if E.cle_sc(s) <= fin]
-    cles = {tuple(E.cle_sc(s)) for s in scs}
-    res = {n["id"] for n in ctx["notions"].values()
-           if n.get("matiere") == m and n.get("sous_chapitre") and tuple(E.cle_sc(_sc_notion(n))) in cles}
-    rattaches = prerequis_par_sc(ctx, m)
-    for s in scs:
-        res |= set(prerequis_de(rattaches, s))
+    res = set()
+    if plan.get("sous_chapitre"):
+        m, fin = plan["matiere"], E.cle_sc(sc_max_du_jour(plan))
+        scs = [s for s in _sc_matiere(ctx, plan) if E.cle_sc(s) <= fin]
+        cles = {tuple(E.cle_sc(s)) for s in scs}
+        res = {n["id"] for n in ctx["notions"].values()
+               if n.get("matiere") == m and n.get("sous_chapitre") and tuple(E.cle_sc(_sc_notion(n))) in cles}
+        rattaches = prerequis_par_sc(ctx, m)
+        for s in scs:
+            res |= set(prerequis_de(rattaches, s))
+    # 04/12/2026 (relecture) : même sans bloc (jour d'annales), les notions citées par les exercices du jour comptent.
     # Tous les exercices du jour, reprises comprises (02/12/2026) : une reprise peut citer une notion jamais apprise.
     items = list(plan["items"])
     cites = {n for e, _ in items for n in e.get("notions") or []}
@@ -680,6 +700,22 @@ def ordre_cartes(ctx, plan, libres) -> list[dict]:
         for sc in sc_precedents(ctx, plan) + [plan["sous_chapitre"]] + sc_suivants(ctx, plan):
             # Dans un sous-chapitre, les prérequis L1-L2 (règle (d) : y compris ceux d'une autre matière que
             # requiert un élément du sous-chapitre) passent avant le poly.
+            prereq = set(prerequis_de(rattaches, sc))
+            poly = {n["id"] for n in ctx["notions"].values()
+                    if n.get("matiere") == m and _dans_sc(n, sc) and not est_prerequis(n)}
+            ordre += [c for c in libres if c.get("notion") in prereq]
+            ordre += [c for c in libres if c.get("notion") in poly]
+    # 04/12/2026 : quand la matière du bloc n'a plus de notion à apprendre (ou une matière n'a plus d'exercice,
+    # donc plus de bloc), le quota continue sur les autres matières, dans l'ordre du cycle puis du poly : sinon
+    # leurs notions ne seraient jamais servies et le cours ne serait pas fini avant `fin_cartes`.
+    m0 = plan.get("matiere")
+    debut = (E.CYCLE.index(m0) + 1) if m0 in E.CYCLE else 0
+    for k in range(len(E.CYCLE)):
+        m = E.CYCLE[(debut + k) % len(E.CYCLE)]
+        if m == m0:
+            continue
+        rattaches = prerequis_par_sc(ctx, m)
+        for sc in _sc_matiere(ctx, {**plan, "matiere": m}):
             prereq = set(prerequis_de(rattaches, sc))
             poly = {n["id"] for n in ctx["notions"].values()
                     if n.get("matiere") == m and _dans_sc(n, sc) and not est_prerequis(n)}
@@ -958,7 +994,7 @@ def lignes_rythme(r, capacite: int, premier=False) -> list[str]:
              f"restants) ; 7 derniers jours : {r['observe']}, pour {r['tentatives']} tentatives dont {r['seuls']} "
              f"réussies seul.")
     if r["fin_projetee"] is None:
-        L.append(f"- Projection : **aucun exercice réussi seul sur 7 jours : à ce rythme, pas fini le {r['fin']}**.")
+        L.append(f"- Projection : **aucun exercice {'vu' if premier else 'réussi seul'} sur 7 jours : à ce rythme, pas fini le {r['fin']}**.")
     elif r["fin_projetee"] > r["fin"]:
         L.append(f"- Projection : **fin le {r['fin_projetee']}, après le {r['fin']}**.")
     else:
@@ -980,8 +1016,12 @@ def echeance(ctx, plan) -> list[str]:
     if b.get("besoin_jour"):
         lignes.append(f"- Temps d'exercices calibré : au moins {b['besoin_jour']} min par jour de travail (charge restante "
                       "/ jours restants), recalculé à chaque séance : un jour faible relève les suivants.")
+    if b.get("besoin_brut", 0) > b.get("besoin_jour", 0):
+        lignes.append(f"- **ALERTE** : il faudrait {b['besoin_brut']} min par jour, au-dessus du plafond "
+                      f"`minutes_exercices_max` ({b['besoin_jour']} min) : ajouter du temps ou réduire l'objectif.")
     if ctx["dispo"].get("annales_a_la_fin"):
-        lignes.append("- Annales : " + ("**ouvertes**, tous les vitaux et importants sont réussis seul."
+        lignes.append("- Annales : " + ("**ouvertes**, tous les vitaux et importants sont "
+                                        + ("vus." if pp else "réussis seul.")
                                         if plan.get("phase_annales") else
                                         "après tous les vitaux et importants " + ("vus une fois" if pp else "réussis seul")
                                         + " (toutes matières)."))
@@ -1076,7 +1116,10 @@ def rediger(ctx, plan, cartes) -> list[str]:
     else:
         if plan["matiere"]:
             x, y = plan["vitaux"]
-            L.append(f"Bloc du jour : {NOMS[plan['matiere']]} — {plan['sous_chapitre']} (vitaux acquis {x}/{y})")
+            mot = "vus" if premier_passage(ctx) else "acquis"
+            L.append(f"Bloc du jour : {NOMS[plan['matiere']]} — {plan['sous_chapitre']} (vitaux {mot} {x}/{y})")
+        elif plan.get("phase_annales"):
+            L.append("Bloc du jour : annales (tous les vitaux et importants sont vus)")
         else:
             L.append("Bloc du jour : aucun (rien à planifier)")
         dj = plan.get("dernier_jour")
@@ -1330,8 +1373,9 @@ def bilan_seance(ctx, d: dt.date, client=None) -> list[str]:
     L += lignes_rythme(rythme(ctx, demain, exos, _etats(exos, ctx["resultats"], demain, premier_passage(ctx))), b["capacite"],
                        premier_passage(ctx))
     if b["marge"] < 0:
-        L.append(f"  - **ALERTE** : il manque {-b['marge']} min (les annales s'ouvrent plus tôt ; on coupe d'abord "
-                 "l'exotique, puis le secondaire, jamais une annale).")
+        L.append(f"  - **ALERTE** : il manque {-b['marge']} min (" + ("ajouter du temps, voir `minutes_exercices_max`" if ctx["dispo"].get("annales_a_la_fin")
+                                                    else "les annales s'ouvrent plus tôt")
+                 + " ; on coupe d'abord l'exotique, puis le secondaire, jamais une annale).")
     return L
 
 

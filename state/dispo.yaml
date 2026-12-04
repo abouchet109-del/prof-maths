@@ -13,11 +13,12 @@ notions_par_jour: 8              # minimum de notions nouvelles par jour, chacun
 fin_cartes: 2027-01-03           # toutes les notions apprises la veille des examens (demande du 23/11/2026 : deadline 04/01) ;
                                  # sans cette ligne : une semaine avant `fin`
 minutes_reprises_max: 30         # plafond de minutes de reprises par jour (toutes matières)
+minutes_exercices_max: 360       # 04/12/2026 : plafond du calibrage (6 h) ; au-delà, alerte dans « Échéance »
 premier_passage: true           # 04/12/2026 : le plan ne gère que les exercices jamais vus ; les reprises des exercices
                                  # déjà vus sont gérées par l'utilisateur (ni reprise planifiée, ni charge)
 calibrer_exercices: true        # 04/12/2026 : minutes d'exercices du jour = max(ci-dessus, charge restante / jours de travail restants),
                                  # recalculé à chaque séance : tout l'objectif fini avant `fin` (un jour faible relève les suivants)
-annales_a_la_fin: true          # 04/12/2026 : aucune annale tant qu'un vital ou important (toutes matières) n'est pas réussi seul ;
+annales_a_la_fin: true          # 04/12/2026 : aucune annale tant qu'un vital ou important (toutes matières) n'est pas vu une fois ;
                                  # ensuite les annales remplissent les séances (annales_libres_des n'a plus d'effet)
 annales_libres_des: 2026-12-07   # à partir de cette date, toutes les annales prioritaires sont éligibles
 exceptions:
