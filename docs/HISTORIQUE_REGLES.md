@@ -19,3 +19,5 @@
 | 02/12/2026 | Carte Preuve : idée en 3-5 lignes puis preuve détaillée justifiée ; corrections d'exercices une étape par ligne | Cartes Anki |
 | 02/12/2026 | Recto des cartes Preuve : « Montrer que : <énoncé démontré> » sous le nom | Cartes Anki |
 | 02/12/2026 | Cours des exercices du jour d'abord : paquet filtré à part, compté dans le quota (l'ordre du poly complète) ; reprises comprises | PLAN.md (cartes de cours) |
+| 03/12/2026 | Rotation des matières : une séance finie le lendemain compte pour son bloc | — (correctif) |
+| 04/12/2026 | Annales seulement après tous les vitaux et importants réussis seul ; temps d'exercices calibré chaque jour pour tout finir avant le 03/01 | Principes |

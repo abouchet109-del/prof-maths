@@ -287,6 +287,37 @@ def test_rotation_jour_planifie_mais_non_travaille():
     assert p["matiere"] == "topologie"
 
 
+def test_annales_a_la_fin_puis_elles_remplissent_la_seance():
+    # 04/12/2026 : aucune annale tant qu'un vital ou important hors annales n'est pas réussi seul (toutes matières)
+    exos = [ex("v1", "topologie"), dict(ex("i1", "proba"), importance="important"),
+            dict(ex("a1", "proba"), annale_prioritaire=True, annale={"nature": "exam", "annee": "2024-25"}),
+            dict(ex("a2", "topologie"), annale_prioritaire=True, annale={"nature": "exam", "annee": "2023-24"})]
+    dispo = {"annales_a_la_fin": True}
+    c = ctx(exos, [], dispo=dispo)
+    p = P.plan_jour(c, D(2026, 11, 4))
+    assert p["phase_annales"] is False and not any(g.startswith("annale") for _, g in p["items"])
+    r = [res("2026-11-04", "v1"), res("2026-11-04", "i1")]
+    p = P.plan_jour(ctx(exos, r, dispo=dispo), D(2026, 11, 5))
+    assert p["phase_annales"] is True
+    assert [e["id"] for e, g in p["items"] if g.startswith("annale")] == ["a1", "a2"]   # plus d'une par jour
+
+
+def test_calibrage_du_temps_d_exercices():
+    # 04/12/2026 : chaque jour de travail reçoit au moins charge restante / jours restants
+    exos = [ex(f"v{k}", "topologie", t=2000) for k in range(10)]
+    c = ctx(exos, [], dispo={"calibrer_exercices": True})
+    d = D(2026, 11, 4)
+    fin = E.en_date(c["dispo"]["fin"]) if c["dispo"].get("fin") else E.en_date(c["dispo"]["examens"]) - dt.timedelta(1)
+    jours = sum(1 for j in E.jours(d, fin) if E.jour_info(c["dispo"], j)["minutes_exercices"] > 0)
+    p = P.plan_jour(c, d)
+    besoin = -(-20000 // jours)
+    assert besoin > 240 and p["bilan"]["besoin_jour"] == besoin
+    assert p["info"]["minutes_exercices"] == besoin and p["info"]["calibre"]
+    assert p["bilan"]["marge"] >= 0
+    # sans la clé : comportement inchangé
+    assert P.plan_jour(ctx(exos, []), d)["bilan"]["besoin_jour"] == 0
+
+
 def test_rotation_seance_finie_le_lendemain():
     # 03/12/2026 : bloc modélisation du 01/12, séance finie le 02/12 (résultats datés du 02) : le 03, topologie
     exos = [ex("t1", "topologie"), ex("p1", "proba"), ex("o1", "modelisation"), ex("o2", "modelisation")]

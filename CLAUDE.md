@@ -10,7 +10,7 @@ Système de révision du S5 de L3 à Paris Cité (topologie, mesure, modélisati
 - **Modèle de compréhension** (`state/comprehension.yaml`, format `docs/FORMATS.md`) : ce que l'utilisateur dit à voix haute est la donnée principale. Le cours mesure ce qu'il tient avant d'enseigner, une étape à la fois ; le debrief fixe le niveau de chaque notion travaillée sur preuve, et le plan en tire cartes, exercices et « À consolider ».
 - **Une conversation par séance** : cours, exercices, puis debrief. Une nouvelle séance, une nouvelle conversation.
 - **Économe en tokens, sans rien céder sur la justesse** : lectures ciblées (grep, extraits, page du PDF utile plutôt que le poly entier), scripts plutôt que lecture à la main, réponses courtes, modèle le moins cher qui garantit un résultat juste. Jamais d'économie sur la vérification d'une carte, d'un corrigé ou d'un calcul.
-- **Annales de Paris Cité prioritaires** : si le temps manque, on coupe d'abord l'exotique, puis le secondaire, jamais une annale.
+- **Annales de Paris Cité à la fin, jamais coupées** : aucune annale tant que tous les exercices vitaux et importants (toutes matières) ne sont pas réussis seul une fois ; ensuite les annales remplissent les séances. Le temps d'exercices par jour se calibre seul pour finir tout l'objectif avant le 03/01 (`calibrer_exercices`). Si le temps manque, on coupe d'abord l'exotique, puis le secondaire, jamais une annale.
 - **Objectif de l'échéance** : chaque annale de Paris Cité, exercice vital et important réussi seul une fois. La section « Échéance » de `NOW.md` donne le rythme requis, le rythme observé et la date de fin projetée (`plan.rythme`) : la lire à l'utilisateur en début de séance.
 
 ## Pendant une séance d'exercices (aller vite)

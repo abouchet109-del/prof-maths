@@ -281,14 +281,27 @@ def bilan(ctx, d: dt.date, exos, etats, info=None) -> dict:
             par[e["matiere"]][E.categorie(e)] += e["temps_min"]
     dispo = ctx["dispo"]
     fin = E.en_date(dispo["fin"]) if dispo.get("fin") else E.en_date(dispo["examens"]) - dt.timedelta(1)
-    capacite = sum(E.jour_info(dispo, j)["minutes_exercices"] for j in E.jours(d, fin))
-    if info is not None:
-        capacite += info["minutes_exercices"] - E.jour_info(dispo, d)["minutes_exercices"]
+    minutes = [E.jour_info(dispo, j)["minutes_exercices"] for j in E.jours(d, fin)]
+    if info is not None and minutes:
+        minutes[0] = info["minutes_exercices"]
     total = sum(sum(v.values()) for v in par.values())
-    return {"par": par, "total": total, "capacite": capacite, "marge": capacite - total, "fin": fin}
+    # Calibrage (demande du 04/12/2026 : « je travaille plus s'il le faut ») : chaque jour de travail reçoit au moins
+    # la charge restante divisée par le nombre de jours de travail restants, pour tout finir avant `fin`.
+    jours = sum(1 for m in minutes if m > 0)
+    besoin = math.ceil(total / jours) if dispo.get("calibrer_exercices") and jours else 0
+    capacite = sum(max(m, besoin) if m > 0 else 0 for m in minutes)
+    return {"par": par, "total": total, "capacite": capacite, "marge": capacite - total, "fin": fin,
+            "besoin_jour": besoin}
 
 
 # ------------------------------------------------------------------ plan du jour
+def phase_annales(exos, etats) -> bool:
+    """Vrai quand tous les exercices vitaux et importants hors annales, toutes matières, sont réussis seul
+    une fois (état acquis ou maîtrisé) : les annales peuvent commencer (règle du 04/12/2026)."""
+    return all(etats[e["id"]]["etat"] in E.ACQUIS for e in exos
+               if not e.get("annale_prioritaire") and E.categorie(e) in ("vital", "important"))
+
+
 def annale_eligible(e, d: dt.date, dispo, courants, limites, marge: int) -> bool:
     """Une annale n'est éligible que si son sous-chapitre est déjà passé dans sa matière (avant le
     sous-chapitre courant), sauf à partir de `annales_libres_des` ou si la marge est négative."""
@@ -340,6 +353,8 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
             "dernier_jour": max((E.en_date(r["date"]) for r in resultats if E.en_date(r["date"]) < d), default=None)}
     if info["off"]:
         return plan
+    if plan["bilan"]["besoin_jour"] > info["minutes_exercices"]:
+        info = plan["info"] = {**info, "minutes_exercices": plan["bilan"]["besoin_jour"], "calibre": True}
     restant = info["minutes_exercices"]
     ids = set()
 
@@ -391,14 +406,23 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         return bool(e.get("annale")) and _annee(e) == derniere.get(e["matiere"])
 
     marge = plan["bilan"]["marge"]
-    annales = [e for e in exos if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais"
-               and annale_eligible(e, d, ctx["dispo"], courants, limites, marge)]
-    if not info["quota"]:
-        annales = [e for e in annales if not blanc(e)]
+    fin_annales = ctx["dispo"].get("annales_a_la_fin")
+    plan["phase_annales"] = phase_annales(exos, etats) if fin_annales else None
+    if fin_annales:
+        # Règle du 04/12/2026 : aucune annale tant qu'un exercice vital ou important (hors annales), toutes
+        # matières, n'est pas réussi seul une fois ; ensuite, les annales remplissent la séance.
+        annales = [e for e in exos if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais"]
+        if not plan["phase_annales"]:
+            annales = []
+    else:
+        annales = [e for e in exos if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais"
+                   and annale_eligible(e, d, ctx["dispo"], courants, limites, marge)]
+        if not info["quota"]:
+            annales = [e for e in annales if not blanc(e)]
     # examens blancs en dernier, puis les années les plus récentes d'abord
     annales.sort(key=lambda e: (blanc(e), -int(_annee(e)[:4] or 0), e["ordre"]))
     for e in annales:
-        if ajouter(e, "annale " + _annee(e)) and not info["quota"]:
+        if ajouter(e, "annale " + _annee(e)) and not info["quota"] and not fin_annales:
             break   # hors période quota : une annale par jour au plus
 
     # (c) le bloc : ligne principale du sous-chapitre courant de la matière du jour, puis des suivants
@@ -939,6 +963,13 @@ def echeance(ctx, plan) -> list[str]:
     lignes = lignes_rythme(rythme(ctx, plan["date"], plan["exos"], plan["etats"]), b["capacite"])
     lignes += [f"- Jusqu'à la maîtrise (2 réussites espacées, chaque exercice compté une fois) : {b['total']} min ; "
                f"capacité jusqu'au {b['fin']} : {b['capacite']} min ; marge : {b['marge']} min."]
+    if b.get("besoin_jour"):
+        lignes.append(f"- Temps d'exercices calibré : au moins {b['besoin_jour']} min par jour de travail (charge restante "
+                      "/ jours restants), recalculé à chaque séance : un jour faible relève les suivants.")
+    if ctx["dispo"].get("annales_a_la_fin"):
+        lignes.append("- Annales : " + ("**ouvertes**, tous les vitaux et importants sont réussis seul."
+                                        if plan.get("phase_annales") else
+                                        "après tous les vitaux et importants réussis seul (toutes matières)."))
     part = b["capacite"] * PART_CAPACITE
     for m in E.MATIERES:
         v = b["par"][m]
