@@ -79,9 +79,20 @@ def charger_couverture(racine=E.RACINE) -> dict:
     return res
 
 
-def _etats(exos, resultats, d):
+def _etats(exos, resultats, d, premier=False):
+    """États des exercices au jour `d`. `premier` (dispo `premier_passage`, règle du 04/12/2026) : le plan ne gère
+    que le premier passage ; un exercice déjà vu (au moins un résultat) compte comme fini pour le plan (état
+    `maitrise`, jamais dû) : l'utilisateur gère lui-même ses reprises."""
     h = E.historique(resultats)
-    return {e["id"]: E.etat_exercice(h.get(e["id"], []), d) for e in exos}
+    res = {e["id"]: E.etat_exercice(h.get(e["id"], []), d) for e in exos}
+    if premier:
+        res = {i: (st if st["etat"] == "jamais" else {**st, "etat": "maitrise", "est_du": False})
+               for i, st in res.items()}
+    return res
+
+
+def premier_passage(ctx) -> bool:
+    return bool((ctx.get("dispo") or {}).get("premier_passage"))
 
 
 def _annee(e) -> str:
@@ -346,7 +357,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     resultats = ctx["resultats"] if resultats is None else resultats
     info = info_seance(ctx["dispo"], d) if seance else E.jour_info(ctx["dispo"], d)
     exos = [e for e in ctx["exercices"] if E.planifiable(e)]
-    etats = _etats(exos, resultats, d)
+    etats = _etats(exos, resultats, d, premier_passage(ctx))
     plan = {"date": d, "info": info, "items": [], "minutes": 0, "etats": etats, "exos": exos,
             "matiere": None, "sous_chapitre": None, "vitaux": None, "courants": {},
             "bilan": bilan(ctx, d, exos, etats, info if seance else None), "seance": seance,
@@ -923,8 +934,8 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
     dispo = ctx["dispo"]
     fin = E.en_date(dispo["fin"]) if dispo.get("fin") else E.en_date(dispo["examens"]) - dt.timedelta(1)
     jours = sum(1 for j in E.jours(d, fin) if E.jour_info(dispo, j)["minutes_exercices"] > 0)
-    avant = _etats(objectif, resultats, d - dt.timedelta(8))
-    hier = _etats(objectif, resultats, d - dt.timedelta(1))
+    avant = _etats(objectif, resultats, d - dt.timedelta(8), premier_passage(ctx))
+    hier = _etats(objectif, resultats, d - dt.timedelta(1), premier_passage(ctx))
     observe = sum(1 for e in objectif if hier[e["id"]]["etat"] in E.ACQUIS and avant[e["id"]]["etat"] not in E.ACQUIS)
     recents = [r for r in resultats if d - dt.timedelta(7) <= E.en_date(r["date"]) < d]
     projetee = d + dt.timedelta(math.ceil(len(reste) * 7 / observe)) if observe and reste else None
@@ -935,14 +946,15 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
             "fin_projetee": projetee, "minutes_jour": math.ceil(charge / jours) if jours else None}
 
 
-def lignes_rythme(r, capacite: int) -> list[str]:
-    L = [f"- Objectif (annales, vital, important réussis seul une fois) : {r['acquis']}/{r['objectif']} exercices ; "
+def lignes_rythme(r, capacite: int, premier=False) -> list[str]:
+    fait = "vus une première fois" if premier else "réussis seul une fois"
+    L = [f"- Objectif (annales, vital, important {fait}) : {r['acquis']}/{r['objectif']} exercices ; "
          f"au moins {r['charge']} min pour {capacite} min de capacité."]
     if not r["reste"]:
         return L + ["- Rythme : objectif atteint."]
     if not r["jours"]:
         return L + ["- Rythme : **plus aucun jour de travail avant l'échéance**."]
-    L.append(f"- Rythme : il faut {r['requis']} exercices réussis seul par semaine ({r['jours']} jours de travail "
+    L.append(f"- Rythme : il faut {r['requis']} exercices {'vus pour la première fois' if premier else 'réussis seul'} par semaine ({r['jours']} jours de travail "
              f"restants) ; 7 derniers jours : {r['observe']}, pour {r['tentatives']} tentatives dont {r['seuls']} "
              f"réussies seul.")
     if r["fin_projetee"] is None:
@@ -960,8 +972,10 @@ def lignes_rythme(r, capacite: int) -> list[str]:
 def echeance(ctx, plan) -> list[str]:
     """Minutes restantes (annales + vital + important non maîtrisés), par matière, contre la capacité."""
     b = plan["bilan"]
-    lignes = lignes_rythme(rythme(ctx, plan["date"], plan["exos"], plan["etats"]), b["capacite"])
-    lignes += [f"- Jusqu'à la maîtrise (2 réussites espacées, chaque exercice compté une fois) : {b['total']} min ; "
+    pp = premier_passage(ctx)
+    lignes = lignes_rythme(rythme(ctx, plan["date"], plan["exos"], plan["etats"]), b["capacite"], pp)
+    lignes += [("- Premier passage restant (exercices jamais vus ; les reprises sont gérées par l'utilisateur) : " if pp else
+                "- Jusqu'à la maîtrise (2 réussites espacées, chaque exercice compté une fois) : ") + f"{b['total']} min ; "
                f"capacité jusqu'au {b['fin']} : {b['capacite']} min ; marge : {b['marge']} min."]
     if b.get("besoin_jour"):
         lignes.append(f"- Temps d'exercices calibré : au moins {b['besoin_jour']} min par jour de travail (charge restante "
@@ -969,7 +983,8 @@ def echeance(ctx, plan) -> list[str]:
     if ctx["dispo"].get("annales_a_la_fin"):
         lignes.append("- Annales : " + ("**ouvertes**, tous les vitaux et importants sont réussis seul."
                                         if plan.get("phase_annales") else
-                                        "après tous les vitaux et importants réussis seul (toutes matières)."))
+                                        "après tous les vitaux et importants " + ("vus une fois" if pp else "réussis seul")
+                                        + " (toutes matières)."))
     part = b["capacite"] * PART_CAPACITE
     for m in E.MATIERES:
         v = b["par"][m]
@@ -1308,11 +1323,12 @@ def bilan_seance(ctx, d: dt.date, client=None) -> list[str]:
         L.append(f"- Cartes : {len(cartes)} + {len(anciennes)} anciennes proposées ; Anki fermé, apprises non relevées.")
     exos = [e for e in ctx["exercices"] if E.planifiable(e)]
     demain = d + dt.timedelta(1)
-    b = bilan(ctx, demain, exos, _etats(exos, ctx["resultats"], d))
+    b = bilan(ctx, demain, exos, _etats(exos, ctx["resultats"], d, premier_passage(ctx)))
     debut = entree.get("marge_debut")
     L.append(f"- Marge recalculée : {b['marge']} min (restant {b['total']} min, capacité {b['capacite']} min du {demain} "
              f"au {b['fin']})" + (f" ; au début de la séance : {debut} min." if debut is not None else "."))
-    L += lignes_rythme(rythme(ctx, demain, exos, _etats(exos, ctx["resultats"], demain)), b["capacite"])
+    L += lignes_rythme(rythme(ctx, demain, exos, _etats(exos, ctx["resultats"], demain, premier_passage(ctx))), b["capacite"],
+                       premier_passage(ctx))
     if b["marge"] < 0:
         L.append(f"  - **ALERTE** : il manque {-b['marge']} min (les annales s'ouvrent plus tôt ; on coupe d'abord "
                  "l'exotique, puis le secondaire, jamais une annale).")

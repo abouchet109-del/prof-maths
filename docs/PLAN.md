@@ -4,6 +4,7 @@ Dépôt indépendant de `archi-ml-ai-researcher`. On copie ce qui sert ; l'archi
 
 ## Cadre
 - **Examens :** semaine du 11/01/2027 retenue, à confirmer (le 09/01/2027 est un samedi).
+- **Premier passage (04/12/2026, `premier_passage`) :** le plan ne planifie que les exercices jamais vus ; un exercice vu une fois (quel que soit le résultat) sort du plan, de la charge et des reprises : l'utilisateur gère ses reprises.
 - **Budget :** chaque jour travaillé, au moins 2 h 30 d'exercices et d'annales, plus 30 min de cours. **Depuis le 04/12/2026 (`calibrer_exercices`) :** chaque jour de travail reçoit au moins la charge restante (jusqu'à la maîtrise, annales comprises) divisée par les jours de travail restants jusqu'au 03/01, recalculée à chaque séance : tout l'objectif est fini avant les examens, et un jour faible ou des exercices ajoutés relèvent les jours suivants. Du 03/11 au 10/01, hors week-ends sautés (07-08/11 et 21-22/11, communs avec le ML) : environ **158 h d'exercices et 32 h de cours**, en comptant 4 h d'exercices par jour dans les 2 semaines à 28 h (21/12 au 03/01).
 - **Cartes Anki :** le système les crée toutes et les importe : cours de L3 et prérequis de L1-L2 manquants. L'utilisateur ne fait que les réviser, hors du temps planifié, et peut apprendre le cours directement par Anki : les cartes sont disponibles sans attendre qu'une séance soit faite.
 - **Sessions de cours (30 min) :** approfondissement et compréhension, pas première lecture. Elles visent ce que les debriefs et les exercices ratés révèlent.

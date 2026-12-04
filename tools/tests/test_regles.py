@@ -318,6 +318,19 @@ def test_calibrage_du_temps_d_exercices():
     assert P.plan_jour(ctx(exos, []), d)["bilan"]["besoin_jour"] == 0
 
 
+def test_premier_passage_le_plan_ne_gere_que_les_exercices_jamais_vus():
+    # 04/12/2026 : un exercice déjà vu (réussi ou raté) ne revient plus, ni en reprise ni dans le bloc ni dans la charge
+    exos = [ex("v1", t=30), ex("v2", t=30), ex("v3", t=30)]
+    r = [{"exercice": "v1", "date": D(2026, 11, 4), "resultat": "aide", "palier_aide": 4},
+         res("2026-11-04", "v2", "presque")]
+    c = ctx(exos, r, dispo={"premier_passage": True})
+    p = P.plan_jour(c, D(2026, 11, 20))
+    assert [e["id"] for e, _ in p["items"]] == ["v3"] and p["anki_seul"] == []
+    assert p["bilan"]["total"] == 30
+    sans = P.plan_jour(ctx(exos, r), D(2026, 11, 20))
+    assert "v1" in [e["id"] for e, _ in sans["items"]]                        # sans la clé : reprise avec Claude
+
+
 def test_rotation_seance_finie_le_lendemain():
     # 03/12/2026 : bloc modélisation du 01/12, séance finie le 02/12 (résultats datés du 02) : le 03, topologie
     exos = [ex("t1", "topologie"), ex("p1", "proba"), ex("o1", "modelisation"), ex("o2", "modelisation")]
