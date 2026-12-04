@@ -955,9 +955,11 @@
     <b>Correction :</b><br>
     <i>1.</i> \(\mathbb Q\) est dense dans \(\mathbb R\) : \(\bar A=\mathbb R\).<br>
     <i>2.</i> \(A\subset D=\{|z|\le1\}\), fermé, donc \(\bar A\subset D\) (l'adhérence est le plus petit fermé contenant \(A\)).<br>
-    \(0=\lim\frac1n\) avec \(\frac1n\in A\), donc \(0\in\bar A\). Comme \(D=A\cup\{0\}\), \(\bar A=D\).<br>
-    <i>3.</i> \(A\subset\bar A\) (0 compris, car \(0\ne\frac1n\)). Reste les points \(\frac1n\notin A\).<br>
-    \(x_k=\frac1n+\frac{\sqrt2}k\) est irrationnel (rationnel plus irrationnel), donc différent de tous les \(\frac1m\) : \(x_k\in A\), et \(x_k\to\frac1n\). Donc \(\frac1n\in\bar A\) et \(\bar A=\mathbb R\).<br>
+    \(0=\lim\frac1n\) avec \(\frac1n\in A\), donc \(0\in\bar A\). Les deux inclusions :<br>
+    \(\bar A\subset D\) (vu plus haut : \(D\) fermé contenant \(A\)) ; puis \(D=A\cup\{0\}\subset\bar A\), car \(A\subset\bar A\) et \(0\in\bar A\). Donc \(\bar A=D\).<br>
+    <i>3.</i> \(\mathbb R=A\cup\bigcup_{n\ge1}\{\frac1n\}\). On a \(A\subset\bar A\) (0 compris, car \(0\ne\frac1n\)). Reste les points \(\frac1n\notin A\).<br>
+    Soit \(n\in\mathbb N^*\) <b>quelconque, fixé</b>. \(x_k=\frac1n+\frac{\sqrt2}k\) est irrationnel (rationnel plus irrationnel), donc différent de tous les \(\frac1m\) : \(x_k\in A\), et \(x_k\to\frac1n\). Donc \(\frac1n\in\bar A\). Cet argument vaut pour tous les \(n\) à la fois.<br>
+    Ainsi \(\mathbb R=A\cup\bigcup_n\{\frac1n\}\subset\bar A\), et \(\bar A\subset\mathbb R\) trivialement (\(\mathbb R\) est fermé dans \(\mathbb R\)). Donc \(\bar A=\mathbb R\).<br>
     Raccourci : \(A\) contient tous les irrationnels, qui sont denses.<br>
     <br>
     <b>Piège :</b> \(0<|z|\) est une inégalité <i>stricte</i> : \(A\) est le disque fermé privé de \(0\), il n'est pas fermé. \(1/n\to0\) montre que \(0\) est adhérent à \(\{1/n\}\), pas que \(1/n\in\bar A\). On a \(A\subset\bar A\), jamais l'inverse en général.
