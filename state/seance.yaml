@@ -831,3 +831,68 @@
   anki: true
   marge_debut: -915
   restant_debut: 6975
+'2026-12-04':
+  heure: '14:39'
+  exercices:
+  - topo-uvsq-td2-ex01q1
+  - mes-cc1-2324-ex02
+  - pro-exa2425-ex02
+  - mes-ex-2425-ex01
+  - mes-td4-ex05
+  cartes:
+  - mesure-a-049-1
+  - mesure-a-047-1
+  - mesure-a-048-1
+  - mesure-a-053-1
+  - mesure-a-054-1
+  - mesure-a-054-2
+  - mesure-a-055-1
+  - mesure-a-052-1
+  - mesure-a-025-1
+  - mesure-a-050-1
+  - mesure-a-009-1
+  - mesure-a-009-2
+  - mesure-a-010-1
+  - mesure-a-010-2
+  - mesure-a-038-1
+  - mesure-a-038-2
+  - mesure-a-038-3
+  - mesure-a-039-1
+  - mesure-a-039-2
+  - mesure-a-039-3
+  - mesure-a-039-4
+  - mesure-a-040-1
+  - proba-a-045-1
+  - proba-a-046-1
+  - proba-a-046-2
+  - proba-a-048-1
+  - proba-a-048-2
+  - proba-a-048-3
+  - proba-a-048-4
+  - proba-a-050-1
+  - proba-a-050-2
+  - proba-a-050-3
+  - proba-a-050-4
+  - proba-a-050-5
+  - proba-a-050-6
+  - ex-topo-td1-ex04
+  - ex-topo-td1-ex06
+  - ex-topo-td1-ex09
+  - ex-topo-td1-ex07
+  - ex-topo-td1-ex14
+  - ex-topo-dm2020-21-ex01
+  - ex-topo-uvsq-td1-ex15q1
+  - ex-topo-uvsq-td1-ex08
+  - ex-topo-uvsq-td1-ex09q2
+  - ex-topo-uvsq-td1-ex15q2
+  anciennes:
+  - 1786373094188
+  - 1786373109552
+  - 1768295086904
+  - 1786373133349
+  - 1786373204998
+  - 1768230281515
+  - 1768230315204
+  anki: true
+  marge_debut: -1065
+  restant_debut: 6975
