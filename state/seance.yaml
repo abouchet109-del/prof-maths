@@ -839,6 +839,9 @@
   - pro-exa2425-ex02
   - mes-ex-2425-ex01
   - mes-td4-ex05
+  - mes-ex-2425-ex04
+  - mes-cc1-2324-ex04
+  - mes-td4-ex06
   cartes:
   - mesure-a-049-1
   - mesure-a-047-1
@@ -885,6 +888,22 @@
   - ex-topo-uvsq-td1-ex08
   - ex-topo-uvsq-td1-ex09q2
   - ex-topo-uvsq-td1-ex15q2
+  - mesure-a-017-1
+  - mesure-a-018-1
+  - mesure-a-018-2
+  - mesure-a-046-1
+  - mesure-a-051-1
+  - mesure-a-025-2
+  - mesure-a-025-3
+  - mesure-a-016-1
+  - mesure-a-016-2
+  - mesure-a-016-3
+  - mesure-a-016-4
+  - mesure-a-016-5
+  - mesure-a-043-1
+  - mesure-a-044-1
+  - mesure-a-041-1
+  - ex-topo-uvsq-cc1-2024-ex03q3
   anciennes:
   - 1786373094188
   - 1786373109552
@@ -893,6 +912,12 @@
   - 1786373204998
   - 1768230281515
   - 1768230315204
+  - 1768230336717
+  - 1768230291346
+  - 1769024419648
+  - 1786373221593
+  - 1786961719905
+  - 1786373194640
   anki: true
   marge_debut: -1065
   restant_debut: 6975
