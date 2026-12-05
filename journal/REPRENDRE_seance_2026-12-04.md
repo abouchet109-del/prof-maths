@@ -1,11 +1,11 @@
 # À reprendre : séance du 04/12 non finie
 
-Séance commencée le 04/12 sur l'autre PC, pas finie. Rien n'est encore enregistré dans state/resultats.yaml pour ces exercices.
+Séance commencée le 04/12 sur le PC principal, pas finie. Rien n'est encore enregistré dans state/resultats.yaml pour ces exercices.
 
 Pour reprendre sur un autre PC :
 1. `git pull`
 2. Ouvrir une conversation Claude dans D:\Projets\prof-maths et dire : « je reprends la séance du 04/12, voir journal/REPRENDRE_seance_2026-12-04.md ».
-3. Faire les exercices non cochés ci-dessous, puis envoyer les rédactions et faire le debrief (enregistrer avec la date du 04/12 : `resultat.py ajouter ... --date 2026-12-04` si le script le permet, sinon le dire).
+3. Faire les exercices non cochés ci-dessous, puis envoyer les rédactions et faire le debrief (enregistrer avec la date du 04/12 : `resultat.py ajouter ... --date 2026-12-04`).
 4. Ensuite seulement, lancer la séance du 05/12 (`plan.py seance`) : NOW.md sera écrasé, cette copie reste.
 
 Cours prévu le 04/12, pas fait : topo-p-0005, mesure-n-0022, mesure-n-0038, mesure-n-0042.
