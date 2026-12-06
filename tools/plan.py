@@ -1328,7 +1328,13 @@ def bilan_seance(ctx, d: dt.date, client=None) -> list[str]:
     """Bilan réel de la séance du jour `d`, calculé d'après les résultats enregistrés, le journal de séance
     et (si Anki répond) l'état des cartes. À recopier tel quel dans journal/<date>.md."""
     entree = (ctx.get("seances") or {}).get(str(d)) or {}
-    resultats = [r for r in ctx["resultats"] if E.en_date(r["date"]) == d]
+    # Une séance finie un autre jour (exercices faits le lendemain, résultats datés de ce jour-là) : on compte
+    # tous les résultats enregistrés de `d` jusqu'à la séance suivante exclue (règle du 06/12/2026).
+    suivantes = [E.en_date(k) for k in (ctx.get("seances") or {}) if E.en_date(k) > d]
+    borne = min(suivantes) if suivantes else None
+    resultats = [r for r in ctx["resultats"]
+                 if E.en_date(r["date"]) >= d and (borne is None or E.en_date(r["date"]) < borne)]
+    jusqu = max([E.en_date(r["date"]) for r in resultats] + [d])
     faits = {r["exercice"]: r for r in resultats}
     prevus = list(entree.get("exercices") or [])
     ok = [i for i in prevus if i in faits]
@@ -1342,8 +1348,12 @@ def bilan_seance(ctx, d: dt.date, client=None) -> list[str]:
              + (f", {len(hors)} hors plan" if hors else "") + ".")
     for i in ok:
         L.append(f"  - fait : `{i}` · {niveau(i)}")
+    vus = {r["exercice"] for r in ctx["resultats"] if E.en_date(r["date"]) <= jusqu}
     for i in non:
-        L.append(f"  - non fait : `{i}` · reporté automatiquement (il revient au prochain plan)")
+        if premier_passage(ctx) and i in vus:     # règle du 04/12/2026 : le plan ne reprend plus un exercice déjà vu
+            L.append(f"  - non fait : `{i}` · déjà vu avant, le plan ne le reprend plus (reprise à ta charge)")
+        else:
+            L.append(f"  - non fait : `{i}` · reporté automatiquement (il revient au prochain plan)")
     for i in hors:
         L.append(f"  - hors plan : `{i}` · {niveau(i)}")
     cartes, anciennes = list(entree.get("cartes") or []), list(entree.get("anciennes") or [])
@@ -1365,8 +1375,8 @@ def bilan_seance(ctx, d: dt.date, client=None) -> list[str]:
     else:
         L.append(f"- Cartes : {len(cartes)} + {len(anciennes)} anciennes proposées ; Anki fermé, apprises non relevées.")
     exos = [e for e in ctx["exercices"] if E.planifiable(e)]
-    demain = d + dt.timedelta(1)
-    b = bilan(ctx, demain, exos, _etats(exos, ctx["resultats"], d, premier_passage(ctx)))
+    demain = jusqu + dt.timedelta(1)
+    b = bilan(ctx, demain, exos, _etats(exos, ctx["resultats"], jusqu, premier_passage(ctx)))
     debut = entree.get("marge_debut")
     L.append(f"- Marge recalculée : {b['marge']} min (restant {b['total']} min, capacité {b['capacite']} min du {demain} "
              f"au {b['fin']})" + (f" ; au début de la séance : {debut} min." if debut is not None else "."))

@@ -987,6 +987,25 @@ def test_seance_bout_en_bout_journal_et_bilan_reel(tmp_path):
     assert "`topologie-1`" in "\n".join(l2)
 
 
+def test_bilan_compte_les_exercices_finis_le_lendemain(tmp_path):
+    """Séance du 07 finie le 08 (résultats datés du 08) : le bilan du 07 les compte faits, jusqu'à la séance
+    suivante exclue ; un résultat de la séance suivante n'y entre pas (règle du 06/12/2026)."""
+    import yaml
+    monter_depot(tmp_path)
+    anki_ = FauxAnki({"c1", "c2"})
+    P.seance(tmp_path, dt.datetime(2026, 11, 7, 14, 30), anki_)
+    with open(tmp_path / "state" / "resultats.yaml", "w", encoding="utf-8") as f:
+        yaml.safe_dump([{"date": "2026-11-08", "exercice": "topologie-1", "resultat": "reussi", "palier_aide": 0}], f)
+    b = "\n".join(P.bilan_seance(P.contexte(tmp_path), D(2026, 11, 7), anki_))
+    assert "1 prévus, 1 faits, 0 non faits" in b and "fait : `topologie-1` · reussi" in b
+    # une séance le 09 : ses résultats restent à elle
+    P.seance(tmp_path, dt.datetime(2026, 11, 9, 9, 0), anki_)
+    with open(tmp_path / "state" / "resultats.yaml", "a", encoding="utf-8") as f:
+        yaml.safe_dump([{"date": "2026-11-09", "exercice": "mesure-1", "resultat": "reussi", "palier_aide": 0}], f)
+    b = "\n".join(P.bilan_seance(P.contexte(tmp_path), D(2026, 11, 7), anki_))
+    assert "1 prévus, 1 faits, 0 non faits." in b and "mesure-1" not in b
+
+
 # ============================================ roadmap : reste à faire, capacité, marge
 def test_marge_recalculee_a_chaque_seance_d_apres_les_resultats_et_la_date():
     exos = [ex("v1", t=30), ex("v2", t=30), ex("i1", imp="important", t=20), ex("s1", imp="secondaire", t=500),
