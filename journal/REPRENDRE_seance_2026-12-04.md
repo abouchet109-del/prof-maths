@@ -1,3 +1,5 @@
+> **FAIT (06/12/2026)** : séance finie et debriefée sur le PC principal, voir `journal/2026-12-04.md`. Ne pas la reprendre ailleurs.
+
 # À reprendre : séance du 04/12 non finie
 
 Séance commencée le 04/12 sur le PC principal, pas finie. Rien n'est encore enregistré dans state/resultats.yaml pour ces exercices.

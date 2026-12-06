@@ -1673,3 +1673,125 @@
   priorite: 2
   tags:
   - propriete
+- id: ex-mes-ex-2425-ex01
+  exercice: mes-ex-2425-ex01
+  notion: mesure-n-0022
+  recto: |-
+    <b>Exo mes-ex-2425-ex01 : Ensembles \(\{g<f\}\) et \(\{g\le a<f\}\) (examen 2024-25)</b><br>
+    Soit \((X,\mathcal T,\mu)\) un espace mesuré, \(f,g:X\to\mathbb R\) mesurables, \(\{g<f\}=\{x:g(x)<f(x)\}\).<br>
+    1. Montrer que \(\{g<f\}\) et \(\{g\le a<f\}\), \(a\in\mathbb R\), sont dans \(\mathcal T\).<br>
+    2. Montrer que \(\{g<f\}=\bigcup_{a\in\mathbb Q}\{g\le a<f\}\).<br>
+    3. En déduire : si \(\mu(\{g\le a<f\})=0\) pour tout \(a\in\mathbb R\), alors \(\mu(\{g<f\})=0\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> écrire l'ensemble comme image réciproque d'un borélien par une fonction mesurable (\(f-g\)) ; puis la densité de \(\mathbb Q\) ramène la réunion à une réunion <i>dénombrable</i>, où la \(\sigma\)-sous-additivité s'applique.<br>
+    <br>
+    <b>Correction :</b><br>
+    <i>1.</i> \(\{g<f\}=\{0<f-g\}=(f-g)^{-1}(]0,+\infty[)\). \(f-g\) est mesurable (opération sur les fonctions mesurables), \(]0,+\infty[\in\mathcal B(\mathbb R)\) : donc \(\{g<f\}\in\mathcal T\).<br>
+    De même \(\{g\le a<f\}=\{0\le a-g\}\cap\{0<f-a\}\) : les deux ensembles sont dans \(\mathcal T\) (\(a-g\), \(f-a\) mesurables), et une intersection finie reste dans \(\mathcal T\).<br>
+    <i>2.</i> Double inclusion. (\(\supset\)) Pour \(a\in\mathbb Q\), \(\{g\le a<f\}\subset\{g<f\}\), évident. (\(\subset\)) Si \(g(x)<f(x)\), par densité de \(\mathbb Q\) il existe \(a\in\mathbb Q\) avec \(g(x)\le a<f(x)\), donc \(x\in\{g\le a<f\}\).<br>
+    <i>3.</i> \(\mathbb Q\) est dénombrable : \(\mu(\{g<f\})\le\sum_{a\in\mathbb Q}\mu(\{g\le a<f\})=0\) (\(\sigma\)-sous-additivité ; l'hypothèse vaut pour tout réel, donc pour tout rationnel).<br>
+    <br>
+    <b>Piège :</b> la réunion doit être indexée par \(\mathbb Q\) (dénombrable), pas par \(\mathbb R\) : sans dénombrable, pas de \(\sigma\)-sous-additivité.<br>
+    <b>Coquilles / points d'attention :</b> aucune relevée (réussi d'après lui, rédaction non relue) ; à écrire : pourquoi \(f-g\) est mesurable, les deux inclusions de la question 2.
+  source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/examen-2024-2025.pdf p.1 (Ex 1). Corrigé officiel : uvsq/mesure/Théorie de la mesure/Annales/examen-corrige-2024-2025.pdf p.1. Séance du 2026-12-05.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-td4-ex05
+  exercice: mes-td4-ex05
+  notion: mesure-n-0026
+  recto: |-
+    <b>Exo mes-td4-ex05 : Mesure image</b><br>
+    Soit \((E,\mathcal E,\mu)\) un espace mesuré et \(f:(E,\mathcal E)\to(F,\mathcal F)\) mesurable.<br>
+    1. Montrer que \(f_*\mu(B)=\mu(f^{-1}(B))\) définit une mesure sur \((F,\mathcal F)\).<br>
+    2. Déterminer \(f_*\mu\) si \(\mu=\delta_a\). 3. \(f(x)=x^3\) sur \(\mathbb R\), \(\lambda\) de Lebesgue : calculer \(f_*\lambda([a,b])\).<br>
+    4. Montrer \((g\circ f)_*\mu=g_*(f_*\mu)\) (\(g:(E',\mathcal E')\to(G,\mathcal G)\) mesurable, \(f:(E,\mathcal E)\to(E',\mathcal E')\)).<br>
+    5. \(\nu\) mesure sur \(F\), \(f\) surjective : montrer qu'il existe une unique mesure \(\mu\) sur \((E,f^{-1}(\mathcal F))\) avec \(\nu=f_*\mu\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> l'image réciproque commute avec réunions et intersections et conserve la disjonction ; pour la question 5, la surjectivité (\(f(f^{-1}(B))=B\)) rend \(B\mapsto f^{-1}(B)\) injective, donc \(\mu(f^{-1}(B)):=\nu(B)\) est bien défini.<br>
+    <br>
+    <b>Correction :</b><br>
+    <i>1.</i> \(f^{-1}(B)\in\mathcal E\) (mesurabilité de \(f\)). \(f_*\mu(\emptyset)=\mu(\emptyset)=0\). Si les \(B_n\) sont deux à deux disjoints, les \(f^{-1}(B_n)\) le sont (\(f^{-1}(B_n)\cap f^{-1}(B_m)=f^{-1}(B_n\cap B_m)=\emptyset\)) et \(f^{-1}(\bigcup B_n)=\bigcup f^{-1}(B_n)\) : \(\sigma\)-additivité de \(\mu\).<br>
+    <i>2.</i> \(\delta_a(f^{-1}(B))=1\) ssi \(a\in f^{-1}(B)\) ssi \(f(a)\in B\) : \(f_*\delta_a=\delta_{f(a)}\).<br>
+    <i>3.</i> \(f\) bijective croissante, \(f^{-1}([a,b])=[a^{1/3},b^{1/3}]\) (racine cubique réelle), donc \(f_*\lambda([a,b])=b^{1/3}-a^{1/3}\).<br>
+    <i>4.</i> \((g\circ f)^{-1}(C)=f^{-1}(g^{-1}(C))\) : \((g\circ f)_*\mu(C)=\mu(f^{-1}(g^{-1}(C)))=f_*\mu(g^{-1}(C))=g_*(f_*\mu)(C)\).<br>
+    <i>5.</i> Unicité : tout élément de \(f^{-1}(\mathcal F)\) est \(f^{-1}(B)\) et \(\mu(f^{-1}(B))=\nu(B)\) est imposé. Existence : \(f(f^{-1}(B))=B\) (surjectivité) donne \(f^{-1}(B)=f^{-1}(B')\Rightarrow B=B'\) : la définition est cohérente. \(\mu(\emptyset)=0\). Si les \(f^{-1}(B_n)\) sont deux à deux disjoints, les \(B_n\) le sont (\(f^{-1}(B_n\cap B_m)=\emptyset\Rightarrow B_n\cap B_m=\emptyset\), toujours par surjectivité) et \(\mu(\bigcup f^{-1}(B_n))=\nu(\bigcup B_n)=\sum\nu(B_n)\). \(f_*\mu=\nu\) par construction.<br>
+    <br>
+    <b>Piège :</b> question 3 : on calcule la mesure de l'<i>image réciproque</i>, pas de l'image (\(b^{1/3}-a^{1/3}\), pas \(b^3-a^3\)). Sans surjectivité, la question 5 est fausse : \(E=\{a\}\), \(F=\{1,2\}\), \(f(a)=1\), \(\nu(\{2\})=1\) mais \(f_*\mu(\{2\})=\mu(\emptyset)=0\).<br>
+    <b>Coquilles / points d'attention :</b> question 5 bloquée (palier 2) ; écrire \(f(f^{-1}(B))=B\), jamais « \(f^{-1}(B)=B\) » ; justifier le bien-défini et la disjonction des \(B_n\) par la surjectivité.
+  source: 'Énoncé : mesure/td/td4.pdf p.1 (Ex 5). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Séance du 2026-12-05.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-ex-2425-ex04
+  exercice: mes-ex-2425-ex04
+  notion: mesure-n-0026
+  recto: |-
+    <b>Exo mes-ex-2425-ex04 : Limite croissante de mesures (examen 2024-25)</b><br>
+    Sur \((X,\mathcal T)\), \((\mu_n)_{n\in\mathbb N}\) est une famille de mesures telle que, pour tout \(A\in\mathcal T\), \((\mu_n(A))_n\) est croissante. On pose \(\mu(A)=\lim_n\mu_n(A)\). Montrer que \(\mu\) est une mesure sur \((X,\mathcal T)\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> tout se ramène à échanger limite et somme dans \(\lim_n\sum_k\mu_n(A_k)\) ; c'est licite parce que \(n\mapsto\mu_n(A_k)\) est <i>croissante</i> et positive (\(\sup\) de sommes, ou convergence monotone pour la mesure de comptage).<br>
+    <br>
+    <b>Correction :</b><br>
+    La limite existe dans \([0,+\infty]\) (suite croissante). \(\mu(\emptyset)=\lim\mu_n(\emptyset)=0\).<br>
+    Soit \((A_k)\) deux à deux disjoints dans \(\mathcal T\). \(\mu(\bigcup A_k)=\lim_n\mu_n(\bigcup A_k)=\lim_n\sum_k\mu_n(A_k)\) (\(\sigma\)-additivité de chaque \(\mu_n\)).<br>
+    Échange (\(a_{n,k}=\mu_n(A_k)\), croissante en \(n\)) : \(S_n=\sum_ka_{n,k}\) est croissante. (\(\le\)) \(a_{n,k}\le a_k=\mu(A_k)\), donc \(S_n\le\sum_k\mu(A_k)\). (\(\ge\)) Pour \(K\) fixé, \(\sum_{k\le K}a_{n,k}\le S_n\) ; somme finie, on passe à la limite en \(n\) : \(\sum_{k\le K}\mu(A_k)\le\lim S_n\), puis \(K\to\infty\).<br>
+    Corrigé officiel : même échange par le théorème de convergence monotone, appliqué à la mesure de comptage sur \(\mathbb N\) et à \(f_n(k)=\mu_n(A_k)\).<br>
+    <br>
+    <b>Piège :</b> sans la croissance l'échange est faux (\(a_{n,k}=1\) si \(k=n\), \(0\) sinon : \(\lim_n\sum_k=1\) mais \(\sum_k\lim_n=0\)). Ne pas oublier \(\mu(\emptyset)=0\), ni de dire que la limite existe. La continuité croissante (ensembles) n'est pas la convergence monotone (fonctions positives).<br>
+    <b>Coquilles / points d'attention :</b> l'échange limite-somme n'a pas été trouvé seul (palier 1) ; la « somme finie » seule ne donne que l'inégalité \(\ge\), la croissance donne l'autre.
+  source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/examen-2024-2025.pdf p.2 (Ex 4). Corrigé officiel : uvsq/mesure/Théorie de la mesure/Annales/examen-corrige-2024-2025.pdf p.4. Séance du 2026-12-05.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-cc1-2324-ex04
+  exercice: mes-cc1-2324-ex04
+  notion: mesure-n-0042
+  recto: |-
+    <b>Exo mes-cc1-2324-ex04 : Tribu complétée (CC1 2023-24)</b><br>
+    Soit \((X,\mathcal T,\mu)\) mesuré, \(\mathcal N=\{N\in\mathcal T:\mu(N)=0\}\), \(\mathcal M'=\{A\cup E:A\in\mathcal T,\ E\subset N\text{ pour un certain }N\in\mathcal N\}\). Montrer que \(\mathcal M'\) est une tribu, en montrant d'abord que pour \(E\subset N\) : \(A\cup E=(A\cup N)\cap(A\cup N^\complement\cup E)\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(\mathcal M'\) ajoute à \(\mathcal T\) toutes les parties négligeables ; pour le complémentaire, le lemme écrit \(A\cup E\) comme une intersection, donc son complémentaire est une réunion (De Morgan) d'un élément de \(\mathcal T\) et d'une partie de \(N\).<br>
+    <br>
+    <b>Correction :</b><br>
+    <i>Lemme.</i> Double inclusion. (\(\subset\)) \(E\subset N\) donne \(A\cup E\subset A\cup N\), et \(A\cup E\subset A\cup N^\complement\cup E\). (\(\supset\)) Soit \(x\) dans l'intersection. Si \(x\in A\), fini. Sinon \(x\in N\cap(N^\complement\cup E)=(N\cap N^\complement)\cup(N\cap E)=N\cap E=E\), donc \(x\in A\cup E\).<br>
+    <i>\(\emptyset\in\mathcal M'\) :</i> \(A=E=N=\emptyset\), \(\mu(\emptyset)=0\).<br>
+    <i>Complémentaire.</i> \(A'=A\cup E\), \(E\subset N\in\mathcal N\). \(\complement A'=\complement(A\cup N)\cup\complement(A\cup N^\complement\cup E)\), avec \(\complement(A\cup N)=\complement A\cap\complement N\in\mathcal T\) et \(\complement(A\cup N^\complement\cup E)=\complement A\cap N\cap\complement E\subset N\) : \(\complement A'\in\mathcal M'\) (même \(N\)).<br>
+    <i>Réunion dénombrable.</i> \(A'_n=A_n\cup E_n\), \(E_n\subset N_n\). \(\bigcup A'_n=A\cup E\) avec \(A=\bigcup A_n\in\mathcal T\), \(E=\bigcup E_n\subset N=\bigcup N_n\), \(N\in\mathcal T\) et \(\mu(N)\le\sum\mu(N_n)=0\) : \(N\in\mathcal N\).<br>
+    <br>
+    <b>Piège :</b> \(E\) est une <i>partie</i> de \(N\) (\(E\subset N\)), pas forcément dans \(\mathcal T\) : c'est ce qu'ajoute \(\mathcal M'\). « Pour un certain \(N\) » : le \(N\) dépend de l'élément ; dans la réunion, chaque \(A'_n\) a son \(N_n\) et on pose \(N=\bigcup N_n\).<br>
+    <b>Coquilles / points d'attention :</b> complémentaire non fini en séance (paliers 1 et 2) ; écrire \(E\subset N\), jamais « \(E\in N\) » ou « \(E\in\mathcal T\) » ; justifier \(\mu(N)=0\) par la \(\sigma\)-sous-additivité.
+  source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/CC1-2023-2024.pdf p.1 (Ex 4). Corrigé officiel : uvsq/mesure/Théorie de la mesure/Annales/CC1-corrige-2023-2024.pdf p.2-3. Séance du 2026-12-05.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-td4-ex06
+  exercice: mes-td4-ex06
+  notion: mesure-n-0039
+  recto: |-
+    <b>Exo mes-td4-ex06 : Vrai ou faux sur la mesure de Lebesgue</b><br>
+    Sur \(\mathbb R\), tribu borélienne, mesure de Lebesgue \(\lambda\) : vrai ou faux ? Justifier.<br>
+    1. \(A\) dense \(\Rightarrow\lambda(A\cap]0,1])>0\). 2. \(U\) ouvert non vide \(\Rightarrow\lambda(U)>0\). 3. \(K\) compact \(\Rightarrow\) mesurable et \(\lambda(K)<+\infty\). 4. \(A\) mesurable, \(\lambda(A)<+\infty\Rightarrow\) il existe un compact \(K\supset A\). 5. \(A\) mesurable, \(\lambda(A)>0\Rightarrow\) il existe un ouvert non vide \(\subset A\). 6. \(A\) mesurable, \(\lambda(A)=0\Rightarrow A\) fermé. 7. \(\mathcal B(\mathbb R)=\sigma(\mathcal C)\), \(m_1=m_2\) sur \(\mathcal C\) \(\Rightarrow m_1=m_2\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> « vrai » demande une preuve (monotonie, ouvert contient un intervalle, compact = fermé borné) ; « faux » demande un contre-exemple <i>mesurable</i> dont on calcule la mesure (\(\mathbb Q\), \(\mathbb N\), \([0,1]\setminus\mathbb Q\)).<br>
+    <br>
+    <b>Correction :</b><br>
+    1. Faux : \(A=\mathbb Q\) dense, dénombrable donc \(\lambda(\mathbb Q)=\sum\lambda(\{q\})=0\).<br>
+    2. Vrai : \(]x-\varepsilon,x+\varepsilon[\subset U\), donc \(\lambda(U)\ge2\varepsilon>0\) (monotonie).<br>
+    3. Vrai : \(K\) fermé donc borélien ; borné, \(K\subset[-R,R]\), \(\lambda(K)\le2R\).<br>
+    4. Faux : \(A=\mathbb N\), \(\lambda(\mathbb N)=0\), mais non borné donc dans aucun compact.<br>
+    5. Faux : \(A=[0,1]\setminus\mathbb Q\), \(\lambda(A)=1\), mais tout ouvert non vide contient un rationnel (densité).<br>
+    6. Faux : \(A=\mathbb Q\), \(\lambda(\mathbb Q)=0\), \(\overline{\mathbb Q}=\mathbb R\).<br>
+    7. Faux en général : l'unicité exige un \(\pi\)-système et des mesures finies sur une suite croissante de \(\mathcal C\) recouvrant \(\mathbb R\). Contre-exemple : \(\mathcal C=\{]-\infty,a]\}\), \(m_1=\lambda\), \(m_2=2\lambda\), égales (\(=+\infty\)) sur \(\mathcal C\) mais \(m_1([0,1])=1\ne2\).<br>
+    <br>
+    <b>Piège :</b> mesure nulle n'implique pas fermé ; mesure positive n'implique pas intérieur non vide ; dense n'implique pas mesure positive. Un contre-exemple doit être mesurable, avec sa mesure calculée.<br>
+    <b>Coquilles / points d'attention :</b> verdicts faux sur 2, 4, 5 et 7 en séance (fatigue) ; 1, 3 et 6 justes ; ne pas citer le théorème d'unicité sans ses hypothèses.
+  source: 'Énoncé : mesure/td/td4.pdf p.2 (Ex 6). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Séance du 2026-12-05.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]

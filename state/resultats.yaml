@@ -604,3 +604,56 @@
   resultat: presque
   palier_aide: 0
   note: tranché par l'utilisateur ; énoncé du TLC donné, R non maîtrisé ; rédaction non relue
+- date: 2026-12-05
+  exercice: mes-ex-2425-ex01
+  resultat: reussi
+  palier_aide: 0
+  note: 25-30 min ; d'apres son compte rendu (arguments conformes au corrige officiel), redaction non relue
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: reussi
+  complet: true
+- date: 2026-12-05
+  exercice: mes-td4-ex05
+  resultat: aide
+  palier_aide: 2
+  note: 'Q1-Q4 en 30 min d''apres lui, redaction non relue ; Q5 : paliers 1 et 2 ; corrige des 5 questions deja lu avant la correction'
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: reussi
+    Q4: reussi
+    Q5: aide
+  complet: true
+  points:
+    Q5: bijection B->f^-1(B) par surjectivite (bien defini, disjoints)
+- date: 2026-12-05
+  exercice: mes-ex-2425-ex04
+  resultat: aide
+  palier_aide: 1
+  note: 30 min puis ~10 min apres l'indice ; l'echange somme-limite sous croissance (somme finie + sup) n'a pas ete trouve seul ; fini apres le palier 1
+- date: 2026-12-05
+  exercice: mes-cc1-2324-ex04
+  resultat: aide
+  palier_aide: 2
+  note: '30 min, pas fini ; complementaire de M'' (lemme + De Morgan) : paliers 1 et 2 ; reprise prevue par lui ; E subset N et non dans T'
+- date: 2026-12-05
+  exercice: mes-td4-ex06
+  resultat: aide
+  palier_aide: 4
+  note: 20 min, fatigue ; verdicts faux sur Q2, Q4, Q5, Q7 puis corrige lu ; preuves de Q1, Q3, Q6 non relues
+  questions:
+    Q1: reussi
+    Q2: aide
+    Q3: reussi
+    Q4: aide
+    Q5: aide
+    Q6: reussi
+    Q7: aide
+  complet: true
+  points:
+    Q2: 'mauvais verdict (ouvert non vide : lambda>0)'
+    Q4: mauvais verdict (mesure finie n'implique pas borne)
+    Q5: 'mauvais verdict (mesure>0 sans ouvert : irrationnels de [0,1])'
+    Q7: mauvais verdict (pi-systeme et finitude manquent)

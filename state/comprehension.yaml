@@ -453,6 +453,9 @@ notions:
     - date: 2026-11-23
       texte: croit qu'une partie négligeable doit appartenir à T pour être mesurée ; la définition passe par B ∈ T justement parce que A peut ne pas y être
       statut: ouverte
+    - date: 2026-12-06
+      texte: oublie encore B ∈ T en énonçant la définition (2e fois) ; se reprend seul en se demandant « c'est pas dans les tribus ? »
+      statut: ouverte
     preuves:
     - date: 2026-11-09
       source: exercice
@@ -463,7 +466,11 @@ notions:
       source: cours
       extrait: définition juste (B ∈ T oublié) ; « A doit être dans T » faux ; compris avec le contre-exemple de la tribu {∅,A,A^c,X} et μ(A)=0
       verdict: partiel
-    maj: 2026-11-23
+    - date: 2026-12-06
+      source: cours
+      extrait: 'définition juste (B ∈ T retrouvé seul) ; « A pas forcément dans T » sans exemple seul ; partie d''un négligeable : même B ; réciproque réfutée par ∅ ⊂ X'
+      verdict: partiel
+    maj: 2026-12-06
   proba-n-0022:
     niveau: fragile
     vision: E(X^k)=somme x^k P(X=x) ; E(X) de Poisson juste ; convergence justifiee par 'k! ecrase tout' (intuition)
@@ -1338,10 +1345,82 @@ notions:
       extrait: 'énonce à froid : union égalité, intersection inclusion ; contre-exemple ]0,1[ et ]1,2[ trouvé après un premier essai en égalité et mon indication'
       verdict: partiel
     maj: *id001
+  mesure-n-0038:
+    niveau: fragile
+    vision: μ(∪A_n) ≤ Σ μ(A_n) pour une suite dénombrable ; la σ-additivité donne l'égalité pour des disjoints ; l'écart vient des chevauchements (μ(A∩B)>0)
+    liens:
+    - vers: mesure-n-0042
+      texte: réunion dénombrable de négligeables négligeable (σ-sous-additivité + positivité), démontré seul à froid pour N=∪N_n
+    liens_manquants:
+    - vers: mesure-n-0034
+      texte: confond continuité croissante (suite croissante d'ensembles) et convergence monotone (suite croissante de fonctions positives) ; non vu à l'exercice mes-ex-2425-ex04
+    confusions:
+    - date: 2026-12-06
+      texte: présente la σ-additivité comme un résultat à démontrer par l'intersection vide ; c'est un axiome, la σ-sous-additivité est le théorème. Pense que l'inégalité stricte vient d'une intersection non vide (il faut μ(A∩B)>0)
+      statut: ouverte
+    preuves:
+    - date: 2026-12-06
+      source: cours
+      extrait: 'énoncé juste (dénombrable oublié) ; disjonction B_n retrouvée avec indication ; B_n ∈ T justifié de façon circulaire avant correction'
+      verdict: partiel
+    - date: 2026-12-06
+      source: question
+      extrait: 'μ(∪N_n)=0 pour N_n négligeables dans T : stabilité de T par réunion dénombrable puis σ-sous-additivité et μ≥0, juste à froid'
+      verdict: juste
+    maj: 2026-12-06
+  mesure-n-0022:
+    niveau: fragile
+    vision: f mesurable si f^{-1}(B) ∈ T pour tout borélien ; stable par combinaison linéaire, produit, sup, inf, min, max, limsup ; {sup f_n ≤ a} = ∩{f_n ≤ a}
+    liens: []
+    liens_manquants:
+    - vers: mesure-n-0043
+      texte: la limite presque partout n'est mesurable que si la tribu est complète (sinon seulement égale p.p. à une fonction mesurable)
+    confusions:
+    - date: 2026-12-06
+      texte: dit « limite presque partout donne mesurable presque partout » sans précision ; justifie la mesurabilité du sup par « stabilité par sup dénombrable » au lieu de l'intersection dénombrable
+      statut: ouverte
+    preuves:
+    - date: 2026-12-06
+      source: cours
+      extrait: 'définition et liste des opérations justes ; sup dénombrable ; {sup f_n ≤ a}=∩{f_n ≤ a} donné après relance'
+      verdict: partiel
+    maj: 2026-12-06
+  topo-p-0005:
+    niveau: fragile
+    vision: 'simple : ∀x ∀ε ∃N ∀n≥N |f_n(x)-f(x)|≤ε ; uniforme : ∀x passe à la fin, N indépendant de x'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: 2026-12-06
+      source: cours
+      extrait: 'quantificateurs des convergences simple et uniforme : premier jet avec ∃N avant ∀ε, corrigé seul'
+      verdict: juste
+    maj: 2026-12-06
+  mesure-n-0002:
+    niveau: fragile
+    vision: f(f^{-1}(B)) = B si f surjective ; B ↦ f^{-1}(B) injective alors ; l'image réciproque commute avec réunions et intersections
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: 2026-12-05
+      texte: 'mes-td4-ex05 Q5 : bloque sur l''existence de la mesure, ne voit pas que la surjectivité rend μ(f^{-1}(B)):=ν(B) bien défini et garde les B_n disjoints ; dicte « f^{-1}(B) équivaut à B » avant de rétablir f(f^{-1}(B))=B'
+      statut: ouverte
+    preuves:
+    - date: 2026-12-05
+      source: exercice
+      extrait: Q1 à Q4 de mes-td4-ex05 seul d'après lui (rédaction non relue) ; Q5 en aide palier 2
+      verdict: partiel
+      exercice: mes-td4-ex05
+    - date: 2026-12-06
+      source: question
+      extrait: 'sans surjectivité, pas d''existence de μ : idée juste, contre-exemple E={a}, F={1,2} non produit seul'
+      verdict: partiel
+    maj: 2026-12-06
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
 - 'bloque plus sur la redaction ecrite que sur l''idee ; saute les justifications qu''il juge ''immediates'' (vide dans T_n, denombrabilite, bien defini) : lui faire ecrire la sous-partie manquante'
 - 'dit « inattention » ou « c''est l''oral » pour des confusions de fond (ouvert/boule ouverte, point dans la boule / boule dans l''ensemble, ponctuel/uniforme) : trancher cas par cas, lui faire écrire la définition avant d''appliquer'
 - 'bon réflexe : retrouve seul des identités et fait des liens (sup dans l''adhérence) ; en fin de séance, fatigué, il bâcle et écrit faux (exo 5) : lui faire relire les ensembles calculés'
-- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice'
+- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas'
