@@ -65,6 +65,11 @@ Demander, en un seul message, pour chaque exercice du plan : le niveau, le temps
    - **Recto :** `Exo <id> : <titre>`, l'énoncé (condensé s'il est long, mais avec toutes les hypothèses et tous les symboles introduits), puis « Méthode ? Étape clé ? ».
    - **Verso :** l'idée clé en une ligne (comparée à ce qu'il a dit retenir en séance : si sa formulation est juste et plus parlante, la reprendre ; la justesse vient du corrigé, jamais de sa formulation) ; la **correction complète** (toutes les étapes rédigées, fidèle au corrigé officiel) ; le piège de l'exercice ; **Coquilles / points d'attention** : celles relevées à la correction rapide de sa rédaction (coquilles, justifications oubliées, notations risquées), « aucune » si elle était propre ; la référence du corrigé (fichier, page) dans `source`.
    - **Justesse à 100 % :** le verso se rédige à partir du **corrigé officiel**, page du PDF ouverte (texte dans `bibliotheque/_texte/`, ou image avec `tools/rendre_page.py`). Un corrigé officiel peut être faux : le vérifier. Sans corrigé officiel (`corrige.statut: absent`), résoudre l'exercice soi-même, vérifier chaque étape, et écrire dans `source` « Pas de corrigé officiel : vérifiée par Claude, à confirmer ». Ne jamais écrire un verso de mémoire.
+   - **Méthode du corrigé officiel, étapes justifiées (règle du 07/12/2026, détail : `docs/FORMATS.md`) :**
+     - Suivre la méthode du corrigé officiel, dans son ordre. Compléter les étapes qu'il saute, chacune marquée *(ajout)*. Une autre méthode vient seulement après, sous **Autre méthode :**, jamais à la place.
+     - Chaque étape finit par sa raison entre parenthèses : définition, proposition ou théorème du poly, nommé comme sur la carte de cours et avec son numéro s'il en a un, ou l'hypothèse de l'énoncé utilisée.
+     - Pour un théorème appliqué, lister ses hypothèses et vérifier chacune (✓). Aucun « donc » sans raison, aucun « clairement ».
+     - Avant l'export, relire le verso étape par étape : une étape sans raison est à compléter.
    - La carte ne remplace pas la reprise sur papier : le planificateur la programme déjà (J+1 à J+3).
 3. Maths en `\( … \)`, texte YAML entre apostrophes ou en bloc `|`. **Ne jamais** réorganiser le planning à la main : c'est le rôle de `plan.py`.
 

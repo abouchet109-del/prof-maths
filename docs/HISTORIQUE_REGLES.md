@@ -23,3 +23,4 @@
 | 04/12/2026 | Annales seulement après tous les vitaux et importants réussis seul ; temps d'exercices calibré chaque jour pour tout finir avant le 03/01 | Principes |
 | 04/12/2026 | Le plan ne gère que le premier passage des exercices ; les reprises des exercices déjà vus sont gérées par l'utilisateur | Principes |
 | 06/12/2026 | Bilan d'une séance : compte les résultats enregistrés jusqu'à la séance suivante (séance finie le lendemain) ; un exercice prévu déjà vu n'est plus dit « reporté » | — (correctif) |
+| 07/12/2026 | Cartes d'exercices : la correction suit la méthode du corrigé officiel pas à pas (étapes sautées complétées et marquées, autre méthode seulement après) ; chaque étape cite la définition, la proposition ou le théorème utilisé, hypothèses vérifiées | FORMATS « Cartes d'exercices », skill debrief |
