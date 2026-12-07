@@ -615,6 +615,9 @@ notions:
     - date: 2026-11-11
       texte: écrit « simple ⇒ absolue » dans l'enchaînement (la normale entraîne l'absolue et l'uniforme, pas la simple)
       statut: ouverte
+    - date: '2026-12-07'
+      texte: 'dit « uniforme implique absolue » : deux chaînes séparées (normale -> uniforme ; normale -> absolue)'
+      statut: ouverte
     preuves:
     - date: 2026-11-11
       source: cours
@@ -624,7 +627,11 @@ notions:
       source: cours
       extrait: thm de dérivation terme à terme énoncé à froid ; normale implique uniforme
       verdict: juste
-    maj: '2026-12-03'
+    - date: '2026-12-07'
+      source: cours
+      extrait: uniforme => absolue affirmé, puis les deux chaînes admises
+      verdict: partiel
+    maj: '2026-12-07'
   mod-n-0001:
     niveau: fragile
     vision: phi_X(z)=somme P(X=k) z^k ; R >= 1 parce que (a_k * 1^k) est bornée par 1 (a_k est une probabilité)
@@ -668,7 +675,11 @@ notions:
       exercice: mod-td1-ex07
       extrait: phi(s)=ps/(1-qs) pour la géométrique sur N
       verdict: partiel
-    maj: '2026-12-03'
+    - date: '2026-12-07'
+      source: cours
+      extrait: géométrique sur N encore fausse (pqs/(1-qs)) puis p/(1-qs), rayon 1/q et série depuis 0 compris
+      verdict: partiel
+    maj: '2026-12-07'
   mod-n-0003:
     niveau: fragile
     vision: mêmes fonctions génératrices sur [-1,1] donnent la même loi (unicité des coefficients)
@@ -692,7 +703,7 @@ notions:
     confusions:
     - date: 2026-11-11
       texte: écrit E(somme de z^X_i) au lieu de E(produit) = E(z^(somme X_i)) ; oublie « indépendantes » dans l'hypothèse (corrigé après remarque)
-      statut: ouverte
+      statut: reparee
     preuves:
     - date: 2026-11-11
       source: exercice
@@ -704,7 +715,11 @@ notions:
       exercice: mod-td1-ex03
       extrait: produit des phi juste ; factorisation donnée en indice
       verdict: partiel
-    maj: 2026-11-11
+    - date: '2026-12-07'
+      source: cours
+      extrait: produit des fonctions génératrices pour une somme indépendante, juste à froid
+      verdict: juste
+    maj: '2026-12-07'
   mod-n-0005:
     niveau: fragile
     vision: E[X]=phi'(1) et Var = phi''(1)+phi'(1)-phi'(1)^2 ; moment d'ordre k fini <=> phi de classe C^k sur [0,1]
@@ -741,10 +756,15 @@ notions:
       source: cours
       extrait: calcule Z_0, Z_1, Z_2 sur un exemple et écrit Z_2 = somme des X_{1,j}
       verdict: juste
-    maj: 2026-11-11
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td1-ex08
+      extrait: modélise la population de baleines en Galton-Watson (déclaré réussi, rédaction non reçue)
+      verdict: juste
+    maj: '2026-12-07'
   mod-n-0010:
-    niveau: recitee
-    vision: 'conditionner sur {Z_n=k} : E(Z_{n+1} | Z_n=k) = k m puis espérance totale'
+    niveau: fragile
+    vision: 'E[Z_{n+1}] = m E[Z_n] : système complet {Z_n=k}, interversion par positivité, indépendance de Z_n et des X_{n,j}'
     liens: []
     liens_manquants:
     - vers: mod-n-0008
@@ -752,6 +772,9 @@ notions:
     confusions:
     - date: 2026-11-11
       texte: 'ex06 : ne sait pas comment gérer la borne aléatoire Z_n sans conditionner (bloque dès le début)'
+      statut: reparee
+    - date: '2026-12-07'
+      texte: invoque d'abord l'indépendance des X_{n,j} entre eux (inutile, linéarité) ; celle qui sert est entre Z_n et les X_{n,j}
       statut: ouverte
     preuves:
     - date: 2026-11-11
@@ -759,7 +782,15 @@ notions:
       exercice: mod-td1-ex06
       extrait: 'après palier 1 : écrit E(Z_{n+1} | Z_n=k) et la formule de l''espérance totale (juste), non terminé'
       verdict: partiel
-    maj: 2026-11-11
+    - date: '2026-12-07'
+      source: cours
+      extrait: conditionne seul sur {Z_n=k} et justifie l'interversion par la positivité
+      verdict: juste
+    - date: '2026-12-07'
+      source: cours
+      extrait: argument d'indépendance faux au premier essai, trouvé ensuite ; preuve écrite donnée
+      verdict: partiel
+    maj: '2026-12-07'
   mod-n-0011:
     niveau: fragile
     vision: 'G_{n+1}=G_n∘phi (hésite sur l''ordre puis se corrige) ; pas de produit direct car nombre aléatoire de termes : système complet ; arguments clés retrouvés après enseignement'
@@ -1183,7 +1214,7 @@ notions:
     maj: '2026-12-03'
   mod-n-0014:
     niveau: fragile
-    vision: extinction = union des {Z_n=0}, suite croissante (somme vide), continuité croissante de P, P(E)=1-lim P(Z_n>=1) ; théorème 1.1 énoncé de façon incomplète
+    vision: extinction = plus petite solution de phi(s)=s (1 l'est toujours) ; preuve par la limite de la suite croissante {Z_n=0}
     liens: []
     liens_manquants:
     - vers: mod-n-0015
@@ -1210,7 +1241,11 @@ notions:
       exercice: mod-td1-ex07
       extrait: 'Q3 géométrique : méthode puis solution données (aide 4)'
       verdict: partiel
-    maj: '2026-12-03'
+    - date: '2026-12-07'
+      source: cours
+      extrait: théorème et preuve par la limite justes à froid, sens des inégalités corrigés seul
+      verdict: juste
+    maj: '2026-12-07'
   mod-n-0006:
     niveau: fragile
     vision: 'G''(1)=E[X] : dérivation terme à terme dans le rayon ; voit seul que s=1 est au bord (R=1) ; sait qu''il faut la convergence uniforme de la série des dérivées sur [0,1]'
@@ -1462,10 +1497,221 @@ notions:
       source: cours
       verdict: partiel
     vision: 'P loi à densité f : f positive, régulière, d''intégrale 1, avec P(]a,b])=intégrale de a à b de f ; la densité n''est pas unique (classe L^1, égales presque partout) ; pas d''atome'
+  mod-n-0015:
+    niveau: fragile
+    vision: 'm<1 : extinction sûre ; m>1 : probabilité < 1 ; m=1 : dépend (X=1 p.s. donne 0, 0 ou 2 enfants donne 1)'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-07'
+      texte: 'm>1 : dit « entre 0 et 1 » au lieu de [0,1[ ; m=1 faux au premier essai (juste ensuite sur deux exemples)'
+      statut: ouverte
+    preuves:
+    - date: '2026-12-07'
+      source: cours
+      extrait: m<1 juste ; m>1 imprécis ; m=1 corrigé sur exemples
+      verdict: partiel
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td1-ex08
+      extrait: condition de survie des baleines (déclaré réussi)
+      verdict: juste
+    maj: '2026-12-07'
+  mod-n-0016:
+    niveau: fragile
+    vision: 'phi convexe : phi(s)-s se lit par sa pente en 1, qui vaut m-1'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-07'
+      texte: croit qu'il faut un moment d'ordre 2 pour phi'' sur [0,1[ (mélange avec les dérivées en 1-) ; prend la limite en +infini au lieu de 1-
+      statut: ouverte
+    preuves:
+    - date: '2026-12-07'
+      source: cours
+      extrait: « convexe » après « je sais pas » ; cas m<=1 et m>1 réexpliqués juste après enseignement
+      verdict: partiel
+    maj: '2026-12-07'
+  mod-n-0020:
+    niveau: fragile
+    vision: coefficients positifs, somme 1 sur chaque ligne
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex01
+      extrait: paramètres a, b, c trouvés seul
+      verdict: juste
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex06
+      extrait: vérifie les trois matrices seul
+      verdict: juste
+    maj: '2026-12-07'
+  mod-n-0022:
+    niveau: fragile
+    vision: '« la mesure, c''est la loi » : un élément de P(E) = les poids de la loi d''une variable à valeurs dans E ; les lignes de P en sont'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-07'
+      texte: écrit « x inclus dans E » pour x ∈ E ; prend E (ensemble fini) pour un espace de dimension finie
+      statut: ouverte
+    - date: '2026-12-07'
+      texte: prenait P ou la famille des P(x,y) pour la mesure, et « mesure » pour une chose mesurée (compris après plusieurs reprises)
+      statut: ouverte
+    preuves:
+    - date: '2026-12-07'
+      source: cours
+      extrait: 'reformule seul : vecteur des poids d''une loi discrète (juste après explication)'
+      verdict: juste
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex02
+      extrait: 'loi de X_n par probabilités totales et µ à gauche de P : corrigé lu'
+      verdict: partiel
+    maj: '2026-12-07'
+  mod-n-0023:
+    niveau: tenue
+    vision: le graphe dessine les transitions ; sommer sur tous les chemins = les probabilités totales (son idée)
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex06
+      extrait: diagramme vie et mort et trois chaînes dessinés seul
+      verdict: juste
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex04
+      extrait: relie de lui-même la somme sur les chemins aux probabilités totales
+      verdict: juste
+    maj: '2026-12-07'
+  mod-n-0024:
+    niveau: fragile
+    vision: 'X_n : Omega -> E, µ_n sa loi, P la règle de passage d''un instant au suivant'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-07'
+      texte: ne voyait pas ce qu'est la loi initiale ; croyait que le problème est de trouver P (la matrice est donnée)
+      statut: ouverte
+    preuves:
+    - date: '2026-12-07'
+      source: cours
+      extrait: enchaînement X_n, loi, matrice compris après plusieurs reprises
+      verdict: partiel
+    maj: '2026-12-07'
+  mod-n-0028:
+    niveau: fragile
+    vision: P^k est la puissance de la matrice ; µ_n = µ_0 P^n
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-07'
+      texte: prenait P^k(a,b) pour la puissance du coefficient
+      statut: reparee
+    preuves:
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex02
+      extrait: pense à P^n et voit la circularité avec Q3 ; récurrence lue dans le corrigé
+      verdict: partiel
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex04
+      extrait: P_3(X_2=6)=7/72 et P_1(X_2=7)=5/16 justes
+      verdict: juste
+    maj: '2026-12-07'
+  mod-n-0032:
+    niveau: fragile
+    vision: pas irréductible dès que plusieurs classes (deux récurrentes, une transitoire)
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex04
+      extrait: conclut « pas irréductible » avec la bonne raison
+      verdict: juste
+    maj: '2026-12-07'
+  mod-n-0033:
+    niveau: fragile
+    vision: récurrents / transitoires lus sur le graphe
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex06
+      extrait: états récurrents et transitoires justes sur trois matrices
+      verdict: juste
+    maj: '2026-12-07'
+  mod-n-0035:
+    niveau: fragile
+    vision: repère les états transitoires ; ne présente pas les classes
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-07'
+      texte: donne la liste des états récurrents sans découper en classes ({1,2,4,7} et {6} distinctes)
+      statut: ouverte
+    preuves:
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex04
+      extrait: '« tous récurrents sauf 5 et 3 » : juste mais classes absentes'
+      verdict: partiel
+    maj: '2026-12-07'
+  mod-n-0039:
+    niveau: inconnue
+    vision: ne sait pas encore trouver une mesure invariante (« j'ai du mal avec la méthode des invariants »)
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-07'
+      texte: ne sait pas poser et résoudre piP=pi (une équation par colonne, normalisation, poids nul des transitoires)
+      statut: ouverte
+    preuves:
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex11
+      extrait: 'vie et mort Q3 : pas trouvé, corrigé lu'
+      verdict: faux
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex06
+      extrait: 'mesures invariantes des trois matrices : pas trouvées'
+      verdict: faux
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex05
+      extrait: 'chaîne à deux états : rien réussi seul'
+      verdict: faux
+    maj: '2026-12-07'
+  mod-n-0043:
+    niveau: inconnue
+    vision: pas encore utilisée seul
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-07'
+      source: exercice
+      exercice: mod-td2-ex05
+      extrait: condition d'unicité sur la chaîne à deux états non trouvée
+      verdict: faux
+    maj: '2026-12-07'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
 - 'bloque plus sur la redaction ecrite que sur l''idee ; saute les justifications qu''il juge ''immediates'' (vide dans T_n, denombrabilite, bien defini) : lui faire ecrire la sous-partie manquante'
 - 'dit « inattention » ou « c''est l''oral » pour des confusions de fond (ouvert/boule ouverte, point dans la boule / boule dans l''ensemble, ponctuel/uniforme) : trancher cas par cas, lui faire écrire la définition avant d''appliquer'
 - 'bon réflexe : retrouve seul des identités et fait des liens (sup dans l''adhérence) ; en fin de séance, fatigué, il bâcle et écrit faux (exo 5) : lui faire relire les ensembles calculés'
-- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t}'
+- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice'

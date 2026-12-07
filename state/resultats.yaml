@@ -702,3 +702,67 @@
   resultat: reussi
   palier_aide: 0
   note: reprise seul déclarée par l'utilisateur le 07/12
+- date: 2026-12-07
+  exercice: mod-td1-ex08
+  resultat: reussi
+  palier_aide: 0
+  note: tranché par l'utilisateur après comparaison au corrigé de Claude ; pas de rédaction envoyée
+  questions:
+    Q1: reussi
+    Q2: reussi
+- date: 2026-12-07
+  exercice: mod-td2-ex01
+  resultat: reussi
+  palier_aide: 0
+  note: tranché par l'utilisateur ; pas de rédaction envoyée
+- date: 2026-12-07
+  exercice: mod-td2-ex02
+  resultat: aide
+  palier_aide: 4
+  note: 'Q2 : idée P^n, orientation puis corrigé lu ; Q1 et Q3 : corrigés demandés, réussite seul non déclarée'
+- date: 2026-12-07
+  exercice: mod-td2-ex04
+  resultat: reussi
+  palier_aide: 0
+  note: 'tranché par l''utilisateur ; léger : classes de récurrence non détaillées en Q2'
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: reussi
+    Q4: reussi
+- date: 2026-12-07
+  exercice: mod-td2-ex11
+  resultat: aide
+  palier_aide: 4
+  note: corrigé lu pour Q3 et Q4
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: aide
+    Q4: aide
+  points:
+    Q3: résoudre πP=π et conclure par le théorème de convergence
+    Q4: lire le comportement de π sur r=p/(1-p)
+- date: 2026-12-07
+  exercice: mod-td2-ex06
+  resultat: aide
+  palier_aide: 4
+  note: 'Q4 : mesures invariantes non trouvées'
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: reussi
+    Q4: aide
+  points:
+    Q4: calculer les mesures invariantes, cas de plusieurs classes récurrentes
+- date: 2026-12-07
+  exercice: mod-td2-ex05
+  resultat: aide
+  palier_aide: 4
+  note: rien réussi seul ; il dit avoir du mal avec la méthode des invariants
+  questions:
+    Q1: aide
+    Q2: aide
+  points:
+    Q1: méthode des mesures invariantes pas tenue
+    Q2: 'unicité : isoler p=q=1'
