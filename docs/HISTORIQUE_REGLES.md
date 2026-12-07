@@ -24,3 +24,4 @@
 | 04/12/2026 | Le plan ne gère que le premier passage des exercices ; les reprises des exercices déjà vus sont gérées par l'utilisateur | Principes |
 | 06/12/2026 | Bilan d'une séance : compte les résultats enregistrés jusqu'à la séance suivante (séance finie le lendemain) ; un exercice prévu déjà vu n'est plus dit « reporté » | — (correctif) |
 | 07/12/2026 | Cartes d'exercices : la correction suit la méthode du corrigé officiel pas à pas (étapes sautées complétées et marquées, autre méthode seulement après) ; chaque étape cite la définition, la proposition ou le théorème utilisé, hypothèses vérifiées | FORMATS « Cartes d'exercices », skill debrief |
+| 07/12/2026 | Fin des cartes de cours avancée au 24/12 (`fin_cartes`), pour garder 10 jours de révision avant le 03/01 | dispo.yaml |

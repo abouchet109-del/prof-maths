@@ -10,7 +10,7 @@ notions_par_jour: 8              # minimum de notions nouvelles par jour, chacun
                                  # remplace cartes_par_jour) ; plan.py monte au-dessus s'il le faut pour que toutes les
                                  # notions de cours soient apprises avant fin_cartes ; les notions dont les exercices du
                                  # jour ont besoin s'ajoutent sans plafond
-fin_cartes: 2027-01-03           # toutes les notions apprises la veille des examens (demande du 23/11/2026 : deadline 04/01) ;
+fin_cartes: 2026-12-24           # 07/12/2026 : avancé au 24/12 (demande de l'utilisateur, ~50 cartes/jour) pour garder 10 jours de révision ; avant : 2027-01-03 ;
                                  # sans cette ligne : une semaine avant `fin`
 minutes_reprises_max: 30         # plafond de minutes de reprises par jour (toutes matières)
 minutes_exercices_max: 360       # 04/12/2026 : plafond du calibrage (6 h) ; au-delà, alerte dans « Échéance »
