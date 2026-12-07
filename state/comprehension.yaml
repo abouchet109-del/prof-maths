@@ -1696,8 +1696,8 @@ notions:
       verdict: faux
     maj: '2026-12-07'
   mod-n-0043:
-    niveau: inconnue
-    vision: pas encore utilisée seul
+    niveau: fragile
+    vision: unique « parce que une seule classe, tous récurrents, pas de transitoire »
     liens: []
     liens_manquants: []
     confusions: []
@@ -1707,6 +1707,10 @@ notions:
       exercice: mod-td2-ex05
       extrait: condition d'unicité sur la chaîne à deux états non trouvée
       verdict: faux
+    - date: '2026-12-07'
+      source: question
+      extrait: unicité justifiée par la classe unique ; ajoute « pas de transitoire », qui n'est pas nécessaire
+      verdict: juste
     maj: '2026-12-07'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
