@@ -657,3 +657,48 @@
     Q4: mauvais verdict (mesure finie n'implique pas borne)
     Q5: 'mauvais verdict (mesure>0 sans ouvert : irrationnels de [0,1])'
     Q7: mauvais verdict (pi-systeme et finitude manquent)
+- date: 2026-12-06
+  exercice: pro-uvsq-chap-3-ex-7
+  resultat: reussi
+  palier_aide: 0
+  note: déclaré par l'utilisateur (1 à 5 en 55 min au total) ; rédaction non reçue ; corrigé de Claude lu ensuite à sa demande
+- date: 2026-12-06
+  exercice: pro-uvsq-chap-3-ex-8
+  resultat: reussi
+  palier_aide: 0
+  note: déclaré par l'utilisateur (1 à 5 en 55 min au total) ; rédaction non reçue ; corrigé de Claude lu ensuite à sa demande
+- date: 2026-12-06
+  exercice: pro-uvsq-chap-3-exam-24-25-ex2
+  resultat: reussi
+  palier_aide: 0
+  note: déclaré par l'utilisateur (1 à 5 en 55 min au total) ; rédaction non reçue ; corrigé de Claude lu ensuite à sa demande
+- date: 2026-12-06
+  exercice: pro-uvsq-chap-3-exam-23-24-ex3
+  resultat: reussi
+  palier_aide: 0
+  note: déclaré par l'utilisateur (1 à 5 en 55 min au total) ; rédaction non reçue ; corrigé de Claude lu ensuite à sa demande
+- date: 2026-12-06
+  exercice: pro-uvsq-chap-4-ex-2
+  resultat: reussi
+  palier_aide: 0
+  note: déclaré par l'utilisateur (1 à 5 en 55 min au total) ; rédaction non reçue ; corrigé de Claude lu ensuite à sa demande
+- date: 2026-12-06
+  exercice: pro-td3-ex01
+  resultat: aide
+  palier_aide: 4
+  note: 30 min ; indice palier 1 sur Q1 et Q2 puis corrections Q1, Q2, Q4 lues à sa demande ; Q3 (Y=|X|) trouvée seul ; confusion {X>=t} croissants (réparée le 07/12) ; rédaction non reçue
+- date: 2026-12-06
+  exercice: pro-td3-ex04
+  resultat: aide
+  palier_aide: 4
+  note: 30 min ; indices palier 1 puis corrections Q1 et Q2 lues ; rédaction non reçue
+- date: 2026-12-07
+  exercice: topo-uvsq-cc1-2024-ex03q2
+  resultat: reussi
+  palier_aide: 0
+  note: reprise seul déclarée par l'utilisateur le 07/12
+- date: 2026-12-07
+  exercice: topo-uvsq-cc1-2025-ex03q1
+  resultat: reussi
+  palier_aide: 0
+  note: reprise seul déclarée par l'utilisateur le 07/12

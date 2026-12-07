@@ -3739,3 +3739,186 @@
   chapitre: Chapitre 5 - Convergences
   priorite: 1
   tags: [exercice]
+- id: ex-pro-uvsq-chap-3-ex-7
+  exercice: pro-uvsq-chap-3-ex-7
+  notion: proba-n-0024
+  recto: |-
+    <b>Exo pro-uvsq-chap-3-ex-7 : Densité polynomiale f=c(1-x²)</b><br>
+    \(X\) admet la densité \(f(x)=c\,(1-x^2)\,\mathbf 1_{[-1,1]}(x)\).<br>
+    a) Calculer la constante \(c\) pour que \(f\) soit une densité.<br>
+    b) Déterminer la fonction de répartition de \(X\).<br>
+    c) Calculer \(\mathbb P(0<X\le\frac14)\), \(\mathbb P(0\le X\le1)\) et \(\mathbb P(|X|\le0{,}5)\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> une densité est positive d'intégrale 1 (cela fixe \(c\)) ; la fonction de répartition s'obtient en intégrant \(f\) de \(-\infty\) à \(t\), zone par zone (\(t<-1\), \(-1\le t\le1\), \(t>1\)).<br>
+    <br>
+    <b>Correction :</b><br>
+    a) \(f\ge0\) exige \(c\ge0\) (sur \([-1,1]\), \(1-x^2\ge0\)). Normalisation : \(\int_{-1}^{1}(1-x^2)\,dx=2-\frac23=\frac43\), donc \(c=\frac34\) (\(>0\)).<br>
+    b) Pour \(t<-1\) : \(F(t)=0\). Pour \(t>1\) : \(F(t)=1\). Pour \(-1\le t\le1\) :<br>
+    \[F(t)=\frac34\Big[x-\frac{x^3}{3}\Big]_{-1}^{t}=\frac34\Big(t-\frac{t^3}{3}+\frac23\Big)=\frac{2+3t-t^3}{4}.\]<br>
+    Vérifications : \(F(-1)=0\), \(F(1)=1\), \(F\) continue et croissante.<br>
+    c) \(F\) est continue, donc \(\mathbb P(X=t)=0\) et les bornes ouvertes ou fermées ne changent rien.<br>
+    \(\mathbb P(0<X\le\frac14)=F(\frac14)-F(0)=\frac{175}{256}-\frac12=\frac{47}{256}\).<br>
+    \(\mathbb P(0\le X\le1)=F(1)-F(0)=\frac12\) (symétrie : \(f\) est paire).<br>
+    \(\mathbb P(|X|\le\frac12)=F(\frac12)-F(-\frac12)=2F(\frac12)-1=\frac{27}{16}-1=\frac{11}{16}\) (car \(F(-t)=1-F(t)\) pour \(f\) paire).<br>
+    <br>
+    <b>Piège :</b> oublier la condition \(c>0\) (la normalisation seule donne \(c=\frac34\) mais ne dit pas que \(f\ge0\)) ; oublier une des trois zones de \(F\).<br>
+    <b>Coquilles / points d'attention :</b> rédaction non reçue (réussi déclaré) ; à vérifier sur la rédaction : \(c>0\) en plus de la normalisation, \(F\) par cas, continuité de \(F\) donc \(\mathbb P(X=t)=0\), symétrie \(F(-t)=1-F(t)\).
+  source: 'Énoncé : TD3 UVSQ 2023 (MA631_TD3_2023), Ex 7. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-uvsq-chap-3-ex-8
+  exercice: pro-uvsq-chap-3-ex-8
+  notion: proba-n-0048
+  recto: |-
+    <b>Exo pro-uvsq-chap-3-ex-8 : Loi exponentielle \(\mathcal E(\lambda)\) et absence de mémoire</b><br>
+    \(X\sim\mathcal E(\lambda)\), \(\lambda>0\).<br>
+    1) Calculer \(\mathbb P(X\le2)\) et \(\mathbb P(X>s)\) pour \(s\ge0\).<br>
+    2a) Montrer que \(X\) est sans mémoire : \(\mathbb P(X>t+s\mid X>s)=\mathbb P(X>t)\) pour tous \(s,t\in\mathbb R_+\).<br>
+    2b) Le temps d'attente à une caisse (en minutes) suit \(\mathcal E(1/6)\). La personne attend depuis 5 minutes : probabilité d'attendre encore au moins 2 minutes ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> tout se lit sur la fonction de répartition \(F(x)=1-e^{-\lambda x}\) (\(x\ge0\)) ; pour le conditionnement, \(\{X>t+s\}\subset\{X>s\}\) donne un simple quotient.<br>
+    <br>
+    <b>Correction :</b><br>
+    1) \(\mathbb P(X\le2)=1-e^{-2\lambda}\). Pour \(s\ge0\) : \(\mathbb P(X>s)=\int_s^{+\infty}\lambda e^{-\lambda x}dx=e^{-\lambda s}\) (pour \(s<0\), ce serait \(1\)).<br>
+    2a) \(\mathbb P(X>s)=e^{-\lambda s}>0\), donc le conditionnement est défini. Comme \(\{X>t+s\}\subset\{X>s\}\) :<br>
+    \[\mathbb P(X>t+s\mid X>s)=\frac{\mathbb P(X>t+s)}{\mathbb P(X>s)}=\frac{e^{-\lambda(t+s)}}{e^{-\lambda s}}=e^{-\lambda t}=\mathbb P(X>t).\]<br>
+    2b) \(\lambda=\frac16\), \(s=5\), \(t=2\) : \(\mathbb P(X>7\mid X>5)=\mathbb P(X>2)=e^{-2/6}=e^{-1/3}\approx0{,}72\).<br>
+    <br>
+    <b>Piège :</b> \(\mathbb P(X>s)=e^{-\lambda s}\) n'est vrai que pour \(s\ge0\) ; ne pas oublier l'inclusion \(\{X>t+s\}\subset\{X>s\}\) pour simplifier l'intersection.<br>
+    <b>Coquilles / points d'attention :</b> rédaction non reçue (réussi déclaré) ; à vérifier : \(s\ge0\), \(\mathbb P(X>s)>0\) avant de conditionner, l'inclusion d'événements.
+  source: 'Énoncé : TD3 UVSQ 2023 (MA631_TD3_2023), Ex 8. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-uvsq-chap-3-exam-24-25-ex2
+  exercice: pro-uvsq-chap-3-exam-24-25-ex2
+  notion: proba-n-0030
+  recto: |-
+    <b>Exo pro-uvsq-chap-3-exam-24-25-ex2 : \(V=\exp(1+U)\), \(U\) uniforme (examen UVSQ 2024-25)</b><br>
+    \(U\) de loi uniforme sur \([1,3]\), \(V=\exp(1+U)\).<br>
+    1) a) Déterminer la fonction de répartition de \(U\), puis celle de \(V\).<br>
+    b) En déduire la densité de \(V\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(\exp\) est strictement croissante : \(\{V\le v\}=\{U\le\ln v-1\}\), donc \(F_V(v)=F_U(\ln v-1)\) pour \(v>0\) ; la densité est la dérivée de \(F_V\) (sauf aux points de non-dérivabilité).<br>
+    <br>
+    <b>Correction :</b><br>
+    a) \(F_U(u)=0\) si \(u<1\), \(\frac{u-1}{2}\) si \(1\le u\le3\), \(1\) si \(u>3\).<br>
+    \(V\in[e^2,e^4]\). Pour \(v\le0\) : \(F_V(v)=0\). Pour \(v>0\) : \(\exp(1+U)\le v\iff 1+U\le\ln v\iff U\le\ln v-1\) (\(\exp\) strictement croissante), donc \(F_V(v)=F_U(\ln v-1)\) :<br>
+    \(F_V(v)=0\) si \(v<e^2\) ; \(F_V(v)=\frac{\ln v-2}{2}\) si \(e^2\le v\le e^4\) ; \(F_V(v)=1\) si \(v>e^4\).<br>
+    b) \(F_V\) est continue, \(C^1\) sauf en \(e^2\) et \(e^4\) :<br>
+    \[f_V(v)=\frac{1}{2v}\,\mathbf 1_{[e^2,e^4]}(v).\]<br>
+    Vérification : \(\int_{e^2}^{e^4}\frac{dv}{2v}=\frac{4-2}{2}=1\).<br>
+    <br>
+    <b>Piège :</b> ne pas lire le support de \(V\) (\([e^2,e^4]\), pas \(\mathbb R_+^*\)) ; oublier le cas \(v\le0\) où \(\ln v\) n'existe pas.<br>
+    <b>Coquilles / points d'attention :</b> rédaction non reçue (réussi déclaré) ; à vérifier : cas \(v\le0\), les trois zones, vérification que \(\int f_V=1\).
+  source: 'Énoncé : Probas_L3_Examen_Session_1_2425_v4, Ex 2. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-uvsq-chap-3-exam-23-24-ex3
+  exercice: pro-uvsq-chap-3-exam-23-24-ex3
+  notion: proba-n-0030
+  recto: |-
+    <b>Exo pro-uvsq-chap-3-exam-23-24-ex3 : \(Y=\frac{2}{1+X}\), \(X\) exponentielle (examen UVSQ 2023-24)</b><br>
+    \(X\sim\mathcal E(\lambda)\), \(Y=\dfrac{2}{1+X}\).<br>
+    a) Déterminer la fonction de répartition de \(X\), puis celle de \(Y\).<br>
+    b) En déduire la densité de \(Y\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(x\mapsto\frac2{1+x}\) est <b>décroissante</b> : l'inégalité se retourne, et on obtient \(F_Y\) avec \(\mathbb P(X\ge\cdot)\) (sans « \(1-\cdot\) »).<br>
+    <br>
+    <b>Correction :</b><br>
+    a) \(F_X(x)=1-e^{-\lambda x}\) pour \(x\ge0\), \(0\) sinon. Comme \(X\ge0\), \(1+X\ge1\) et \(Y\in\,]0,2]\).<br>
+    Pour \(y\le0\) : \(F_Y(y)=0\). Pour \(y>0\) : \(1+X>0\), donc \(\frac2{1+X}\le y\iff 1+X\ge\frac2y\iff X\ge\frac2y-1\).<br>
+    Pour \(y\ge2\) : \(\frac2y-1\le0\), donc \(F_Y(y)=1\). Pour \(0<y<2\) : \(\frac2y-1>0\) et \(\mathbb P(X\ge s)=e^{-\lambda s}\) (\(s\ge0\)) :<br>
+    \[F_Y(y)=e^{-\lambda\left(\frac2y-1\right)}.\]<br>
+    b) \(F_Y\) est continue (\(\to0\) en \(0^+\), \(=1\) en \(2\)) et \(C^1\) par morceaux :<br>
+    \[f_Y(y)=\frac{2\lambda}{y^2}\,e^{-\lambda\left(\frac2y-1\right)}\,\mathbf 1_{]0,2[}(y).\]<br>
+    <br>
+    <b>Piège :</b> oublier que l'application est décroissante (\(F_Y=1-F_X(\cdot)\) faux ici) ; oublier les cas \(y\le0\) et \(y\ge2\).<br>
+    <b>Coquilles / points d'attention :</b> rédaction non reçue (réussi déclaré) ; à vérifier : retournement de l'inégalité, \(\mathbb P(X\ge s)=e^{-\lambda s}\) sans « \(1-\) », support \(]0,2]\) de \(Y\).
+  source: 'Énoncé : examen UVSQ 2023-24 (Probas_L3_Examen_Session_1_2324_v3), Ex 3. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-uvsq-chap-4-ex-2
+  exercice: pro-uvsq-chap-4-ex-2
+  notion: proba-n-0027
+  recto: |-
+    <b>Exo pro-uvsq-chap-4-ex-2 : Espérance et variance, densité polynomiale et exponentielle</b><br>
+    1) \(X\) de densité \(f(x)=\frac34(1-x^2)\mathbf 1_{[-1,1]}(x)\). Calculer \(\mathbb E[X]\), \(\mathrm{Var}(X)\), puis \(\mathbb E[Y]\) et \(\mathrm{Var}(Y)\) pour \(Y=|X|\).<br>
+    2) \(Z\sim\mathcal E(\lambda)\).<br>
+    a) Calculer \(\mathbb E[Z]\) et \(\mathrm{Var}(Z)\).<br>
+    b) Pour quels \(a\in\mathbb R\) la variable \(W=e^{aZ}\) a-t-elle une espérance finie ? La calculer.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> on lit d'abord le support (borné ici : tout est intégrable) ; la parité simplifie ; pour \(W\), le transfert (\(W\ge0\)) donne une intégrale qui converge ou non selon le signe de \(\lambda-a\).<br>
+    <br>
+    <b>Correction :</b><br>
+    1) \(x\mapsto x f(x)\) est impaire et intégrable sur \([-1,1]\) : \(\mathbb E[X]=0\). Alors \(\mathrm{Var}(X)=\mathbb E[X^2]=\frac34\int_{-1}^1x^2(1-x^2)dx=\frac34\cdot2\Big(\frac13-\frac15\Big)=\frac15\).<br>
+    \(Y=|X|\) : transfert avec \(\psi=|\cdot|\), \(\mathbb E[Y]=\frac34\cdot2\int_0^1x(1-x^2)dx=\frac32\Big(\frac12-\frac14\Big)=\frac38\). \(\mathbb E[Y^2]=\mathbb E[X^2]=\frac15\), donc<br>
+    \[\mathrm{Var}(Y)=\frac15-\frac9{64}=\frac{19}{320}\ (\ne\mathrm{Var}(X)).\]<br>
+    2a) \(\mathbb E[Z]=\frac1\lambda\), \(\mathbb E[Z^2]=\frac2{\lambda^2}\), \(\mathrm{Var}(Z)=\frac1{\lambda^2}\).<br>
+    2b) \(W\ge0\), donc l'espérance existe (éventuellement infinie) et, par transfert, \(\mathbb E[W]=\int_0^{+\infty}e^{ax}\lambda e^{-\lambda x}dx=\lambda\int_0^{+\infty}e^{-(\lambda-a)x}dx\).<br>
+    Finie si et seulement si \(a<\lambda\), et alors \(\mathbb E[W]=\dfrac{\lambda}{\lambda-a}\). Pour \(a\ge\lambda\) : \(\mathbb E[W]=+\infty\) (pour \(a=\lambda\), l'intégrande est constant égal à \(\lambda\)).<br>
+    <br>
+    <b>Piège :</b> croire que \(\mathrm{Var}(|X|)=\mathrm{Var}(X)\) ; conclure \(\mathbb E[X]=0\) par parité sans vérifier l'intégrabilité ; oublier le cas limite \(a=\lambda\).<br>
+    <b>Coquilles / points d'attention :</b> rédaction non reçue (réussi déclaré) ; à vérifier : intégrabilité avant la parité, cas \(a=\lambda\) traité à part, valeur \(\frac{19}{320}\).
+  source: 'Énoncé : TD4 HEC UVSQ 2023 (MA631_TD4HEC_2023), Ex 2. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-td3-ex01
+  exercice: pro-td3-ex01
+  notion: proba-n-0039
+  recto: |-
+    <b>Exo pro-td3-ex01 : Inégalité de Markov raffinée et \(o(1/t)\)</b><br>
+    \(X\) variable aléatoire réelle sur \((\Omega,\mathbb P)\).<br>
+    1. Après avoir justifié l'existence du terme de droite, montrer que pour tout \(t>0\) : \(t\,\mathbb P(X\ge t)\le\mathbb E[X\mathbf 1_{X\ge t}]\).<br>
+    2. Si \(X\) admet une espérance finie, montrer que \(\mathbb P(X\ge t)=o\big(\frac1t\big)\) en \(+\infty\).<br>
+    3. Sous les mêmes hypothèses : \(\mathbb P(|X|\ge t)=o\big(\frac1t\big)\) en \(+\infty\).<br>
+    4. Que conclure si \(\mathbb E[|X|^n]<+\infty\) (\(n\in\mathbb N^*\)) ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> comme pour Markov, \(t\mathbf 1_{X\ge t}\le X\mathbf 1_{X\ge t}\) ; ensuite \(\mathbb E[X\mathbf 1_{X\ge t}]\to0\) par convergence dominée (dominée par \(|X|\) intégrable), pour toute suite \(t_n\to+\infty\) donc pour \(t\to+\infty\).<br>
+    <br>
+    <b>Correction (officielle) :</b><br>
+    1. \(t>0\), donc \(X\mathbf 1_{X\ge t}\ge0\) : son espérance existe (éventuellement \(+\infty\)). Sur tout \(\Omega\), \(t\mathbf 1_{X\ge t}\le X\mathbf 1_{X\ge t}\), d'où \(t\,\mathbb P(X\ge t)=\mathbb E[t\mathbf 1_{X\ge t}]\le\mathbb E[X\mathbf 1_{X\ge t}]\). <i>(Les événements \(\{X\ge t\}\) sont décroissants en \(t\).)</i><br>
+    2. Soit \(t_n\to+\infty\). \(|X\mathbf 1_{X\ge t_n}|\le|X|\) avec \(\mathbb E|X|<+\infty\), et \(X\mathbf 1_{X\ge t_n}\to0\) en chaque \(\omega\) (\(X(\omega)\) est fini, donc \(X(\omega)<t_n\) à partir d'un rang). Convergence dominée : \(\mathbb E[X\mathbf 1_{X\ge t_n}]\to0\), donc \(t_n\mathbb P(X\ge t_n)\to0\). Vrai pour toute suite \(t_n\to+\infty\) : caractérisation séquentielle de la limite, \(t\,\mathbb P(X\ge t)\to0\).<br>
+    3. On applique 2. à \(-X\) (intégrable) : \(\mathbb P(|X|\ge t)=\mathbb P(X\ge t)+\mathbb P(-X\ge t)=o\big(\frac1t\big)\) (événements disjoints pour \(t>0\)). On peut aussi appliquer 2. directement à \(|X|\), intégrable.<br>
+    4. \(Y=|X|^n\) est intégrable, et \(\mathbb P(|X|\ge t)=\mathbb P(|X|^n\ge t^n)\). Par 2. évaluée en \(s=t^n\to+\infty\) (composition de limites) : \(\mathbb P(|X|\ge t)=o\big(t^{-n}\big)\).<br>
+    <br>
+    <b>Piège :</b> croire les événements \(\{X\ge t\}\) croissants en \(t\) (ils décroissent) ; passer de la suite à \(t\) sans citer la caractérisation séquentielle (ou la monotonie de \(t\mapsto\mathbb P(X\ge t)\)) ; conclure \(o(1/t)\) en 4. (trop faible : c'est \(o(t^{-n})\)) ; oublier la mesurabilité de \(|X|^n\).<br>
+    <b>Coquilles / points d'attention :</b> exercice en <b>aide</b> (indices Q1 et Q2, corrections Q1, Q2, Q4 lues) ; Q3 trouvée seul avec \(Y=|X|\). Points : décroissance de \(\{X\ge t\}\) (corrigée à froid le 07/12), TCD puis caractérisation séquentielle, évaluation en \(s=t^n\).
+  source: 'Énoncé : TD3 Paris Cité, p.1 (Ex 1). Corrigé officiel : proba/td/td3-corrige.pdf, p.1-2.'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-td3-ex04
+  exercice: pro-td3-ex04
+  notion: proba-n-0060
+  recto: |-
+    <b>Exo pro-td3-ex04 : Inégalité de Cantelli-Tchebycheff</b><br>
+    1. \(X\) a un moment d'ordre 2, est centrée, de variance \(\sigma^2\). Montrer que pour tout \(t>0\) : \(\mathbb P(X\ge t)\le\dfrac{\sigma^2}{\sigma^2+t^2}\). Comparer à l'inégalité de Bienaymé-Tchebycheff.<br>
+    2. Soit \(t>0\). Peut-on choisir \(X\) (centrée, de variance \(\sigma^2\)) telle que \(\mathbb P(X\ge t)=\dfrac{\sigma^2}{\sigma^2+t^2}\) ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> Markov sur \((X+u)^2\) (\(u\ge0\) pour pouvoir élever au carré : \(X\ge t\Rightarrow X+u\ge t+u>0\)), puis on optimise en \(u\) : \(u^*=\sigma^2/t\). Le cas d'égalité se réalise avec une loi à deux points.<br>
+    <br>
+    <b>Correction (officielle) :</b><br>
+    1. Soit \(t>0\), \(c>-t\). \(\{X\ge t\}=\{X+c\ge t+c\}\subset\{(X+c)^2\ge(t+c)^2\}\) (car \(t+c>0\)). Markov (corollaire) :<br>
+    \[\mathbb P(X\ge t)\le\frac{\mathbb E[(X+c)^2]}{(t+c)^2}=\frac{\sigma^2+c^2}{(t+c)^2}\quad(\mathbb E[X]=0,\ \mathbb E[X^2]=\sigma^2).\]<br>
+    On minimise \(f(c)=\frac{\sigma^2+c^2}{(t+c)^2}\) sur \(]-t,+\infty[\) : \(\frac{f'}{f}=\frac{2(tc-\sigma^2)}{(\sigma^2+c^2)(t+c)}\), minimum en \(c=\frac{\sigma^2}{t}\), de valeur \(\frac{\sigma^2}{\sigma^2+t^2}\).<br>
+    Comparaison : \(\frac{\sigma^2}{\sigma^2+t^2}\le\frac{\sigma^2}{t^2}\) (borne de Bienaymé-Tchebycheff pour \(\mathbb P(X\ge t)\le\mathbb P(|X|\ge t)\)) : Cantelli est strictement meilleure, surtout pour \(t\) petit ou \(\sigma\) grand ; équivalentes si \(t\gg\sigma\).<br>
+    2. Oui : \(X\) à deux valeurs, \(\mathbb P(X=t)=\frac{\sigma^2}{\sigma^2+t^2}\), \(\mathbb P\big(X=-\frac{\sigma^2}{t}\big)=\frac{t^2}{\sigma^2+t^2}\). Elle est centrée, de variance \(\sigma^2\), et \(\mathbb P(X\ge t)=\frac{\sigma^2}{\sigma^2+t^2}\) : l'inégalité est optimale.<br>
+    <br>
+    <b>Piège :</b> prendre \(u<0\) ou \(u\le-t\) (le carré perd le sens de l'inégalité) ; oublier d'optimiser en \(u\) ; appliquer le résultat à \(-X\) donne \(\mathbb P(|X|\ge t)\le\frac{2\sigma^2}{\sigma^2+t^2}\), moins bon que Tchebycheff.<br>
+    <b>Coquilles / points d'attention :</b> exercice en <b>aide</b> (indices Q1 et Q2, corrections lues) ; points : \(u\ge0\) (ou \(t+u>0\)) pour élever au carré, optimisation en \(u^*=\sigma^2/t\), loi à deux points de la Q2.
+  source: 'Énoncé : TD3 Paris Cité, p.2 (Ex 4). Corrigé officiel : proba/td/td3-corrige.pdf, p.5-6 (exercice supplémentaire).'
+  chapitre: 'Chapitre 3 - Caractériser une loi'
+  priorite: 1
+  tags: [exercice]

@@ -511,20 +511,27 @@ notions:
       exercice: pro-td1-ex05
     maj: 2026-11-10
   proba-n-0002:
-    niveau: fragile
-    vision: la continuite en croissant (reunion) et en decroissant (intersection) equivaut a la sigma-additivite ; passe de l'une a l'autre par complementaire
-    liens: []
-    liens_manquants: []
     confusions:
     - date: 2026-11-10
       statut: ouverte
       texte: melange les noms continuite croissante/decroissante ; definition ou theoreme selon le point de depart (sa prepa part de la sigma-additivite)
+    - date: '2026-12-06'
+      statut: reparee
+      texte: dit les événements {X>=t} croissants en t (ex6 td3) ; le 07/12 prouve seul à froid que t'>t donne {X>=t'} inclus dans {X>=t}, donc décroissants
+    liens: []
+    liens_manquants: []
+    maj: '2026-12-07'
+    niveau: fragile
     preuves:
     - date: 2026-11-10
-      source: cours
       extrait: comprend (iii) apres explication ; retrouve la decroissante a partir de la croissante par complementaire
+      source: cours
       verdict: partiel
-    maj: 2026-11-10
+    - date: '2026-12-07'
+      extrait: '{X>=t''} inclus dans {X>=t} pour t''>t, donc décroissant ; la réciproque est fausse'
+      source: question
+      verdict: juste
+    vision: la continuite en croissant (reunion) et en decroissant (intersection) equivaut a la sigma-additivite ; passe de l'une a l'autre par complementaire
   proba-n-0117:
     niveau: fragile
     vision: 'si la serie des P(A_n) converge, P(limsup A_n)=0 : limsup inclus dans ∪ k>=n A_k, dont la proba est majoree par la queue de serie'
@@ -1034,14 +1041,6 @@ notions:
       exercice: mes-ex-2526-ex01
     maj: 2026-11-23
   proba-n-0030:
-    niveau: fragile
-    vision: 'ecrit E[phi(g(X))] par transfert, change de variable pour lire la densite h devant phi(y)dy ; Y=2X : dx=dy/2, bornes [0,2], h=indicatrice/2 (apres guidage)'
-    liens:
-    - vers: proba-n-0048
-      texte: sait que la fonction de repartition est une methode alternative quand g est monotone
-    liens_manquants:
-    - vers: proba-n-0027
-      texte: ne voit pas que phi bornee rend E[phi(Y)] toujours definie, sans condition sur E[X]
     confusions:
     - date: 2026-11-24
       statut: ouverte
@@ -1052,26 +1051,33 @@ notions:
     - date: 2026-11-24
       statut: ouverte
       texte: en exercice, oublie de decouper quand [-x,x] sort du support (ex02 Q2, ex03 Q2) et laisse x dans dx au lieu de l'exprimer en y (ex02 Q4)
+    - date: '2026-12-06'
+      statut: ouverte
+      texte: mélange les noms f, g et phi en décrivant la méthode ; dit psi « définie sur le support » (on teste sur tout R, continue bornée ou continue positive)
+    liens:
+    - texte: sait que la fonction de repartition est une methode alternative quand g est monotone
+      vers: proba-n-0048
+    liens_manquants:
+    - texte: ne voit pas que phi bornee rend E[phi(Y)] toujours definie, sans condition sur E[X]
+      vers: proba-n-0027
+    maj: '2026-12-06'
+    niveau: fragile
     preuves:
     - date: 2026-11-24
-      source: cours
       extrait: 'ne comprenait pas la methode ; apres X+3 et le modele a deux bouts, fait Y=2X : dx=dy/2, bornes, h=1/2 sur [0,2]'
+      source: cours
       verdict: partiel
     - date: 2026-11-24
-      source: exercice
-      extrait: ex02 Q1 et Q4 corrects, Q2 et ex03 Q2 sans decoupage (masse totale 4/3 et 3/5), ex03 Q3 non faite ; juge que ce sont des erreurs de vitesse
-      verdict: partiel
       exercice: pro-td2-ex02
-    maj: 2026-11-24
+      extrait: ex02 Q1 et Q4 corrects, Q2 et ex03 Q2 sans decoupage (masse totale 4/3 et 3/5), ex03 Q3 non faite ; juge que ce sont des erreurs de vitesse
+      source: exercice
+      verdict: partiel
+    - date: '2026-12-06'
+      extrait: 'décrit seul : phi bornée donc E[phi(X)] existe, changement de variable, lecture de la densité, découpage ; contrôle Y=2X+1 non fait ; dx/dy non cité'
+      source: cours
+      verdict: partiel
+    vision: 'ecrit E[phi(g(X))] par transfert, change de variable pour lire la densite h devant phi(y)dy ; Y=2X : dx=dy/2, bornes [0,2], h=indicatrice/2 (apres guidage)'
   proba-n-0048:
-    niveau: fragile
-    vision: F_X(t)=P(X<=t), croissante, limites 0 et 1, continue a droite, caracterise la loi ; voit seul que P(X<=t)=P(X<t) n est vrai que sans masse ponctuelle
-    liens:
-    - vers: proba-n-0030
-      texte: utilise F_Y(t)=P(g(X)<=t) puis derive quand g est monotone
-    liens_manquants:
-    - vers: proba-n-0002
-      texte: preuve de la prop 3.7, melange croissante/decroissante et union/intersection, oublie la condition mesure finie
     confusions:
     - date: 2026-11-24
       statut: ouverte
@@ -1079,22 +1085,33 @@ notions:
     - date: 2026-11-24
       statut: ouverte
       texte: appelle convergence monotone le theoreme de continuite monotone de la mesure ; inverse union/intersection pour la suite decroissante
+    - date: '2026-12-06'
+      statut: ouverte
+      texte: écrit P(X=t)=F(t)-F(t-1) (vrai pour entiers seulement), s'est corrigé seul en F(t)-P(X<t) ; borne 0 à 1 au lieu de 0 à t en intégrant f (coquille)
+    liens:
+    - texte: utilise F_Y(t)=P(g(X)<=t) puis derive quand g est monotone
+      vers: proba-n-0030
+    liens_manquants:
+    - texte: preuve de la prop 3.7, melange croissante/decroissante et union/intersection, oublie la condition mesure finie
+      vers: proba-n-0002
+    maj: '2026-12-06'
+    niveau: fragile
     preuves:
     - date: 2026-11-24
-      source: question
       extrait: 'F de Bernoulli(1/2) : F(-1)=0, F(0)=1/2, F(0.5)=1/2, F(1)=1, limite a gauche en 0 = 0 ; corrige seul des inversions gauche/droite'
+      source: question
       verdict: juste
     - date: 2026-11-24
-      source: exercice
-      extrait: 'ex06 Q4 : P(Z^2<=z)=P(Z<=sqrt z) sans la branche -sqrt z, densite moitie trop petite ; ex02 Q4 par repartition correct'
-      verdict: partiel
       exercice: pro-td2-ex06
-    maj: 2026-11-24
+      extrait: 'ex06 Q4 : P(Z^2<=z)=P(Z<=sqrt z) sans la branche -sqrt z, densite moitie trop petite ; ex02 Q4 par repartition correct'
+      source: exercice
+      verdict: partiel
+    - date: '2026-12-06'
+      extrait: propriétés de F justes, F continue pour une densité, saut F(t)-F(t^-) retrouvé seul ; F(t)=intégrale de f écrite avec une borne fausse (0 à 1)
+      source: cours
+      verdict: juste
+    vision: F_X(t)=P(X<=t), croissante, limites 0 et 1, continue a droite, caracterise la loi ; voit seul que P(X<=t)=P(X<t) n est vrai que sans masse ponctuelle
   proba-n-0027:
-    niveau: fragile
-    vision: E[X]=integrale de x f(x)dx si E|X| fini ; X=X+ - X- ; transfert pour psi positive ou integrable
-    liens: []
-    liens_manquants: []
     confusions:
     - date: 2026-11-24
       statut: ouverte
@@ -1102,17 +1119,28 @@ notions:
     - date: 2026-11-24
       statut: ouverte
       texte: oublie E[U]=1/2 pour l'uniforme sur [0,1] (ecrit a+b au lieu de a/2+b)
+    - date: '2026-12-06'
+      statut: ouverte
+      texte: 'prend l''image de f (R_+^*) pour le support de X (R pour Cauchy) : même famille que fonction/densité ; X^- confondu avec max(-f,0) (E[X^-] pour Cauchy) ; dit f=1_[1,inf[/x^2 continue sur R (saut en 1)'
+    liens: []
+    liens_manquants: []
+    maj: '2026-12-06'
+    niveau: fragile
     preuves:
     - date: 2026-11-24
-      source: cours
       extrait: definition par X+ et X- juste sur le fond, condition du transfert a moitie ; calcul de E[X] pour l uniforme non fini en cours
+      source: cours
       verdict: partiel
     - date: 2026-11-24
-      source: exercice
-      extrait: 'ex06 Q3 : E(X)=p/theta correct par Gamma(p+1) ; variance faite en supposant V(Y)=p au lieu de calculer E(Y^2)=p(p+1)'
-      verdict: partiel
       exercice: pro-td2-ex06
-    maj: 2026-11-24
+      extrait: 'ex06 Q3 : E(X)=p/theta correct par Gamma(p+1) ; variance faite en supposant V(Y)=p au lieu de calculer E(Y^2)=p(p+1)'
+      source: exercice
+      verdict: partiel
+    - date: '2026-12-06'
+      extrait: 'existence de E[X] par X+ et X-, transfert juste après correction ; Cauchy : E[X] n''existe pas ; diagnostique seul l''image de f prise pour le support'
+      source: cours
+      verdict: partiel
+    vision: 'E[X]=intégrale de x f(x)dx ; X=X+ - X-, existe si l''une est finie, finie si E|X|<inf ; E[psi(X)] existe toujours pour psi bornée mesurable ; Cauchy : n''existe pas'
   proba-n-0031:
     niveau: fragile
     vision: 'avec X^2 : y=x^2 n est pas injective sur R, on coupe en R- et R+ (ou on utilise la parite) ; resultat gamma(1/2,1/2) = chi2(1)'
@@ -1417,10 +1445,27 @@ notions:
       extrait: 'sans surjectivité, pas d''existence de μ : idée juste, contre-exemple E={a}, F={1,2} non produit seul'
       verdict: partiel
     maj: 2026-12-06
+  proba-n-0024:
+    confusions:
+    - date: '2026-12-06'
+      statut: ouverte
+      texte: 'écrit P(A)=intégrale de f sur A avec A « événement de la tribu » : A est un borélien de R, X^{-1}(A) est dans la tribu de Omega ; n''avait pas la 3e condition P(]a,b])=intégrale ; dit que la densité se définit avec l''indicatrice du support (le support se lit sur f)'
+    liens:
+    - texte: transfert et espérance utilisent la densité
+      vers: proba-n-0027
+    liens_manquants: []
+    maj: '2026-12-06'
+    niveau: fragile
+    preuves:
+    - date: '2026-12-06'
+      extrait: test Dirac/1_[0,1] corrigé après un échange ; trouve seul la non-unicité (égales p.p.) et que f positive d'intégrale 1 définit une densité
+      source: cours
+      verdict: partiel
+    vision: 'P loi à densité f : f positive, régulière, d''intégrale 1, avec P(]a,b])=intégrale de a à b de f ; la densité n''est pas unique (classe L^1, égales presque partout) ; pas d''atome'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
 - 'bloque plus sur la redaction ecrite que sur l''idee ; saute les justifications qu''il juge ''immediates'' (vide dans T_n, denombrabilite, bien defini) : lui faire ecrire la sous-partie manquante'
 - 'dit « inattention » ou « c''est l''oral » pour des confusions de fond (ouvert/boule ouverte, point dans la boule / boule dans l''ensemble, ponctuel/uniforme) : trancher cas par cas, lui faire écrire la définition avant d''appliquer'
 - 'bon réflexe : retrouve seul des identités et fait des liens (sup dans l''adhérence) ; en fin de séance, fatigué, il bâcle et écrit faux (exo 5) : lui faire relire les ensembles calculés'
-- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas'
+- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t}'
