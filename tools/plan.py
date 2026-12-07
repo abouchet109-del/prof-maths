@@ -15,6 +15,7 @@ proposées) et les jours travaillés.
 from __future__ import annotations
 
 import argparse
+import collections
 import math
 import datetime as dt
 import sys
@@ -444,6 +445,16 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
             annales = [e for e in annales if not blanc(e)]
     # examens blancs en dernier, puis les années les plus récentes d'abord
     annales.sort(key=lambda e: (blanc(e), -int(_annee(e)[:4] or 0), e["ordre"]))
+    if fin_annales:
+        # Règle du 08/12/2026 : en phase d'annales, chaque séance mélange les matières en proportion de ce qui
+        # reste (rang dans sa matière / nombre restant), pour qu'aucune matière ne remplisse seule deux jours de
+        # suite et que toutes finissent ensemble ; dans une matière, l'ordre ci-dessus (examen blanc en dernier).
+        rang, nb = {}, collections.Counter(e["matiere"] for e in annales)
+        vus_m = collections.Counter()
+        for e in annales:
+            rang[e["id"]] = (vus_m[e["matiere"]] + 0.5) / nb[e["matiere"]]
+            vus_m[e["matiere"]] += 1
+        annales.sort(key=lambda e: (rang[e["id"]], E.MATIERES.index(e["matiere"]) if e["matiere"] in E.MATIERES else 9))
     for e in annales:
         if ajouter(e, "annale " + _annee(e)) and not info["quota"] and not fin_annales:
             break   # hors période quota : une annale par jour au plus

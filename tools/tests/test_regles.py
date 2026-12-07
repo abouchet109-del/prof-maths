@@ -307,7 +307,20 @@ def test_annales_a_la_fin_puis_elles_remplissent_la_seance():
     r = [res("2026-11-04", "v1"), res("2026-11-04", "i1")]
     p = P.plan_jour(ctx(exos, r, dispo=dispo), D(2026, 11, 5))
     assert p["phase_annales"] is True
-    assert [e["id"] for e, g in p["items"] if g.startswith("annale")] == ["a1", "a2"]   # plus d'une par jour
+    assert sorted(e["id"] for e, g in p["items"] if g.startswith("annale")) == ["a1", "a2"]   # plus d'une par jour
+
+
+def test_phase_annales_chaque_seance_melange_les_matieres():
+    # 08/12/2026 : 6 annales de topologie, 2 de proba, place pour 4 : la séance en prend des deux matières,
+    # en proportion, et non 4 de topologie (sinon deux jours de suite de topologie seule)
+    exos = [dict(ex(f"t{k}", "topologie", t=30), annale_prioritaire=True, annale={"nature": "exam", "annee": f"20{20 + k}-2{1 + k}"})
+            for k in range(6)]
+    exos += [dict(ex(f"p{k}", "proba", t=30), annale_prioritaire=True, annale={"nature": "exam", "annee": f"20{20 + k}-2{1 + k}"})
+             for k in range(2)]
+    dispo = {"annales_a_la_fin": True, "minutes_exercices": 120}
+    p = P.plan_jour(ctx(exos, [], dispo=dispo), D(2026, 11, 5))
+    pris = [e["matiere"] for e, g in p["items"] if g.startswith("annale")]
+    assert len(pris) == 4 and pris.count("proba") == 1 and pris.count("topologie") == 3
 
 
 def test_jour_d_annales_leurs_notions_passent_d_abord_et_pas_de_bloc_fantome():
