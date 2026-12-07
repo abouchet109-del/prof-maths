@@ -564,7 +564,7 @@
     <b>Idée clé :</b> \(\limsup A_n=\bigcap_n\bigcup_{k\ge n}A_k\) = les \(x\) qui sont dans une <i>infinité</i> de \(A_k\) ; \(\liminf A_n=\bigcup_n\bigcap_{k\ge n}A_k\) = les \(x\) qui sont dans tous les \(A_k\) <i>à partir d'un certain rang</i>. Calculer d'abord le bloc intérieur à \(n\) fixé, puis conclure par double inclusion.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    <i>1.</i> On revient aux définitions (Déf. : limites supérieure et inférieure d'une suite d'ensembles). Pour tout \(k\), les indices \(n\ge k\) contiennent une infinité de pairs (où \(A_n=F\)) et d'impairs (où \(A_n=G\)), donc<br>
+    <i>1.</i> On revient aux définitions (Déf. : limites supérieure et inférieure d'une suite d'ensembles). <i>(ajout : pour tout \(k\), les indices \(n\ge k\) contiennent une infinité de pairs, où \(A_n=F\), et d'impairs, où \(A_n=G\).)</i> Donc<br>
     \[\liminf A_n=\bigcup_k\Big(\bigcap_{2n\ge k}A_{2n}\Big)\cap\Big(\bigcap_{2n+1\ge k}A_{2n+1}\Big)=\bigcup_k(F\cap G)=F\cap G,\]<br>
     \[\limsup A_n=\bigcap_k\Big(\bigcup_{2n\ge k}A_{2n}\Big)\cup\Big(\bigcup_{2n+1\ge k}A_{2n+1}\Big)=\bigcap_k(F\cup G)=F\cup G.\]<br>
     <i>2.</i> Lois de De Morgan, appliquées deux fois (Prop. 0.3) :<br>
@@ -578,7 +578,7 @@
     – \(\supset\) : si \(x<-1\), alors \(x<a_{2p}\) donc \(x\in A_{2p}\) pour tout \(p\) ; et comme \(a_{2p+1}\to-1>x\), il existe \(p_0\) tel que \(x<a_{2p+1}\) pour \(p\ge p_0\) (définition de la limite). Seuls les \(A_{2p+1}\), \(p<p_0\), peuvent manquer : \(x\in\liminf A_n\).<br>
     <i>3(b).</i> \(A_n\) est défini pour \(n\ge2\). On pose \(B_{2p}:=A_{2p}\cup A_{2p+1}=]-1-\frac1{3p},3+\frac1{3p}[\) et \(B_{2p+1}:=A_{2p+1}\cup A_{2p+2}=]-1-\frac1{3p},3+\frac1{3(p+1)}[\).<br>
     – \((-1-\frac1{3p})_p\) croît et \((3+\frac1{3p})_p\) décroît, donc \((B_n)_{n\ge2}\) est décroissante pour l'inclusion, et \(\bigcup_{n\ge k}A_n=\bigcup_{n\ge k}B_n=B_k\) pour \(k\ge2\).<br>
-    – Donc \(\limsup A_n=\bigcap_{k\ge2}B_k\) (Déf. de \(\limsup\)). Les bornes tendent vers \(-1\) et \(3\), et \(-1\in B_k\), \(3\in B_k\) pour tout \(k\) : \(\limsup A_n=[-1,3]\). <i>(ajout : un \(x<-1\) sort de \(B_k\) dès que \(-1-\frac1{3p}\le x\), de même pour \(x>3\).)</i><br>
+    – Donc \(\limsup A_n=\bigcap_{k\ge2}B_k\) (Déf. de \(\limsup\)). Les bornes tendent vers \(-1\) et \(3\), et \(-1\in B_k\), \(3\in B_k\) pour tout \(k\) : \(\limsup A_n=[-1,3]\). <i>(ajout : un \(x<-1\) sort de \(B_{2p}\) dès que \(x\le-1-\frac1{3p}\), ce qui arrive pour \(p\) assez grand ; de même pour \(x>3\).)</i><br>
     – Intersections : \(A_{2p}\cap A_{2p+1}=]0,2]\) et \(A_{2p+1}\cap A_{2p+2}=]0,2]\) <i>(coquille du corrigé officiel : il écrit \(\cup\) pour la seconde)</i>. Tous les \(A_n\) contiennent \(]0,2]\), donc \(\bigcap_{n\ge k}A_n=]0,2]\) pour \(k\ge2\), et \(\liminf A_n=]0,2]\) (Déf. de \(\liminf\)).<br>
     <i>3(c).</i> \(p_0=2,p_1=3,p_2=5,\dots\) Pour \(k\in\mathbb N^*\), un entier \(m\ge1\) est dans \(\bigcup_{n\ge k}p_n\mathbb N\) si et seulement s'il a un diviseur premier \(\ge p_k\), c'est-à-dire s'il n'est pas un produit de puissances de \(p_0,\dots,p_{k-1}\) ; et \(0\) est dans tous les \(p_n\mathbb N\). Donc<br>
     \[\bigcup_{n\ge k}p_n\mathbb N=\{0\}\cup\Big(\mathbb N^*\setminus\{p_0^{m_0}\cdots p_{k-1}^{m_{k-1}}:m_i\in\mathbb N\}\Big).\]<br>
@@ -616,7 +616,7 @@
     – Cas 2 : il existe \(n_0\) avec \(\mu(X\setminus E_{n_0})=0\). Comme \(E_{n_0}\subset\bigcup_nE_n\), on a \(X\setminus\bigcup_nE_n\subset X\setminus E_{n_0}\), donc \(\mu(X\setminus\bigcup_nE_n)\le\mu(X\setminus E_{n_0})=0\) (Prop. (i) : croissance de \(\mu\)).<br>
     Dans les deux cas \(\bigcup_nE_n\in\mathcal T'\). Les trois axiomes sont vérifiés : \(\mathcal T'\) est une tribu.<br>
     <i>2. \(\nu\) est une mesure sur \(\mathcal T'\)</i> (on vérifie la Déf. 1.18).<br>
-    2a. \(\nu\) est bien définie : \(\mu(X\setminus E)+\mu(E)=\mu(X)\neq0\) (\(\sigma\)-additivité, Déf. 1.18 point 2, pour la famille disjointe \(E,X\setminus E,\emptyset,\dots\) <i>(ajout)</i> ; hypothèse : \(\mu\) non nulle). On ne peut donc pas avoir à la fois \(\mu(E)=0\) et \(\mu(X\setminus E)=0\) : une seule valeur est attribuée.<br>
+    2a. \(\nu\) est bien définie : \(\mu(X\setminus E)+\mu(E)=\mu(X)\neq0\) (\(\sigma\)-additivité, Déf. 1.18 point 2, pour la famille disjointe \(E,X\setminus E,\emptyset,\dots\) <i>(ajout)</i> ; \(\mu(X)>0\) car \(\mu\) n'est pas nulle : il existe \(A\) avec \(\mu(A)>0\), et \(\mu(X)\ge\mu(A)\) par la Prop. (i) <i>(ajout)</i>). On ne peut donc pas avoir à la fois \(\mu(E)=0\) et \(\mu(X\setminus E)=0\) : une seule valeur est attribuée.<br>
     2b. \(\mu(\emptyset)=0\), donc \(\nu(\emptyset)=0\) (définition de \(\nu\)).<br>
     2c. Soit \((E_n)\) une suite d'éléments de \(\mathcal T'\) deux à deux disjoints ; \(\bigcup_nE_n\in\mathcal T'\) (question 1). Mêmes deux cas.<br>
     – Cas 1 : \(\mu(E_n)=0\) pour tout \(n\), donc \(\nu(E_n)=0\) pour tout \(n\). D'autre part \(\mu(\bigcup_nE_n)=0\) (Prop. (v), comme en 1c), donc \(\nu(\bigcup_nE_n)=0=\sum_n\nu(E_n)\).<br>
@@ -1082,7 +1082,7 @@
     <i>2.</i> \(B=f^{-1}(\{0\})\) avec \(f:(x,y)\mapsto x-y\) continue et \(\{0\}\) fermé : \(B\) est un fermé de \(\mathbb R^2\) (continuité), donc un borélien (complémentaire d'un ouvert).<br>
     <b>Autre écriture (aussi dans le corrigé) :</b> \(B=\bigcap_{n\in\mathbb N^*}\bigcup_{x\in\mathbb Q}[x-\frac1n,x+\frac1n]^2\) : opérations dénombrables sur des fermés. <i>(ajout : si \((a,b)\) est dans le membre de droite, \(|a-b|\le\frac2n\) pour tout \(n\), donc \(a=b\) ; si \(a=b\), par densité de \(\mathbb Q\) il existe \(x\in\mathbb Q\) avec \(|a-x|\le\frac1n\).)</i><br>
     <i>3.</i> \(C=S^1\cap C_0\), avec \(S^1:=\{x^2+y^2=1\}\) et \(C_0:=\{(x,y):x\notin\mathbb Q\}\). <i>(corrigé officiel faux ici : il écrit \(C=S^1\cup C_0\) ; c'est une intersection, à cause du « et » de l'énoncé, et la conclusion devient « intersection finie de boréliens ».)</i><br>
-    3a. \(S^1\) est fermé : c'est le complémentaire de la réunion de \(\{x^2+y^2>1\}\) (complémentaire de la boule fermée unité) et de la boule ouverte unité, deux ouverts. Donc \(S^1\) est un borélien.<br>
+    3a. \(S^1\) est fermé : c'est le complémentaire de la réunion de \(\{x^2+y^2>1\}\) (complémentaire de la boule fermée unité) et de la boule ouverte unité, deux ouverts. Donc \(S^1\) est un fermé, donc un borélien (Déf. 1.5 et Déf. 1.1, point 3).<br>
     3b. \(C_0^c=\mathbb Q\times\mathbb R=\bigcup_{x\in\mathbb Q}\bigcup_{n\in\mathbb N^*}\{x\}\times[-n,n]\) : réunion dénombrable (\(\mathbb Q\times\mathbb N^*\) dénombrable) de fermés, donc borélien (Déf. 1.1, point 2).<br>
     3c. \(C_0\) est un borélien (Déf. 1.1, point 3 : complémentaire).<br>
     3d. \(C=S^1\cap C_0\) est l'intersection de deux boréliens : borélien (Prop. 1.3, point 2).<br>
