@@ -829,3 +829,28 @@
   resultat: reussi
   palier_aide: 0
   note: reprise déclarée réussie par l'utilisateur, rédaction non vue
+- date: 2026-12-08
+  exercice: mod-td2-ex11
+  resultat: aide
+  palier_aide: 4
+  note: reprise du 08/12 avec Claude ; dit avoir compris la méthode
+  questions:
+    Q3: aide
+    Q4: aide
+  points:
+    Q3: équations aux bords, suite géométrique, normaliser, puis convergence
+    Q4: limites de π quand r tend vers 0 ou l'infini
+- date: 2026-12-08
+  exercice: mod-td2-ex06
+  resultat: presque
+  palier_aide: 0
+  note: reprise du 08/12 ; verdict de l'utilisateur, rédaction non vue
+  questions:
+    Q4: presque
+  points:
+    Q4: 'léger : détail non précisé, rédaction non vue'
+- date: 2026-12-08
+  exercice: mod-td2-ex05
+  resultat: reussi
+  palier_aide: 0
+  note: tranché par l'utilisateur ; reprise du 08/12, correction demandée ensuite, rédaction non vue
