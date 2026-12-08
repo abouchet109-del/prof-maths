@@ -766,3 +766,61 @@
   points:
     Q1: méthode des mesures invariantes pas tenue
     Q2: 'unicité : isoler p=q=1'
+- date: 2026-12-08
+  exercice: topo-td2-ex02
+  resultat: presque
+  palier_aide: 4
+  note: 'verdicts de l''utilisateur ; Q1 à Q3 : corrections demandées, rédaction non vue'
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: reussi
+    Q4: aide
+    Q5: presque
+  points:
+    Q4: identifier la limite par d_1, contredire par d_inf
+    Q5: 'léger : mêmes voisinages, donc mêmes limites'
+- date: 2026-12-08
+  exercice: topo-td2-ex05
+  resultat: aide
+  palier_aide: 4
+  note: confond les deux indices d'une suite de suites ; visait la complétude au lieu de la fermeture
+- date: 2026-12-08
+  exercice: topo-uvsq-cc1-2025-ex00q1
+  resultat: aide
+  palier_aide: 4
+  note: preuve du cours (fermé et suites) pas retrouvée après deux indices
+- date: 2026-12-08
+  exercice: topo-td2-ex06
+  resultat: aide
+  palier_aide: 4
+  note: 'Q1 : correction demandée sans tentative montrée'
+  questions:
+    Q1: aide
+    Q2: aide
+  points:
+    Q1: inégalité triangulaire dans les deux sens
+    Q2: majorer par la distance produit, X métrique quelconque, pas R
+- date: 2026-12-08
+  exercice: topo-td2-ex07
+  resultat: aide
+  palier_aide: 4
+  note: 'Q1 : dit avoir fait la méthode avec les suites, correction demandée, rédaction non vue'
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: aide
+  points:
+    Q1: deux propriétés de l'inf, puis suite dans A
+    Q2: inégalité pour a quelconque, puis passer à l'inf
+    Q3: quotient ; dénominateur non nul car A, B fermés disjoints
+- date: 2026-12-08
+  exercice: topo-td2-ex11
+  resultat: reussi
+  palier_aide: 0
+  note: 'tranché par l''utilisateur (Claude : presque) ; dit avoir écrit la majoration de l''intégrale'
+- date: 2026-12-08
+  exercice: topo-uvsq-td2-ex10q1
+  resultat: aide
+  palier_aide: 4
+  note: 'n''a pas démarré : suite dans A, continuité, suite dans f(A)'

@@ -4998,3 +4998,87 @@
   chapitre: Chapitre 1 - Espace métrique
   priorite: 1
   tags: [exercice]
+- id: ex-topo-td2-ex02
+  exercice: topo-td2-ex02
+  notion: topo-n-0034
+  recto: |-
+    <b>Exo topo-td2-ex02 : d_1 et d_∞ sur ℝ[X], la suite (Xⁿ)</b><br>\(E=\mathbb R[X]\), \(d_1(P,Q)=\int_0^1|P-Q|\,dt\), \(d_\infty(P,Q)=\sup_{[0,1]}|P-Q|\).<br>1. \(d_1\), \(d_\infty\) sont des distances. 2. \((X^n)\) est bornée pour \(d_\infty\). 3. \((X^n)\) converge pour \(d_1\).<br>4. Comparer \(d_1\) et \(d_\infty\) ; en déduire que \((X^n)\) n'a pas de valeur d'adhérence pour \(d_\infty\).<br>5. \(d_1\) et \(d_\infty\) sont-elles topologiquement équivalentes ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \((X^n)\) tend vers \(0\) pour \(d_1\) mais reste à distance \(1\) de \(0\) pour \(d_\infty\).<br><br><b>Q1.</b><br>1. \(d_1\), \(d_\infty\) sont bien définies (\(P-Q\) est continue sur le segment \([0,1]\) : intégrable, de sup fini).<br>2. Positivité et symétrie (\(|P-Q|=|Q-P|\ge0\)).<br>3. Inégalité triangulaire : \(|P-R|\le|P-Q|+|Q-R|\) en tout \(t\) ; on intègre (croissance de l'intégrale) ou on prend le sup.<br>4. Séparation : si \(d_\infty(P,Q)=0\), \(P-Q=0\) sur \([0,1]\) (définition du sup). Si \(d_1(P,Q)=0\), même conclusion (une fonction continue, positive, d'intégrale nulle est nulle).<br>5. \(P-Q\) a alors une <b>infinité de racines</b>, donc \(P=Q\) (un polynôme non nul n'a qu'un nombre fini de racines).<br><b>Autre méthode :</b> \(d_1,d_\infty\) viennent des normes \(\|\cdot\|_1,\|\cdot\|_\infty\) de \(\mathcal C([0,1],\mathbb R)\) (à savoir). \(P\mapsto P_{|[0,1]}\) est linéaire et <b>injective</b> (infinité de racines) : ces normes restent des normes sur \(\mathbb R[X]\).<br><br><b>Q2.</b> \(d_\infty(X^n,0)=\sup_{[0,1]}t^n=1\) (atteint en \(t=1\)). La suite est dans la boule fermée \(\bar B(0,1)\) : bornée.<br><br><b>Q3.</b> \(d_1(X^n,0)=\int_0^1t^n\,dt=\frac1{n+1}\to0\). Donc \(X^n\to0\) pour \(d_1\) (Prop. 20).<br><br><b>Q4.</b><br>1. \(d_1(P,Q)\le\int_0^1d_\infty(P,Q)\,dt=d_\infty(P,Q)\) (croissance de l'intégrale).<br>2. Par l'absurde : \(P\) valeur d'adhérence pour \(d_\infty\). Une extraite \(X^{\varphi(n)}\to P\) pour \(d_\infty\) (Prop. 24).<br>3. \(d_1(X^{\varphi(n)},P)\le d_\infty(X^{\varphi(n)},P)\to0\) (étape 1) : \(X^{\varphi(n)}\to P\) pour \(d_1\).<br>4. \(X^n\to0\) pour \(d_1\) (Q3), donc \(X^{\varphi(n)}\to0\) (Prop. 21 ; \(\varphi(n)\ge n\)).<br>5. \(P=0\) (unicité de la limite dans un espace métrique).<br>6. Or \(d_\infty(X^{\varphi(n)},0)=1\) : contradiction.<br><br><b>Q5.</b> Non. Si elles l'étaient, elles définiraient la même topologie (Prop. 17), donc les <b>mêmes voisinages</b> ; la <b>convergence ne dépend que des voisinages</b> (Déf. 16). On aurait \(X^n\to0\) pour \(d_\infty\), or \(d_\infty(X^n,0)=1\) : contradiction.<br><br><b>Vital à écrire :</b> « infinité de racines » ; « la convergence ne dépend que des voisinages » ; l'unicité de la limite.<br><b>Piège :</b> « bornée » ne donne pas de valeur d'adhérence en dimension infinie.<br><b>Coquilles / points d'attention :</b> argument des racines mal justifié au premier jet ; ligne oubliée en Q5 (mêmes voisinages).
+  source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 2). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Poly chap. 1 p.11-15.'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td2-ex05
+  exercice: topo-td2-ex05
+  notion: topo-n-0043
+  recto: |-
+    <b>Exo topo-td2-ex05 : Suites bornées croissantes dans ℓ^∞</b><br>\(\ell^\infty(\mathbb N)\) : suites réelles bornées, avec \(d_\infty(u,v)=\sup_n|u_n-v_n|\).<br>L'ensemble \(F\) des suites bornées croissantes est-il fermé ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> oui ; la convergence pour \(d_\infty\) entraîne la convergence terme à terme, et les inégalités larges passent à la limite.<br><br><b>Correction :</b><br>1. Soit \((u^k)_k\) une suite d'éléments de \(F\) (\(k\) numérote les suites, \(n\) les termes), avec \(u^k\to u\) dans \((\ell^\infty,d_\infty)\) (on vise la Prop. 22 (ii)).<br>2. \(u\) est bornée (la limite est prise dans \(\ell^\infty\)).<br>3. Fixons \(n\). \(|u^k_n-u_n|\le d_\infty(u^k,u)\) (le sup majore chaque terme).<br>4. Le majorant tend vers \(0\) quand \(k\to\infty\) (Prop. 20), donc \(u^k_n\to u_n\).<br>5. Pour tout \(k\), \(u^k_n\le u^k_{n+1}\) (\(u^k\in F\)).<br>6. En \(k\to\infty\) : \(u_n\le u_{n+1}\) (les inégalités larges passent à la limite).<br>7. Ceci vaut pour tout \(n\) : \(u\) est croissante, donc \(u\in F\).<br>8. \(F\) est fermé (Prop. 22 (ii) : toute suite convergente de \(F\) a sa limite dans \(F\), en espace métrique).<br><br><b>Vital à écrire :</b> les deux indices ; « \(n\) fixé, \(k\to\infty\) ».<br><b>Piège :</b> « fermé » n'est pas « complet » : aucune suite de Cauchy ici.<br><b>Coquilles / points d'attention :</b> confusion entre la suite \(u^k\) et son terme \(u^k_n\) (« bornée croissante converge » porte sur \(n\), pas sur \(k\)).
+  source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 5). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Poly chap. 1 p.13-14.'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-cc1-2025-ex00q1
+  exercice: topo-uvsq-cc1-2025-ex00q1
+  notion: topo-n-0043
+  recto: |-
+    <b>Exo topo-uvsq-cc1-2025-ex00q1 : Fermé et suites (preuve du cours)</b><br>\((X,d)\) métrique, \(A\subset X\). Énoncer et démontrer la caractérisation séquentielle des fermés.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Énoncé (Prop. 22 (ii)) :</b> \(A\) est fermé \(\iff\) toute suite convergente d'éléments de \(A\) a sa limite dans \(A\).<br><b>Idée clé :</b> passer par (i) : \(x\in\bar A\iff x\) est limite d'une suite de \(A\).<br><br><b>D'abord (i).</b><br>1. Si \(x\in\bar A\) : pour tout \(n\ge1\), \(B(x,\tfrac1n)\cap A\ne\emptyset\) (définition d'un point adhérent).<br>2. On y choisit \(u_n\) : \(u_n\in A\) et \(d(x,u_n)\lt\tfrac1n\), donc \(u_n\to x\) (Prop. 20).<br>3. Réciproquement, si \(u_n\in A\) et \(u_n\to x\) : pour tout \(\varepsilon\gt0\) il existe \(n\) avec \(d(x,u_n)\lt\varepsilon\) (Prop. 20), donc \(B(x,\varepsilon)\cap A\ne\emptyset\) : \(x\in\bar A\).<br><br><b>(ii), sens direct.</b><br>4. \(A\) fermé, \(u_n\in A\), \(u_n\to x\) : \(x\in\bar A\) (par (i)).<br>5. \(A\) fermé donne \(\bar A=A\), donc \(x\in A\).<br><br><b>(ii), réciproque.</b><br>6. Soit \(x\in\bar A\) : il existe \(u_n\in A\) avec \(u_n\to x\) (par (i)).<br>7. Par hypothèse \(x\in A\). Donc \(\bar A\subset A\) ; comme \(A\subset\bar A\), \(A=\bar A\) : \(A\) est fermé.<br><br><b>Vital à écrire :</b> « espace métrique » ; les deux sens ; \(u_n\in A\) ; \(A\) fermé \(\iff A=\bar A\).<br><b>Piège :</b> redémontrer (i), pas seulement le citer.<br><b>Coquilles / points d'attention :</b> preuve non retrouvée le 08/12 : la refaire à froid.
+  source: 'Énoncé : uvsq/topologie/Topologie/Corrige_CC1_2025.pdf p.1 (Ex 0.1), non corrigé dans ce fichier. Pas de corrigé officiel : preuve du poly chap. 1 p.14 (Prop. 22), vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td2-ex06
+  exercice: topo-td2-ex06
+  notion: topo-n-0009
+  recto: |-
+    <b>Exo topo-td2-ex06 : Continuité de la distance</b><br>\((X,d)\) métrique.<br>1. Montrer que pour tous \(x,y,z\) : \(|d(x,z)-d(x,y)|\le d(y,z)\).<br>2. Montrer que \(d:X\times X\to\mathbb R\) est continue (distance produit sur \(X\times X\), usuelle sur \(\mathbb R\)).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(d\) est 1-lipschitzienne pour la distance produit.<br><br><b>Q1.</b><br>1. \(d(x,z)\le d(x,y)+d(y,z)\) (inégalité triangulaire), donc \(d(x,z)-d(x,y)\le d(y,z)\).<br>2. \(d(x,y)\le d(x,z)+d(z,y)\) (inégalité triangulaire), donc \(d(x,y)-d(x,z)\le d(z,y)=d(y,z)\) (symétrie).<br>3. Les deux donnent la valeur absolue.<br><br><b>Q2</b> (méthode du corrigé UVSQ).<br>1. Distance produit : \(\delta((x,y),(x',y'))=d(x,x')+d(y,y')\) (Prop. 16).<br>2. \(d(x,y)\le d(x,x')+d(x',y')+d(y',y)\) (inégalité triangulaire deux fois).<br>3. Donc \(d(x,y)-d(x',y')\le\delta((x,y),(x',y'))\).<br>4. En échangeant les deux couples (symétrie), on obtient<br>\[|d(x,y)-d(x',y')|\le\delta((x,y),(x',y'))\]<br>5. <i>(ajout)</i> Soit \(\varepsilon\gt0\) et \(\alpha=\varepsilon\) : si \(\delta\lt\alpha\), alors \(|d(x,y)-d(x',y')|\lt\varepsilon\) : \(d\) est continue (Prop. 26 (ii)).<br><b>Autre méthode :</b> insérer \(d(x',y)\) et appliquer Q1 à chacun des deux écarts.<br><br><b>Vital à écrire :</b> la formule de la distance produit ; les deux sens de la valeur absolue.<br><b>Piège :</b> \(X\) est quelconque : pas de valeur absolue sur \(X\), pas de « polynômes continus ».<br><b>Coquilles / points d'attention :</b> raisonnement fait comme si \(X=\mathbb R\).
+  source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 6). Pas de corrigé officiel pour ce TD : vérifiée par Claude, à confirmer. Q2 suit le corrigé officiel uvsq/topologie/Topologie/Corrige_CC1_2025.pdf p.2 (Ex 1).'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td2-ex07
+  exercice: topo-td2-ex07
+  notion: topo-n-0015
+  recto: |-
+    <b>Exo topo-td2-ex07 : Distance à une partie, fonction d'Urysohn</b><br>\((X,d)\) métrique, \(A\ne\emptyset\), \(d(x,A)=\inf_{a\in A}d(x,a)\).<br>1. \(d(x,A)=0\iff x\in\bar A\). 2. \(x\mapsto d(x,A)\) est continue.<br>3. \(A,B\) fermés non vides disjoints : construire \(f:X\to[0,1]\) continue avec \(f(A)=\{0\}\), \(f(B)=\{1\}\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> utiliser les deux propriétés de l'inf (minorant ; plus grand minorant) ; puis \(f=\frac{d(\cdot,A)}{d(\cdot,A)+d(\cdot,B)}\).<br><br><b>Q1.</b> \(d(x,A)\) existe et vaut au moins \(0\) (\(A\ne\emptyset\), distances positives).<br>1. \(\Rightarrow\) : si \(d(x,A)=0\) et \(n\ge1\), \(\tfrac1n\) ne minore pas (plus grand minorant) : il existe \(a_n\in A\) avec \(d(x,a_n)\lt\tfrac1n\).<br>2. \(a_n\to x\) (Prop. 20), donc \(x\in\bar A\) (Prop. 22 (i)).<br>3. \(\Leftarrow\) : \(x\in\bar A\) donne \(a_n\in A\), \(a_n\to x\) (Prop. 22 (i)).<br>4. \(0\le d(x,A)\le d(x,a_n)\) (minorant) et \(d(x,a_n)\to0\), donc \(d(x,A)=0\).<br><br><b>Q2.</b><br>1. Pour tout \(a\in A\) : \(d(x,A)\le d(x,a)\le d(x,y)+d(y,a)\) (minorant, inégalité triangulaire).<br>2. \(d(x,A)-d(x,y)\le d(y,a)\) pour tout \(a\) : le membre de gauche, sans \(a\), est un minorant.<br>3. Donc \(d(x,A)-d(x,y)\le d(y,A)\) (l'inf est le plus grand minorant).<br>4. En échangeant \(x,y\) (symétrie) :<br>\[|d(x,A)-d(y,A)|\le d(x,y)\]<br>5. 1-lipschitzienne, donc continue (\(\alpha=\varepsilon\), Prop. 26 (ii)).<br><br><b>Q3.</b> \(f(x)=\dfrac{d(x,A)}{d(x,A)+d(x,B)}\).<br>1. Dénominateur nul \(\Rightarrow d(x,A)=d(x,B)=0\) (deux termes positifs) \(\Rightarrow x\in\bar A\cap\bar B\) (Q1).<br>2. \(\bar A\cap\bar B=A\cap B=\emptyset\) (<b>fermés</b>, <b>disjoints</b>) : \(f\) est définie partout.<br>3. \(f\) est continue (quotient de fonctions continues, dénominateur non nul ; Q2).<br>4. \(0\le d(x,A)\le d(x,A)+d(x,B)\), donc \(f(x)\in[0,1]\).<br>5. Sur \(A\) : \(d(x,A)=0\), \(f=0\). Sur \(B\) : \(d(x,B)=0\) et \(d(x,A)\gt0\), \(f=1\). \(A,B\ne\emptyset\) : \(f(A)=\{0\}\), \(f(B)=\{1\}\).<br><br><b>Vital à écrire :</b> \(A\ne\emptyset\) ; quelle propriété de l'inf à chaque fois ; dénominateur non nul.<br><b>Piège :</b> l'inf n'est pas forcément atteint (\(A=\,]0,1]\), \(x=0\)) : ne pas prendre « le point le plus proche ».<br><b>Coquilles / points d'attention :</b> rédaction non vue.
+  source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 7). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Poly chap. 1 p.13-16.'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td2-ex11
+  exercice: topo-td2-ex11
+  notion: topo-n-0049
+  recto: |-
+    <b>Exo topo-td2-ex11 : Un ouvert de (C([0,1]), d_∞)</b><br>Sur \(\mathcal C([0,1],\mathbb R)\) avec \(d_\infty(f,g)=\sup_{[0,1]}|f-g|\), montrer que<br>\(\{f:\ \tfrac12\lt\sin\left(\int_0^{1/2}f\right)\lt\tfrac{\sqrt3}2\}\) est ouvert.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> image réciproque d'un ouvert par une application continue.<br><br><b>Correction :</b><br>1. On pose \(I(f)=\int_0^{1/2}f(t)\,dt\).<br>2. \(|I(f)-I(g)|\le\int_0^{1/2}|f-g|\le\tfrac12\,d_\infty(f,g)\) (linéarité, \(|\int h|\le\int|h|\), majoration par le sup).<br>3. \(I\) est \(\tfrac12\)-lipschitzienne, donc continue (\(\alpha=2\varepsilon\), Prop. 26 (ii)).<br>4. \(\varphi=\sin\circ I\) est continue (composée d'applications continues).<br>5. L'ensemble vaut \(\varphi^{-1}\left(\,]\tfrac12,\tfrac{\sqrt3}2[\,\right)\) (définition de l'image réciproque).<br>6. Il est ouvert (Prop. 27 (ii) : image réciproque d'un ouvert par une application continue ✓, intervalle ouvert ✓).<br><b>Autre méthode :</b> \(I^{-1}(U)\), où \(U=\{t:\ \tfrac12\lt\sin t\lt\tfrac{\sqrt3}2\}\) est une réunion d'intervalles ouverts (toute réunion d'ouverts est ouverte).<br><br><b>Vital à écrire :</b> la majoration qui prouve la continuité de \(I\) ; « intervalle <b>ouvert</b> ».<br><b>Piège :</b> la continuité de \(I\) se démontre pour \(d_\infty\), elle ne se déclare pas.<br><b>Coquilles / points d'attention :</b> « dénombrable » inutile ; écrire la majoration.
+  source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 11). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Poly chap. 1 p.16.'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-td2-ex10q1
+  exercice: topo-uvsq-td2-ex10q1
+  notion: topo-n-0049
+  recto: |-
+    <b>Exo topo-uvsq-td2-ex10q1 : f(adh A) inclus dans adh f(A)</b><br>\(f:X\to Y\) continue entre espaces métriques, \(A\subset X\). Montrer que \(f(\bar A)\subset\overline{f(A)}\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(f^{-1}\big(\overline{f(A)}\big)\) est un fermé qui contient \(A\).<br><br><b>Correction</b> (preuve du poly) :<br>1. \(A\subset f^{-1}(f(A))\subset f^{-1}\big(\overline{f(A)}\big)\) (une partie est dans son adhérence).<br>2. \(\overline{f(A)}\) est fermé et \(f\) continue : \(f^{-1}\big(\overline{f(A)}\big)\) est fermé (Prop. 27 (iii)).<br>3. \(\bar A\subset f^{-1}\big(\overline{f(A)}\big)\) (\(\bar A\) est le plus petit fermé contenant \(A\)).<br>4. Donc \(f(\bar A)\subset\overline{f(A)}\) (définition de l'image réciproque).<br><br><b>Autre méthode</b> (suites) :<br>1. \(y\in f(\bar A)\) : \(y=f(x)\) avec \(x\in\bar A\).<br>2. Il existe \(a_n\in A\) avec \(a_n\to x\) (Prop. 22 (i)).<br>3. \(f(a_n)\to f(x)=y\) (\(f\) continue en \(x\), Prop. 26 (iii)).<br>4. \(f(a_n)\in f(A)\), donc \(y\in\overline{f(A)}\) (Prop. 22 (i) dans \(Y\)).<br><br><b>Vital à écrire :</b> où sert la continuité ; \(a_n\in A\) puis \(f(a_n)\in f(A)\).<br><b>Piège :</b> ne pas citer Prop. 27 (iv), c'est ce qu'on démontre. L'inclusion peut être stricte (\(\exp\), \(A=\mathbb R\)).<br><b>Coquilles / points d'attention :</b> exercice non démarré le 08/12.
+  source: 'Énoncé : uvsq/topologie/Topologie/TD2.pdf p.2 (Ex 10.1). Pas de corrigé officiel : preuve du poly chap. 1 p.16-17 (Prop. 27), vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]

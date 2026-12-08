@@ -156,6 +156,8 @@ notions:
     liens_manquants:
     - vers: topo-p-0004
       texte: ne relie pas « inf = 0 » à la caractérisation de l'inf vue en début de séance (pour tout eps, une distance < eps)
+    - vers: topo-n-0049
+      texte: ne pense pas à montrer que x -> d(x,A) est 1-lipschitzienne ni à passer à l'inf
     confusions:
     - date: 2026-11-08
       texte: pour montrer inf d(a,b)=0, cherche à minimiser une racine au lieu d'exhiber des couples (n,1/n),(n,0) à distance 1/n -> 0
@@ -186,7 +188,12 @@ notions:
       source: question
       extrait: 'pourquoi F = inter U_n et U_n ouvert : dit « réunion de boules » puis « intersection », double inclusion non terminée'
       verdict: partiel
-    maj: 2026-11-23
+    - date: &id002 2026-12-08
+      source: exercice
+      exercice: topo-td2-ex07
+      extrait: Q2 et Q3 lues en correction ; Q1 dit faite avec les suites, rédaction non vue
+      verdict: partiel
+    maj: *id002
   topo-n-0022:
     niveau: fragile
     vision: adhérence = plus petit fermé ; il connaît 5 caractérisations mais ne sait pas laquelle utiliser
@@ -227,7 +234,13 @@ notions:
     liens_manquants:
     - vers: topo-n-0022
       texte: utilise la continuité par suites f(lim t_n)=lim f(t_n) seulement après qu'on la lui a rappelée
-    confusions: []
+    confusions:
+    - date: *id002
+      texte: 'suite de suites (l^inf) : mélange l''indice de la suite et l''indice du terme'
+      statut: ouverte
+    - date: *id002
+      texte: pour montrer « fermé », part sur la complétude (Cauchy) au lieu de la caractérisation séquentielle
+      statut: ouverte
     preuves:
     - date: 2026-11-08
       source: cours
@@ -243,7 +256,17 @@ notions:
       exercice: topo-uvsq-td1-ex09q2
       extrait: 'ex09q2 : 1/n -> 0 et 0 dans K donc K fermé (oral) ; produit de fermés fermé utilisé sans preuve (hors poly)'
       verdict: partiel
-    maj: 2026-11-23
+    - date: *id002
+      source: exercice
+      exercice: topo-td2-ex05
+      extrait: '« bornée croissante converge, donc toute Cauchy converge » : confond u^k et son terme u^k_n'
+      verdict: faux
+    - date: *id002
+      source: exercice
+      exercice: topo-uvsq-cc1-2025-ex00q1
+      extrait: preuve du cours (fermé ssi limites dedans) pas retrouvée après deux indices
+      verdict: faux
+    maj: *id002
   topo-n-0028:
     niveau: fragile
     vision: 'dense = adhérence égale à tout l''espace ; il a l''intuition du « mince filet » du bord qui se rattrape par l''adhérence ; a retrouvé seul : dense dans X <=> int(complémentaire) vide, à condition de préciser l''espace ambiant X ; dense <=> rencontre tout ouvert non vide'
@@ -260,7 +283,7 @@ notions:
     - date: 2026-11-08
       texte: 'densité de {g != 0} <=> g non nulle sur aucun intervalle : lit « ne s''annule sur aucun intervalle » comme « ne s''annule jamais »'
       statut: ouverte
-    - date: &id002 2026-12-03
+    - date: &id003 2026-12-03
       texte: 'énonce « A dense dans X => int A vide » (faux : R est dense dans R et son intérieur est R) ; le juste est A dense <=> int(A^c) vide (Prop. 9) ; il applique ensuite juste à Q et R\Q'
       statut: ouverte
     preuves:
@@ -283,11 +306,11 @@ notions:
       exercice: topo-td1-ex14
       extrait: 'ex14 oral : U ouvert non vide, U inter A ouvert, B dense ; oublie que A dense rend U inter A non vide ; contre-exemple Q / Q^c juste'
       verdict: partiel
-    - date: *id002
+    - date: *id003
       source: cours
       extrait: conjecture fausse sur la densité et l'intérieur ; corrigée par le contre-exemple R ; bon usage de Prop. 9 pour int(R\Q)
       verdict: partiel
-    maj: *id002
+    maj: *id003
   topo-n-0023:
     niveau: fragile
     vision: 'int(A^c) = X \ adhérence(A) : complémentaire de l''adhérence = intérieur du complémentaire'
@@ -863,7 +886,7 @@ notions:
     - date: 2026-11-19
       texte: 'R non dénombrable : « il y a plus de points que N » n''est pas une preuve ; ne connaît pas la preuve par segments emboîtés (carte topo-a-039-2)'
       statut: ouverte
-    - date: *id002
+    - date: *id003
       texte: 'exposant p de Z dans 2^p : propose |p| (g(1,2)=g(-1,2), perd le signe) avant de reprendre f ; formules successives 2n+1, 2n+2, 2n+3 pour les négatifs corrigées par test sur un chiffre'
       statut: ouverte
     preuves:
@@ -879,19 +902,19 @@ notions:
       source: cours
       extrait: 'N x N : ne trouve pas 2^m 3^n seul ; décodage de 72 : répond (5,2) au lieu de (3,2) (compte tous les facteurs)'
       verdict: partiel
-    - date: *id002
+    - date: *id003
       source: cours
       extrait: 'Z->N : f(n)=2n+1 pour n<0 (négatif), puis 2n+2, 2n+3 ; trouve -2n+1 seul après test sur un chiffre ; cas mixte pair/impair vu seul'
       verdict: partiel
-    - date: *id002
+    - date: *id003
       source: cours
       extrait: 'N x N / Z x N* : trouve seul 2^p 3^q et l''unicité de la décomposition ; oublie que p est dans Z'
       verdict: partiel
-    - date: *id002
+    - date: *id003
       source: cours
       extrait: 'Q->N : bien défini seulement après qu''on lui a montré 1/2 et 2/4 ; h(-6/8) : oublie f et la réduction'
       verdict: faux
-    maj: *id002
+    maj: *id003
   topo-n-0018:
     niveau: fragile
     vision: intérieur = plus grand ouvert contenu dans A = réunion des boules ouvertes contenues dans A ; x intérieur si une boule ENTIERE autour de x est dans A
@@ -925,10 +948,10 @@ notions:
     - date: 2026-11-19
       texte: contre-exemple de l'inclusion stricte cherché avec deux OUVERTS (donne l'égalité) ; voit ensuite qu'il faut des fermés qui se touchent mais ne calcule pas ; le 03/12 trouve seul [0,1] et [1,2] après un premier essai avec deux ouverts, qu'il explique (égalité)
       statut: reparee
-    - date: *id002
+    - date: *id003
       texte: 'dit « intersection de toutes les boules ouvertes incluses dans A » (faux : c''est la réunion, intersection vide sur ]0,1[) ; sa raison (intersection infinie d''ouverts non ouverte) est valable mais pas suffisante'
       statut: ouverte
-    - date: *id002
+    - date: *id003
       texte: 'preuve de int A U int B inclus dans int(A U B) : raisonne sur les points et conclut dans A U B au lieu de int(A U B) (deux fois) ; la croissance int A inclus dans int(A U B) n''est trouvée qu''après indication'
       statut: ouverte
     preuves:
@@ -936,19 +959,19 @@ notions:
       source: cours
       extrait: 'inclusion stricte int A U int B / int(A U B) : essaie ]0,1[ et ]1,2[ (égalité) ; puis [0,1] et [1,2] sans calculer'
       verdict: partiel
-    - date: *id002
+    - date: *id003
       source: cours
       extrait: 'int Q : invoque la densité de Q (mauvais sens) ; preuve par la boule trouvée seul ensuite ; boule contient un irrationnel : q*sqrt2 donné'
       verdict: partiel
-    - date: *id002
+    - date: *id003
       source: cours
       extrait: 'int(R\Q) : applique correctement la Prop. 9 (complémentaire de l''adhérence de Q) et trouve vide'
       verdict: juste
-    - date: *id002
+    - date: *id003
       source: cours
       extrait: contre-exemple [0,1] et [1,2] seul, calcule les trois ensembles ; ouverts ]0,1[,]1,2[ donnent l'égalité (expliqué)
       verdict: juste
-    maj: *id002
+    maj: *id003
   topo-n-0025:
     niveau: fragile
     vision: frontière = adhérence privée de l'intérieur ; adh(A) = int A U frontière (union disjointe)
@@ -990,9 +1013,11 @@ notions:
       verdict: partiel
     maj: 2026-11-23
   topo-n-0049:
-    niveau: recitee
+    niveau: fragile
     vision: continue <=> image réciproque d'un fermé est fermée ; F = phi^{-1}({0}) fermé si phi continue
-    liens: []
+    liens:
+    - vers: topo-n-0012
+      texte: montre qu'un ensemble est ouvert comme image réciproque d'un ouvert par une fonction continue
     liens_manquants:
     - vers: topo-n-0047
       texte: prouver la continuité (eps-alpha) avant d'utiliser l'image réciproque d'un fermé
@@ -1003,7 +1028,12 @@ notions:
       exercice: topo-uvsq-td1-ex15q1
       extrait: 'ex15q1 : image réciproque de {0} par f->f(0) donnée au palier 2 ; l''adhérence se déduit ensuite'
       verdict: partiel
-    maj: 2026-11-23
+    - date: *id002
+      source: exercice
+      exercice: topo-td2-ex11
+      extrait: 'plan juste trouvé seul : application intégrale continue, image réciproque d''un ouvert (réussi, tranché par lui)'
+      verdict: juste
+    maj: *id002
   topo-n-0090:
     niveau: recitee
     vision: dans R^2, compact = fermé borné ; la diagonale n'est pas bornée donc pas compacte
@@ -1406,31 +1436,38 @@ notions:
       texte: voit que pour casser l'égalité il faut deux fermés qui se touchent
     liens_manquants: []
     confusions:
-    - date: *id002
+    - date: *id003
       texte: écrit que l'inclusion int A U int B dans int(A U B) se prouve point par point en passant par A U B ; ne passe par la croissance (A inclus dans A U B) qu'après indication
       statut: ouverte
     preuves:
-    - date: *id002
+    - date: *id003
       source: cours
       extrait: '[0,1] et [1,2] : int de l''union ]0,2[ contient 1, union des int ne le contient pas ; trouvé seul après essai ]0,1[,]1,2['
       verdict: juste
-    maj: *id002
+    maj: *id003
   topo-n-0024:
     niveau: fragile
     vision: 'adh(A U B)=adh A U adh B (égalité) et adh(A inter B) inclus dans adh A inter adh B (inclusion), dualité avec l''intérieur par complémentaire (Prop. 9) ; contre-exemple : deux ouverts qui se touchent ]0,1[ et ]1,2['
     liens:
     - vers: topo-n-0020
       texte: applique la Prop. 9 (int A = complémentaire de l'adhérence du complémentaire) correctement sur R\Q
-    liens_manquants: []
+    liens_manquants:
+    - vers: topo-n-0043
+      texte: 'ne démarre pas f(adh A) dans adh f(A) : suite dans A, puis continuité'
     confusions:
-    - date: *id002
+    - date: *id003
       texte: 'contre-exemple de adh(A inter B) strictement inclus dans adh A inter adh B : propose ]0,1[ et ]1/2,2[ (égalité) avant d''avoir deux ensembles qui se touchent sans point commun'
       statut: ouverte
     preuves:
-    - date: *id002
+    - date: *id003
       source: cours
       extrait: 'énonce à froid : union égalité, intersection inclusion ; contre-exemple ]0,1[ et ]1,2[ trouvé après un premier essai en égalité et mon indication'
       verdict: partiel
+    - date: *id002
+      source: exercice
+      exercice: topo-uvsq-td2-ex10q1
+      extrait: 'f(adh A) inclus dans adh f(A) : correction demandée après un indice'
+      verdict: faux
     maj: *id002
   mesure-n-0038:
     niveau: fragile
@@ -1788,7 +1825,12 @@ notions:
       source: cours
       extrait: 'distingue seul : alpha peut dépendre de x en topologique, pas en uniforme'
       verdict: juste
-    maj: *id001
+    - date: *id002
+      source: exercice
+      exercice: topo-td2-ex02
+      extrait: 'Q5 : non équivalentes car les limites diffèrent (juste) ; manquait « mêmes voisinages, donc mêmes limites »'
+      verdict: partiel
+    maj: *id002
   topo-n-0035:
     niveau: fragile
     vision: même topologie = tout ouvert de l'une est ouvert de l'autre ; ce ne sont pas les mêmes boules
@@ -1864,10 +1906,39 @@ notions:
       extrait: suite à une seule valeur d'adhérence non convergente (1 si pair, n si impair), après un indice
       verdict: juste
     maj: *id001
+  topo-n-0040:
+    niveau: fragile
+    vision: 'converger : la distance à la limite tend vers 0, et cela dépend de la distance choisie (X^n pour d_1 et d_inf)'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: *id002
+      source: exercice
+      exercice: topo-td2-ex02
+      extrait: X^n -> 0 pour d_1 mais pas pour d_inf (reussi déclaré en Q3, Q5 presque)
+      verdict: juste
+    maj: *id002
+  topo-n-0033:
+    niveau: inconnue
+    vision: avait pensé que la distance produit donnait « 2 fois la valeur absolue » (raisonne comme si X = R)
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: *id002
+      texte: raisonne dans X métrique quelconque comme dans R (valeur absolue, continuité des polynômes)
+      statut: ouverte
+    preuves:
+    - date: *id002
+      source: exercice
+      exercice: topo-td2-ex06
+      extrait: 'Q2 : continuité de d par « les polynômes sont continus » ; voit ensuite que cela ne vaut que sur R'
+      verdict: faux
+    maj: *id002
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
 - 'bloque plus sur la redaction ecrite que sur l''idee ; saute les justifications qu''il juge ''immediates'' (vide dans T_n, denombrabilite, bien defini) : lui faire ecrire la sous-partie manquante'
 - 'dit « inattention » ou « c''est l''oral » pour des confusions de fond (ouvert/boule ouverte, point dans la boule / boule dans l''ensemble, ponctuel/uniforme) : trancher cas par cas, lui faire écrire la définition avant d''appliquer'
 - 'bon réflexe : retrouve seul des identités et fait des liens (sup dans l''adhérence) ; en fin de séance, fatigué, il bâcle et écrit faux (exo 5) : lui faire relire les ensembles calculés'
-- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice ; 08/12 : dictée vocale (« 1,5 » pour 1/2, « ellipsis » pour Lipschitz, « 3 inversé » pour ε) : s''agace si on lui reprend un mot mal transcrit, vérifier le sens avant de corriger ; un exemple chiffré puis un dessin débloquent'
+- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice ; 08/12 : dictée vocale (« 1,5 » pour 1/2, « ellipsis » pour Lipschitz, « 3 inversé » pour ε) : s''agace si on lui reprend un mot mal transcrit, vérifier le sens avant de corriger ; un exemple chiffré puis un dessin débloquent ; 08/12 exercices : demande indice puis correction question par question, veut tous les « arguments vitaux » écrits'
