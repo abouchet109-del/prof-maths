@@ -1935,6 +1935,48 @@ notions:
       extrait: 'Q2 : continuité de d par « les polynômes sont continus » ; voit ensuite que cela ne vaut que sur R'
       verdict: faux
     maj: *id002
+  mesure-n-0080:
+    niveau: fragile
+    vision: f_*μ = ν impose μ(f⁻¹(B)) = ν(B) ; exister = fabriquer μ par cette formule puis vérifier que c'est une mesure
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: &id004 2026-12-08
+      texte: 'existence : ne voit pas d''abord qu''on construit μ puis qu''on vérifie (la prend pour une mesure déjà donnée) ; compris après 3 explications'
+      statut: ouverte
+    preuves:
+    - date: *id004
+      source: exercice
+      exercice: mes-td4-ex05
+      extrait: 'reformule seul l''unicité : ν est donnée, donc deux solutions ont les mêmes valeurs sur chaque f⁻¹(B)'
+      verdict: juste
+    - date: *id004
+      source: exercice
+      exercice: mes-td4-ex05
+      extrait: 'reformule le « bien défini » : deux B pour le même A donneraient deux valeurs de ν ; surjectivité'
+      verdict: juste
+    - date: *id004
+      source: exercice
+      exercice: mes-td4-ex05
+      extrait: 'existence : « on prend la formule, on montre que c''est une mesure et que ça redonne ν » (après explication)'
+      verdict: partiel
+    maj: *id004
+  mesure-n-0013:
+    niveau: fragile
+    vision: ''
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: *id004
+      texte: ne connaît pas l'unicité d'une mesure par un générateur (stable par ∩, mesures finies) ; expliqué, non vérifié
+      statut: ouverte
+    preuves:
+    - date: *id004
+      source: exercice
+      exercice: mes-td4-ex06
+      extrait: 'relecture de la carte : demande « c''est quoi cette histoire de générateur » à la question 7'
+      verdict: partiel
+    maj: *id004
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
