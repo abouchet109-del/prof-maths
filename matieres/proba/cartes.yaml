@@ -2166,7 +2166,7 @@
     <i>1.</i><br>
     1a. Chaque tirage est indépendant des autres (la clef est remise) et réussit avec probabilité \(p=\frac1{10}\) (une bonne clef sur 10, tirage au hasard). \(X\) est le rang du premier succès dans une suite d'épreuves de Bernoulli indépendantes : loi géométrique de paramètre \(p=0{,}1\) (Déf. 2.7 et Rem. 2.8) <i>(ajout : la formule)</i> :<br>
     \[\mathbb P(X=k)=(1-p)^{k-1}p=0{,}9^{k-1}\times0{,}1,\qquad k\ge1.\]<br>
-    1b. Espérance et variance de la loi géométrique (cours) : \(\mathbb E(X)=\frac1p=10\) et \(\mathrm{Var}(X)=\frac{1-p}{p^2}=\frac{0{,}9}{0{,}01}=90\).<br>
+    1b. Espérance et variance de la loi géométrique (résultat du cours, sans numéro dans le poly ; il vient de \(\sum_{k\ge1}kq^{k-1}=\frac1{(1-q)^2}\) et \(\sum_{k\ge2}k(k-1)q^{k-2}=\frac2{(1-q)^3}\), \(q=1-p\), dérivées de la série géométrique) : \(\mathbb E(X)=\frac1p=10\) et \(\mathrm{Var}(X)=\frac{1-p}{p^2}=\frac{0{,}9}{0{,}01}=90\).<br>
     <i>2.</i><br>
     2a. \(\{X>n\}\) = les \(n\) premiers tirages échouent, donc \(\mathbb P(X>n)=(1-p)^n=0{,}9^n\) (indépendance des tirages) <i>(ajout : la raison)</i>. D'où \(\mathbb P(X\le n)=1-0{,}9^n\) (probabilité du complémentaire).<br>
     2b. \(\mathbb P(X\le n)>\frac12\iff(1-p)^n<\frac12\iff n\ln(1-p)<-\ln2\) (\(\ln\) croissante) \(\iff n>\frac{-\ln2}{\ln(1-p)}\) (division par \(\ln(1-p)<0\), qui change le sens).<br>
@@ -3568,7 +3568,7 @@
     <b>2.b</b> Pour \(k\ge1\) (Cor. 3.8 : \(\mathbb P(]k-1,k])=F(k)-F(k-1)\), et \(I_n\) entier) :<br>
     \[\mathbb P(I_n=k)=\mathbb P(I_n\le k)-\mathbb P(I_n\le k-1)=e^{-(k-1)n}-e^{-kn}=(1-p_n)^{k-1}p_n,\quad p_n=1-e^{-n}.\]<br>
     \(I_n\) suit la loi géométrique de paramètre \(p_n\in]0,1[\) (Déf. 2.7).<br>
-    <b>2.c</b> Espérance et variance de la loi géométrique (cours) : \(\mathbb E[I_n]=\frac1{p_n}\) et \(\mathrm{Var}(I_n)=\frac{1-p_n}{p_n^2}\).<br>
+    <b>2.c</b> Espérance et variance de la loi géométrique (résultat du cours, sans numéro dans le poly ; il vient de \(\sum_{k\ge1}kq^{k-1}=\frac1{(1-q)^2}\) et \(\sum_{k\ge2}k(k-1)q^{k-2}=\frac2{(1-q)^3}\), \(q=1-p\), dérivées de la série géométrique) : \(\mathbb E[I_n]=\frac1{p_n}\) et \(\mathrm{Var}(I_n)=\frac{1-p_n}{p_n^2}\).<br>
     <br>
     <b>Autre méthode pour 1.d :</b> dérivée logarithmique, \(\frac{\phi_{M_n}'}{\phi_{M_n}}=\sum_k\frac{i}{k-it}\) (\(\phi_{M_n}\) ne s'annule pas), puis \(\phi_{M_n}(0)=1\).<br>
     <br>
@@ -4008,7 +4008,7 @@
     Le signe est celui de \(tc-\sigma^2\) (car \(t+c>0\)) : \(f\) décroît sur \(]-t,\frac{\sigma^2}t]\), croît ensuite ; minimum en \(c=\frac{\sigma^2}t\).<br>
     1d. \(f\big(\frac{\sigma^2}t\big)=\frac{\sigma^2+\sigma^4/t^2}{(t+\sigma^2/t)^2}=\frac{\sigma^2(t^2+\sigma^2)/t^2}{(t^2+\sigma^2)^2/t^2}=\frac{\sigma^2}{\sigma^2+t^2}\) <i>(ajout : le corrigé écrit « \(=\cdots=\) »)</i>. D'où \(\mathbb P(X\ge t)\le\frac{\sigma^2}{\sigma^2+t^2}\).<br>
     <i>(ajout : si \(\sigma=0\), \(X=0\) p.s. (Cor. 3.21) et \(\mathbb P(X\ge t)=0\) : l'inégalité reste vraie.)</i><br>
-    1e. Comparaison : Bienaymé-Tchebycheff (Prop. 3.22) donne \(\mathbb P(X\ge t)\le\mathbb P(|X|\ge t)\le\frac{\sigma^2}{t^2}\), et \(\frac{\sigma^2}{\sigma^2+t^2}\le\frac{\sigma^2}{t^2}\) : Cantelli est meilleure, surtout pour \(t\) petit ou \(\sigma^2\) grand ; les deux bornes sont équivalentes pour \(t\) grand ou \(\sigma^2\) petit.<br>
+    1e. Comparaison : Bienaymé-Tchebycheff (Prop. 3.22 ; hypothèse : \(X\) a un moment d'ordre 2 ✓, énoncé ; \(\mathbb E[X]=0\)) donne \(\mathbb P(X\ge t)\le\mathbb P(|X|\ge t)\le\frac{\sigma^2}{t^2}\), et \(\frac{\sigma^2}{\sigma^2+t^2}\le\frac{\sigma^2}{t^2}\) : Cantelli est meilleure, surtout pour \(t\) petit ou \(\sigma^2\) grand ; les deux bornes sont équivalentes pour \(t\) grand ou \(\sigma^2\) petit.<br>
     <i>2.</i> Oui. Soit \(X\) à valeurs dans \(\{t,-\frac{\sigma^2}t\}\) avec \(\mathbb P(X=t)=\frac{\sigma^2}{\sigma^2+t^2}\), \(\mathbb P\big(X=-\frac{\sigma^2}t\big)=\frac{t^2}{\sigma^2+t^2}\) (poids positifs de somme 1).<br>
     2a. <i>(ajout : le corrigé dit « on peut vérifier facilement »)</i> Centrée : \(\mathbb E[X]=\frac{t\sigma^2}{\sigma^2+t^2}-\frac{\sigma^2}t\cdot\frac{t^2}{\sigma^2+t^2}=0\) (transfert discret, Prop. 2.12).<br>
     2b. Variance : \(\mathbb E[X^2]=\frac{t^2\sigma^2}{\sigma^2+t^2}+\frac{\sigma^4}{t^2}\cdot\frac{t^2}{\sigma^2+t^2}=\frac{\sigma^2(t^2+\sigma^2)}{\sigma^2+t^2}=\sigma^2\), donc \(\mathrm{var}(X)=\sigma^2\).<br>
