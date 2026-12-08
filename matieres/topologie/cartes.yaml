@@ -1044,7 +1044,7 @@
     1. \(A\) n'est pas ouvert. S'il l'était, pour tout \(u=(x,x)\in A\) il existerait \(\varepsilon>0\) avec \(B(u,\varepsilon)\subset A\) (Prop. 4 : ouverts de la topologie associée à \(d\)). Or \((x,x+\frac\varepsilon2)\in B(u,\varepsilon)\) (il est à distance \(\frac\varepsilon2<\varepsilon\) de \(u\), Déf. 5) et \((x,x+\frac\varepsilon2)\notin A\). Cela montre en fait qu'aucun point de \(A\) n'est intérieur à \(A\) (Déf. 8 : aucune boule centrée en \(u\) n'est incluse dans \(A\)) : \(\mathring A=\emptyset\).<br>
     2. \(A\) est fermé : \(A=\varphi^{-1}(\{0\})\) avec \(\varphi:\mathbb R^2\to\mathbb R\), \((x,y)\mapsto x-y\), continue <i>(ajout : \(|\varphi(u)-\varphi(v)|\le|x-x'|+|y-y'|\le2\,d(u,v)\), donc \(\varphi\) est lipschitzienne)</i>, et \(\{0\}\) est fermé dans \(\mathbb R\). Prop. 27 (iii) : l'image réciproque d'un fermé par une application continue est fermée. Donc \(\bar A=A\) (Cor. 1 (vi)).<br>
     3. \(A\) n'est pas borné : \(((n,n))_{n\in\mathbb N}\) est une suite de \(A\) et \(d((n,n),(0,0))=n\sqrt2\) n'est pas bornée <i>(corrigé officiel faux ici : il écrit \(=n\) ; c'est \(n\sqrt2\) pour la distance euclidienne, sans conséquence sur la conclusion)</i>. Donc \(A\) n'est pas compact (Prop. 37 : un compact d'un espace métrique est borné).<br>
-    4. \(A\) est un fermé (étape 2) du complet \(\mathbb R^2\), donc \(A\) est complet (Prop. 31 : si \(X\) est complet, \(Y\) est complet si et seulement s'il est fermé ; \(\mathbb R^2\) est complet <i>(ajout : produit fini de complets, Prop. 32)</i>).<br>
+    4. \(A\) est un fermé (étape 2) du complet \(\mathbb R^2\), donc \(A\) est complet (Prop. 31 : si \(X\) est complet, \(Y\) est complet si et seulement s'il est fermé ; \(\mathbb R^2\) est complet <i>(ajout : produit fini de complets pour la distance somme, Prop. 32, et la distance euclidienne lui est équivalente au sens Lipschitz, donc mêmes suites de Cauchy et mêmes limites)</i>).<br>
     <br>
     <b>Piège :</b> « \(x\) est dans la boule » n'est pas « la boule est dans \(A\) » : pour montrer qu'un point n'est pas intérieur, on exhibe un point de la boule qui sort de \(A\). Ne pas dire que \((x,x)\) « se comporte comme \(x\) » pour la complétude sans le prouver : passer par « fermé dans un complet ».<br>
     <br>
@@ -1164,7 +1164,7 @@
     <b>Idée clé :</b> \(\partial A=\bar A\setminus A^\circ\) et \(A^\circ\) est ouvert, donc \(\partial(A^\circ)=\overline{A^\circ}\setminus A^\circ\) ; comme \(A^\circ\subset A\), on a \(\overline{A^\circ}\subset\bar A\), d'où l'inclusion.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel, par l'absurde)<br>
-    1. Soit \(x\in\partial(A^\circ)=\overline{A^\circ}\setminus(A^\circ)^\circ=\overline{A^\circ}\setminus A^\circ\) (Déf. 10 de la frontière ; \(A^\circ\) est ouvert, donc \((A^\circ)^\circ=A^\circ\), Prop. 8 (ii)). En particulier \(x\notin A^\circ\) et \(x\in\overline{A^\circ}\).<br>
+    1. Soit \(x\in\partial(A^\circ)=\overline{A^\circ}\setminus(A^\circ)^\circ=\overline{A^\circ}\setminus A^\circ\) (Déf. 10 de la frontière ; <i>ajout : \(A^\circ\) est ouvert, donc \((A^\circ)^\circ=A^\circ\), Prop. 8 (ii)</i>). En particulier \(x\notin A^\circ\) et \(x\in\overline{A^\circ}\).<br>
     2. Supposons \(x\notin\partial A\).<br>
     3. \(A^\circ\cup\partial A=\bar A\) <i>(ajout : \(A^\circ\subset A\subset\bar A\) et \(\partial A=\bar A\setminus A^\circ\), Déf. 10)</i>. Comme \(x\notin A^\circ\) et \(x\notin\partial A\), on a \(x\notin\bar A\).<br>
     4. Or \(A^\circ\subset A\subset\bar A\) : \(\bar A\) est un fermé contenant \(A^\circ\), donc \(\overline{A^\circ}\subset\bar A\) (Cor. 1 (v) : l'adhérence est le plus petit fermé contenant). Donc \(x\in\overline{A^\circ}\subset\bar A\), contradiction avec 3.<br>
@@ -4940,7 +4940,7 @@
     <b>Idée clé :</b> \(\overline A\) est fermé, donc \(\partial(\overline A)=\overline A\setminus\mathrm{int}(\overline A)\) ; comme \(\mathrm{int}\,A\subset\mathrm{int}\,\overline A\) (croissance de l'intérieur, \(A\subset\overline A\)), on retire plus que pour \(\partial A\), d'où l'inclusion.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel, par l'absurde)<br>
-    1. Soit \(x\in\partial(\overline A)=\overline{\overline A}\setminus\mathrm{int}(\overline A)=\overline A\setminus\mathrm{int}(\overline A)\) (Déf. 10 ; \(\overline{\overline A}=\overline A\), Cor. 1 (ii)). En particulier \(x\in\overline A\) et \(x\notin\mathrm{int}(\overline A)\).<br>
+    1. Soit \(x\in\partial(\overline A)=\overline{\overline A}\setminus\mathrm{int}(\overline A)=\overline A\setminus\mathrm{int}(\overline A)\) (Déf. 10 ; <i>ajout : \(\overline{\overline A}=\overline A\), Cor. 1 (ii)</i>). En particulier \(x\in\overline A\) et \(x\notin\mathrm{int}(\overline A)\).<br>
     2. Supposons \(x\notin\partial A\).<br>
     3. \(\mathrm{int}\,A\cup\partial A=\overline A\) <i>(ajout : \(\mathrm{int}\,A\subset A\subset\overline A\) et \(\partial A=\overline A\setminus\mathrm{int}\,A\), Déf. 10)</i>. Comme \(x\in\overline A\) et \(x\notin\partial A\) : \(x\in\mathrm{int}\,A\).<br>
     4. \(\mathrm{int}\,A\subset A\subset\overline A\) : \(\mathrm{int}\,A\) est un ouvert (Prop. 7 (i)) contenu dans \(\overline A\), donc \(\mathrm{int}\,A\subset\mathrm{int}(\overline A)\) (Prop. 7 (i) : l'intérieur est le plus grand ouvert inclus). Donc \(x\in\mathrm{int}(\overline A)\).<br>
