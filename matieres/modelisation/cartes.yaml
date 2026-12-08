@@ -1523,12 +1523,12 @@
     \[\varphi(s)=\sum_{l\ge0}p\,q^ls^l=\frac{p}{1-qs}.\]<br>
     1c. \(G_2=\varphi\circ\varphi\) (Prop. 1.5) :<br>
     \[G_2(s)=\frac{p}{1-q\frac{p}{1-qs}}=\frac{p(1-qs)}{(1-pq)-qs}.\]<br>
-    1d. On pose \(a=1-pq\), \(b=\frac qa\) (\(b<1\) car \(a-q=p^2>0\)), et on développe en série géométrique : \(G_2(s)=\frac pa(1-qs)\sum_{l\ge0}b^ls^l\). Par unicité des coefficients d'une série entière (Cor. : unicité du développement en série entière ; Prop. 1.1), on lit la loi :<br>
+    1d. On pose \(a=1-pq\), \(b=\frac qa\) (\(b<1\) car \(a-q=p^2>0\)), et on développe en série géométrique : \(G_2(s)=\frac pa(1-qs)\sum_{l\ge0}b^ls^l\). Les coefficients d'une série entière de rayon \(>0\) sont uniques (prérequis L1-L2 : unicité du développement en série entière ; c'est l'argument de la Prop. 1.1), et \(G_2(s)=\sum_l\mathbb P(Z_2=l)s^l\) (Déf. : fonction génératrice) : on lit la loi.<br>
     – \(\mathbb P(Z_2=0)=\frac pa=\frac{p}{1-pq}\) ;<br>
     – pour \(l\ge1\), \(\mathbb P(Z_2=l)=\frac pab^{l-1}(b-q)\), avec \(b-q=\frac{q(1-a)}a=\frac{pq^2}{a}\) :<br>
     \[\mathbb P(Z_2=l)=\frac{p^2q^2}{(1-pq)^2}\Big(\frac{q}{1-pq}\Big)^{l-1},\quad l\ge1.\]<br>
     1e. Ce n'est pas une géométrique : le terme en 0 est à part. Contrôle : la somme vaut \(\frac{p+q^2}{1-pq}=1\), car \(1-pq=p+q^2\).<br>
-    <b>2.</b> \(m=\varphi'(1)=\frac{pq}{(1-q)^2}=\frac qp\) (Prop. 1.3), fini. Prop. 1.4 (1), hypothèse \(m<+\infty\) ✓ : \(\mathbb E[Z_n]=\big(\frac{1-p}{p}\big)^n\).<br>
+    <b>2.</b> \(\varphi\) est dérivable en 1 (rayon \(\frac1q>1\)) et \(m=\varphi'(1)=\frac{pq}{(1-q)^2}=\frac qp\) (Prop. 1.3), fini. Prop. 1.4 (1), hypothèse \(X\) a un moment d'ordre 1 ✓ : \(\mathbb E[Z_n]=\big(\frac{1-p}{p}\big)^n\).<br>
     <b>3. Extinction.</b><br>
     3a. \(m>1\iff q>p\iff p<\frac12\).<br>
     3b. Si \(p\ge\frac12\) : Cor. 1.1 (2), hypothèses \(m\le1\) ✓, \(\mathbb P(X=1)=pq<1\) ✓ : \(\mathbb P(E)=1\).<br>
@@ -1540,19 +1540,21 @@
     <b>4. \(\mathcal B(2,p)\).</b> \(\varphi(s)=(q+ps)^2\) (Exemple : loi binomiale), \(m=\varphi'(1)=2p\) (Prop. 1.3).<br>
     4a. \(Z_1=X_{0,1}\sim\mathcal B(2,p)\) : \(\mathbb P(Z_1=k)=\binom2kp^kq^{2-k}\), \(k=0,1,2\).<br>
     4b. \(G_2(s)=\big(q+p(q+ps)^2\big)^2=(A+Bs+Cs^2)^2\) (Prop. 1.5), avec \(A=q+pq^2\), \(B=2p^2q\), \(C=p^3\). Les coefficients, donc les \(\mathbb P(Z_2=k)\) de \(k=0\) à \(4\) (unicité des coefficients) : \(A^2\), \(2AB\), \(B^2+2AC\), \(2BC\), \(C^2\). Contrôle : \(A+B+C=q+p(q+p)^2=1\).<br>
-    4c. \(\mathbb E[Z_n]=(2p)^n\) (Prop. 1.4 (1)).<br>
+    4c. \(\mathbb E[Z_n]=(2p)^n\) (Prop. 1.4 (1) ; hypothèse : moment d'ordre 1 fini ✓, car \(X\in\{0,1,2\}\) est bornée).<br>
     4d. \(m>1\iff p>\frac12\). Si \(p\le\frac12\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=2pq<1\) ✓ (vaut \(\frac12\) en \(p=\frac12\)) : \(\mathbb P(E)=1\).<br>
     4e. Si \(p>\frac12\) (Thm 1.1) : \((q+ps)^2=s\iff p^2s^2+(2pq-1)s+q^2=0\iff(s-1)(p^2s-q^2)=0\) (car \(2pq-1=-(p^2+q^2)\), puisque \((p+q)^2=1\)). Racines \(1\) et \(\frac{q^2}{p^2}<1\) (car \(q<p\)) :<br>
     \[\mathbb P(\text{extinction})=\begin{cases}\big(\frac{1-p}{p}\big)^2&p>\frac12\\1&p\le\frac12\end{cases}\]<br>
     <b>5. \(\mathcal B(3,p)\).</b> \(\varphi(s)=(q+ps)^3\), \(m=3p\) (Prop. 1.3).<br>
-    5a. \(Z_1\sim\mathcal B(3,p)\). \(G_2(s)=\big(q+p(q+ps)^3\big)^3=(A+Bs+Cs^2+Ds^3)^3\) (Prop. 1.5), \(A=q+pq^3\), \(B=3p^2q^2\), \(C=3p^3q\), \(D=p^4\) ; par exemple \(\mathbb P(Z_2=0)=A^3\) et \(\mathbb P(Z_2=9)=D^3=p^{12}\).<br>
-    5b. \(\mathbb E[Z_n]=(3p)^n\) (Prop. 1.4 (1)).<br>
-    5c. \(m>1\iff p>\frac13\). Si \(p\le\frac13\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=3pq^2<1\) ✓ : \(\mathbb P(E)=1\).<br>
+    5a. \(Z_1\sim\mathcal B(3,p)\). \(G_2(s)=\big(q+p(q+ps)^3\big)^3=(A+Bs+Cs^2+Ds^3)^3\) (Prop. 1.5), \(A=q+pq^3\), \(B=3p^2q^2\), \(C=3p^3q\), \(D=p^4\). La loi de \(Z_2\) (valeurs \(0\) à \(9\)) est donnée par les coefficients (formule du multinôme) :<br>
+    \[\mathbb P(Z_2=k)=\sum_{\substack{a+b+c+d=3\\ b+2c+3d=k}}\frac{3!}{a!\,b!\,c!\,d!}A^aB^bC^cD^d,\]<br>
+    par exemple \(\mathbb P(Z_2=0)=A^3\), \(\mathbb P(Z_2=1)=3A^2B\) et \(\mathbb P(Z_2=9)=D^3=p^{12}\).<br>
+    5b. \(\mathbb E[Z_n]=(3p)^n\) (Prop. 1.4 (1) ; moment d'ordre 1 fini ✓, \(X\in\{0,\dots,3\}\) bornée).<br>
+    5c. \(m>1\iff p>\frac13\). Si \(p\le\frac13\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=3pq^2<1\) ✓ (le maximum de \(p\mapsto3p(1-p)^2\) sur \([0,1]\) est \(\frac49\), atteint en \(p=\frac13\)) : \(\mathbb P(E)=1\).<br>
     5d. Si \(p>\frac13\) (Thm 1.1) : on développe \((q+ps)^3=s\) et on factorise \((s-1)\) (coefficient en \(s\) vérifié avec \((p+q)^3=1\)) :<br>
     \[p^3s^3+3p^2qs^2+(3pq^2-1)s+q^3=0\iff(s-1)\big(p^3s^2+p^2(p+3q)s-q^3\big)=0.\]<br>
     5e. Le facteur de degré 2 a pour discriminant \(\Delta=p^3(4-3p)\) (avec \(p+3q=3-2p\)). Ses racines :<br>
     \[s_\pm=\frac{-p(3-2p)\pm\sqrt{p(4-3p)}}{2p^2}.\]<br>
-    5f. Le produit des racines vaut \(-\frac{q^3}{p^3}<0\) : \(s_-<0\) est hors de \([0,1]\), et \(s_+>0\). On a \(s_+<1\iff p>\frac13\). Donc<br>
+    5f. Le produit des racines vaut \(-\frac{q^3}{p^3}<0\) : \(s_-<0\) est hors de \([0,1]\), et \(s_+>0\). Le trinôme \(R(s)=p^3s^2+p^2(3-2p)s-q^3\) a un coefficient dominant \(>0\), donc il est \(<0\) entre ses racines et \(>0\) au-delà de \(s_+\) ; et \(R(1)=p^3+3p^2-2p^3-(1-p)^3=3p-1\). Donc \(s_+<1\iff R(1)>0\iff p>\frac13\). Donc<br>
     \[\mathbb P(\text{extinction})=\begin{cases}\dfrac{-p(3-2p)+\sqrt{p(4-3p)}}{2p^2}&p>\frac13\\[2mm]1&p\le\frac13\end{cases}\]<br>
     5g. Contrôles : en \(p=\frac13\), \(s_+=1\) (raccord). En \(p=\frac12\), \(s_+=\sqrt5-2\approx0{,}236\), et \((q+ps_+)^3=s_+\) (testé).<br>
     <br>
@@ -1664,7 +1666,7 @@
     3. \(\{6\}\) : \(Q(6,6)=1\), état absorbant (Déf. 2.10) ; le seul état atteint depuis 6 est 6 : récurrent (Déf. 2.6), classe récurrente.<br>
     4. \(\{3,5\}\) : \(3\to5\) et \(5\to3\), mais \(5\to6\) et \(6\not\to5\) (étape 3) : 5 est transitoire (Déf. 2.6 : il existe \(y\) avec \(5\to y\), \(y\not\to5\)) ; de même \(3\to5\to6\) et \(6\not\to3\) : 3 est transitoire. <i>(Lemme 2.2 (1) le confirme : un état récurrent ne mène qu'à des états récurrents.)</i><br>
     5. La chaîne n'est pas irréductible : il y a des états transitoires et deux classes récurrentes (Rem. : irréductibilité, états transitoires et classes récurrentes ; Déf. 2.5 : par exemple \(6\not\to1\)).<br>
-    6. Thm 2.4 (2) : \(\mathbb P_x(X_2=y)=Q^2(x,y)=\sum_zQ(x,z)Q(z,y)\) ; on somme sur les chemins de longueur 2 (états intermédiaires \(z\) avec \(Q(x,z)Q(z,y)>0\)) :<br>
+    6. Thm 2.4 (2) avec \(n=0\), \(k=2\) (sous \(\mathbb P_x\), \(X_0=x\), donc \(\mathbb P_x(X_0=x)=1>0\) ✓) : \(\mathbb P_x(X_2=y)=Q^2(x,y)=\sum_zQ(x,z)Q(z,y)\) ; on somme sur les chemins de longueur 2 (états intermédiaires \(z\) avec \(Q(x,z)Q(z,y)>0\)) :<br>
     \[\mathbb P_3(X_2=6)=Q(3,3)Q(3,6)+Q(3,5)Q(5,6)=\frac18\cdot0+\frac78\cdot\frac19=\frac7{72}.\]<br>
     \[\mathbb P_1(X_2=7)=Q(1,1)Q(1,7)+Q(1,2)Q(2,7)+Q(1,4)Q(4,7)=0+\frac14\cdot\frac12+\frac14\cdot\frac34=\frac5{16}.\]<br>
     <br>
@@ -1688,9 +1690,9 @@
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
     1. Diagramme (Déf. : graphe de transition) : de \(k\) vers \(k+1\) avec poids \(p\) (\(k<N\)), de \(k\) vers \(k-1\) avec poids \(1-p\) (\(k>0\)), boucle en \(0\) (poids \(1-p\) : pas de mort possible) et en \(N\) (poids \(p\) : pas de naissance possible).<br>
     2. Matrice : \(P(k,k+1)=p\) (\(k<N\)), \(P(k,k-1)=1-p\) (\(k>0\)), \(P(0,0)=1-p\), \(P(N,N)=p\), le reste nul. Coefficients \(\ge0\) et chaque ligne de somme \(p+(1-p)=1\) : matrice markovienne (Déf. 2.1).<br>
-    3. Irréductible (Déf. 2.5) : \(0<p<1\) (hypothèse), donc de tout \(k\) on monte et on descend d'un cran ; tout état est accessible depuis tout état (Déf. 2.4). Thm 2.6, hypothèse \(P\) irréductible ✓ : une unique probabilité invariante \(\pi\), avec \(\pi(k)>0\).<br>
+    3. Irréductible (Déf. 2.5) : \(0<p<1\) (hypothèse), donc \(P(k,k+1)=p>0\) pour \(k<N\) et \(P(k,k-1)=1-p>0\) pour \(k>0\) ; le chemin \(0\to1\to\dots\to N\) et le chemin retour \(N\to N-1\to\dots\to0\) relient tous les états : tout état est accessible depuis tout état (Déf. 2.4). Thm 2.6, hypothèse \(P\) irréductible ✓ : une unique probabilité invariante \(\pi\), avec \(\pi(k)>0\).<br>
     4. Équation de la colonne \(0\) de \(\pi P=\pi\) (Déf. 2.8) : \(\pi(0)=(1-p)\pi(0)+(1-p)\pi(1)\), soit \(p\,\pi(0)=(1-p)\,\pi(1)\).<br>
-    5. Colonne \(k\) (\(0<k<N\)) : \(\pi(k)=p\,\pi(k-1)+(1-p)\,\pi(k+1)\). Récurrence sur \(k\) : si \(p\,\pi(k-1)=(1-p)\,\pi(k)\), alors \(\pi(k)=(1-p)\pi(k)+(1-p)\pi(k+1)\), soit \(p\,\pi(k)=(1-p)\,\pi(k+1)\). (La colonne \(N\), \((1-p)\pi(N)=p\,\pi(N-1)\), est alors vérifiée.)<br>
+    5. Colonne \(k\) (\(0<k<N\)) : \(\pi(k)=p\,\pi(k-1)+(1-p)\,\pi(k+1)\). Récurrence sur \(k\), initialisée par l'étape 4 : si \(p\,\pi(k-1)=(1-p)\,\pi(k)\), alors \(\pi(k)=(1-p)\pi(k)+(1-p)\pi(k+1)\), soit \(p\,\pi(k)=(1-p)\,\pi(k+1)\). (La colonne \(N\), \((1-p)\pi(N)=p\,\pi(N-1)\), est alors vérifiée.)<br>
     6. Avec \(r=\frac{p}{1-p}\) : \(\pi(k)=\pi(0)r^k\). On normalise par \(\sum_k\pi(k)=1\) (somme géométrique si \(r\neq1\), c'est-à-dire \(p\neq\frac12\)) :<br>
     \[\pi(k)=\frac{(1-r)r^k}{1-r^{N+1}}\ (p\neq\tfrac12),\qquad\pi(k)=\frac1{N+1}\ (p=\tfrac12).\]<br>
     7. Comportement asymptotique. Prop. 2.4, hypothèses : irréductible ✓ (étape 3), un \(P(x_0,x_0)>0\) ✓ (\(P(0,0)=1-p>0\)) : la chaîne est apériodique. Thm 2.8, hypothèses : irréductible ✓, apériodique ✓, \(E\) fini ✓ : \(\mu_0P^n\to\pi\) pour toute loi initiale \(\mu_0\).<br>
@@ -1716,7 +1718,7 @@
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
     1. Coefficients \(\ge0\) et chaque ligne de somme \(1\) (par exemple \(P_1\), ligne 2 : \(\frac15+\frac12+\frac3{10}=1\)) : trois matrices de transition (Déf. 2.1).<br>
     2. Graphes (flèche \(x\to y\) si \(P(x,y)>0\)). \(P_1\) : \(1\leftrightarrow2\leftrightarrow3\), boucles en 1, 2, 3. \(P_2\) : \(1\leftrightarrow3\) avec boucles, \(2\to1\) et \(2\to3\), \(4\) absorbant (\(P_2(4,4)=1\), Déf. 2.10). \(P_3\) : cycle \(1\to2\to3\to1\).<br>
-    3. \(P_1\) et \(P_3\) : tout état est accessible depuis tout état (Déf. 2.4), donc irréductibles (Déf. 2.5) et tous les états sont récurrents (Rem. : irréductibilité, états transitoires et classes récurrentes). \(P_2\) : \(2\to1\) mais \(1\not\to2\) (colonne 2 nulle), donc 2 est transitoire (Déf. 2.6) ; \(\{1,3\}\) et \(\{4\}\) sont fermées, donc récurrentes (Déf. 2.6 ; Lemme 2.2 (2, 3)).<br>
+    3. \(P_1\) et \(P_3\) : tout état est accessible depuis tout état (Déf. 2.4), donc irréductibles (Déf. 2.5) ; et tous les états sont récurrents : si \(x\to y\), alors \(y\to x\) par irréductibilité, ce qui est la Déf. 2.6. \(P_2\) : \(2\to1\) mais \(1\not\to2\) (colonne 2 nulle), donc 2 est transitoire (Déf. 2.6) ; \(\{1,3\}\) et \(\{4\}\) sont fermées, donc récurrentes (Déf. 2.6 ; Lemme 2.2 (2, 3)).<br>
     4. \(P_1\) : Thm 2.6 (irréductible ✓) : une unique \(\pi\). Colonne 1 de \(\pi P_1=\pi\) (Déf. 2.8) : \(\pi_1=\frac25\pi_1+\frac15\pi_2\), donc \(\pi_2=3\pi_1\). Colonne 3 : \(\pi_3=\frac3{10}\pi_2+\frac35\pi_3\), donc \(\pi_3=\frac34\pi_2=\frac94\pi_1\). Avec \(\pi_1+\pi_2+\pi_3=1\), \(\pi_1\cdot\frac{25}4=1\) :<br>
     \[\pi=\Big(\frac4{25},\frac{12}{25},\frac9{25}\Big)\quad\text{(unique)}.\]<br>
     5. \(P_2\) (non irréductible, le Thm 2.6 ne s'applique pas) : la colonne 2 est nulle, donc \(\pi_2=\sum_x\pi_xP_2(x,2)=0\) ; la colonne 1 donne \(\pi_1=\frac12\pi_1+\frac13\pi_3\), soit \(\pi_3=\frac32\pi_1\) ; la colonne 3 redonne la même relation ; la colonne 4 donne \(\pi_4=\pi_4\) (aucune contrainte). Avec \(\pi_1+\pi_3=\alpha\) et la somme \(1\), l'ensemble des mesures invariantes est<br>
