@@ -824,3 +824,8 @@
   resultat: aide
   palier_aide: 4
   note: 'n''a pas démarré : suite dans A, continuité, suite dans f(A)'
+- date: 2026-12-08
+  exercice: mod-td2-ex02
+  resultat: reussi
+  palier_aide: 0
+  note: reprise déclarée réussie par l'utilisateur, rédaction non vue
