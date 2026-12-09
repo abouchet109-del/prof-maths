@@ -1601,3 +1601,87 @@
     fichier: mesure/cours/poly-mesure-integration-complet.pdf
     page: 22
   confiance: sure
+- id: mesure-a-128
+  origine: cours_l3
+  notion: mesure-n-0128
+  titre: 'Mesure image'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 23
+  confiance: sure
+- id: mesure-a-129
+  origine: cours_l3
+  notion: mesure-n-0129
+  titre: 'Théorème de transfert'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td5-ex01]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 23
+  confiance: sure
+- id: mesure-a-130
+  origine: cours_l3
+  notion: mesure-n-0130
+  titre: 'Changement de variables affine'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-ex-2526-ex03q3]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 24
+  confiance: sure
+- id: mesure-a-131
+  origine: cours_l3
+  notion: mesure-n-0131
+  titre: 'Restriction de λd à un ouvert, jacobien, C1-difféomorphisme'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 24
+  confiance: sure
+- id: mesure-a-132
+  origine: cours_l3
+  notion: mesure-n-0132
+  titre: 'Théorème d''inversion locale'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 24
+  confiance: sure
+- id: mesure-a-133
+  origine: cours_l3
+  notion: mesure-n-0133
+  titre: 'Caractérisation des C1-difféomorphismes'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 24
+  confiance: sure
+- id: mesure-a-134
+  origine: cours_l3
+  notion: mesure-n-0134
+  titre: 'Théorème de changement de variables'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td7-ex02, mes-td7-ex04, mes-td7-ex05, mes-td7-ex06, mes-ex-2324-ex01]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 24
+  confiance: sure

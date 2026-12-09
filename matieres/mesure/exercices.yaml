@@ -225,9 +225,7 @@
   sous_chapitre: Chapitre 0 - Préliminaires > Rappels de cours
   methodes:
   - mes-m-03
-  notions:
-  - mesure-n-0001
-  - mesure-n-0047
+  notions: [mesure-n-0001, mesure-n-0047]
   importance: secondaire
   justification: dénombrabilités usuelles, à connaître mais rarement évaluées
   difficulte: 1
@@ -260,9 +258,7 @@
   sous_chapitre: Chapitre 0 - Préliminaires > Rappels de cours
   methodes:
   - mes-m-03
-  notions:
-  - mesure-n-0001
-  - mesure-n-0047
+  notions: [mesure-n-0001, mesure-n-0047]
   importance: secondaire
   justification: résultats de dénombrabilité utilisés comme outils, pas comme sujet d'examen
   difficulte: 2
@@ -911,10 +907,7 @@
   - mes-m-03
   - mes-m-09
   - mes-m-08
-  notions:
-  - mesure-n-0038
-  - mesure-n-0028
-  - mesure-n-0047
+  notions: [mesure-n-0038, mesure-n-0028, mesure-n-0047]
   importance: secondaire
   justification: décomposition atomique, couverte par l'annale cc1-2526-ex03 classée important
   difficulte: 3
@@ -1623,11 +1616,11 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables > 5.2 Théorème de changement de variables'
   methodes:
   - mes-m-21
   - mes-m-22
-  notions: [mesure-n-0126, mesure-n-0063, mesure-n-0064]
+  notions: [mesure-n-0126, mesure-n-0063, mesure-n-0064, mesure-n-0134]
   importance: vital
   justification: intégrale de Gauss par Fubini et polaires, présente sous une autre forme dans l'annale gaussienne
   difficulte: 1
@@ -1688,11 +1681,11 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables > 5.2 Théorème de changement de variables'
   methodes:
   - mes-m-21
   - mes-m-22
-  notions: [mesure-n-0125, mesure-n-0062, mesure-n-0063]
+  notions: [mesure-n-0125, mesure-n-0134, mesure-n-0063]
   importance: vital
   justification: 'neuf calculs d''intégrales multiples : Fubini-Tonelli (6 annales) et changements de variables'
   difficulte: 2
@@ -1719,11 +1712,11 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables > 5.2 Théorème de changement de variables'
   methodes:
   - mes-m-21
   - mes-m-22
-  notions: [mesure-n-0125, mesure-n-0063]
+  notions: [mesure-n-0125, mesure-n-0063, mesure-n-0134]
   importance: secondaire
   justification: volume de la boule unité, récurrence classique mais longue
   difficulte: 3
@@ -1752,12 +1745,12 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables > 5.2 Théorème de changement de variables'
   methodes:
   - mes-m-21
   - mes-m-22
   - mes-m-20
-  notions: [mesure-n-0125, mesure-n-0062, mesure-n-0058]
+  notions: [mesure-n-0125, mesure-n-0134, mesure-n-0107]
   importance: secondaire
   justification: fonctions Gamma et Beta, synthèse longue des chapitres 3 et 4
   difficulte: 3
@@ -2138,10 +2131,7 @@
   - mes-m-08
   - mes-m-09
   - mes-m-03
-  notions:
-  - mesure-n-0028
-  - mesure-n-0038
-  - mesure-n-0047
+  notions: [mesure-n-0028, mesure-n-0038, mesure-n-0047]
   importance: important
   justification: atomes au plus dénombrables, sujet repris par les TD4 ex03 et ex07 de Paris Cité
   difficulte: 3
@@ -3234,7 +3224,7 @@
   methodes:
   - mes-m-22
   - mes-m-15
-  notions: [mesure-n-0104, mesure-n-0062]
+  notions: [mesure-n-0104, mesure-n-0130]
   importance: important
   justification: changement de variable puis TCD, variante fréquente des limites d'intégrales
   difficulte: 3
@@ -3301,14 +3291,11 @@
     nature: exam
     annee: 2023-24
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables > 5.2 Théorème de changement de variables'
   methodes:
   - mes-m-23
   - mes-m-22
-  notions:
-  - mesure-n-0063
-  - mesure-n-0065
-  - mesure-n-0069
+  notions: [mesure-n-0063, mesure-n-0065, mesure-n-0069, mesure-n-0134]
   importance: vital
   justification: intégrabilité en polaires selon α, présente 3 fois dans le tableur ; question L^p en fin
   difficulte: 2

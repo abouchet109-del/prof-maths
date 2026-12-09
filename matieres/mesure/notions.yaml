@@ -387,7 +387,6 @@
   type: propriete
   chapitre: 'Chapitre 0 - Préliminaires'
   sous_chapitre: 'Rappels de cours'
-  couverte_par: 'mesure-n-0001'
   enonce: '$\mathbb N,\mathbb Z,\mathbb Q$ dénombrables ; $\mathbb R$ et $\mathcal P(\mathbb N)$ non dénombrables ; réunion dénombrable d''ensembles dénombrables dénombrable.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: false
@@ -632,8 +631,8 @@
 - id: mesure-n-0080
   titre: Mesure image et théorème de transfert
   type: theoreme
-  chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ)
-  sous_chapitre: IV Mesure image
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.1 Mesure image'
   enonce: $\theta_*\mu(B)=\mu(\theta^{-1}(B))$ ; $\int_Yf\,d(\theta_*\mu)=\int_Xf\circ\theta\,d\mu$ pour $f$ positive ou $\theta_*\mu$-intégrable.
   source:
     etab: uvsq
@@ -643,8 +642,9 @@
 - id: mesure-n-0081
   titre: Matrice jacobienne, jacobien et $C^1$-difféomorphisme
   type: definition
-  chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ)
-  sous_chapitre: V Formule de changement de variables
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.2 Théorème de changement de variables'
+  couverte_par: 'mesure-n-0131'
   enonce: '$J_\varphi(x)=(\partial\varphi_i/\partial x_j(x))$, jacobien $\det J_\varphi(x)$ ; $C^1$-difféomorphisme = bijection $C^1$ de réciproque $C^1$ ; il suffit : bijection, $C^1$, $J_\varphi(x)$ inversible partout.'
   source:
     etab: uvsq
@@ -655,31 +655,32 @@
   meme_que: [proba-n-0082]
   titre: 'Changement de variables'
   type: theoreme
-  chapitre: 'Chapitre 4 - Intégrales multiples et changement de variables (UVSQ)'
-  sous_chapitre: 'Notions à maîtriser'
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.2 Théorème de changement de variables'
+  couverte_par: 'mesure-n-0134'
   enonce: 'Pour $\varphi$ difféomorphisme $C^1$, $\int_{\varphi(U)}f=\int_U(f\circ\varphi)|\det J_\varphi|$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
 - id: mesure-n-0063
   titre: 'Coordonnées polaires et sphériques'
   type: methode
-  chapitre: 'Chapitre 4 - Intégrales multiples et changement de variables (UVSQ)'
-  sous_chapitre: 'Notions à maîtriser'
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.2 Théorème de changement de variables'
   enonce: 'Polaires : $dx\,dy=r\,dr\,d\theta$ (jacobien $r$). Sphériques : jacobien $r^2\sin\varphi$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
 - id: mesure-n-0064
   titre: 'Intégrale de Gauss'
   type: exemple
-  chapitre: 'Chapitre 4 - Intégrales multiples et changement de variables (UVSQ)'
-  sous_chapitre: 'Notions à maîtriser'
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.2 Théorème de changement de variables'
   enonce: '$\int_{\mathbb R}e^{-x^2}dx=\sqrt\pi$, par Fubini puis coordonnées polaires.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
 - id: mesure-n-0065
   titre: 'Normes $L^p$'
   type: definition
-  chapitre: 'Chapitre 5 - Espaces $L^p$ (UVSQ)'
+  chapitre: 'Chapitre 6 - Espaces $L^p$ (UVSQ)'
   sous_chapitre: 'Notions à maîtriser'
   enonce: '$\|f\|_p=(\int|f|^p)^{1/p}$ pour $1\le p<\infty$ ; $\|f\|_\infty$ borne sup essentielle ; $L^p$ = classes de fonctions modulo égalité pp.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 2}
@@ -687,7 +688,7 @@
 - id: mesure-n-0082
   titre: Sup essentiel $\|f\|_\infty$
   type: definition
-  chapitre: Chapitre 5 - Espaces $L^p$ (UVSQ)
+  chapitre: 'Chapitre 6 - Espaces $L^p$ (UVSQ)'
   sous_chapitre: I Définitions et propriétés
   enonce: $\|f\|_\infty=\inf\{C\ge0,\ \mu\{|f|>C\}=0\}$ si $f\in\mathcal L^\infty$, $+\infty$ sinon ; $|f|\le\|f\|_\infty$ p.p. ; pour $f$ continue sur un intervalle avec $\lambda$, $\|f\|_\infty=\sup|f|$.
   source:
@@ -699,7 +700,7 @@
   meme_que: [proba-n-0091]
   titre: 'Inégalité de Hölder'
   type: theoreme
-  chapitre: 'Chapitre 5 - Espaces $L^p$ (UVSQ)'
+  chapitre: 'Chapitre 6 - Espaces $L^p$ (UVSQ)'
   sous_chapitre: 'Notions à maîtriser'
   enonce: '$\|fg\|_1\le\|f\|_p\|g\|_q$ avec $1/p+1/q=1$ ; $p=q=2$ : Cauchy-Schwarz.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 2}
@@ -708,7 +709,7 @@
   meme_que: [proba-n-0092]
   titre: 'Inégalité de Minkowski'
   type: theoreme
-  chapitre: 'Chapitre 5 - Espaces $L^p$ (UVSQ)'
+  chapitre: 'Chapitre 6 - Espaces $L^p$ (UVSQ)'
   sous_chapitre: 'Notions à maîtriser'
   enonce: '$\|f+g\|_p\le\|f\|_p+\|g\|_p$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 2}
@@ -716,7 +717,7 @@
 - id: mesure-n-0083
   titre: 'Espaces $L^p(X)$ : quotient par l''égalité presque partout'
   type: definition
-  chapitre: Chapitre 5 - Espaces $L^p$ (UVSQ)
+  chapitre: 'Chapitre 6 - Espaces $L^p$ (UVSQ)'
   sous_chapitre: III Les espaces $L^p(X)$
   enonce: $f\sim g\iff f=g$ p.p. ; $L^p(X)=\mathcal L^p(X)/\mathcal N$ muni de $\|[f]\|_p=\|\tilde f\|_p$ est un espace vectoriel normé ; égalité dans $L^p$ = égalité p.p. ; $f\mapsto f(x_0)$ n'a pas de sens.
   source:
@@ -727,7 +728,7 @@
 - id: mesure-n-0068
   titre: 'Complétude de $L^p$ (Riesz-Fischer)'
   type: theoreme
-  chapitre: 'Chapitre 5 - Espaces $L^p$ (UVSQ)'
+  chapitre: 'Chapitre 6 - Espaces $L^p$ (UVSQ)'
   sous_chapitre: 'Notions à maîtriser'
   enonce: '$L^p$ est un espace de Banach ; $L^2$ est un espace de Hilbert.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 2}
@@ -735,7 +736,7 @@
 - id: mesure-n-0069
   titre: 'Inclusions entre espaces $L^p$'
   type: propriete
-  chapitre: 'Chapitre 5 - Espaces $L^p$ (UVSQ)'
+  chapitre: 'Chapitre 6 - Espaces $L^p$ (UVSQ)'
   sous_chapitre: 'Notions à maîtriser'
   enonce: 'Sur un espace de mesure finie, $p\le q\Rightarrow L^q\subset L^p$ ; faux en général sur $\mathbb R$ (mesure infinie).'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 2}
@@ -744,7 +745,7 @@
 - id: mesure-n-0084
   titre: Espaces $\ell^p(\mathbb N)$
   type: definition
-  chapitre: Chapitre 5 - Espaces $L^p$ (UVSQ)
+  chapitre: 'Chapitre 6 - Espaces $L^p$ (UVSQ)'
   sous_chapitre: IV Les espaces $\ell^p(\mathbb N)$
   enonce: '$\ell^p(\mathbb N)=L^p(\mathbb N)$ pour la mesure de comptage : $\sum|u_n|^p<+\infty$, norme $(\sum|u_n|^p)^{1/p}$ ; $\ell^\infty$ = suites bornées, norme sup ; $q\le p\Rightarrow\ell^q\subset\ell^p$.'
   source:
@@ -1114,3 +1115,59 @@
   enonce: 'Pour $f,g$ localement intégrables, $F(x)=\int_0^xf$, $G(x)=\int_0^xg$ : $\int_0^xf(t)G(t)\,dt=F(x)G(x)-\int_0^xF(t)g(t)\,dt$ (Prop. 4.26).'
   source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 22}
   essentiel: false
+- id: mesure-n-0128
+  titre: 'Mesure image'
+  type: definition
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.1 Mesure image'
+  enonce: 'Pour $\theta:(X,\mathcal A)\to(Y,\mathcal B)$ mesurable : $\theta_*\mu(B)=\mu(\theta^{-1}(B))$ ; image d''une mesure finie finie, d''une $\sigma$-finie pas forcément ; définie sur la tribu image $\{B:\theta^{-1}(B)\in\mathcal A\}$ (Déf. 5.1, Rem. 5.2-5.3).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 23}
+  essentiel: true
+- id: mesure-n-0129
+  titre: 'Théorème de transfert'
+  type: theoreme
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.1 Mesure image'
+  enonce: '$f:(Y,\mathcal B)\to\mathbb K$ mesurable est $\theta_*\mu$-intégrable ssi $f\circ\theta$ est $\mu$-intégrable, et $\int_Yf\,d(\theta_*\mu)=\int_Xf\circ\theta\,d\mu$ ; invariance de $\lambda_d$ par translation (Thm 5.4, Ex. 5.5).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 23}
+  essentiel: true
+- id: mesure-n-0130
+  titre: 'Changement de variables affine'
+  type: propriete
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.1 Mesure image'
+  enonce: 'Pour $u\in GL(\mathbb R^d)$, $b\in\mathbb R^d$, $f\in\mathcal L^1_{\mathbb K}(\lambda_d)$ : $\int f(u(x)+b)\,dx=\frac1{|\det u|}\int f(x)\,dx$ ; l''image de $\lambda_d$ par $x\mapsto u(x)+b$ est $|\det u|^{-1}\lambda_d$ (Prop. 5.6, Cor. 5.7).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 24}
+  essentiel: true
+- id: mesure-n-0131
+  titre: 'Restriction de λd à un ouvert, jacobien, C1-difféomorphisme'
+  type: definition
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.2 Théorème de changement de variables'
+  enonce: '$\lambda_D=\mathbf 1_D\cdot\lambda_d$ ; jacobien $J_\varphi(u)=\det\varphi''(u)$ ; $C^1$-difféomorphisme : bijection $C^1$ de réciproque $C^1$ (§5.2).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 24}
+  essentiel: true
+- id: mesure-n-0132
+  titre: 'Théorème d''inversion locale'
+  type: theoreme
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.2 Théorème de changement de variables'
+  enonce: 'Si $\varphi:\Delta\to\mathbb R^d$ est $C^1$ et $\varphi''(x)$ inversible, $\varphi$ est un difféomorphisme d''un voisinage ouvert $V_x$ de $x$ sur son image ouverte (Thm 5.8).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 24}
+  essentiel: false
+- id: mesure-n-0133
+  titre: 'Caractérisation des C1-difféomorphismes'
+  type: theoreme
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.2 Théorème de changement de variables'
+  enonce: '$\varphi:\Delta\to\mathbb R^d$ est un $C^1$-difféomorphisme sur $D=\varphi(\Delta)$ ssi $\varphi$ est injective, $C^1$, et $J_\varphi\neq0$ partout ; alors $D$ est ouvert et $(\varphi^{-1})''(x)=(\varphi''(\varphi^{-1}(x)))^{-1}$ (Thm 5.9).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 24}
+  essentiel: true
+- id: mesure-n-0134
+  titre: 'Théorème de changement de variables'
+  type: theoreme
+  chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
+  sous_chapitre: '5.2 Théorème de changement de variables'
+  enonce: 'Pour $\varphi:\Delta\to D$ $C^1$-difféomorphisme entre ouverts de $\mathbb R^d$ : $\lambda_D=\varphi(|J_\varphi|\cdot\lambda_\Delta)$, i.e. $\int_Df(x)\,dx=\int_\Delta f(\varphi(u))|J_\varphi(u)|\,du$ pour $f\ge0$ borélienne, et pour $f$ intégrable ssi $(f\circ\varphi)|J_\varphi|$ l''est (Thm 5.10).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 24}
+  essentiel: true
