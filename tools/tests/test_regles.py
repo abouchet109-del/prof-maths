@@ -1664,3 +1664,15 @@ def test_html_anki_ne_confond_pas_a_inf_b_avec_une_balise():
     import anki
     assert anki.html(r"Soient \(a<b\) et \(n>N\)") == r"Soient \(a&lt;b\) et \(n>N\)"
     assert anki.html("<b>Idée</b><br>u<1") == "<b>Idée</b><br>u&lt;1"
+
+
+def test_poly_avant_uvsq_dans_un_sous_chapitre():
+    # 09/12/2026 : une notion UVSQ rattachée au sous-chapitre du poly passe après les notions du poly,
+    # même si sa carte est plus ancienne dans cartes.yaml
+    exos = [ex("m1", "mesure", sc=sc("1.2"), notions=["m-n1"])]
+    uv = {**notion("m-uv", "Chapitre 1 - X", "1.2", "mesure"), "source": {"etab": "uvsq", "fichier": "uvsq/mesure/c.pdf"}}
+    notions = {"m-uv": uv, "m-n1": notion("m-n1", "Chapitre 1 - X", "1.2", "mesure")}
+    cartes = [carte("cuv", "m-uv"), carte("c1", "m-n1")]
+    c = ctx(exos, notions=notions, cartes=cartes, dispo={"notions_par_jour": 100})
+    p = P.plan_jour(c, D(2026, 11, 4))
+    assert anki_ids(c, p)[:2] == ["c1", "cuv"]

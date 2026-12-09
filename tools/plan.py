@@ -715,7 +715,7 @@ def ordre_cartes(ctx, plan, libres) -> list[dict]:
             poly = {n["id"] for n in ctx["notions"].values()
                     if n.get("matiere") == m and _dans_sc(n, sc) and not est_prerequis(n)}
             ordre += [c for c in libres if c.get("notion") in prereq]
-            ordre += [c for c in libres if c.get("notion") in poly]
+            ordre += cartes_poly_d_abord(ctx, libres, poly)
     # 04/12/2026 : quand la matière du bloc n'a plus de notion à apprendre (ou une matière n'a plus d'exercice,
     # donc plus de bloc), le quota continue sur les autres matières, dans l'ordre du cycle puis du poly : sinon
     # leurs notions ne seraient jamais servies et le cours ne serait pas fini avant `fin_cartes`.
@@ -731,8 +731,20 @@ def ordre_cartes(ctx, plan, libres) -> list[dict]:
             poly = {n["id"] for n in ctx["notions"].values()
                     if n.get("matiere") == m and _dans_sc(n, sc) and not est_prerequis(n)}
             ordre += [c for c in libres if c.get("notion") in prereq]
-            ordre += [c for c in libres if c.get("notion") in poly]
+            ordre += cartes_poly_d_abord(ctx, libres, poly)
     return list({c["id"]: c for c in ordre}.values())
+
+
+def est_uvsq(n) -> bool:
+    """Notion tirée d'un cours UVSQ (source `uvsq/...`), fichée en attendant le poly de Paris Cité."""
+    return "uvsq" in str(((n or {}).get("source") or {}).get("fichier") or "").lower()
+
+
+def cartes_poly_d_abord(ctx, libres, ids) -> list[dict]:
+    """Cartes des notions `ids` d'un sous-chapitre : celles du poly de Paris Cité d'abord, puis celles d'une
+    notion UVSQ qui y est rattachée (09/12/2026 : le poly complet arrive, ses cartes passent en premier)."""
+    uvsq = {i for i in ids if est_uvsq(ctx["notions"].get(i))}
+    return [c for c in libres if c.get("notion") in ids - uvsq] + [c for c in libres if c.get("notion") in uvsq]
 
 
 def est_carte_exercice(c) -> bool:

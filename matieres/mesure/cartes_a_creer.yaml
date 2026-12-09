@@ -1085,3 +1085,15 @@
     fichier: uvsq/mesure/Théorie de la mesure/Cours/seance11.pdf
     page: 8
   confiance: sure
+- id: mesure-a-085
+  origine: cours_l3
+  notion: mesure-n-0085
+  titre: 'Compact de Cantor'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 10
+  confiance: sure

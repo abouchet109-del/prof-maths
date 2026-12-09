@@ -909,7 +909,7 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Propriétés des mesures (CM du 13/10)
+  sous_chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.5.1 Propriétés'
   methodes:
   - mes-m-03
   - mes-m-09
@@ -940,7 +940,7 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Propriétés des mesures (CM du 13/10)
+  sous_chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.5.1 Propriétés'
   methodes:
   - mes-m-09
   - mes-m-02
@@ -1012,8 +1012,7 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: |-
-    Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Mesure de Lebesgue sur $\mathbb R$ (CM du 13/10 et du 20/10)
+  sous_chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.5.2 Application à la mesure de Lebesgue'
   methodes:
   - mes-m-10
   notions:
@@ -1087,8 +1086,7 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: |-
-    Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Mesure de Lebesgue sur $\mathbb R$ (CM du 13/10 et du 20/10)
+  sous_chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.5.2 Application à la mesure de Lebesgue'
   methodes:
   - mes-m-10
   notions:
@@ -1982,8 +1980,7 @@
   type_source: dm
   annale: null
   disponible: true
-  sous_chapitre: |-
-    Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Mesure de Lebesgue sur $\mathbb R$ (CM du 13/10 et du 20/10)
+  sous_chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.5.2 Application à la mesure de Lebesgue'
   methodes:
   - mes-m-25
   - mes-m-10
@@ -2189,7 +2186,7 @@
     nature: partiel
     annee: 2025-26
   disponible: true
-  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Propriétés des mesures (CM du 13/10)
+  sous_chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.5.1 Propriétés'
   methodes:
   - mes-m-08
   - mes-m-09
@@ -2341,7 +2338,7 @@
     nature: partiel
     annee: 2023-24
   disponible: true
-  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Compléments (CM du 20/10)
+  sous_chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.6 Complétion de mesures'
   methodes:
   - mes-m-04
   notions:
@@ -2529,8 +2526,7 @@
     nature: partiel
     annee: 2024-25
   disponible: true
-  sous_chapitre: |-
-    Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Mesure de Lebesgue sur $\mathbb R$ (CM du 13/10 et du 20/10)
+  sous_chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.5.2 Application à la mesure de Lebesgue'
   methodes:
   - mes-m-10
   - mes-m-09
