@@ -8,9 +8,12 @@ Usage (depuis la racine du projet, Anki ouvert avec AnkiConnect pour tout sauf -
     python tools/anki_connect.py transferer [--dry-run]
 
 `transferer` (09/12/2026, tri des doublons UVSQ / Paris Cité, journal `state/tri_uvsq_*.yaml`) : pour chaque
-carte UVSQ de verdict `doublon` pas encore traitée, recopie son état (type, queue, due, ivl, factor, reps,
-lapses, left) sur la carte du poly qui dit la même chose, si celle-ci est encore neuve et la carte UVSQ déjà
-travaillée, puis suspend la carte UVSQ. Jamais de suppression : l'historique de révisions (revlog) reste sur la
+carte UVSQ de verdict `doublon` pas encore traitée, recopie son état sur la carte du poly qui dit la même chose,
+si celle-ci est encore neuve et la carte UVSQ en révision, puis suspend la carte UVSQ. AnkiConnect refuse
+d'écrire type, queue, due et left (« protected state ») : la carte du poly passe en révision par `setDueDate`
+à la même échéance, puis ivl, reps, lapses et factor sont recopiés. Une carte UVSQ encore en apprentissage
+n'est pas recopiable sans inventer des réponses : la carte du poly reste neuve (pour le plan, les deux sont
+« pas apprises »). Jamais de suppression : l'historique de révisions (revlog) reste sur la
 carte UVSQ. Une carte du poly pas encore importée met la paire en attente. Le journal note ce qui a été fait et
 l'état d'avant de la carte du poly. Les paquets ECG ne sont jamais touchés (seules les cartes du système, par
 leur champ Id, sont lues ou modifiées).
@@ -526,7 +529,7 @@ def plan_transfert(paires: dict, infos: dict) -> list[dict]:
       « absente » (carte UVSQ pas dans Anki : rien à faire, on le note) ;
       « attente » (une carte du poly pas encore importée : rien maintenant, on réessaiera) ;
       « pret » : `copies` [(id du poly, état à poser, état d'avant)], puis suspension de la carte UVSQ.
-    On ne recopie que sur une carte du poly neuve (type 0), depuis une carte UVSQ déjà travaillée ; si plusieurs
+    On ne recopie que sur une carte du poly neuve (type 0), depuis une carte UVSQ en révision (type 2) ; si plusieurs
     cartes UVSQ visent la même carte du poly, la plus avancée (intervalle, puis nombre de révisions) l'emporte."""
     a_faire = {u: e for u, e in paires.items()
                if (e or {}).get("verdict") == "doublon" and not e.get("transfert")}
@@ -547,7 +550,7 @@ def plan_transfert(paires: dict, infos: dict) -> list[dict]:
 
     meilleure: dict[str, str] = {}
     for u in prets:
-        if infos[u].get("type", 0) != 0:
+        if infos[u].get("type", 0) == 2:
             for p in a_faire[u]["cartes_poly"]:
                 if p not in meilleure or rang(u) > rang(meilleure[p]):
                     meilleure[p] = u
@@ -556,6 +559,8 @@ def plan_transfert(paires: dict, infos: dict) -> list[dict]:
         for p in a_faire[u]["cartes_poly"]:
             if infos[u].get("type", 0) == 0:
                 notes.append(f"{p} : rien à recopier (carte UVSQ neuve)")
+            elif infos[u].get("type", 0) != 2:
+                notes.append(f"{p} : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)")
             elif infos[p].get("type", 0) != 0:
                 notes.append(f"{p} : rien (carte du poly déjà travaillée)")
             elif meilleure.get(p) != u:
@@ -564,6 +569,20 @@ def plan_transfert(paires: dict, infos: dict) -> list[dict]:
                 copies.append((p, etat_carte(infos[u]), etat_carte(infos[p])))
         actions.append({"uvsq": u, "statut": "pret", "copies": copies, "note": " ; ".join(notes)})
     return actions
+
+
+def poser_etat(carte: int, e: dict) -> None:
+    """Met une carte neuve dans l'état de révision `e` (etat_carte d'une carte de type 2) : échéance par la
+    commande native `setDueDate` (« 0 » d'abord, pour lire le numéro du jour d'Anki), puis ivl, reps, lapses
+    et factor, que `setSpecificValueOfCard` accepte en entiers."""
+    appel("setDueDate", cards=[carte], days="0")
+    aujourd_hui = appel("cardsInfo", cards=[carte])[0]["due"]
+    appel("setDueDate", cards=[carte], days=f"{max(0, e['due'] - aujourd_hui)}!")
+    valeurs = {"ivl": e["ivl"], "reps": e["reps"], "lapses": e["lapses"]}
+    if e["factor"] >= 1300:
+        valeurs["factor"] = e["factor"]
+    appel("setSpecificValueOfCard", card=carte, keys=list(valeurs), newValues=list(valeurs.values()),
+          warning_check=True)
 
 
 def infos_par_id(ids) -> dict:
@@ -610,8 +629,7 @@ def transferer(dry_run: bool, racine=RACINE) -> int:
             if a["statut"] == "attente":
                 continue
             for p, e, _ in a["copies"]:
-                appel("setSpecificValueOfCard", card=infos[p]["cardId"], keys=list(CHAMPS_ETAT),
-                      newValues=[str(e[k]) for k in CHAMPS_ETAT], warning_check=True)
+                poser_etat(infos[p]["cardId"], e)
             if a["statut"] == "pret":
                 appel("suspend", cards=[infos[a["uvsq"]]["cardId"]])
             paires[a["uvsq"]]["transfert"] = {

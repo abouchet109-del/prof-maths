@@ -13,7 +13,30 @@ paires:
     cartes_poly:
     - mesure-a-086-1
     raison: même définition (somme sur une partition finie, convention 0×∞=0)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie:
+      - carte_poly: mesure-a-086-1
+        etat:
+          type: 2
+          queue: 2
+          due: 374
+          ivl: 2
+          factor: 2500
+          reps: 2
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   mesure-a-059-2:
     notion_uvsq: mesure-n-0049
     recto: 'Prop. : propriétés de l''intégrale sur \(\mathcal E^+\)'
@@ -23,7 +46,11 @@ paires:
     - mesure-a-087-2
     - mesure-a-087-3
     raison: les trois points de la Prop. 2.4
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-087-1 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve) ; mesure-a-087-2 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve) ; mesure-a-087-3 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-059-3:
     notion_uvsq: mesure-n-0049
     recto: 'Déf : intégrale d''une fonction mesurable positive'
@@ -31,7 +58,11 @@ paires:
     cartes_poly:
     - mesure-a-090-1
     raison: même définition par le sup ; la remarque est la Rem. 2.8
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-090-1 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-059-4:
     notion_uvsq: mesure-n-0049
     recto: 'Prop. : croissance, additivité et homogénéité de l''intégrale sur \(\mathcal M^+\'
@@ -41,7 +72,11 @@ paires:
     - mesure-a-092-1
     - mesure-a-092-2
     raison: croissance (Rem. 2.8), additivité et homogénéité (Prop. 2.10)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-090-2 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve) ; mesure-a-092-1 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve) ; mesure-a-092-2 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-060-1:
     notion_uvsq: mesure-n-0050
     recto: 'Thm : théorème de Beppo-Levi ou de convergence monotone'
@@ -49,7 +84,11 @@ paires:
     cartes_poly:
     - mesure-a-091-1
     raison: même énoncé de Beppo-Levi
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-091-1 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-062-1:
     notion_uvsq: mesure-n-0077
     recto: 'Prop. : inégalité de Markov'
@@ -57,7 +96,11 @@ paires:
     cartes_poly:
     - mesure-a-093-1
     raison: même inégalité de Markov
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-093-1 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-063-1:
     notion_uvsq: mesure-n-0052
     recto: 'Prop. : \(\int_Xf\,d\mu=0\iff f=0\) p.p. (et corollaire)'
@@ -66,7 +109,11 @@ paires:
     - mesure-a-093-3
     - mesure-a-093-4
     raison: Prop. 2.11 (3) et (4)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-093-3 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve) ; mesure-a-093-4 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-064-1:
     notion_uvsq: mesure-n-0051
     recto: 'Déf-Prop. : fonction intégrable à valeurs dans \(\overline{\mathbb R}\)'
@@ -75,7 +122,11 @@ paires:
     - mesure-a-095-1
     - mesure-a-097-1
     raison: intégrabilité, f = f+ - f-, |∫f| ≤ ∫|f| (le poly traite R et C)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-095-1 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve) ; mesure-a-097-1 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-064-2:
     notion_uvsq: mesure-n-0051
     recto: 'Déf et Prop. : l''espace \(\mathcal L^1(X;\overline{\mathbb R})\)'
@@ -84,7 +135,11 @@ paires:
     - mesure-a-097-2
     - mesure-a-097-3
     raison: L1 espace vectoriel, intégrale linéaire et croissante
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-097-2 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve) ; mesure-a-097-3 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-064-3:
     notion_uvsq: mesure-n-0051
     recto: 'Déf : intégrale d''une fonction à valeurs complexes'
@@ -92,7 +147,11 @@ paires:
     cartes_poly:
     - mesure-a-096-1
     raison: intégrale d'une fonction complexe
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-096-1 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-064-4:
     notion_uvsq: mesure-n-0051
     recto: 'Déf et Prop. : l''espace \(\mathcal L^1(X;\mathbb C)\)'
@@ -100,7 +159,11 @@ paires:
     cartes_poly:
     - mesure-a-097-2
     raison: L1 complexe espace vectoriel, intégrale linéaire
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-097-2 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-021-1:
     notion_uvsq: mesure-n-0053
     recto: 'Mesure de comptage sur \(\mathbb N\) : que vaut \(\int f\,d\mu\) ?'
@@ -108,7 +171,30 @@ paires:
     cartes_poly:
     - mesure-a-094-2
     raison: intégrale pour la mesure de comptage (Ex. 2.12, 4)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie:
+      - carte_poly: mesure-a-094-2
+        etat:
+          type: 2
+          queue: 2
+          due: 373
+          ivl: 1
+          factor: 2500
+          reps: 4
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   mesure-a-021-2:
     notion_uvsq: mesure-n-0053
     recto: 'Mesure de Dirac \(\delta_a\) : que vaut \(\int f\,d\delta_a\) ?'
@@ -116,7 +202,11 @@ paires:
     cartes_poly:
     - mesure-a-094-2
     raison: Dirac = mesure discrète à un point (Ex. 2.12, 5)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-094-2 : rien (reçoit l''état de mesure-a-021-1, plus avancée)'
   mesure-a-061-1:
     notion_uvsq: mesure-n-0076
     recto: 'Prop. : interversion série-intégrale pour des fonctions positives (conséquence d'
@@ -124,7 +214,11 @@ paires:
     cartes_poly:
     - mesure-a-105-1
     raison: même interversion série-intégrale pour des fonctions positives
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-105-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-065-1:
     notion_uvsq: mesure-n-0055
     recto: Lemme de Fatou
@@ -132,7 +226,11 @@ paires:
     cartes_poly:
     - mesure-a-103-1
     raison: même lemme de Fatou
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-103-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-066-1:
     notion_uvsq: mesure-n-0056
     recto: 'Thm : convergence dominée de Lebesgue'
@@ -140,7 +238,11 @@ paires:
     cartes_poly:
     - mesure-a-104-1
     raison: même TCD, y compris ∫|f_n - f| → 0
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-104-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-067-1:
     notion_uvsq: mesure-n-0057
     recto: 'Thm : continuité d''une intégrale dépendant d''un paramètre'
@@ -148,7 +250,11 @@ paires:
     cartes_poly:
     - mesure-a-106-1
     raison: même continuité sous le signe somme
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-106-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-068-1:
     notion_uvsq: mesure-n-0058
     recto: 'Thm : dérivation d''une intégrale dépendant d''un paramètre'
@@ -156,7 +262,11 @@ paires:
     cartes_poly:
     - mesure-a-107-1
     raison: même dérivation sous le signe somme
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-107-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-071-1:
     notion_uvsq: mesure-n-0059
     recto: 'Déf : tribu produit, espace mesurable produit'
@@ -164,7 +274,11 @@ paires:
     cartes_poly:
     - mesure-a-110-1
     raison: même définition de la tribu produit
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-110-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-071-2:
     notion_uvsq: mesure-n-0059
     recto: 'Prop. : \(\mathcal B(\mathbb R^d)\otimes\mathcal B(\mathbb R^{d''})=\mathcal B(\m'
@@ -172,7 +286,11 @@ paires:
     cartes_poly:
     - mesure-a-114-2
     raison: B(R^d) ⊗ B(R^d') = B(R^{d+d'}) (Ex. 4.7)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-114-2 : rien à recopier (carte UVSQ neuve)'
   mesure-a-071-3:
     notion_uvsq: mesure-n-0059
     recto: 'Prop. : les sections d''une partie mesurable de \(X\times Y\) sont mesurables'
@@ -180,7 +298,11 @@ paires:
     cartes_poly:
     - mesure-a-116-1
     raison: sections d'un ensemble mesurable (Prop. 4.9)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-116-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-071-4:
     notion_uvsq: mesure-n-0059
     recto: 'Thm et Déf : mesure produit'
@@ -189,7 +311,11 @@ paires:
     - mesure-a-120-1
     - mesure-a-120-2
     raison: mesure produit et mesure par les sections (Thm 4.14)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-120-1 : rien à recopier (carte UVSQ neuve) ; mesure-a-120-2 : rien à recopier (carte UVSQ neuve)'
   mesure-a-072-1:
     notion_uvsq: mesure-n-0079
     recto: 'Déf : mesure de Lebesgue sur \(\mathbb R^d\) (mesure produit)'
@@ -197,7 +323,11 @@ paires:
     cartes_poly:
     - mesure-a-124-1
     raison: λ_d comme mesure produit (Prop. 4.19)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-124-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-073-1:
     notion_uvsq: mesure-n-0060
     recto: Thm de Fubini-Tonelli
@@ -205,7 +335,11 @@ paires:
     cartes_poly:
     - mesure-a-125-1
     raison: même Fubini-Tonelli
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-125-1 : rien (carte UVSQ en apprentissage, non recopiable : la carte du poly reste neuve)'
   mesure-a-074-1:
     notion_uvsq: mesure-n-0061
     recto: Thm de Fubini
@@ -213,7 +347,11 @@ paires:
     cartes_poly:
     - mesure-a-126-1
     raison: même Fubini (Fubini-Lebesgue)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-126-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-075-1:
     notion_uvsq: mesure-n-0080
     recto: 'Déf-Prop. : mesure image'
@@ -221,7 +359,11 @@ paires:
     cartes_poly:
     - mesure-a-128-1
     raison: même mesure image
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-128-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-075-2:
     notion_uvsq: mesure-n-0080
     recto: 'Thm : intégrale par rapport à une mesure image (transfert)'
@@ -229,7 +371,11 @@ paires:
     cartes_poly:
     - mesure-a-129-1
     raison: même théorème de transfert
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-129-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-076-1:
     notion_uvsq: mesure-n-0081
     recto: 'Déf : matrice jacobienne et jacobien'
@@ -237,7 +383,11 @@ paires:
     cartes_poly:
     - mesure-a-131-1
     raison: jacobien (Déf. du §5.2)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-131-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-076-2:
     notion_uvsq: mesure-n-0081
     recto: 'Déf et Prop. : \(C^1\)-difféomorphisme'
@@ -245,7 +395,11 @@ paires:
     cartes_poly:
     - mesure-a-133-1
     raison: C1-difféomorphisme et critère par le jacobien (Thm 5.9)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-133-1 : rien à recopier (carte UVSQ neuve)'
   mesure-a-077-1:
     notion_uvsq: mesure-n-0062
     recto: 'Thm : formule de changement de variables'
@@ -254,7 +408,11 @@ paires:
     - mesure-a-134-2
     - mesure-a-134-3
     raison: changement de variables, cas positif et intégrable (Thm 5.10)
-    transfert: null
+    transfert:
+      date: '2026-12-09'
+      suspendue: true
+      copie: null
+      note: 'mesure-a-134-2 : rien à recopier (carte UVSQ neuve) ; mesure-a-134-3 : rien à recopier (carte UVSQ neuve)'
   mesure-a-060-2:
     notion_uvsq: mesure-n-0050
     recto: 'Remarque : Beppo-Levi pour une suite croissante de \(\mathcal L^1(X;\mathbb R)\)'
