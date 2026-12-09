@@ -1171,3 +1171,19 @@
   enonce: 'Pour $\varphi:\Delta\to D$ $C^1$-difféomorphisme entre ouverts de $\mathbb R^d$ : $\lambda_D=\varphi(|J_\varphi|\cdot\lambda_\Delta)$, i.e. $\int_Df(x)\,dx=\int_\Delta f(\varphi(u))|J_\varphi(u)|\,du$ pour $f\ge0$ borélienne, et pour $f$ intégrable ssi $(f\circ\varphi)|J_\varphi|$ l''est (Thm 5.10).'
   source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 24}
   essentiel: true
+- id: mesure-n-0135
+  titre: 'Intégrale d''une combinaison positive d''indicatrices'
+  type: propriete
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.1 Intégrale d''une fonction étagée positive'
+  enonce: 'Pour $I$ fini, $A_i\in\mathcal A$ et $\alpha_i\ge0$ : $\int\big(\sum_{i\in I}\alpha_i\mathbf 1_{A_i}\big)d\mu=\sum_{i\in I}\alpha_i\mu(A_i)$, sans que les $A_i$ forment une partition ; en particulier $\int\mathbf 1_A\,d\mu=\mu(A)$ (application de la Prop. 2.4 dans le CM du 01/12).'
+  source: {etab: paris-cite, fichier: mesure/notes/cm-2026-12-01.pdf, page: 3}
+  essentiel: true
+- id: mesure-n-0136
+  titre: 'Intégrale sur $X$ tout entier'
+  type: propriete
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.1 Intégrale d''une fonction étagée positive'
+  enonce: 'Pour $f\in\mathcal E_{\mathbb R_+}(\mathcal A)$ : $\int_Xf\,d\mu=\int f\,\mathbf 1_X\,d\mu=\int f\,d\mu$ (remarque du CM du 01/12 après la Déf. 2.5).'
+  source: {etab: paris-cite, fichier: mesure/notes/cm-2026-12-01.pdf, page: 3}
+  essentiel: false

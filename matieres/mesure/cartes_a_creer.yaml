@@ -1685,3 +1685,27 @@
     fichier: mesure/cours/poly-mesure-integration-complet.pdf
     page: 24
   confiance: sure
+- id: mesure-a-135
+  origine: cours_l3
+  notion: mesure-n-0135
+  titre: 'Intégrale d''une combinaison positive d''indicatrices'
+  raison: 'notes du CM du 01/12/2026 : application absente du poly complet (consigne du 09/12 : une remarque ou un résultat du CM absent du poly = une notion à part)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/notes/cm-2026-12-01.pdf
+    page: 3
+  confiance: sure
+- id: mesure-a-136
+  origine: cours_l3
+  notion: mesure-n-0136
+  titre: 'Intégrale sur $X$ tout entier'
+  raison: 'notes du CM du 01/12/2026 : remarque absente du poly complet (consigne du 09/12 : une remarque ou un résultat du CM absent du poly = une notion à part)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/notes/cm-2026-12-01.pdf
+    page: 3
+  confiance: sure

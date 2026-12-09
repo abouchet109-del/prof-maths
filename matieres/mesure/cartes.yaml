@@ -2126,7 +2126,7 @@
 - id: mesure-a-093-7
   notion: mesure-n-0093
   recto: 'Preuve : Prop. 2.11 (4) (égalité p.p. ⇒ même intégrale)<br>Montrer que : pour \(f,g\in\mathcal M_+(\mathcal A)\), \(f=g\) \(\mu\)-p.p. \(\Rightarrow\int f\,d\mu=\int g\,d\mu\).'
-  verso: '<b>Idée :</b> \(\max(f,g)\) et \(\min(f,g)\) coïncident p.p. On écrit \(\max=(\max-\min)+\min\) : l''intégrale de \(\max-\min\) est nulle par (3), donc \(\int\max=\int\min\).<br>Enfin \(f\) et \(g\) sont encadrés par \(\min\) et \(\max\).<br><br><b>Preuve détaillée :</b><br>1. \(\max(f,g)\) et \(\min(f,g)\) sont dans \(\mathcal M_+(\mathcal A)\) (Ex. 1.13, Prop. 1.14). Comme \(f=g\) \(\mu\)-p.p., \(\max(f,g)=\min(f,g)\) \(\mu\)-p.p.<br>2. On pose \(h=\max(f,g)-\min(f,g)\in\mathcal M_+(\mathcal A)\) (avec \(h=0\) là où \(\min(f,g)=+\infty\), pour éviter \(\infty-\infty\) ; complément, vérifié par Claude). Alors \(\max(f,g)=h+\min(f,g)\) et \(h=0\) \(\mu\)-p.p.<br>3. Additivité (Prop. 2.10 (1)) : \(\int\max(f,g)\,d\mu=\int h\,d\mu+\int\min(f,g)\,d\mu\).<br>4. \(h=0\) \(\mu\)-p.p., donc \(\int h\,d\mu=0\) (Prop. 2.11 (3)). Ainsi \(\int\max(f,g)\,d\mu=\int\min(f,g)\,d\mu\).<br>5. \(\min(f,g)\le f\le\max(f,g)\), donc (Rem. 2.8) \(\int\min(f,g)\,d\mu\le\int f\,d\mu\le\int\max(f,g)\,d\mu\) : les deux bornes sont égales, donc \(\int f\,d\mu=\int\min(f,g)\,d\mu\).<br>6. De même \(\int g\,d\mu=\int\min(f,g)\,d\mu\). Ainsi \(\int f\,d\mu=\int g\,d\mu\).'
+  verso: '<b>Idée :</b> \(\max(f,g)\) et \(\min(f,g)\) coïncident p.p. On écrit \(\max=(\max-\min)+\min\) : l''intégrale de \(\max-\min\) est nulle par (3), donc \(\int\max=\int\min\).<br>Enfin \(f\) et \(g\) sont encadrés par \(\min\) et \(\max\).<br><br><b>Preuve détaillée :</b><br>1. \(\max(f,g)\) et \(\min(f,g)\) sont dans \(\mathcal M_+(\mathcal A)\) (Prop. 1.14 (2) appliquée à la suite \(f,g,g,g,\dots\) ; complément, vérifié par Claude). Comme \(f=g\) \(\mu\)-p.p., \(\max(f,g)=\min(f,g)\) \(\mu\)-p.p.<br>2. On pose \(h=\max(f,g)-\min(f,g)\in\mathcal M_+(\mathcal A)\) (avec \(h=0\) là où \(\min(f,g)=+\infty\), pour éviter \(\infty-\infty\) ; complément, vérifié par Claude). Alors \(\max(f,g)=h+\min(f,g)\) et \(h=0\) \(\mu\)-p.p.<br>3. Additivité (Prop. 2.10 (1)) : \(\int\max(f,g)\,d\mu=\int h\,d\mu+\int\min(f,g)\,d\mu\).<br>4. \(h=0\) \(\mu\)-p.p., donc \(\int h\,d\mu=0\) (Prop. 2.11 (3)). Ainsi \(\int\max(f,g)\,d\mu=\int\min(f,g)\,d\mu\).<br>5. \(\min(f,g)\le f\le\max(f,g)\), donc (Rem. 2.8) \(\int\min(f,g)\,d\mu\le\int f\,d\mu\le\int\max(f,g)\,d\mu\) : les deux bornes sont égales, donc \(\int f\,d\mu=\int\min(f,g)\,d\mu\).<br>6. De même \(\int g\,d\mu=\int\min(f,g)\,d\mu\). Ainsi \(\int f\,d\mu=\int g\,d\mu\).'
   source: 'Cours Paris Cité, notes du CM du 08/12/2026, p. 4'
   chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
   priorite: 2
@@ -2432,7 +2432,7 @@
 - id: mesure-a-109-3
   notion: mesure-n-0109
   recto: 'Rem. 3.17 : théorème de Radon-Nikodym'
-  verso: 'On a la réciproque de la Prop. 3.14 (théorème de Radon-Nikodym) : si \(\mu\) et \(\nu\) sont finies, alors on a équivalence entre \(\nu\ll\mu\) et l''existence de \(f\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\nu=f\cdot\mu\).'
+  verso: 'On a la réciproque (théorème de Radon-Nikodym) : si \(\mu\) et \(\nu\) sont finies, alors on a équivalence entre \(\nu\ll\mu\) et l''existence de \(f\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\nu=f\cdot\mu\).<br>(Complément, vérifié par Claude : c''est la réciproque de la Prop. 3.14.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.17, p. 17'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2810,7 +2810,7 @@
 - id: mesure-a-134-2
   notion: mesure-n-0134
   recto: 'Thm 5.10 (2) : changement de variables, fonctions positives'
-  verso: 'Soit \(\varphi\) un \(C^1\)-difféomorphisme de \(\Delta\) dans \(D\), où \(\Delta\) et \(D\) sont des ouverts de \(\mathbb R^d\). Pour tout \(f:D\to\mathbb R_+\) borélienne, on a<br>\[\int_Df(x)\,dx=\int_\Delta f(\varphi(u))\,|J_\varphi(u)|\,du\le+\infty.\]'
+  verso: 'Soit \(\varphi\) un \(C^1\)-difféomorphisme de \(\Delta\) dans \(D\), où \(\Delta\) et \(D\) sont des ouverts de \(\mathbb R^d\). Pour tout \(f:D\to\mathbb R_+\) borélienne, on a<br>\[\int_Df(x)\,dx=\int_\Delta f(\varphi(u))\,|J_\varphi(u)|\,du\le+\infty.\]<br>(Complément, vérifié par Claude : le Thm 5.10 affirme l''équivalence entre (1) \(\lambda_D=\varphi(|J_\varphi|\cdot\lambda_\Delta)\), (2) et (3).)'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Thm 5.10, p. 24'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2819,8 +2819,35 @@
 - id: mesure-a-134-3
   notion: mesure-n-0134
   recto: 'Thm 5.10 (3) : changement de variables, fonctions intégrables'
-  verso: 'Soit \(\varphi\) un \(C^1\)-difféomorphisme de \(\Delta\) dans \(D\), où \(\Delta\) et \(D\) sont des ouverts de \(\mathbb R^d\). Pour tout \(f:D\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) borélienne, \(f\) est \(\lambda_D\)-intégrable sur \(D\) si et seulement si \((f\circ\varphi)|J_\varphi|\) est \(\lambda_\Delta\)-intégrable sur \(\Delta\), et dans ce cas,<br>\[\int_Df(x)\,dx=\int_\Delta f(\varphi(u))\,|J_\varphi(u)|\,du.\]<br>(Rem. 5.11 : on admet dans ce cours la preuve de l''une quelconque des assertions ; les équivalences annoncées découlent du théorème précédent.)'
+  verso: 'Soit \(\varphi\) un \(C^1\)-difféomorphisme de \(\Delta\) dans \(D\), où \(\Delta\) et \(D\) sont des ouverts de \(\mathbb R^d\). Pour tout \(f:D\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) borélienne, \(f\) est \(\lambda_D\)-intégrable sur \(D\) si et seulement si \((f\circ\varphi)|J_\varphi|\) est \(\lambda_\Delta\)-intégrable sur \(\Delta\), et dans ce cas,<br>\[\int_Df(x)\,dx=\int_\Delta f(\varphi(u))\,|J_\varphi(u)|\,du.\]<br>(Rem. 5.11 : on admet dans ce cours la preuve de l''une quelconque des assertions ; les équivalences annoncées découlent du théorème précédent.)<br>(Complément, vérifié par Claude : le Thm 5.10 affirme l''équivalence entre (1) \(\lambda_D=\varphi(|J_\varphi|\cdot\lambda_\Delta)\), (2) et (3).)'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Thm 5.10, p. 24'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
   tags: [theoreme]
+
+- id: mesure-a-135-1
+  notion: mesure-n-0135
+  recto: 'Application (CM du 01/12) : intégrale d''une combinaison positive d''indicatrices'
+  verso: 'Soit \(I\) fini, \(A_i\), \(i\in I\), des ensembles mesurables, \(\alpha_i\ge0\). Alors<br>\[\int\Big(\sum_{i\in I}\alpha_i\mathbf 1_{A_i}\Big)d\mu=\sum_{i\in I}\alpha_i\int\mathbf 1_{A_i}\,d\mu=\sum_{i\in I}\alpha_i\,\mu(A_i).\]<br>En particulier \(\int\mathbf 1_{A}\,d\mu=0\times\mu(A^c)+1\times\mu(A)=\mu(A)\).<br>Complément (vérifié par Claude) : contrairement à la Rem. 2.2, les \(A_i\) ne forment pas forcément une partition de \(X\).'
+  source: 'Cours Paris Cité, notes du CM du 01/12/2026, p. 3'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-135-2
+  notion: mesure-n-0135
+  recto: 'Preuve : application du CM du 01/12 (combinaison positive d''indicatrices)<br>Montrer que : pour \(I\) fini, \(A_i\in\mathcal A\) et \(\alpha_i\ge0\), \(\int\big(\sum_{i\in I}\alpha_i\mathbf 1_{A_i}\big)d\mu=\sum_{i\in I}\alpha_i\,\mu(A_i)\).'
+  verso: '<b>Idée :</b> chaque \(\alpha_i\mathbf 1_{A_i}\) est étagée positive.<br>L''additivité et l''homogénéité de la Prop. 2.4 font sortir la somme et les \(\alpha_i\).<br>Il reste \(\int\mathbf 1_{A}\,d\mu\), qui se calcule par la définition.<br><br><b>Preuve détaillée :</b><br>1. Pour tout \(i\), \(A_i\in\mathcal A\), donc \(\mathbf 1_{A_i}\) et \(\alpha_i\mathbf 1_{A_i}\) sont dans \(\mathcal E_{\mathbb R_+}(\mathcal A)\).<br>2. Additivité (Prop. 2.4 (1)), répétée car \(I\) est fini, puis homogénéité (Prop. 2.4 (3), car \(\alpha_i\ge0\)) : \(\int\big(\sum_{i\in I}\alpha_i\mathbf 1_{A_i}\big)d\mu=\sum_{i\in I}\alpha_i\int\mathbf 1_{A_i}\,d\mu\).<br>3. \(\mathbf 1_{A}\) vaut \(1\) sur \(A\) et \(0\) sur \(A^c\). Par la Déf. 2.1 : \(\int\mathbf 1_{A}\,d\mu=0\times\mu(A^c)+1\times\mu(A)=\mu(A)\), avec la convention \(0\times(+\infty)=0\).<br>4. En reportant dans 2 : \(\int\big(\sum_{i\in I}\alpha_i\mathbf 1_{A_i}\big)d\mu=\sum_{i\in I}\alpha_i\,\mu(A_i)\).'
+  source: 'Cours Paris Cité, notes du CM du 01/12/2026, p. 3'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-136-1
+  notion: mesure-n-0136
+  recto: 'Rem. (CM du 01/12) : intégrale sur \(X\) tout entier'
+  verso: 'Pour \(f\in\mathcal E_{\mathbb R_+}(\mathcal A)\) : \(\int_Xf\,d\mu=\int f\,\mathbf 1_X\,d\mu=\int f\,d\mu\).'
+  source: 'Cours Paris Cité, notes du CM du 01/12/2026, p. 3'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
