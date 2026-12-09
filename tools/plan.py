@@ -266,9 +266,14 @@ def vitaux_acquis(es, etats) -> tuple[int, int]:
     return sum(etats[e["id"]]["etat"] in E.ACQUIS for e in vit), len(vit)
 
 
-def matiere_du_jour(blocs, resultats, d: dt.date, a_planifier) -> str | None:
+def matiere_du_jour(blocs, resultats, d: dt.date, a_planifier, charge=None, hebdo=None) -> str | None:
     """Rotation : matière suivante dans E.CYCLE après celle du dernier bloc effectivement travaillé
-    (date antérieure à `d` avec au moins un résultat). On saute une matière sans rien à planifier."""
+    (date antérieure à `d` avec au moins un résultat). On saute une matière sans rien à planifier.
+
+    `charge` (règle du 09/12/2026, dispo `rotation_ponderee`) : minutes restantes par matière ; on prend la matière
+    qui a le plus de travail restant, jamais celle du dernier bloc travaillé (sauf si c'est la seule). `hebdo` :
+    matières qui ont au moins un bloc par semaine : si leur dernier bloc travaillé date de 6 jours ou plus (ou
+    n'existe pas), elles passent en premier."""
     travaillees = {E.en_date(r["date"]) for r in resultats}
     # Deuxième séance du même jour (relecture du 04/12/2026) : on garde la matière déjà choisie ce jour-là, sinon
     # les résultats de la première séance feraient changer la matière.
@@ -286,10 +291,24 @@ def matiere_du_jour(blocs, resultats, d: dt.date, a_planifier) -> str | None:
         anterieurs = [(E.en_date(k), v) for k, v in (blocs or {}).items()
                       if E.en_date(k) < d and any(E.en_date(k) <= t < suivant[E.en_date(k)] for t in travaillees)]
     debut = 0
+    veille = None
     if anterieurs:
         m = max(anterieurs, key=lambda t: t[0])[1].get("matiere")
+        veille = m
         if m in E.CYCLE:
             debut = (E.CYCLE.index(m) + 1) % len(E.CYCLE)
+    if charge is not None:
+        ordre = [E.CYCLE[(debut + k) % len(E.CYCLE)] for k in range(len(E.CYCLE))]
+        possibles = [m for m in ordre if a_planifier.get(m) and m != veille] or \
+                    [m for m in ordre if a_planifier.get(m)]
+        if not possibles:
+            return None
+        for m in hebdo or []:
+            if m in possibles:
+                derniers = [k for k, v in anterieurs if v.get("matiere") == m]
+                if not derniers or (d - max(derniers)).days >= 6:
+                    return m
+        return max(possibles, key=lambda m: (charge.get(m, 0), -ordre.index(m)))
     for k in range(len(E.CYCLE)):
         m = E.CYCLE[(debut + k) % len(E.CYCLE)]
         if a_planifier.get(m):
@@ -478,7 +497,12 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     rotation = objectif if (fin_annales or ctx["dispo"].get("calibrer_exercices")) and objectif else cands
     if fin_annales and plan["phase_annales"] and restant < min((e["temps_min"] for e in exos), default=0):
         rotation = {}
-    m = matiere_du_jour(ctx.get("blocs"), resultats, d, rotation)
+    charge = None
+    if ctx["dispo"].get("rotation_ponderee"):     # règle du 09/12/2026 : la matière la plus chargée d'abord
+        par = plan["bilan"]["par"]
+        charge = {k: v["vital"] + v["important"] for k, v in par.items()}
+    m = matiere_du_jour(ctx.get("blocs"), resultats, d, rotation, charge,
+                        ctx["dispo"].get("au_moins_une_fois_par_semaine"))
     if m:
         # un exercice qui ne tient pas est sauté, mais le bloc ne saute pas à un sous-chapitre plus loin
         butee = None

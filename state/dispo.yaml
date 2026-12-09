@@ -24,3 +24,6 @@ annales_libres_des: 2026-12-07   # à partir de cette date, toutes les annales p
 exceptions:
   - {type: "off", du: 2026-11-21, au: 2026-11-22}
   - {type: quota, du: 2026-12-21, au: 2027-01-03, minutes_exercices_jour: 240}
+rotation_ponderee: true          # 09/12/2026 : la matière du bloc = celle qui a le plus de vital + important restant,
+                                 # jamais celle de la veille (la topologie revient plus souvent)
+au_moins_une_fois_par_semaine: [modelisation]   # 09/12/2026 : au moins un bloc par semaine tant qu'il en reste

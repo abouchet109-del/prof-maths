@@ -389,6 +389,28 @@ def test_rotation_seance_finie_le_lendemain():
     assert P.plan_jour(ctx(exos, [res("2026-11-24", "p1")], blocs=blocs2), D(2026, 12, 3))["matiere"] == "modelisation"
 
 
+def test_rotation_ponderee_matiere_la_plus_chargee_jamais_la_veille_et_modelisation_hebdo():
+    # 09/12/2026 : la matière qui a le plus de vital + important restant, jamais celle de la veille ;
+    # la modélisation au moins une fois par semaine
+    exos = ([ex(f"t{k}", "topologie", t=60) for k in range(6)] + [ex(f"p{k}", "proba", t=60) for k in range(3)]
+            + [ex("m1", "mesure", t=60), ex("o1", "modelisation", t=60)])
+    dispo = {"rotation_ponderee": True}
+    blocs = {"2026-12-01": {"matiere": "modelisation", "sous_chapitre": "S1"},
+             "2026-12-07": {"matiere": "proba", "sous_chapitre": "S1"}}
+    r = [res("2026-12-01", "o1", "non_fait"), res("2026-12-07", "p0")]
+    c = ctx(exos, r, dispo=dispo, blocs=blocs)
+    assert P.plan_jour(c, D(2026, 12, 8))["matiere"] == "topologie"               # la plus chargée
+    blocs2 = {**blocs, "2026-12-08": {"matiere": "topologie", "sous_chapitre": "S1"}}
+    r2 = r + [res("2026-12-08", "t0")]
+    assert P.plan_jour(ctx(exos, r2, dispo=dispo, blocs=blocs2), D(2026, 12, 9))["matiere"] == "proba"   # pas la veille
+    # modélisation : dernier bloc le 01/12, donc 6 jours ou plus le 07/12 et après -> elle passe en premier
+    hebdo = {**dispo, "au_moins_une_fois_par_semaine": ["modelisation"]}
+    exos2 = exos + [ex("o2", "modelisation", t=60)]
+    assert P.plan_jour(ctx(exos2, r2, dispo=hebdo, blocs=blocs2), D(2026, 12, 9))["matiere"] == "modelisation"
+    # sans l'option : l'ancienne rotation (cycle)
+    assert P.plan_jour(ctx(exos, r2, blocs=blocs2), D(2026, 12, 9))["matiere"] == "mesure"
+
+
 # ------------------------------------------------------- plafond des reprises
 def test_plafond_des_reprises():
     exos = [ex(f"r{i}", "topologie", sc=sc("1.1"), t=20) for i in range(3)] + [ex("n1", sc=sc("1.2"), t=20)]
