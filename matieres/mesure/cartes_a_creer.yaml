@@ -1385,3 +1385,219 @@
     fichier: mesure/cours/poly-mesure-integration-complet.pdf
     page: 17
   confiance: sure
+- id: mesure-a-110
+  origine: cours_l3
+  notion: mesure-n-0110
+  titre: 'Rectangle mesurable, tribu produit'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td7-ex01]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 19
+  confiance: sure
+- id: mesure-a-111
+  origine: cours_l3
+  notion: mesure-n-0111
+  titre: 'Mesurabilité des projections ; plus petite tribu les rendant mesurables'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 19
+  confiance: sure
+- id: mesure-a-112
+  origine: cours_l3
+  notion: mesure-n-0112
+  titre: 'Mesurabilité d''une application à valeurs dans un produit'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 19
+  confiance: sure
+- id: mesure-a-113
+  origine: cours_l3
+  notion: mesure-n-0113
+  titre: 'Base d''ouverts, base dénombrable, espace séparable'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 20
+  confiance: sure
+- id: mesure-a-114
+  origine: cours_l3
+  notion: mesure-n-0114
+  titre: 'Tribu produit des boréliens et boréliens du produit'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 20
+  confiance: sure
+- id: mesure-a-115
+  origine: cours_l3
+  notion: mesure-n-0115
+  titre: 'Sections d''un ensemble'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 20
+  confiance: sure
+- id: mesure-a-116
+  origine: cours_l3
+  notion: mesure-n-0116
+  titre: 'Mesurabilité des sections d''un ensemble mesurable'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 20
+  confiance: sure
+- id: mesure-a-117
+  origine: cours_l3
+  notion: mesure-n-0117
+  titre: 'Sections d''une fonction'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 20
+  confiance: sure
+- id: mesure-a-118
+  origine: cours_l3
+  notion: mesure-n-0118
+  titre: 'Mesurabilité des sections d''une fonction mesurable'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 20
+  confiance: sure
+- id: mesure-a-119
+  origine: cours_l3
+  notion: mesure-n-0119
+  titre: 'Mesure σ-finie'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 21
+  confiance: sure
+- id: mesure-a-120
+  origine: cours_l3
+  notion: mesure-n-0120
+  titre: 'Existence et unicité de la mesure produit'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td7-ex01]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 21
+  confiance: sure
+- id: mesure-a-121
+  origine: cours_l3
+  notion: mesure-n-0121
+  titre: 'Associativité du produit de mesures'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 21
+  confiance: sure
+- id: mesure-a-122
+  origine: cours_l3
+  notion: mesure-n-0122
+  titre: 'Intégrale d''une fonction positive par ses ensembles de niveau'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-cc1-2425-ex02]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 21
+  confiance: sure
+- id: mesure-a-123
+  origine: cours_l3
+  notion: mesure-n-0123
+  titre: 'Invariance par translation de l''intégrale de Lebesgue sur R'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td5-ex01]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 21
+  confiance: sure
+- id: mesure-a-124
+  origine: cours_l3
+  notion: mesure-n-0124
+  titre: 'Mesure de Lebesgue sur R^d comme mesure produit'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 21
+  confiance: sure
+- id: mesure-a-125
+  origine: cours_l3
+  notion: mesure-n-0125
+  titre: 'Théorème de Fubini-Tonelli'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td7-ex01, mes-td7-ex03, mes-cc2-2425-ex03q2, mes-gauss-y-exp]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 22
+  confiance: sure
+- id: mesure-a-126
+  origine: cours_l3
+  notion: mesure-n-0126
+  titre: 'Théorème de Fubini-Lebesgue'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td7-ex02, mes-td7-ex03, mes-cc2-2425-ex03q1, mes-cc2-2425-ex03q2, mes-ex-2324-ex03]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 22
+  confiance: sure
+- id: mesure-a-127
+  origine: cours_l3
+  notion: mesure-n-0127
+  titre: 'Formule d''intégration par parties'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 22
+  confiance: sure

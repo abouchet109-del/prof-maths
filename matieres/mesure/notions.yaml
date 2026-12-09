@@ -592,16 +592,17 @@
 - id: mesure-n-0059
   titre: 'Tribu produit et mesure produit'
   type: definition
-  chapitre: 'Chapitre 4 - Intégrales multiples et changement de variables (UVSQ)'
-  sous_chapitre: 'Notions à maîtriser'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.4.1 Construction et caractérisation'
   enonce: 'Tribu produit $\mathcal A\otimes\mathcal B$ et mesure produit $\mu\otimes\nu$ (existence et unicité pour des mesures $\sigma$-finies).'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
 - id: mesure-n-0079
   titre: Mesure de Lebesgue sur $\mathbb R^d$ comme mesure produit
   type: definition
-  chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ)
-  sous_chapitre: II Mesure produit
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.4.2 Mesure de Lebesgue $\lambda_d$ sur $\mathbb R^d$'
+  couverte_par: 'mesure-n-0124'
   enonce: $\lambda_2=\lambda_1\otimes\lambda_1$ sur $\mathcal B(\mathbb R^2)$, $\lambda_d=\lambda_{d-1}\otimes\lambda_1$ ; $\lambda_d(\prod]a_i,b_i[)=\prod(b_i-a_i)$.
   source:
     etab: uvsq
@@ -612,8 +613,9 @@
   meme_que: [proba-n-0078]
   titre: 'Théorème de Tonelli'
   type: theoreme
-  chapitre: 'Chapitre 4 - Intégrales multiples et changement de variables (UVSQ)'
-  sous_chapitre: 'Notions à maîtriser'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.5.1 Énoncé'
+  couverte_par: 'mesure-n-0125'
   enonce: 'Si $f\ge0$ mesurable, $\iint f=\int(\int f\,d\nu)d\mu=\int(\int f\,d\mu)d\nu$ dans $[0,+\infty]$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
@@ -621,8 +623,9 @@
   meme_que: [proba-n-0078]
   titre: 'Théorème de Fubini'
   type: theoreme
-  chapitre: 'Chapitre 4 - Intégrales multiples et changement de variables (UVSQ)'
-  sous_chapitre: 'Notions à maîtriser'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.5.1 Énoncé'
+  couverte_par: 'mesure-n-0126'
   enonce: 'Si $\iint|f|<\infty$ (vérifié par Tonelli sur $|f|$), l''interversion est licite et les sections sont intégrables pp.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
@@ -967,3 +970,147 @@
   enonce: '$\nu\ll\mu$ si $\mu(A)=0\Rightarrow\nu(A)=0$ ; si $\nu=f\cdot\mu$, $f=\frac{d\nu}{d\mu}$ est la densité (dérivée de Radon-Nikodym) ; pour $\mu,\nu$ finies, $\nu\ll\mu\iff\nu=f\cdot\mu$ avec $f\in\mathcal L^1_{\mathbb R_+}(\mu)$ (Déf. 3.16, Rem. 3.17).'
   source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 17}
   essentiel: true
+- id: mesure-n-0110
+  titre: 'Rectangle mesurable, tribu produit'
+  type: definition
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.1 Tribu produit sur un espace produit'
+  enonce: 'Rectangle mesurable $A\times B$ ($A\in\mathcal A$, $B\in\mathcal B$) ; tribu produit $\mathcal A\otimes\mathcal B=\sigma(\mathcal A\times\mathcal B)$ ; deux mesures finies égales sur les rectangles sont égales sur $\mathcal A\otimes\mathcal B$ (Déf. 4.1, Rem. 4.2) ; produit de $d$ tribus, associativité.'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 19}
+  essentiel: true
+- id: mesure-n-0111
+  titre: 'Mesurabilité des projections ; plus petite tribu les rendant mesurables'
+  type: propriete
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.1 Tribu produit sur un espace produit'
+  enonce: '$\pi_X,\pi_Y$ sont mesurables pour $\mathcal A\otimes\mathcal B$, et toute tribu $\mathcal T$ rendant $\pi_X,\pi_Y$ mesurables contient $\mathcal A\otimes\mathcal B$ (Prop. 4.3).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 19}
+  essentiel: true
+- id: mesure-n-0112
+  titre: 'Mesurabilité d''une application à valeurs dans un produit'
+  type: propriete
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.1 Tribu produit sur un espace produit'
+  enonce: '$f=(f_X,f_Y):(Z,\mathcal T)\to(X\times Y,\mathcal A\otimes\mathcal B)$ est mesurable ssi $f_X$ et $f_Y$ le sont (Prop. 4.4).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 19}
+  essentiel: true
+- id: mesure-n-0113
+  titre: 'Base d''ouverts, base dénombrable, espace séparable'
+  type: definition
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.2 Cas des tribus Boréliennes'
+  enonce: 'Base d''ouverts : tout ouvert est réunion d''éléments de la base ; à base dénombrable $\Rightarrow$ séparable ; métrique séparable $\Rightarrow$ à base dénombrable (rappels de topologie, §4.2).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 20}
+  essentiel: false
+- id: mesure-n-0114
+  titre: 'Tribu produit des boréliens et boréliens du produit'
+  type: propriete
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.2 Cas des tribus Boréliennes'
+  enonce: '$\mathcal B(X)\otimes\mathcal B(Y)\subset\mathcal B(X\times Y)$, avec égalité si $X$ et $Y$ sont à base dénombrable d''ouverts ; $\mathcal B(\mathbb R^d)=\mathcal B(\mathbb R)^{\otimes d}$ (Prop. 4.6, Ex. 4.7).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 20}
+  essentiel: true
+- id: mesure-n-0115
+  titre: 'Sections d''un ensemble'
+  type: definition
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.3 Section d''un ensemble mesurable'
+  enonce: 'Pour $C\subset X\times Y$ : $C_x=\{y\in Y:(x,y)\in C\}$, $C^y=\{x\in X:(x,y)\in C\}$ (Déf. 4.8).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 20}
+  essentiel: true
+- id: mesure-n-0116
+  titre: 'Mesurabilité des sections d''un ensemble mesurable'
+  type: propriete
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.3 Section d''un ensemble mesurable'
+  enonce: 'Si $C\in\mathcal A\otimes\mathcal B$, alors $C_x\in\mathcal B$ et $C^y\in\mathcal A$ pour tous $x,y$ (Prop. 4.9).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 20}
+  essentiel: true
+- id: mesure-n-0117
+  titre: 'Sections d''une fonction'
+  type: definition
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.3 Section d''un ensemble mesurable'
+  enonce: 'Pour $f:X\times Y\to Z$ : $f_x:y\mapsto f(x,y)$ et $f^y:x\mapsto f(x,y)$ (Déf. 4.10).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 20}
+  essentiel: true
+- id: mesure-n-0118
+  titre: 'Mesurabilité des sections d''une fonction mesurable'
+  type: propriete
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.3 Section d''un ensemble mesurable'
+  enonce: 'Si $f:(X\times Y,\mathcal A\otimes\mathcal B)\to\mathbb K$ est mesurable, $f_x$ est $\mathcal B$-mesurable et $f^y$ est $\mathcal A$-mesurable (Prop. 4.11).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 20}
+  essentiel: true
+- id: mesure-n-0119
+  titre: 'Mesure σ-finie'
+  type: definition
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.4.1 Construction et caractérisation'
+  enonce: '$\mu$ $\sigma$-finie : il existe $(A_n)$ croissante de $\mathcal A$ avec $X=\bigcup A_n$ et $\mu(A_n)<\infty$ ; Lebesgue l''est, le comptage sur un $X$ non dénombrable ne l''est pas (Déf. 4.12, Ex. 4.13).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 21}
+  essentiel: true
+- id: mesure-n-0120
+  titre: 'Existence et unicité de la mesure produit'
+  type: theoreme
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.4.1 Construction et caractérisation'
+  enonce: 'Pour $\mu,\nu$ $\sigma$-finies : unique mesure $\mu\otimes\nu$ sur $\mathcal A\otimes\mathcal B$ avec $\mu\otimes\nu(A\times B)=\mu(A)\nu(B)$, $\sigma$-finie ; $\mu\otimes\nu(C)=\int\nu(C_x)\mu(dx)=\int\mu(C^y)\nu(dy)$ (Thm 4.14 admis, Rem. 4.15).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 21}
+  essentiel: true
+- id: mesure-n-0121
+  titre: 'Associativité du produit de mesures'
+  type: propriete
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.4.1 Construction et caractérisation'
+  enonce: 'L''opération $\otimes$ est associative sur les mesures $\sigma$-finies (Prop. 4.16).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 21}
+  essentiel: false
+- id: mesure-n-0122
+  titre: 'Intégrale d''une fonction positive par ses ensembles de niveau'
+  type: propriete
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.4.1 Construction et caractérisation'
+  enonce: 'Pour $\mu$ $\sigma$-finie et $f\ge0$ mesurable : $\int_Xf\,d\mu=\int_0^{+\infty}\mu(\{f>t\})\,dt$ (Prop. 4.17).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 21}
+  essentiel: true
+- id: mesure-n-0123
+  titre: 'Invariance par translation de l''intégrale de Lebesgue sur R'
+  type: propriete
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.4.2 Mesure de Lebesgue $\lambda_d$ sur $\mathbb R^d$'
+  enonce: 'Pour $f:(\mathbb R,\mathcal B(\mathbb R))\to\mathbb R_+$ borélienne et $a\in\mathbb R$ : $\int_{\mathbb R}f(u-a)\,\lambda_1(du)=\int_{\mathbb R}f(u)\,\lambda_1(du)$ (Lemme 4.18).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 21}
+  essentiel: true
+- id: mesure-n-0124
+  titre: 'Mesure de Lebesgue sur R^d comme mesure produit'
+  type: propriete
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.4.2 Mesure de Lebesgue $\lambda_d$ sur $\mathbb R^d$'
+  enonce: '$\lambda_d=\lambda_1\otimes\dots\otimes\lambda_1=\lambda_1^{\otimes d}$ est une mesure sur $(\mathbb R^d,\mathcal B(\mathbb R^d))$ car $\mathcal B(\mathbb R^d)=\mathcal B(\mathbb R)^{\otimes d}$, et c''est la mesure de Lebesgue (Prop. 4.19).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 21}
+  essentiel: true
+- id: mesure-n-0125
+  titre: 'Théorème de Fubini-Tonelli'
+  type: theoreme
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.5.1 Énoncé'
+  enonce: 'Pour $f:(X\times Y,\mathcal A\otimes\mathcal B)\to\overline{\mathbb R}_+$ et $\mu,\nu$ $\sigma$-finies : les intégrales partielles sont mesurables et $\int f\,d\mu\otimes\nu=\int(\int f\,d\mu)\,d\nu=\int(\int f\,d\nu)\,d\mu\le+\infty$ (Thm 4.20).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 22}
+  essentiel: true
+- id: mesure-n-0126
+  titre: 'Théorème de Fubini-Lebesgue'
+  type: theoreme
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.5.1 Énoncé'
+  enonce: 'Pour $f\in\mathcal L^1_{\mathbb K}(\mu\otimes\nu)$, $\mu,\nu$ $\sigma$-finies : sections intégrables p.p., intégrales partielles intégrables, $\int f\,d\mu\otimes\nu=\int(\int f\,d\mu)\,d\nu=\int(\int f\,d\nu)\,d\mu$ ; sans intégrabilité, les deux intégrales itérées peuvent différer (Thm 4.23, Rem. 4.24-4.25).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 22}
+  essentiel: true
+- id: mesure-n-0127
+  titre: 'Formule d''intégration par parties'
+  type: propriete
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  sous_chapitre: '4.5.2 Application : formule d''intégration par parties'
+  enonce: 'Pour $f,g$ localement intégrables, $F(x)=\int_0^xf$, $G(x)=\int_0^xg$ : $\int_0^xf(t)G(t)\,dt=F(x)G(x)-\int_0^xF(t)g(t)\,dt$ (Prop. 4.26).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 22}
+  essentiel: false

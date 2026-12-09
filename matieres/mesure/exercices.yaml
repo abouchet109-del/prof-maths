@@ -460,10 +460,7 @@
   sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.2 Tribu engendrée et tribu borélienne
   methodes:
   - mes-m-05
-  notions:
-  - mesure-n-0012
-  - mesure-n-0013
-  - mesure-n-0059
+  notions: [mesure-n-0012, mesure-n-0013, mesure-n-0110]
   importance: secondaire
   justification: preuve longue de B(R2)=B(R)⊗B(R), technique de transport de tribu
   difficulte: 3
@@ -1597,12 +1594,10 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini > 4.5.1 Énoncé'
   methodes:
   - mes-m-21
-  notions:
-  - mesure-n-0059
-  - mesure-n-0060
+  notions: [mesure-n-0110, mesure-n-0120, mesure-n-0125]
   importance: secondaire
   justification: mesure du sous-graphe par Tonelli, proche du TD UVSQ chap-4-td4-ex6
   difficulte: 2
@@ -1632,10 +1627,7 @@
   methodes:
   - mes-m-21
   - mes-m-22
-  notions:
-  - mesure-n-0061
-  - mesure-n-0063
-  - mesure-n-0064
+  notions: [mesure-n-0126, mesure-n-0063, mesure-n-0064]
   importance: vital
   justification: intégrale de Gauss par Fubini et polaires, présente sous une autre forme dans l'annale gaussienne
   difficulte: 1
@@ -1660,13 +1652,11 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini > 4.5.1 Énoncé'
   methodes:
   - mes-m-21
   - mes-m-18
-  notions:
-  - mesure-n-0061
-  - mesure-n-0060
+  notions: [mesure-n-0126, mesure-n-0125]
   importance: secondaire
   justification: contre-exemple à Fubini sans intégrabilité, court
   difficulte: 2
@@ -1702,10 +1692,7 @@
   methodes:
   - mes-m-21
   - mes-m-22
-  notions:
-  - mesure-n-0060
-  - mesure-n-0062
-  - mesure-n-0063
+  notions: [mesure-n-0125, mesure-n-0062, mesure-n-0063]
   importance: vital
   justification: 'neuf calculs d''intégrales multiples : Fubini-Tonelli (6 annales) et changements de variables'
   difficulte: 2
@@ -1736,9 +1723,7 @@
   methodes:
   - mes-m-21
   - mes-m-22
-  notions:
-  - mesure-n-0060
-  - mesure-n-0063
+  notions: [mesure-n-0125, mesure-n-0063]
   importance: secondaire
   justification: volume de la boule unité, récurrence classique mais longue
   difficulte: 3
@@ -1772,10 +1757,7 @@
   - mes-m-21
   - mes-m-22
   - mes-m-20
-  notions:
-  - mesure-n-0060
-  - mesure-n-0062
-  - mesure-n-0058
+  notions: [mesure-n-0125, mesure-n-0062, mesure-n-0058]
   importance: secondaire
   justification: fonctions Gamma et Beta, synthèse longue des chapitres 3 et 4
   difficulte: 3
@@ -1801,13 +1783,11 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini > 4.5.1 Énoncé'
   methodes:
   - mes-m-21
   - mes-m-14
-  notions:
-  - mesure-n-0060
-  - mesure-n-0061
+  notions: [mesure-n-0125, mesure-n-0126]
   importance: secondaire
   justification: calcul de ζ(2) par Fubini, astuce proche de l'annale ex-2324-ex03
   difficulte: 3
@@ -2419,13 +2399,11 @@
     nature: partiel
     annee: 2024-25
   disponible: true
-  sous_chapitre: Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ) > Comment calculer une intégrale de Lebesgue
+  sous_chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini > 4.4.1 Construction et caractérisation'
   methodes:
   - mes-m-11
   - mes-m-21
-  notions:
-  - mesure-n-0049
-  - mesure-n-0060
+  notions: [mesure-n-0125, mesure-n-0122]
   importance: important
   justification: formule du gâteau en couches, version continue de cc1-2526-ex02
   difficulte: 3
@@ -2691,12 +2669,10 @@
     nature: exam
     annee: 2024-25
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini > 4.5.1 Énoncé'
   methodes:
   - mes-m-21
-  notions:
-  - mesure-n-0060
-  - mesure-n-0064
+  notions: [mesure-n-0125, mesure-n-0064]
   importance: vital
   justification: Tonelli dans les deux ordres pour obtenir Gauss, méthode de 6 annales
   difficulte: 2
@@ -2856,11 +2832,10 @@
     nature: partiel
     annee: 2024-25
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini > 4.5.1 Énoncé'
   methodes:
   - mes-m-21
-  notions:
-  - mesure-n-0061
+  notions: [mesure-n-0126]
   importance: important
   justification: calcul direct par Fubini, rapide
   difficulte: 1
@@ -2888,12 +2863,10 @@
     nature: partiel
     annee: 2024-25
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini > 4.5.1 Énoncé'
   methodes:
   - mes-m-21
-  notions:
-  - mesure-n-0060
-  - mesure-n-0061
+  notions: [mesure-n-0125, mesure-n-0126]
   importance: vital
   justification: inversion de l'ordre d'intégration, geste type de 6 annales
   difficulte: 2
@@ -2926,7 +2899,7 @@
   methodes:
   - mes-m-14
   - mes-m-21
-  notions: [mesure-n-0060, mesure-n-0091, mesure-n-0044, mesure-n-0105]
+  notions: [mesure-n-0091, mesure-n-0044, mesure-n-0105]
   importance: secondaire
   justification: 'Tonelli série-intégrale puis conséquence p.p., astucieux ; tableur : exotique'
   difficulte: 3
@@ -3459,13 +3432,11 @@
     nature: exam
     annee: 2023-24
   disponible: true
-  sous_chapitre: Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini > 4.5.1 Énoncé'
   methodes:
   - mes-m-21
   - mes-m-15
-  notions:
-  - mesure-n-0061
-  - mesure-n-0060
+  notions: [mesure-n-0126, mesure-n-0125]
   importance: secondaire
   justification: 'intégrale de Dirichlet par Fubini, guidé mais long ; tableur : exotique'
   difficulte: 3

@@ -2153,7 +2153,7 @@
 - id: mesure-a-094-3
   notion: mesure-n-0094
   recto: 'Rem. 2.13 : \(f<+\infty\) p.p. n''implique pas \(\int f\,d\mu<+\infty\)'
-  verso: '<b>Attention :</b> \(f<+\infty\) \(\mu\)-p.p. <b>n''implique pas</b> \(\int f\,d\mu<+\infty\) (la réciproque de la Prop. 2.11 (2) est fausse).<br>Contre-exemple : l''espace mesurable \((\mathbb N,\mathcal P(\mathbb N))\) muni de la mesure de comptage \(\mu\). Soit \(u_0=0\) et \(u_n=1/n\), \(n\ge1\). Alors \(\int u_n\,\mu(dn)=\sum_nu_n=+\infty\).'
+  verso: '<b>Attention :</b> \(f<+\infty\) \(\mu\)-p.p. <b>n''implique pas</b> \(\int f\,d\mu<+\infty\) (complément : la réciproque de la Prop. 2.11 (2) est donc fausse).<br>Contre-exemple : l''espace mesurable \((\mathbb N,\mathcal P(\mathbb N))\) muni de la mesure de comptage \(\mu\). Soit \(u_0=0\) et \(u_n=1/n\), \(n\ge1\). Alors \(\int u_n\,\mu(dn)=\sum_nu_n=+\infty\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 2, Rem. 2.13, p. 12'
   chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
   priorite: 3
@@ -2180,7 +2180,7 @@
 - id: mesure-a-096-1
   notion: mesure-n-0096
   recto: 'Déf. 2.17 : intégrale d''une fonction intégrable (réelle, complexe)'
-  verso: '— Si \(f\in\mathcal L^1_{\overline{\mathbb R}}(\mu)\), on pose \(\int f\,d\mu=\int f_+\,d\mu-\int f_-\,d\mu\).<br>— Si \(f\in\mathcal L^1_{\mathbb C}(\mu)\), on pose \(\int f\,d\mu=\int\Re(f)\,d\mu+i\int\Im(f)\,d\mu\).<br>(Les deux intégrales de droite sont finies par la Rem. 2.16 : pas de forme \(\infty-\infty\).)'
+  verso: '— Si \(f\in\mathcal L^1_{\overline{\mathbb R}}(\mu)\), on pose \(\int f\,d\mu=\int f_+\,d\mu-\int f_-\,d\mu\).<br>— Si \(f\in\mathcal L^1_{\mathbb C}(\mu)\), on pose \(\int f\,d\mu=\int\Re(f)\,d\mu+i\int\Im(f)\,d\mu\).<br>(Complément : les deux intégrales de droite sont finies par la Rem. 2.16, pas de forme \(\infty-\infty\).)'
   source: 'Poly de mesure Paris Cité (complet), ch. 2, Déf. 2.17, p. 13'
   chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
   priorite: 2
@@ -2234,7 +2234,7 @@
 - id: mesure-a-099-1
   notion: mesure-n-0099
   recto: 'Déf. 2.21 : semi-norme'
-  verso: 'Soit \(X\) un \(\mathbb K\)-espace vectoriel (avec \(\mathbb K=\mathbb R\) ou \(\mathbb C\)). On dit que \(N:X\to\mathbb R_+\) est une semi-norme si<br>1. \(\forall x\in X\), \(N(x)\ge0\),<br>2. \(\forall\lambda\in\mathbb K\), \(N(\lambda x)=|\lambda|N(x)\),<br>3. \(\forall x\in X,\ \forall y\in X\), \(N(x+y)\le N(x)+N(y)\).<br>(Différence avec une norme : \(N(x)=0\) n''implique pas \(x=0\).)'
+  verso: 'Soit \(X\) un \(\mathbb K\)-espace vectoriel (avec \(\mathbb K=\mathbb R\) ou \(\mathbb C\)). On dit que \(N:X\to\mathbb R_+\) est une semi-norme si<br>1. \(\forall x\in X\), \(N(x)\ge0\),<br>2. \(\forall\lambda\in\mathbb K\), \(N(\lambda x)=|\lambda|N(x)\),<br>3. \(\forall x\in X,\ \forall y\in X\), \(N(x+y)\le N(x)+N(y)\).<br>(Complément : différence avec une norme, \(N(x)=0\) n''implique pas \(x=0\).)'
   source: 'Poly de mesure Paris Cité (complet), ch. 2, Déf. 2.21, p. 13'
   chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
   priorite: 2
@@ -2279,7 +2279,7 @@
 - id: mesure-a-103-1
   notion: mesure-n-0103
   recto: 'Thm 3.1 : lemme de Fatou'
-  verso: 'Soit \(f_n\), \(n\in\mathbb N\), une suite de fonctions mesurables positives. Alors<br>\[0\le\int\liminf_nf_n\,d\mu\le\liminf_n\left(\int f_n\,d\mu\right)\le+\infty.\]<br>(Aucune hypothèse de convergence ni de domination : seulement la positivité.)'
+  verso: 'Soit \(f_n\), \(n\in\mathbb N\), une suite de fonctions mesurables positives. Alors<br>\[0\le\int\liminf_nf_n\,d\mu\le\liminf_n\left(\int f_n\,d\mu\right)\le+\infty.\]<br>(Complément : aucune hypothèse de convergence ni de domination, seulement la positivité.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.1, p. 15'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2324,7 +2324,7 @@
 - id: mesure-a-105-1
   notion: mesure-n-0105
   recto: 'Thm 3.6 (1) : interversion série-intégrale, termes positifs'
-  verso: 'Soit \((u_n)_n\) une suite de fonctions mesurables. Si pour tout \(n\in\mathbb N\), \(u_n\ge0\), alors<br>\[\int\Big(\sum_nu_n\Big)\,d\mu=\sum_n\int u_n\,d\mu.\]<br>(Égalité dans \(\overline{\mathbb R}_+\), sans autre hypothèse.)'
+  verso: 'Soit \((u_n)_n\) une suite de fonctions mesurables. Si pour tout \(n\in\mathbb N\), \(u_n\ge0\), alors<br>\[\int\Big(\sum_nu_n\Big)\,d\mu=\sum_n\int u_n\,d\mu.\]<br>(Complément : égalité dans \(\overline{\mathbb R}_+\), sans autre hypothèse.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.6, p. 16'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2378,7 +2378,7 @@
 - id: mesure-a-107-2
   notion: mesure-n-0107
   recto: 'Rem. 3.12 : mesurabilité de la dérivée partielle'
-  verso: '\(x\mapsto\frac{\partial f}{\partial u}(x,u)\) est mesurable pour tout \(u\in I\) car<br>\[\frac{\partial f}{\partial u}(x,u)=\lim_{n\to+\infty}\frac{f(x,u+h_n)-f(x,u)}{h_n},\]<br>où \((h_n)_n\) est une suite de réels non nuls convergeant vers \(0\) (limite simple de fonctions mesurables).'
+  verso: '\(x\mapsto\frac{\partial f}{\partial u}(x,u)\) est mesurable pour tout \(u\in I\) car<br>\[\frac{\partial f}{\partial u}(x,u)=\lim_{n\to+\infty}\frac{f(x,u+h_n)-f(x,u)}{h_n},\]<br>où \((h_n)_n\) est une suite de réels non nuls convergeant vers \(0\) (complément : limite simple de fonctions mesurables, Prop. 1.14).'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.12, p. 17'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2437,3 +2437,273 @@
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
   tags: [theoreme]
+
+- id: mesure-a-110-1
+  notion: mesure-n-0110
+  recto: 'Déf. 4.1 : rectangle mesurable, tribu produit'
+  verso: 'Soit \((X,\mathcal A)\) et \((Y,\mathcal B)\) deux espaces mesurables. Sur \(X\times Y\), on appelle rectangle mesurable toute partie de la forme \(A\times B\) avec \(A\in\mathcal A\) et \(B\in\mathcal B\).<br>On appelle tribu produit de \(\mathcal A\) et \(\mathcal B\) la tribu engendrée par tous les rectangles mesurables, et on la note \(\mathcal A\otimes\mathcal B\). C''est-à-dire<br>\[\mathcal A\otimes\mathcal B=\sigma(\mathcal A\times\mathcal B).\]'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Déf. 4.1, p. 19'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-110-2
+  notion: mesure-n-0110
+  recto: 'Rem. 4.2 : les rectangles forment un \(\pi\)-système ; unicité d''une mesure finie sur \(\mathcal A\otimes\mathcal B\)'
+  verso: 'L''ensemble des rectangles mesurables \(\mathcal C=\mathcal A\times\mathcal B\) est stable par intersection finie (on dit que c''est un \(\pi\)-système) et il contient \(X\times Y\). Alors si \(\mu\) et \(\nu\) sont des mesures finies sur \(\mathcal A\otimes\mathcal B\) et si \(\mu(C)=\nu(C)\) pour tout \(C\in\mathcal C\), alors \(\mu=\nu\) sur \(\mathcal A\otimes\mathcal B\). (Voir le théorème d''unicité dans le DM.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Rem. 4.2, p. 19'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-110-3
+  notion: mesure-n-0110
+  recto: 'Déf. : tribu produit de \(d\) espaces mesurables, associativité'
+  verso: 'On étend au cas d''un nombre fini quelconque d''espaces mesurables \((X_1,\mathcal A_1),\dots,(X_d,\mathcal A_d)\) :<br>\[\mathcal A_1\otimes\mathcal A_2\otimes\dots\otimes\mathcal A_d=\sigma(\mathcal A_1\times\mathcal A_2\times\dots\times\mathcal A_d).\]<br>On a les propriétés d''associativité attendues : par exemple pour \(d=3\), \((\mathcal A_1\otimes\mathcal A_2)\otimes\mathcal A_3=\mathcal A_1\otimes(\mathcal A_2\otimes\mathcal A_3)=\mathcal A_1\otimes\mathcal A_2\otimes\mathcal A_3\) (Exercice 4.5 : en faire la preuve).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, §4.1 (après la Prop. 4.4), p. 19'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-111-1
+  notion: mesure-n-0111
+  recto: 'Prop. 4.3 (1) : mesurabilité des projections canoniques'
+  verso: 'Soit \(\pi_X:X\times Y\to X\) et \(\pi_Y:X\times Y\to Y\) les projections canoniques sur \(X\) et sur \(Y\) définies par \(\pi_X(x,y)=x\) et \(\pi_Y(x,y)=y\) (coquille du poly corrigée : « \(\pi_Y:X\times Y\to X\) »). Alors \(\pi_X\) et \(\pi_Y\) sont respectivement \((\mathcal A\otimes\mathcal B,\mathcal A)\)-mesurable et \((\mathcal A\otimes\mathcal B,\mathcal B)\)-mesurable.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.3, p. 19'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-111-2
+  notion: mesure-n-0111
+  recto: 'Prop. 4.3 (2) : \(\mathcal A\otimes\mathcal B\) est la plus petite tribu rendant les projections mesurables'
+  verso: 'Avec \(\pi_X\), \(\pi_Y\) les projections canoniques de \(X\times Y\) : si une tribu \(\mathcal T\) sur \(X\times Y\) rend \(\pi_X\) et \(\pi_Y\) respectivement \((\mathcal T,\mathcal A)\)-mesurable et \((\mathcal T,\mathcal B)\)-mesurable, alors \(\mathcal A\otimes\mathcal B\subset\mathcal T\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.3, p. 19'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-112-1
+  notion: mesure-n-0112
+  recto: 'Prop. 4.4 : mesurabilité d''une application à valeurs dans un produit'
+  verso: 'Soit \((Z,\mathcal T)\) un espace mesurable et<br>\[f:(Z,\mathcal T)\to(X\times Y,\mathcal A\otimes\mathcal B),\quad z\mapsto(f_X(z),f_Y(z)).\]<br>La fonction \(f\) est \((\mathcal T,\mathcal A\otimes\mathcal B)\)-mesurable si et seulement si \(f_X\) et \(f_Y\) sont respectivement \((\mathcal T,\mathcal A)\)-mesurable et \((\mathcal T,\mathcal B)\)-mesurable.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.4, p. 19'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-113-1
+  notion: mesure-n-0113
+  recto: 'Déf. (rappels §4.2) : base d''ouverts, base dénombrable d''ouverts, espace séparable'
+  verso: 'Soit \(X\) un espace topologique.<br>— Une famille \(\mathcal B\) d''ouverts de \(X\) est une base d''ouverts si tout ouvert de \(X\) est réunion d''éléments de \(\mathcal B\).<br>— On dit que \(X\) est à base dénombrable d''ouverts si on peut trouver une base d''ouverts qui soit dénombrable.<br>— On dit que \(X\) est séparable s''il contient un ensemble dénombrable dense.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, §4.2, rappels de topologie, p. 20'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-113-2
+  notion: mesure-n-0113
+  recto: 'Prop. (rappels §4.2) : base dénombrable d''ouverts et séparabilité'
+  verso: '— Si \(X\) est à base dénombrable d''ouverts, alors \(X\) est séparable.<br>— Si \((X,d)\) est un espace métrique séparable, alors \(X\) est à base dénombrable d''ouverts.<br>(Complément : \(\mathbb R^d\), avec \(\mathbb Q^d\) dense, est à base dénombrable d''ouverts.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, §4.2, rappels de topologie, p. 20'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-114-1
+  notion: mesure-n-0114
+  recto: 'Prop. 4.6 : \(\mathcal B(X)\otimes\mathcal B(Y)\) et \(\mathcal B(X\times Y)\)'
+  verso: 'Soit \(X\) et \(Y\) deux espaces topologiques (métriques). On a<br>1. \(\mathcal B(X)\otimes\mathcal B(Y)\subset\mathcal B(X\times Y)\).<br>2. Si \(X\) et \(Y\) sont à base dénombrable d''ouverts, alors \(\mathcal B(X)\otimes\mathcal B(Y)=\mathcal B(X\times Y)\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.6, p. 20'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-114-2
+  notion: mesure-n-0114
+  recto: 'Exemple 4.7 : \(\mathcal B(\mathbb R^d)=\mathcal B(\mathbb R)^{\otimes d}\), sommes et produits mesurables'
+  verso: '1. \(\mathcal B(\mathbb R^d)=\mathcal B(\mathbb R)^{\otimes d}\).<br>2. La somme et le produit sont \(\mathcal B(\mathbb K)^{\otimes2}\)-mesurables (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)).<br>3. Sommes et produits de fonctions mesurables sont mesurables.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Ex. 4.7, p. 20'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-115-1
+  notion: mesure-n-0115
+  recto: 'Déf. 4.8 : sections d''un ensemble'
+  verso: 'Soit \(C\subset X\times Y\). On appelle section de \(C\) d''abscisse \(x\) l''ensemble \(C_x=\{y\in Y : (x,y)\in C\}\).<br>De même, la section de \(C\) d''ordonnée \(y\) est l''ensemble \(C^y=\{x\in X : (x,y)\in C\}\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Déf. 4.8, p. 20'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-116-1
+  notion: mesure-n-0116
+  recto: 'Prop. 4.9 : sections d''un ensemble mesurable'
+  verso: 'Soit \(C\in\mathcal A\otimes\mathcal B\). Alors pour tout \(x\in X\), \(C_x\in\mathcal B\), et pour tout \(y\in Y\), \(C^y\in\mathcal A\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.9, p. 20'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-117-1
+  notion: mesure-n-0117
+  recto: 'Déf. 4.10 : sections d''une fonction'
+  verso: 'Soit \(f:X\times Y\to Z\). On appelle section d''abscisse \(x\) de \(f\) l''application \(f_x:y\in Y\mapsto f(x,y)\in Z\). De même, la section d''ordonnée \(y\) de \(f\) est \(f^y:x\in X\mapsto f(x,y)\in Z\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Déf. 4.10, p. 20'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-118-1
+  notion: mesure-n-0118
+  recto: 'Prop. 4.11 : sections d''une fonction mesurable'
+  verso: 'Soit \(f:(X\times Y,\mathcal A\otimes\mathcal B)\to\mathbb K\) mesurable. Alors pour tout \(x\in X\) et pour tout \(y\in Y\), \(f_x\) est \(\mathcal B\)-mesurable et \(f^y\) est \(\mathcal A\)-mesurable.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.11, p. 20'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-119-1
+  notion: mesure-n-0119
+  recto: 'Déf. 4.12 : mesure \(\sigma\)-finie'
+  verso: 'Une mesure \(\mu\) sur \((X,\mathcal A)\) est \(\sigma\)-finie s''il existe une suite croissante \((A_n)_{n\in\mathbb N}\) d''éléments de \(\mathcal A\) telle que<br>1. \(X=\bigcup^{\uparrow}_{n\in\mathbb N}A_n\),<br>2. \(\forall n\in\mathbb N\), \(\mu(A_n)<\infty\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Déf. 4.12, p. 21'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-119-2
+  notion: mesure-n-0119
+  recto: 'Exemple 4.13 : une mesure \(\sigma\)-finie, une mesure qui ne l''est pas'
+  verso: '1. La mesure de Lebesgue sur \(\mathbb R\) est \(\sigma\)-finie.<br>2. Si \(X\) est non dénombrable et \(\mathcal A=\mathcal P(X)\), la mesure de comptage sur cet espace mesurable n''est pas \(\sigma\)-finie.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Ex. 4.13, p. 21'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-120-1
+  notion: mesure-n-0120
+  recto: 'Thm 4.14 (1) (admis) : existence et unicité de la mesure produit'
+  verso: 'Soit \((X,\mathcal A,\mu)\) et \((Y,\mathcal B,\nu)\) deux espaces mesurés avec \(\mu\) et \(\nu\) deux mesures \(\sigma\)-finies. Alors il existe une unique mesure \(m\) sur \(\mathcal A\otimes\mathcal B\) telle que pour tout \((A,B)\in\mathcal A\times\mathcal B\),<br>\[m(A\times B)=\mu(A)\nu(B).\]<br>On note \(m=\mu\otimes\nu\), et \(m\) est \(\sigma\)-finie.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Thm 4.14, p. 21'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-120-2
+  notion: mesure-n-0120
+  recto: 'Thm 4.14 (2) (admis) : mesure produit d''un ensemble par ses sections'
+  verso: 'Soit \((X,\mathcal A,\mu)\) et \((Y,\mathcal B,\nu)\) deux espaces mesurés avec \(\mu\) et \(\nu\) \(\sigma\)-finies. Pour tout \(C\in\mathcal A\otimes\mathcal B\), les applications \(x\mapsto\nu(C_x)\) et \(y\mapsto\mu(C^y)\) sont mesurables et<br>\[\mu\otimes\nu(C)=\int_X\nu(C_x)\,\mu(dx)=\int_Y\mu(C^y)\,\nu(dy).\]'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Thm 4.14, p. 21'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-120-3
+  notion: mesure-n-0120
+  recto: 'Rem. 4.15 : l''hypothèse de \(\sigma\)-finitude'
+  verso: 'Dans le Thm 4.14, sans l''hypothèse de \(\sigma\)-finitude, le résultat est en défaut en règle générale.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Rem. 4.15, p. 21'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-121-1
+  notion: mesure-n-0121
+  recto: 'Prop. 4.16 : associativité du produit de mesures'
+  verso: 'L''opération \(\otimes\) est associative sur les mesures \(\sigma\)-finies.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.16, p. 21'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-122-1
+  notion: mesure-n-0122
+  recto: 'Prop. 4.17 : \(\int_Xf\,d\mu=\int_0^{+\infty}\mu(\{f>t\})\,dt\)'
+  verso: 'Soit \(\mu\) une mesure \(\sigma\)-finie sur \((X,\mathcal A)\) et \(f:(X,\mathcal A)\to\mathbb R_+\) mesurable. Alors<br>\[\int_Xf\,d\mu=\int_0^{+\infty}\mu(\{f>t\})\,dt.\]<br>(Application du produit de mesures : \(f(x)=\int_0^{+\infty}\mathbf 1_{\{t<f(x)\}}\,dt\), puis on intervertit ; complément, vérifié par Claude.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.17, p. 21'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-123-1
+  notion: mesure-n-0123
+  recto: 'Lemme 4.18 : invariance par translation de l''intégrale de Lebesgue sur \(\mathbb R\)'
+  verso: 'Soit \(f:(\mathbb R,\mathcal B(\mathbb R))\to\mathbb R_+\) borélienne. Alors pour tout \(a\in\mathbb R\),<br>\[\int_{\mathbb R}f(u-a)\,\lambda_1(du)=\int_{\mathbb R}f(u)\,\lambda_1(du).\]'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Lemme 4.18, p. 21'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-124-1
+  notion: mesure-n-0124
+  recto: 'Prop. 4.19 : \(\lambda_1^{\otimes d}\) est la mesure de Lebesgue sur \(\mathbb R^d\)'
+  verso: 'Soit \(d\ge1\). On désigne par \(\lambda_d\) la mesure \(\lambda_d=\underbrace{\lambda_1\otimes\dots\otimes\lambda_1}_{d\text{ fois}}=\lambda_1^{\otimes d}\), où \(\lambda_1\) est la mesure de Lebesgue sur \((\mathbb R,\mathcal B(\mathbb R))\). \(\lambda_d\) est bien une mesure sur \((\mathbb R^d,\mathcal B(\mathbb R^d))\) car \(\mathcal B(\mathbb R^d)=\mathcal B(\mathbb R)^{\otimes d}\).<br>Prop. 4.19 : la mesure \(\lambda_d=\lambda_1^{\otimes d}\) est la mesure de Lebesgue sur \((\mathbb R^d,\mathcal B(\mathbb R^d))\) (celle du Thm 1.22). (Sa preuve utilise le Lemme 4.18.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.19, p. 21'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-125-1
+  notion: mesure-n-0125
+  recto: 'Thm 4.20 : théorème de Fubini-Tonelli'
+  verso: 'Soit \(f:(X\times Y,\mathcal A\otimes\mathcal B)\to\overline{\mathbb R}_+\), \(\mu\) et \(\nu\) deux mesures \(\sigma\)-finies respectivement sur \((X,\mathcal A)\) et \((Y,\mathcal B)\). Alors<br>1. Les fonctions \(x\mapsto\int f(x,y)\,\nu(dy)\) et \(y\mapsto\int f(x,y)\,\mu(dx)\) sont respectivement \(\mathcal A\)- et \(\mathcal B\)-mesurables (positives).<br>2. On a<br>\[\int f\,d\mu\otimes\nu=\int\left(\int f(x,y)\,\mu(dx)\right)\nu(dy)=\int\left(\int f(x,y)\,\nu(dy)\right)\mu(dx)\le+\infty.\]<br>(Complément : aucune hypothèse d''intégrabilité, seulement \(f\ge0\) et la \(\sigma\)-finitude.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Thm 4.20, p. 22'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-125-2
+  notion: mesure-n-0125
+  recto: 'Rem. 4.21 : Fubini-Tonelli pour une indicatrice'
+  verso: 'Pour \(f=\mathbf 1_C\) (\(C\in\mathcal A\otimes\mathcal B\)), l''identité du Thm 4.20 équivaut à \(\int\nu(C_x)\,\mu(dx)=\int\mu(C^y)\,\nu(dy)=\mu\otimes\nu(C)\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Rem. 4.21, p. 22'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-125-3
+  notion: mesure-n-0125
+  recto: 'Exemple 4.22 : Fubini-Tonelli avec la mesure de comptage (série de fonctions positives)'
+  verso: 'Si \(Y=\mathbb N\) et \(\nu\) est la mesure de comptage (avec \(\mu\) une mesure \(\sigma\)-finie sur \((X,\mathcal A)\)), pour \(f\ge0\) mesurable :<br>\[\int f\,d\mu\otimes\nu=\int_{\mathbb N}\left(\int_Xf(x,n)\,\mu(dx)\right)\nu(dn)=\sum_{n\in\mathbb N}\int_Xf(x,n)\,\mu(dx)=\int_X\Big(\sum_{n\in\mathbb N}f(x,n)\Big)\mu(dx).\]'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Ex. 4.22, p. 22'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-126-1
+  notion: mesure-n-0126
+  recto: 'Thm 4.23 : théorème de Fubini-Lebesgue'
+  verso: 'Soit \(f:(X\times Y,\mathcal A\otimes\mathcal B)\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) intégrable, i.e. dans \(\mathcal L^1_{\mathbb K}(\mu\otimes\nu)\), où \(\mu\) et \(\nu\) sont des mesures \(\sigma\)-finies respectivement sur \((X,\mathcal A)\) et \((Y,\mathcal B)\). Alors<br>1. \(\mu(dx)\)-p.p., \(y\mapsto f(x,y)\in\mathcal L^1_{\mathbb K}(\nu)\), et \(\nu(dy)\)-p.p., \(x\mapsto f(x,y)\in\mathcal L^1_{\mathbb K}(\mu)\) ;<br>2. \(x\mapsto\int f(x,y)\,\nu(dy)\in\mathcal L^1_{\mathbb K}(\mu)\) et \(y\mapsto\int f(x,y)\,\mu(dx)\in\mathcal L^1_{\mathbb K}(\nu)\) (fonctions définies respectivement \(\mu\)-p.p. et \(\nu\)-p.p.) ;<br>3. on a<br>\[\int f\,d\mu\otimes\nu=\int\left(\int f(x,y)\,\mu(dx)\right)\nu(dy)=\int\left(\int f(x,y)\,\nu(dy)\right)\mu(dx).\]'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Thm 4.23, p. 22'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-126-2
+  notion: mesure-n-0126
+  recto: 'Rem. 4.24 : sans intégrabilité, les intégrales itérées peuvent différer'
+  verso: 'Si \(f\) n''est pas intégrable sur \(X\times Y\), on peut avoir les deux intégrales itérées \(\int(\int f\,d\mu)\,d\nu\) et \(\int(\int f\,d\nu)\,d\mu\) bien définies et de valeurs distinctes. (Complément, méthode : vérifier d''abord \(\int|f|\,d\mu\otimes\nu<+\infty\) par Fubini-Tonelli appliqué à \(|f|\), puis appliquer Fubini-Lebesgue.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Rem. 4.24, p. 22'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-126-3
+  notion: mesure-n-0126
+  recto: 'Rem. 4.25 : cas particulier \(f(x,y)=u(x)v(y)\)'
+  verso: 'Si \(f(x,y)=u(x)v(y)\) avec \(u\in\mathcal L^1(\mu)\) et \(v\in\mathcal L^1(\nu)\), alors, d''après le théorème de Fubini-Tonelli,<br>\[\int|f|\,d\mu\otimes\nu=\int|u(x)||v(y)|\,\mu\otimes\nu(dx,dy)=\|u\|_1\|v\|_1<+\infty.\]<br>Donc \(f\) est \(\mu\otimes\nu\)-intégrable, donc \(\int f(x,y)\,\mu\otimes\nu(dx,dy)=\left(\int u\,d\mu\right)\left(\int v\,d\nu\right)\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Rem. 4.25, p. 22'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-127-1
+  notion: mesure-n-0127
+  recto: 'Prop. 4.26 : formule d''intégration par parties'
+  verso: 'Soit \(f,g\) localement intégrables sur \(\mathbb R\), i.e. intégrables sur tout intervalle borné de \(\mathbb R\). Alors les fonctions définies pour tout \(x\in\mathbb R\) par \(F(x)=\int_0^xf(t)\,dt\) et \(G(x)=\int_0^xg(t)\,dt\) vérifient<br>\[\int_0^xf(t)G(t)\,dt=F(x)G(x)-\int_0^xF(t)g(t)\,dt.\]<br>(Complément : application de Fubini, sans dérivabilité demandée à \(F\) et \(G\).)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.26, p. 22'
+  chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
+  priorite: 2
+  tags: [propriete]
