@@ -27,3 +27,4 @@
 | 07/12/2026 | Fin des cartes de cours avancée au 24/12 (`fin_cartes`), pour garder 10 jours de révision avant le 03/01 | dispo.yaml |
 | 08/12/2026 | Phase d'annales : chaque séance mélange les matières en proportion de ce qui reste (plus de jours de topologie seule à la suite) | — (correctif) |
 | 09/12/2026 | Poly complet de mesure : notions UVSQ rattachées au sous-chapitre du poly qui les recoupe (`couverte_par` quand la carte du poly dit la même chose) ; dans un sous-chapitre, les cartes du poly passent avant celles d'une notion UVSQ (`plan.cartes_poly_d_abord`) ; les notions UVSQ d'espaces $L^p$ passent après le chapitre 5 (chapitre 6 du poly, hors programme de l'examen) | FORMATS « Notions » / plan.py |
+| 09/12/2026 | `check.py` refuse une carte dont le recto ou le verso contient `$` (Anki n'affiche que \( \) et \[ \]) | — (correctif) |

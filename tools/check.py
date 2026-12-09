@@ -213,6 +213,10 @@ def verifier(racine=E.RACINE) -> list[str]:
         if f.name != "cartes.yaml":
             continue
         for c in data or []:
+            # 09/12/2026 : Anki n'affiche pas les formules entre $ ou $$ ; seulement \( \) et \[ \]
+            if any("$" in str(c.get(k) or "") for k in ("recto", "verso")):
+                erreurs.append(f"{nom(f)} : carte {c.get('id')} : formule entre $ (Anki ne l'affiche pas), "
+                               "écrire \\( \\) en ligne et \\[ \\] en bloc")
             marque = "exercice" in (c.get("tags") or [])
             if marque != bool(c.get("exercice")):
                 erreurs.append(f"{nom(f)} : carte {c.get('id')} : tag `exercice` et champ `exercice` vont ensemble")
