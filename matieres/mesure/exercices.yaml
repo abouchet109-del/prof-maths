@@ -636,8 +636,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: mesure/td/td3-corrige.pdf
+      page: 1
   qualite_extraction: ok
 - id: mes-td3-ex02
   titre: Fonction monotone borélienne
@@ -664,8 +666,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: mesure/td/td3-corrige.pdf
+      page: 1
   qualite_extraction: ok
 - id: mes-td3-ex03
   titre: Tribu des ensembles symétriques
@@ -696,8 +700,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: mesure/td/td3-corrige.pdf
+      page: 1
   qualite_extraction: ok
 - id: mes-td3-ex04
   titre: Ensembles de convergence d'une suite de fonctions mesurables
@@ -727,8 +733,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: mesure/td/td3-corrige.pdf
+      page: 2
   qualite_extraction: ok
 - id: mes-td3-ex05
   titre: Ensembles {f>=g}, {f<g}, {f=g}
@@ -757,8 +765,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: mesure/td/td3-corrige.pdf
+      page: 3
   qualite_extraction: ok
 - id: mes-td3-ex06
   titre: Fonction f_N(x)(x) mesurable
@@ -786,8 +796,10 @@
   temps_min: 25
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: mesure/td/td3-corrige.pdf
+      page: 3
   qualite_extraction: ok
 - id: mes-td3-ex07
   titre: Mesurabilité par rapport à la tribu engendrée par g
@@ -817,8 +829,10 @@
   temps_min: 25
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: mesure/td/td3-corrige.pdf
+      page: 4
   qualite_extraction: ok
 - id: mes-td4-ex01
   titre: Mesure 0-1 sur la tribu dénombrable-codénombrable
@@ -3683,4 +3697,216 @@
     ref:
       fichier: uvsq/mesure/Théorie de la mesure/Annales/examen-corrige-2024-2025.pdf
       page: null
+  qualite_extraction: ok
+- id: mes-tdrev-ex01
+  titre: 'Les ouverts de R forment-ils une tribu ?'
+  enonce: |
+    Vrai ou faux (justifier par une preuve ou un contre-exemple) : l'ensemble des ouverts de $\mathbb R$ est une tribu.
+  sources:
+  - etab: paris-cite
+    fichier: mesure/td/td-revisions-corrige.pdf
+    page: 1
+    numero: Assertion 1
+  annale_prioritaire: false
+  type_source: td
+  annale: null
+  disponible: true
+  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.1 Notion de tribu
+  methodes:
+  - mes-m-04
+  notions:
+  - mesure-n-0008
+  - mesure-n-0010
+  importance: secondaire
+  justification: 'contre-exemple court (intersection dénombrable d''ouverts), réflexe sur les axiomes'
+  difficulte: 1
+  temps_min: 10
+  indice_tableur: null
+  corrige:
+    statut: officiel
+    ref:
+      fichier: mesure/td/td-revisions-corrige.pdf
+      page: 1
+  qualite_extraction: ok
+- id: mes-tdrev-ex02
+  titre: 'Union de deux tribus'
+  enonce: |
+    Vrai ou faux (justifier par une preuve ou un contre-exemple) : soient $\mathcal F$ et $\mathcal G$ deux tribus sur un ensemble $E$ ; $\mathcal F\cup\mathcal G$ est une tribu sur $E$.
+  sources:
+  - etab: paris-cite
+    fichier: mesure/td/td-revisions-corrige.pdf
+    page: 1
+    numero: Assertion 2
+  annale_prioritaire: false
+  type_source: td
+  annale: null
+  disponible: true
+  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.1 Notion de tribu
+  methodes:
+  - mes-m-04
+  - mes-m-05
+  notions:
+  - mesure-n-0008
+  - mesure-n-0011
+  importance: important
+  justification: 'piège classique de vrai/faux : une union de tribus n''est pas stable par union'
+  difficulte: 1
+  temps_min: 10
+  indice_tableur: null
+  corrige:
+    statut: officiel
+    ref:
+      fichier: mesure/td/td-revisions-corrige.pdf
+      page: 1
+  qualite_extraction: ok
+- id: mes-tdrev-ex03
+  titre: 'Tribu trace sur B'
+  enonce: |
+    Vrai ou faux (justifier par une preuve ou un contre-exemple) : soient $(E,\mathcal E)$ un espace mesurable et $B\subset E$ ; $\{A\cap B \mid A\in\mathcal E\}$ est une tribu sur $B$.
+  sources:
+  - etab: paris-cite
+    fichier: mesure/td/td-revisions-corrige.pdf
+    page: 1
+    numero: Assertion 3
+  annale_prioritaire: false
+  type_source: td
+  annale: null
+  disponible: true
+  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.3.2 Démonstration de la proposition - lemmes préparatoires
+  methodes:
+  - mes-m-04
+  notions:
+  - mesure-n-0017
+  - mesure-n-0008
+  importance: important
+  justification: 'vérification complète des trois axiomes, geste de base de tout exercice sur les tribus'
+  difficulte: 1
+  temps_min: 10
+  indice_tableur: null
+  corrige:
+    statut: officiel
+    ref:
+      fichier: mesure/td/td-revisions-corrige.pdf
+      page: 1
+  qualite_extraction: ok
+- id: mes-tdrev-ex04
+  titre: 'Union croissante de tribus'
+  enonce: |
+    Vrai ou faux (justifier par une preuve ou un contre-exemple) : l'union d'une suite finie et croissante de tribus est une tribu. Le résultat reste-t-il vrai pour une suite infinie ?
+  sources:
+  - etab: paris-cite
+    fichier: mesure/td/td-revisions-corrige.pdf
+    page: 2
+    numero: Assertion 4
+  annale_prioritaire: false
+  type_source: td
+  annale: null
+  disponible: true
+  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.1 Notion de tribu
+  methodes:
+  - mes-m-04
+  notions:
+  - mesure-n-0008
+  - mesure-n-0010
+  importance: secondaire
+  justification: 'fini : la dernière tribu contient tout ; infini : contre-exemple sur N, à connaître'
+  difficulte: 2
+  temps_min: 15
+  indice_tableur: null
+  corrige:
+    statut: officiel
+    ref:
+      fichier: mesure/td/td-revisions-corrige.pdf
+      page: 2
+  qualite_extraction: ok
+- id: mes-tdrev-ex05
+  titre: '{cos x = sin(sin x)} est-il borélien ?'
+  enonce: |
+    Vrai ou faux (justifier par une preuve ou un contre-exemple) : la partie $B=\{x\in\mathbb R \mid \cos x=\sin(\sin x)\}$ est un borélien de $\mathbb R$.
+  sources:
+  - etab: paris-cite
+    fichier: mesure/td/td-revisions-corrige.pdf
+    page: 2
+    numero: Assertion 5
+  annale_prioritaire: false
+  type_source: td
+  annale: null
+  disponible: true
+  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.2 Tribu engendrée et tribu borélienne
+  methodes:
+  - mes-m-06
+  notions:
+  - mesure-n-0012
+  - mesure-n-0014
+  importance: secondaire
+  justification: 'image réciproque d''un fermé par une fonction continue, réflexe rapide'
+  difficulte: 1
+  temps_min: 5
+  indice_tableur: null
+  corrige:
+    statut: officiel
+    ref:
+      fichier: mesure/td/td-revisions-corrige.pdf
+      page: 2
+  qualite_extraction: ok
+- id: mes-tdrev-ex06
+  titre: 'Une fonction continue est mesurable'
+  enonce: |
+    Vrai ou faux (justifier par une preuve ou un contre-exemple) : soient $(X,d)$ un espace métrique et $f:X\to\mathbb R$ une application continue ; alors $f$ est mesurable.
+  sources:
+  - etab: paris-cite
+    fichier: mesure/td/td-revisions-corrige.pdf
+    page: 2
+    numero: Assertion 6
+  annale_prioritaire: false
+  type_source: td
+  annale: null
+  disponible: true
+  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.3.1 Définition
+  methodes:
+  - mes-m-06
+  notions:
+  - mesure-n-0014
+  - mesure-n-0016
+  - mesure-n-0012
+  importance: important
+  justification: 'propriété du cours, à redémontrer avec le critère sur une famille génératrice'
+  difficulte: 1
+  temps_min: 10
+  indice_tableur: null
+  corrige:
+    statut: officiel
+    ref:
+      fichier: mesure/td/td-revisions-corrige.pdf
+      page: 2
+  qualite_extraction: ok
+- id: mes-tdrev-ex07
+  titre: 'Indicatrice mesurable si et seulement si A mesurable'
+  enonce: |
+    Vrai ou faux (justifier par une preuve ou un contre-exemple) : soient $(E,\mathcal E)$ un espace mesurable et $A\subset E$ ; la fonction $\mathbf 1_A$, vue comme application de $E$ dans $\mathbb R$, est mesurable si et seulement si $A\in\mathcal E$.
+  sources:
+  - etab: paris-cite
+    fichier: mesure/td/td-revisions-corrige.pdf
+    page: 2
+    numero: Assertion 7
+  annale_prioritaire: false
+  type_source: td
+  annale: null
+  disponible: true
+  sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.3.1 Définition
+  methodes:
+  - mes-m-06
+  notions:
+  - mesure-n-0015
+  - mesure-n-0016
+  importance: important
+  justification: 'équivalence de cours utilisée partout ensuite (fonctions étagées, intégrale)'
+  difficulte: 1
+  temps_min: 10
+  indice_tableur: null
+  corrige:
+    statut: officiel
+    ref:
+      fichier: mesure/td/td-revisions-corrige.pdf
+      page: 2
   qualite_extraction: ok
