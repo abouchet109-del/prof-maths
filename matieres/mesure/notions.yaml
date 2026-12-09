@@ -435,8 +435,8 @@
 - id: mesure-n-0073
   titre: 'Droite réelle achevée : distance et tribu borélienne'
   type: definition
-  chapitre: Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ)
-  sous_chapitre: II Application mesurable à valeurs dans R, R barre ou C
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  sous_chapitre: '1.3.2 Démonstration de la proposition - lemmes préparatoires'
   enonce: $d(x,y)=|h(x)-h(y)|$ avec $h=\arctan$ prolongée par $\mp\pi/2$ en $\mp\infty$ fait de $\overline{\mathbb R}$ un espace métrique ; $\mathcal B(\overline{\mathbb R})$ est engendrée par les $]a,+\infty]$, $a\in\mathbb Q$ ou $\mathbb R$.
   source:
     etab: uvsq
@@ -446,8 +446,8 @@
 - id: mesure-n-0074
   titre: Critères de mesurabilité des fonctions réelles et complexes
   type: propriete
-  chapitre: Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ)
-  sous_chapitre: II Application mesurable à valeurs dans R, R barre ou C
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  sous_chapitre: '1.3.1 Définition'
   enonce: $f$ réelle mesurable $\iff\{f>\alpha\}\in\mathcal T$ pour tout $\alpha\in\mathbb R$ ou $\mathbb Q$ ; $f$ complexe mesurable $\iff\mathrm{Re}f,\mathrm{Im}f$ mesurables ; $|f|^p$ mesurable.
   source:
     etab: uvsq
@@ -457,8 +457,8 @@
 - id: mesure-n-0075
   titre: Limite presque partout d'une suite de fonctions mesurables
   type: propriete
-  chapitre: Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ)
-  sous_chapitre: Convergence presque partout (p.p.)
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  sous_chapitre: '1.6 Complétion de mesures'
   enonce: Si $(f_n)$ mesurables converge sur $X\setminus E$ avec $\mu(E)=0$, la limite prolongée par $0$ sur $E$ est mesurable.
   source:
     etab: uvsq
@@ -468,8 +468,9 @@
 - id: mesure-n-0049
   titre: 'Intégrale de Lebesgue (construction)'
   type: definition
-  chapitre: 'Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ)'
-  sous_chapitre: 'Notions à maîtriser'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.2 Intégration d''une fonction mesurable positive'
+  couverte_par: 'mesure-n-0090'
   enonce: 'Définie pour les étagées $\ge0$, puis pour $f\ge0$ mesurable par $\int f=\sup\{\int g:g\text{ étagée},g\le f\}\in[0,+\infty]$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
@@ -477,16 +478,18 @@
   meme_que: [proba-n-0036]
   titre: 'Théorème de Beppo-Levi (convergence monotone)'
   type: theoreme
-  chapitre: 'Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ)'
-  sous_chapitre: 'Notions à maîtriser'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.2 Intégration d''une fonction mesurable positive'
+  couverte_par: 'mesure-n-0091'
   enonce: 'Si $f_n\ge0$ et $f_n\uparrow f$, alors $\int f_n\uparrow\int f$. Corollaire : interversion $\sum/\int$ pour des termes $\ge0$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
 - id: mesure-n-0077
   titre: Inégalité de Markov
   type: theoreme
-  chapitre: Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ)
-  sous_chapitre: III Intégrale de Lebesgue de fonctions positives
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.2 Intégration d''une fonction mesurable positive'
+  couverte_par: 'mesure-n-0093'
   enonce: 'Pour $f\in\mathcal M^+$ et $a>0$ : $\mu(\{f\ge a\})\le\frac1a\int_Xf\,d\mu$.'
   source:
     etab: uvsq
@@ -496,32 +499,33 @@
 - id: mesure-n-0051
   titre: 'Fonctions intégrables, $L^1$'
   type: definition
-  chapitre: 'Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ)'
-  sous_chapitre: 'Notions à maîtriser'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
   enonce: '$f$ intégrable si $\int|f|<\infty$, alors $\int f=\int f^+-\int f^-$ ; linéarité, croissance, $|\int f|\le\int|f|$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
 - id: mesure-n-0052
   titre: 'Intégrale et ensembles négligeables'
   type: propriete
-  chapitre: 'Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ)'
-  sous_chapitre: 'Notions à maîtriser'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
   enonce: 'Modifier $f$ sur un négligeable ne change pas $\int f$ ; $f=0$ pp $\iff\int|f|=0$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
 - id: mesure-n-0053
   titre: 'Calcul d''une intégrale de Lebesgue'
   type: methode
-  chapitre: 'Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ)'
-  sous_chapitre: 'Comment calculer une intégrale de Lebesgue'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.2 Intégration d''une fonction mesurable positive'
   enonce: 'Étagées puis Beppo-Levi ; comptage sur $\mathbb N$ : $\int f\,d\mu=\sum f(n)$ ; Dirac : $\int f\,d\delta_a=f(a)$ ; densité $\rho$ : $\int f\,d\mu=\int f\rho\,d\lambda$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
 - id: mesure-n-0054
   titre: 'Riemann implique Lebesgue'
   type: propriete
-  chapitre: 'Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ)'
-  sous_chapitre: 'Comment calculer une intégrale de Lebesgue'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.4 Intégrale de Riemann et intégrale de Lebesgue'
+  couverte_par: 'mesure-n-0102'
   enonce: 'Si $f$ est Riemann-intégrable sur $[a,b]$, elle est Lebesgue-intégrable avec la même valeur ; attention aux intégrales impropres.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
@@ -572,8 +576,8 @@
 - id: mesure-n-0078
   titre: Primitive d'une fonction continue (théorème fondamental de l'analyse)
   type: theoreme
-  chapitre: Chapitre 3 - Théorèmes de convergence (UVSQ)
-  sous_chapitre: IV Lien entre intégrale de Riemann et intégrale de Lebesgue
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.4 Intégrale de Riemann et intégrale de Lebesgue'
   enonce: Pour $f$ continue, $F(t)=\int_a^tf(x)\,dx$ est dérivable et $F'=f$ ; si $G$ est une primitive, $\int_a^bf=G(b)-G(a)$.
   source:
     etab: uvsq
@@ -765,4 +769,140 @@
   sous_chapitre: '1.7 Exemple du compact de Cantor'
   enonce: '$K_0=[0,1]$, $K_n=K_{n-1}\setminus\bigcup_{k=0}^{3^{n-1}-1}\left]\frac{3k+1}{3^n},\frac{3k+2}{3^n}\right[$, $K=\bigcap_nK_n$ : borélien non dénombrable avec $\lambda(K)=0$ (§1.7).'
   source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 10}
+  essentiel: true
+- id: mesure-n-0086
+  titre: 'Intégrale d''une fonction étagée positive'
+  type: definition
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.1 Intégrale d''une fonction étagée positive'
+  enonce: 'Pour $f\in\mathcal E_{\mathbb R_+}(\mathcal A)$, $\int f\,d\mu:=\sum_{\alpha\in f(X)}\alpha\,\mu(\{f=\alpha\})\in\overline{\mathbb R}_+$, avec $0\times(\pm\infty)=0$ ; sur une partition finie $f=\sum\alpha_i\mathbf 1_{A_i}$ : $\int f\,d\mu=\sum\alpha_i\mu(A_i)$ (Déf. 2.1, Rem. 2.2).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 11}
+  essentiel: true
+- id: mesure-n-0087
+  titre: 'Propriétés de l''intégrale des fonctions étagées positives'
+  type: propriete
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.1 Intégrale d''une fonction étagée positive'
+  enonce: 'Pour $f,g\in\mathcal E_{\mathbb R_+}(\mathcal A)$ : $\int(f+g)\,d\mu=\int f\,d\mu+\int g\,d\mu$ ; $f\le g\Rightarrow\int f\le\int g$ ; $\int\lambda f\,d\mu=\lambda\int f\,d\mu$ pour $\lambda\ge0$ (Prop. 2.4).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 11}
+  essentiel: true
+- id: mesure-n-0088
+  titre: 'Intégrale sur une partie mesurable'
+  type: definition
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.1 Intégrale d''une fonction étagée positive'
+  enonce: 'Pour $A\in\mathcal A$ et $f\in\mathcal E_{\mathbb R_+}(\mathcal A)$ : $\int_Af\,d\mu=\int f\mathbf 1_A\,d\mu$ (Déf. 2.5).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 11}
+  essentiel: true
+- id: mesure-n-0089
+  titre: 'Intégrale d''une étagée positive sur une suite croissante d''ensembles'
+  type: propriete
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.1 Intégrale d''une fonction étagée positive'
+  enonce: 'Si $f\in\mathcal E_{\mathbb R_+}(\mathcal A)$, $E_n\in\mathcal A$, $E_n\subset E_{n+1}$ et $X=\bigcup_nE_n$, alors $\int f\,d\mu=\lim_n\int_{E_n}f\,d\mu$ (Lemme 2.6).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 11}
+  essentiel: true
+- id: mesure-n-0090
+  titre: 'Intégrale d''une fonction mesurable positive'
+  type: definition
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.2 Intégration d''une fonction mesurable positive'
+  enonce: '$\mathcal M_+(\mathcal A)=\{f:X\to\overline{\mathbb R}_+$ mesurable$\}$ ; $\int f\,d\mu=\sup\{\int\varphi\,d\mu:\varphi\in\mathcal E_{\mathbb R_+}(\mathcal A),\varphi\le f\}$ ; $f$ $\mu$-intégrable si $\int f\,d\mu<+\infty$ (Déf. 2.7, Rem. 2.8).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 12}
+  essentiel: true
+- id: mesure-n-0091
+  titre: 'Théorème de Beppo-Levi (convergence monotone)'
+  type: theoreme
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.2 Intégration d''une fonction mesurable positive'
+  enonce: 'Si $(f_n)$ est une suite croissante de $\mathcal M_+(\mathcal A)$, $f=\lim f_n\in\mathcal M_+(\mathcal A)$ et $\int f\,d\mu=\lim_n\int f_n\,d\mu$ (Thm 2.9).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 12}
+  essentiel: true
+- id: mesure-n-0092
+  titre: 'Additivité et homogénéité de l''intégrale des fonctions mesurables positives'
+  type: propriete
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.2 Intégration d''une fonction mesurable positive'
+  enonce: 'Pour $f,g\in\mathcal M_+(\mathcal A)$ et $\lambda\ge0$ : $\int(f+g)\,d\mu=\int f\,d\mu+\int g\,d\mu$ et $\int\lambda f\,d\mu=\lambda\int f\,d\mu$ (Prop. 2.10).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 12}
+  essentiel: true
+- id: mesure-n-0093
+  titre: 'Inégalité de Markov ; intégrale finie, nulle, égalité presque partout'
+  type: propriete
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.2 Intégration d''une fonction mesurable positive'
+  enonce: 'Pour $f\in\mathcal M_+(\mathcal A)$ : $\mu(\{f\ge a\})\le\frac1a\int f\,d\mu$ ($a>0$) ; $\int f<+\infty\Rightarrow f<+\infty$ p.p. ; $\int f=0\iff f=0$ p.p. ; $f=g$ p.p. $\Rightarrow\int f=\int g$ (Prop. 2.11).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 12}
+  essentiel: true
+- id: mesure-n-0094
+  titre: 'Exemples d''intégrales de fonctions positives ; finitude p.p. sans intégrabilité'
+  type: exemple
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.2 Intégration d''une fonction mesurable positive'
+  enonce: '$\int\mathbf 1_{\mathbb Q}\,d\lambda=\int\mathbf 1_K\,d\lambda=0$ ; comptage : $\int_{\mathbb N}u_n\,\mu(dn)=\sum u_n$ ; mesure discrète : $\int f\,d\mu=\sum_{a\in N}f(a)m(a)$ ; $f<+\infty$ p.p. n''implique pas $\int f<+\infty$ (Ex. 2.12, Rem. 2.13).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 12}
+  essentiel: false
+- id: mesure-n-0095
+  titre: 'Fonction μ-intégrable, espace L1'
+  type: definition
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
+  enonce: '$f:(X,\mathcal A)\to(\mathbb K,\mathcal B(\mathbb K))$ mesurable est $\mu$-intégrable si $\int|f|\,d\mu<+\infty$ ; $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ ; $f\in\mathcal L^1\iff f_+,f_-\in\mathcal L^1$ (réel), $\iff\Re f,\Im f\in\mathcal L^1$ (complexe) (Déf. 2.14, Rem. 2.15-2.16).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 13}
+  essentiel: true
+- id: mesure-n-0096
+  titre: 'Intégrale d''une fonction intégrable réelle ou complexe'
+  type: definition
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
+  enonce: 'Pour $f\in\mathcal L^1_{\overline{\mathbb R}}(\mu)$ : $\int f\,d\mu=\int f_+\,d\mu-\int f_-\,d\mu$ ; pour $f\in\mathcal L^1_{\mathbb C}(\mu)$ : $\int f\,d\mu=\int\Re(f)\,d\mu+i\int\Im(f)\,d\mu$ (Déf. 2.17).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 13}
+  essentiel: true
+- id: mesure-n-0097
+  titre: 'Propriétés de l''intégrale sur L1'
+  type: propriete
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
+  enonce: 'Pour $f,g\in\mathcal L^1_{\mathbb K}(\mu)$ : $|\int f|\le\int|f|$ ; $\mathcal L^1$ espace vectoriel, $\int$ forme linéaire positive ; $f\le g\Rightarrow\int f\le\int g$ ; $f=g$ p.p. $\Rightarrow\int f=\int g$ ; $f\le g$ p.p. suffit (Prop. 2.18, Rem. 2.19).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 13}
+  essentiel: true
+- id: mesure-n-0098
+  titre: 'Intégrabilité pour une mesure discrète ; L1 de la mesure de comptage'
+  type: exemple
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
+  enonce: '$X$ dénombrable, $\mu(A)=\sum_{x\in A}m(x)$ : $f$ intégrable $\iff\sum|f(x)|m(x)<+\infty$, et $\int f\,d\mu=\sum f(x)m(x)$ ; comptage sur $\mathbb N$ : $\mathcal L^1_{\mathbb K}(\mu)=\ell^1_{\mathbb K}(\mathbb N)$ (Ex. 2.20).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 13}
+  essentiel: false
+- id: mesure-n-0099
+  titre: 'Semi-norme et noyau d''une semi-norme'
+  type: definition
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
+  enonce: '$N:X\to\mathbb R_+$ semi-norme : $N\ge0$, $N(\lambda x)=|\lambda|N(x)$, $N(x+y)\le N(x)+N(y)$ ; noyau $\{N=0\}$, sous-espace vectoriel (Déf. 2.21, 2.22).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 13}
+  essentiel: false
+- id: mesure-n-0100
+  titre: 'La semi-norme N1 sur L1'
+  type: propriete
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
+  enonce: '$N_1(f)=\int|f|\,d\mu=\|f\|_1$ est une semi-norme sur $\mathcal L^1_{\mathbb K}(\mu)$, de noyau les fonctions nulles $\mu$-p.p. (Lemme 2.23).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 14}
+  essentiel: true
+- id: mesure-n-0101
+  titre: 'Cas d''égalité dans |∫f| ≤ ∫|f|'
+  type: propriete
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
+  enonce: 'Si $|\int f\,d\mu|=\int|f|\,d\mu$, il existe $\lambda\in\mathbb K$ avec $f=\lambda|f|$ $\mu$-p.p., et $|\lambda|=1$ ; réciproque vraie (Prop. 2.24).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 14}
+  essentiel: false
+- id: mesure-n-0102
+  titre: 'Intégrale de Riemann et intégrale de Lebesgue'
+  type: theoreme
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  sous_chapitre: '2.4 Intégrale de Riemann et intégrale de Lebesgue'
+  enonce: 'Si $f:[a,b]\to\mathbb R$ est Riemann-intégrable, $f$ est mesurable pour la tribu complétée $\overline{\mathcal B}([a,b])$ et $\int_a^bf(x)\,dx=\int_{[a,b]}f\,d\lambda$ (Prop. 2.25, admise).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 14}
   essentiel: true

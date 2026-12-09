@@ -1888,3 +1888,390 @@
   chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
   priorite: 2
   tags: [exemple]
+
+- id: mesure-a-086-1
+  notion: mesure-n-0086
+  recto: 'Déf. 2.1 : intégrale d''une fonction étagée positive'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) espace mesuré ; convention \(0\times(\pm\infty)=0\). On note \(\mathcal E_{\mathbb K}(\mathcal A)\) l''ensemble \(\{f:X\to\mathbb K : f\text{ étagée}\}\), et on privilégie l''écriture « intrinsèque » \(f=\sum_{\alpha\in f(X)}\alpha\mathbf 1_{\{f=\alpha\}}\).<br>Soit \(f\in\mathcal E_{\mathbb R_+}(\mathcal A)\). On définit l''intégrale de \(f\) par rapport à la mesure \(\mu\) par<br>\[\int f\,d\mu:=\sum_{\alpha\in f(X)}\alpha\,\mu(\{f=\alpha\})\in\overline{\mathbb R}_+.\]'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Déf. 2.1, p. 11'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-086-2
+  notion: mesure-n-0086
+  recto: 'Rem. 2.2 : notations, calcul sur une partition, finitude'
+  verso: 'Soit \(f\in\mathcal E_{\mathbb R_+}(\mathcal A)\).<br>— On note également \(\int f(x)\,d\mu(x)\) ou \(\int f(x)\,\mu(dx)\) la quantité \(\int f\,d\mu\).<br>— Si \(f\) s''écrit \(f:=\sum_{i\in I}\alpha_i\mathbf 1_{A_i}\) où \((A_i)_{i\in I}\) est une partition mesurable finie de \(X\), on vérifie immédiatement que \(\int f\,d\mu=\sum_{i\in I}\alpha_i\mu(A_i)\).<br>— \(\int f\,d\mu<+\infty\) ssi \(\mu(\{f\neq0\})<+\infty\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Rem. 2.2, p. 11'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-086-3
+  notion: mesure-n-0086
+  recto: 'Exemple 2.3 : intégrale d''une étagée positive pour Dirac et comptage'
+  verso: '1. Si \(\mu=\delta_a\) et \(f\) étagée positive, alors \(\int f\,d\mu=f(a)\).<br>2. Si \(X=\mathbb N\), \(\mu\) la mesure de comptage, et \(f\) étagée positive, alors \(\int f(n)\,d\mu(n)=\sum_{n\in\mathbb N}f(n)\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Ex. 2.3, p. 11'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-086-4
+  notion: mesure-n-0086
+  recto: 'Preuve : Rem. 2.2 (intégrale d''une étagée positive sur une partition)<br>Montrer que : si \(f=\sum_{j=1}^m\beta_j\mathbf 1_{B_j}\) avec \((B_j)_{1\le j\le m}\) partition mesurable de \(X\) et \(\beta_j\ge0\) (pas nécessairement distincts), alors \(\int f\,d\mu=\sum_{j=1}^m\beta_j\,\mu(B_j)\).'
+  verso: '<b>Idée :</b> la Déf. 2.1 regroupe les points selon la valeur de \(f\). Pour chaque valeur \(\alpha\), l''ensemble \(\{f=\alpha\}\) est la réunion disjointe des \(B_j\) tels que \(\beta_j=\alpha\).<br>L''additivité de \(\mu\) découpe alors \(\mu(\{f=\alpha\})\) en les \(\mu(B_j)\), et on regroupe la somme double.<br><br><b>Preuve détaillée :</b><br>1. Soit \(\alpha\in f(X)\). Tout \(x\in X\) est dans un unique \(B_j\) (partition), et alors \(f(x)=\beta_j\). Donc \(\{f=\alpha\}=\bigcup_{j:\beta_j=\alpha}B_j\), réunion de \(B_j\) deux à deux disjoints.<br>2. Additivité de \(\mu\) (Déf. 1.18, \(\sigma\)-additivité complétée par des \(\emptyset\)) : \(\mu(\{f=\alpha\})=\sum_{j:\beta_j=\alpha}\mu(B_j)\).<br>3. Déf. 2.1 :<br>\[\int f\,d\mu=\sum_{\alpha\in f(X)}\alpha\,\mu(\{f=\alpha\})=\sum_{\alpha\in f(X)}\ \sum_{j:\beta_j=\alpha}\beta_j\,\mu(B_j).\]<br>4. Chaque \(j\) avec \(B_j\neq\emptyset\) apparaît une seule fois (pour \(\alpha=\beta_j\in f(X)\)) ; un \(B_j=\emptyset\) donne \(\beta_j\mu(\emptyset)=0\) (complément, vérifié par Claude). Somme finie de termes \(\ge0\) : on peut regrouper, d''où \(\int f\,d\mu=\sum_{j=1}^m\beta_j\,\mu(B_j)\).'
+  source: 'Cours Paris Cité, notes du CM du 01/12/2026, p. 1 (Rem. 2.2 du poly complet, p. 11)'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-087-1
+  notion: mesure-n-0087
+  recto: 'Prop. 2.4 (1) : additivité de l''intégrale des étagées positives'
+  verso: 'Soit \(f,g\in\mathcal E_{\mathbb R_+}(\mathcal A)\). Alors \(\int(f+g)\,d\mu=\int f\,d\mu+\int g\,d\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.4, p. 11'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-087-2
+  notion: mesure-n-0087
+  recto: 'Prop. 2.4 (2) : croissance de l''intégrale des étagées positives'
+  verso: 'Soit \(f,g\in\mathcal E_{\mathbb R_+}(\mathcal A)\). Alors \(f\le g\Rightarrow\int f\,d\mu\le\int g\,d\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.4, p. 11'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-087-3
+  notion: mesure-n-0087
+  recto: 'Prop. 2.4 (3) : homogénéité de l''intégrale des étagées positives'
+  verso: 'Soit \(f\in\mathcal E_{\mathbb R_+}(\mathcal A)\). Alors \(\forall\lambda\ge0\), \(\int\lambda f\,d\mu=\lambda\int f\,d\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.4, p. 11'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-087-4
+  notion: mesure-n-0087
+  recto: 'Preuve : Prop. 2.4 (1) (additivité, étagées positives)<br>Montrer que : pour \(f,g\in\mathcal E_{\mathbb R_+}(\mathcal A)\), \(\int(f+g)\,d\mu=\int f\,d\mu+\int g\,d\mu\).'
+  verso: '<b>Idée :</b> on écrit \(f\) et \(g\) sur deux partitions \((A_i)\) et \((B_j)\). Sur chaque \(A_i\cap B_j\), \(f+g\) vaut \(\alpha_i+\beta_j\), et ces morceaux forment une partition.<br>On développe \(\sum(\alpha_i+\beta_j)\mu(A_i\cap B_j)\) en deux sommes, puis l''additivité de \(\mu\) recolle \(\sum_j\mu(A_i\cap B_j)=\mu(A_i)\) et \(\sum_i\mu(A_i\cap B_j)=\mu(B_j)\).<br><br><b>Preuve détaillée :</b><br>1. On écrit \(f=\sum_{i\in I}\alpha_i\mathbf 1_{A_i}\) et \(g=\sum_{j\in J}\beta_j\mathbf 1_{B_j}\), avec \(I,J\) finis, \((A_i)_{i\in I}\), \((B_j)_{j\in J}\) deux partitions mesurables de \(X\), et \(\alpha_i\ge0\), \(\beta_j\ge0\) (écriture intrinsèque, Déf. 2.1).<br>2. Sur \(A_i\cap B_j\), \(f=\alpha_i\) et \(g=\beta_j\) : \(f+g=\sum_{i\in I}\sum_{j\in J}(\alpha_i+\beta_j)\mathbf 1_{A_i\cap B_j}\). Les \(A_i\cap B_j\) (\(i\in I\), \(j\in J\)) sont mesurables (tribu stable par intersection, Prop. 1.3), deux à deux disjoints et recouvrent \(X\) : c''est une partition mesurable finie de \(X\).<br>3. Rem. 2.2 (calcul sur une partition), puis on sépare la somme finie :<br>\[\int(f+g)\,d\mu=\sum_{i,j}(\alpha_i+\beta_j)\mu(A_i\cap B_j)=\sum_{i\in I}\alpha_i\sum_{j\in J}\mu(A_i\cap B_j)+\sum_{j\in J}\beta_j\sum_{i\in I}\mu(A_i\cap B_j).\]<br>4. Pour \(i\) fixé, les \(A_i\cap B_j\), \(j\in J\), sont disjoints ; additivité de \(\mu\) : \(\sum_j\mu(A_i\cap B_j)=\mu\big(\bigcup_j(A_i\cap B_j)\big)=\mu(A_i\cap X)=\mu(A_i)\). De même, pour \(j\) fixé, \(\sum_i\mu(A_i\cap B_j)=\mu(X\cap B_j)=\mu(B_j)\).<br>5. Donc \(\int(f+g)\,d\mu=\sum_i\alpha_i\mu(A_i)+\sum_j\beta_j\mu(B_j)=\int f\,d\mu+\int g\,d\mu\) (Rem. 2.2).'
+  source: 'Cours Paris Cité, notes du CM du 01/12/2026 (feuille de preuves), p. 1-2'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-087-5
+  notion: mesure-n-0087
+  recto: 'Preuve : Prop. 2.4 (2) et (3) (croissance, homogénéité, étagées positives)<br>Montrer que : pour \(f,g\in\mathcal E_{\mathbb R_+}(\mathcal A)\) et \(\lambda\ge0\), \(\int\lambda f\,d\mu=\lambda\int f\,d\mu\), et \(f\le g\Rightarrow\int f\,d\mu\le\int g\,d\mu\).'
+  verso: '<b>Idée :</b> homogénéité : \(\lambda f\) s''écrit sur la même partition avec les valeurs \(\lambda\alpha_i\).<br>Croissance : \(g=f+(g-f)\) avec \(g-f\) étagée positive, puis l''additivité (1) et \(\int(g-f)\,d\mu\ge0\).<br><br><b>Preuve détaillée :</b><br>1. Homogénéité. \(f=\sum_{i\in I}\alpha_i\mathbf 1_{A_i}\) sur une partition mesurable finie, donc \(\lambda f=\sum_{i\in I}(\lambda\alpha_i)\mathbf 1_{A_i}\), étagée positive (\(\lambda\ge0\)).<br>2. Rem. 2.2 : \(\int\lambda f\,d\mu=\sum_i(\lambda\alpha_i)\mu(A_i)=\lambda\sum_i\alpha_i\mu(A_i)=\lambda\int f\,d\mu\) (somme finie ; pour \(\lambda=0\) les deux membres valent \(0\) avec la convention \(0\times(+\infty)=0\), complément).<br>3. Croissance. \(f\le g\), et \(f,g\) ne prennent que des valeurs finies : \(g-f\) est étagée (Prop. 1.16 : combinaison linéaire) et \(\ge0\), donc \(g-f\in\mathcal E_{\mathbb R_+}(\mathcal A)\).<br>4. Par (1) : \(\int g\,d\mu=\int\big(f+(g-f)\big)\,d\mu=\int f\,d\mu+\int(g-f)\,d\mu\).<br>5. \(\int(g-f)\,d\mu\ge0\) (Déf. 2.1 : somme de termes \(\alpha\,\mu(\cdot)\ge0\)), donc \(\int g\,d\mu\ge\int f\,d\mu\).'
+  source: 'Cours Paris Cité, notes du CM du 01/12/2026 (feuille de preuves), p. 2'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-088-1
+  notion: mesure-n-0088
+  recto: 'Déf. 2.5 : intégrale sur une partie mesurable'
+  verso: 'Soit \(A\in\mathcal A\) et \(f\in\mathcal E_{\mathbb R_+}(\mathcal A)\). On définit<br>\[\int_Af\,d\mu=\int f\mathbf 1_A\,d\mu.\]<br>(CM : \(f\mathbf 1_A\in\mathcal E_{\mathbb R_+}(\mathcal A)\), et \(\int_Xf\,d\mu=\int f\,d\mu\).)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Déf. 2.5, p. 11'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-089-1
+  notion: mesure-n-0089
+  recto: 'Lemme 2.6 : intégrale d''une étagée positive sur une suite croissante d''ensembles'
+  verso: 'Soit \(f\in\mathcal E_{\mathbb R_+}(\mathcal A)\) et \(E_n\in\mathcal A\), \(n\in\mathbb N\), tels que pour tout \(n\in\mathbb N\), \(E_n\subset E_{n+1}\) et \(X=\bigcup_nE_n\). Alors<br>\[\int f\,d\mu=\lim_{n\to+\infty}\int_{E_n}f\,d\mu.\]'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Lemme 2.6, p. 11'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-089-2
+  notion: mesure-n-0089
+  recto: 'Preuve : Lemme 2.6<br>Montrer que : si \(f\in\mathcal E_{\mathbb R_+}(\mathcal A)\) et \((E_n)\) est une suite croissante de \(\mathcal A\) avec \(\bigcup_nE_n=X\), alors \(\int f\,d\mu=\lim_{n\to+\infty}\int_{E_n}f\,d\mu\).'
+  verso: '<b>Idée :</b> avec \(f=\sum\alpha_i\mathbf 1_{A_i}\), on a \(\int_{E_n}f\,d\mu=\sum_i\alpha_i\,\mu(A_i\cap E_n)\).<br>Pour chaque \(i\), \((A_i\cap E_n)_n\) croît vers \(A_i\) : continuité séquentielle croissante de \(\mu\).<br>La somme est finie, donc la limite passe dans la somme.<br><br><b>Preuve détaillée :</b><br>1. On écrit \(f=\sum_{i\in I}\alpha_i\mathbf 1_{A_i}\), \(I\) fini, \(\alpha_i\ge0\), \(A_i\in\mathcal A\) (partition mesurable).<br>2. \(f\mathbf 1_{E_n}=\sum_{i\in I}\alpha_i\mathbf 1_{A_i}\mathbf 1_{E_n}=\sum_{i\in I}\alpha_i\mathbf 1_{A_i\cap E_n}\) (\(\mathbf 1_A\mathbf 1_B=\mathbf 1_{A\cap B}\)).<br>3. Déf. 2.5, puis Prop. 2.4 (1) et (3) (additivité, homogénéité), puis \(\int\mathbf 1_B\,d\mu=0\times\mu(B^c)+1\times\mu(B)=\mu(B)\) (Déf. 2.1) :<br>\[\int_{E_n}f\,d\mu=\int f\mathbf 1_{E_n}\,d\mu=\sum_{i\in I}\alpha_i\int\mathbf 1_{A_i\cap E_n}\,d\mu=\sum_{i\in I}\alpha_i\,\mu(A_i\cap E_n).\]<br>4. Pour \(i\) fixé, \((A_i\cap E_n)_n\) est une suite de \(\mathcal A\) croissante pour l''inclusion (car \(E_n\subset E_{n+1}\)), et \(\bigcup_n(A_i\cap E_n)=A_i\cap\bigcup_nE_n=A_i\cap X=A_i\).<br>5. Continuité séquentielle croissante (Prop. 1.23 (3)) : \(\lim_{n\to+\infty}\mu(A_i\cap E_n)=\mu(A_i)\).<br>6. Somme finie : la limite passe dans la somme (suites croissantes de \(\overline{\mathbb R}_+\), \(\alpha_i\ge0\)) :<br>\[\lim_{n\to+\infty}\sum_{i\in I}\alpha_i\,\mu(A_i\cap E_n)=\sum_{i\in I}\alpha_i\,\mu(A_i)=\int f\,d\mu.\]'
+  source: 'Cours Paris Cité, notes du CM du 01/12/2026 (feuille de preuves), p. 2-3'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-090-1
+  notion: mesure-n-0090
+  recto: 'Déf. 2.7 : intégrale d''une fonction mesurable positive'
+  verso: 'On note \(\mathcal M_+(\mathcal A)\) l''ensemble \(\{f:X\to\overline{\mathbb R}_+ : f\text{ est }(\mathcal A,\mathcal B(\overline{\mathbb R}_+))\text{-mesurable}\}\).<br>Soit \(f\in\mathcal M_+(\mathcal A)\). On définit<br>\[\int f\,d\mu=\sup\left\{\int\varphi\,d\mu\in\overline{\mathbb R}_+ : \varphi\in\mathcal E_{\mathbb R_+}(\mathcal A),\ \varphi\le f\right\}.\]<br>On dit que \(f\) est \(\mu\)-intégrable si \(\int f\,d\mu<+\infty\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Déf. 2.7, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-090-2
+  notion: mesure-n-0090
+  recto: 'Rem. 2.8 : cohérence et croissance de l''intégrale des fonctions positives'
+  verso: '— Si \(f\in\mathcal E_{\mathbb R_+}(\mathcal A)\), on retrouve la définition de la section précédente (Déf. 2.1).<br>— Si \(f\le g\) avec \(f,g\in\mathcal M_+(\mathcal A)\), alors \(\int f\,d\mu\le\int g\,d\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Rem. 2.8, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-091-1
+  notion: mesure-n-0091
+  recto: 'Thm 2.9 : théorème de Beppo-Levi (convergence monotone)'
+  verso: 'Soit \(f_n\), \(n\in\mathbb N\), une suite <b>croissante</b> de fonctions de \(\mathcal M_+(\mathcal A)\). Alors la fonction \(f\) définie par \(f=\lim_{n\to\infty}f_n\) vérifie \(f\in\mathcal M_+(\mathcal A)\) et<br>\[\int f\,d\mu=\lim_{n\to+\infty}\int f_n\,d\mu.\]'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Thm 2.9, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-091-2
+  notion: mesure-n-0091
+  recto: 'Preuve : Thm 2.9 (Beppo-Levi), 1/2 : \(\lim\int f_n\le\int f\)<br>Montrer que : si \((f_n)\) est une suite croissante de \(\mathcal M_+(\mathcal A)\) et \(f=\lim f_n\), alors \(f\in\mathcal M_+(\mathcal A)\) et \(\lim_{n\to+\infty}\int f_n\,d\mu\le\int f\,d\mu\).'
+  verso: '<b>Idée :</b> la suite \((\int f_n\,d\mu)\) est croissante (croissance de l''intégrale), donc elle a une limite.<br>Chaque \(f_n\) est \(\le f\), donc chaque \(\int f_n\,d\mu\le\int f\,d\mu\), et la limite aussi.<br><br><b>Preuve détaillée :</b><br>1. \(f=\lim f_n=\sup_nf_n\) (suite croissante) est mesurable à valeurs dans \(\overline{\mathbb R}_+\) (Prop. 1.14 (2) : le sup d''une suite de fonctions mesurables est mesurable) : \(f\in\mathcal M_+(\mathcal A)\) (complément, vérifié par Claude).<br>2. \(f_n\le f_{n+1}\), donc \(\int f_n\,d\mu\le\int f_{n+1}\,d\mu\) (Rem. 2.8 : croissance) : la suite \((\int f_n\,d\mu)_n\) est croissante dans \(\overline{\mathbb R}_+\), elle a une limite dans \(\overline{\mathbb R}_+\).<br>3. \(f_n\le f\) pour tout \(n\) (suite croissante de limite \(f\)), donc \(\int f_n\,d\mu\le\int f\,d\mu\) (Rem. 2.8).<br>4. Passage à la limite dans l''inégalité : \(\lim_{n\to+\infty}\int f_n\,d\mu\le\int f\,d\mu\).'
+  source: 'Cours Paris Cité, notes du CM du 08/12/2026, p. 2'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-091-3
+  notion: mesure-n-0091
+  recto: 'Preuve : Thm 2.9 (Beppo-Levi), 2/2 : \(\int f\le\lim\int f_n\)<br>Montrer que : si \((f_n)\) est une suite croissante de \(\mathcal M_+(\mathcal A)\) et \(f=\lim f_n\), alors \(\int f\,d\mu\le\lim_{n\to+\infty}\int f_n\,d\mu\).'
+  verso: '<b>Idée :</b> par définition de \(\int f\), il suffit de battre chaque étagée \(\varphi\le f\). On perd un peu : \(\lambda\varphi\) avec \(\lambda\in]0,1[\).<br>L''ensemble \(E_n=\{f_n\ge\lambda\varphi\}\cup\{f=0\}\) croît vers \(X\), et \(\int f_n\,d\mu\ge\lambda\int_{E_n}\varphi\,d\mu\to\lambda\int\varphi\,d\mu\) (Lemme 2.6).<br>On fait \(\lambda\to1\), puis on prend le sup sur \(\varphi\).<br><br><b>Preuve détaillée :</b><br>1. Soit \(\varphi\in\mathcal E_{\mathbb R_+}(\mathcal A)\) telle que \(\varphi\le f\), et soit \(\lambda\in]0,1[\). Pour \(n\in\mathbb N\), on pose \(E_n=\{f_n\ge\lambda\varphi\}\cup\{f=0\}\) (dans \(\mathcal A\) : ensembles définis par des fonctions mesurables).<br>2. \((E_n)\) est croissante pour l''inclusion : si \(f_n(x)\ge\lambda\varphi(x)\), alors \(f_{n+1}(x)\ge f_n(x)\ge\lambda\varphi(x)\) (suite croissante).<br>3. \(\bigcup_nE_n=X\). On a \(X=\{f>0\}\cup\{f=0\}\), et \(\{f=0\}\subset E_n\). Si \(f(x)>0\), alors \(\lambda\varphi(x)<f(x)\) (\(\lambda<1\), \(\varphi(x)\le f(x)\), \(\varphi(x)\) fini). Comme \(f_n(x)\to f(x)\) en croissant, il existe \(n\in\mathbb N\) avec \(\lambda\varphi(x)\le f_n(x)\le f(x)\), donc \(x\in E_n\).<br>4. Sur \(E_n\), \(f_n\ge\lambda\varphi\) (sur \(\{f=0\}\), \(0\le\varphi\le f\) donne \(\varphi=0\le f_n\) ; complément). Donc, avec \(\int_{E_n}h\,d\mu:=\int h\mathbf 1_{E_n}\,d\mu\) :<br>\[\int_{E_n}f_n\,d\mu\ge\int_{E_n}\lambda\varphi\,d\mu=\lambda\int_{E_n}\varphi\,d\mu\]<br>(Rem. 2.8 : croissance ; Prop. 2.4 (3) : homogénéité).<br>5. \(f_n\ge0\), donc \(f_n=f_n\mathbf 1_X\ge f_n\mathbf 1_{E_n}\), et \(\int f_n\,d\mu\ge\int_{E_n}f_n\,d\mu\) (Rem. 2.8). Ainsi \(\int f_n\,d\mu\ge\lambda\int_{E_n}\varphi\,d\mu\).<br>6. Limite en \(n\) : \(\varphi\) étagée positive, \((E_n)\) croissante de réunion \(X\), donc Lemme 2.6 :<br>\[\lim_{n\to+\infty}\int f_n\,d\mu\ge\lambda\lim_{n\to+\infty}\int_{E_n}\varphi\,d\mu=\lambda\int\varphi\,d\mu.\quad(*)\]<br>7. Si \(\int\varphi\,d\mu=+\infty\) : \((*)\) donne \(\lim\int f_n\,d\mu=+\infty\ge\int f\,d\mu\). Si \(\int\varphi\,d\mu<+\infty\) : \((*)\) est vraie pour tout \(\lambda\in]0,1[\) ; en faisant tendre \(\lambda\to1\), \(\lim\int f_n\,d\mu\ge\int\varphi\,d\mu\).<br>8. Ceci vaut pour toute \(\varphi\in\mathcal E_{\mathbb R_+}(\mathcal A)\) telle que \(\varphi\le f\) : en passant au sup (Déf. 2.7), \(\lim_{n\to+\infty}\int f_n\,d\mu\ge\sup\{\int\varphi\,d\mu\}=\int f\,d\mu\).'
+  source: 'Cours Paris Cité, notes du CM du 08/12/2026, p. 2-3'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-092-1
+  notion: mesure-n-0092
+  recto: 'Prop. 2.10 (1) : additivité de l''intégrale des fonctions mesurables positives'
+  verso: 'Soit \(f,g\in\mathcal M_+(\mathcal A)\). Alors \(\int(f+g)\,d\mu=\int f\,d\mu+\int g\,d\mu\) (additivité).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.10, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-092-2
+  notion: mesure-n-0092
+  recto: 'Prop. 2.10 (2) : positive homogénéité de l''intégrale des fonctions mesurables positives'
+  verso: 'Soit \(f\in\mathcal M_+(\mathcal A)\). Alors \(\forall\lambda\ge0\), \(\int\lambda f\,d\mu=\lambda\int f\,d\mu\) (positive homogénéité).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.10, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-092-3
+  notion: mesure-n-0092
+  recto: 'Preuve : Prop. 2.10 (1) (additivité, fonctions mesurables positives)<br>Montrer que : pour \(f,g\in\mathcal M_+(\mathcal A)\), \(\int(f+g)\,d\mu=\int f\,d\mu+\int g\,d\mu\).'
+  verso: '<b>Idée :</b> c''est vrai pour les étagées (Prop. 2.4). On approche \(f\) et \(g\) par des suites croissantes d''étagées positives (lemme fondamental d''approximation) ; la somme approche \(f+g\).<br>On passe à la limite avec Beppo-Levi, trois fois.<br><br><b>Preuve détaillée :</b><br>1. Pour \(f,g\in\mathcal E_{\mathbb R_+}(\mathcal A)\), c''est la Prop. 2.4 (1).<br>2. Soit \(f,g\in\mathcal M_+(\mathcal A)\). Lemme fondamental d''approximation (Thm 1.17, cas \(f\ge0\)) : il existe deux suites croissantes \((f_n)\), \((g_n)\) de fonctions étagées positives telles que \(\lim f_n=f\) et \(\lim g_n=g\).<br>3. Pour tout \(n\), \(f_n+g_n\in\mathcal E_{\mathbb R_+}(\mathcal A)\) (Prop. 1.16), la suite \((f_n+g_n)\) est croissante et \(\lim_{n\to+\infty}(f_n+g_n)=f+g\) (somme de limites dans \(\overline{\mathbb R}_+\), pas de forme \(\infty-\infty\)).<br>4. Beppo-Levi (Thm 2.9 : suite croissante de \(\mathcal M_+(\mathcal A)\)) : \(\int(f+g)\,d\mu=\lim_{n\to+\infty}\int(f_n+g_n)\,d\mu\).<br>5. Prop. 2.4 (1), puis limites de deux suites croissantes de \(\overline{\mathbb R}_+\) :<br>\[\int(f+g)\,d\mu=\lim_{n\to+\infty}\Big(\int f_n\,d\mu+\int g_n\,d\mu\Big)=\lim_{n\to+\infty}\int f_n\,d\mu+\lim_{n\to+\infty}\int g_n\,d\mu.\]<br>6. Beppo-Levi pour \((f_n)\) et pour \((g_n)\) : \(=\int f\,d\mu+\int g\,d\mu\).'
+  source: 'Cours Paris Cité, notes du CM du 08/12/2026, p. 3'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-093-1
+  notion: mesure-n-0093
+  recto: 'Prop. 2.11 (1) : inégalité de Markov'
+  verso: 'Soit \(f\in\mathcal M_+(\mathcal A)\). Alors \(\forall a>0\), \(\mu(\{f\ge a\})\le\frac1a\int f\,d\mu\) (inégalité de Markov).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.11, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-093-2
+  notion: mesure-n-0093
+  recto: 'Prop. 2.11 (2) : intégrale finie ⇒ fonction finie presque partout'
+  verso: 'Soit \(f\in\mathcal M_+(\mathcal A)\). Alors \(\int f\,d\mu<+\infty\Rightarrow f<+\infty\) \(\mu\)-presque partout (i.e. \(\mu(\{x\in X : f(x)=+\infty\})=0\), CM).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.11, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-093-3
+  notion: mesure-n-0093
+  recto: 'Prop. 2.11 (3) : intégrale nulle'
+  verso: 'Soit \(f\in\mathcal M_+(\mathcal A)\). Alors \(\int f\,d\mu=0\Leftrightarrow f=0\) \(\mu\)-presque partout.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.11, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-093-4
+  notion: mesure-n-0093
+  recto: 'Prop. 2.11 (4) : égalité presque partout et intégrale (fonctions positives)'
+  verso: 'Soit \(f,g\in\mathcal M_+(\mathcal A)\). Alors \(f=g\) \(\mu\)-presque partout \(\Longrightarrow\int f\,d\mu=\int g\,d\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.11, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-093-5
+  notion: mesure-n-0093
+  recto: 'Preuve : Prop. 2.11 (1) (inégalité de Markov)<br>Montrer que : pour \(f\in\mathcal M_+(\mathcal A)\) et \(a>0\), \(\mu(\{f\ge a\})\le\frac1a\int f\,d\mu\).'
+  verso: '<b>Idée :</b> \(f\) est au-dessus de l''étagée \(a\mathbf 1_{\{f\ge a\}}\), dont l''intégrale vaut \(a\,\mu(\{f\ge a\})\). Croissance de l''intégrale, puis on divise par \(a>0\).<br><br><b>Preuve détaillée :</b><br>1. \(f\ge a\mathbf 1_{\{f\ge a\}}\) : sur \(\{f\ge a\}\), \(f\ge a\) ; ailleurs, \(f\ge0\) (\(f\) à valeurs dans \(\overline{\mathbb R}_+\)).<br>2. \(\{f\ge a\}=f^{-1}([a,+\infty])\in\mathcal A\) (\(f\) mesurable), donc \(a\mathbf 1_{\{f\ge a\}}\in\mathcal E_{\mathbb R_+}(\mathcal A)\).<br>3. Croissance (Rem. 2.8), puis Déf. 2.1 :<br>\[\int f\,d\mu\ge\int a\mathbf 1_{\{f\ge a\}}\,d\mu=a\,\mu(\{f\ge a\}).\]<br>4. \(a>0\) : on divise, \(\mu(\{f\ge a\})\le\frac1a\int f\,d\mu\).'
+  source: 'Cours Paris Cité, notes du CM du 08/12/2026, p. 4'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-093-6
+  notion: mesure-n-0093
+  recto: 'Preuve : Prop. 2.11 (2) (intégrale finie ⇒ \(f\) finie p.p.)<br>Montrer que : pour \(f\in\mathcal M_+(\mathcal A)\), \(\int f\,d\mu<+\infty\Rightarrow\mu(\{f=+\infty\})=0\).'
+  verso: '<b>Idée :</b> \(\{f=+\infty\}=\bigcap_n\{f\ge n\}\), intersection décroissante. Markov rend \(\mu(\{f\ge n\})\) fini (hypothèse de la continuité décroissante) et majoré par \(\frac1n\int f\,d\mu\to0\).<br><br><b>Preuve détaillée :</b><br>1. \(\{f=+\infty\}=\bigcap_{n\ge1}\{f\ge n\}\) : \(f(x)=+\infty\) ssi \(f(x)\ge n\) pour tout \(n\).<br>2. Les ensembles \(\{f\ge n\}\) sont décroissants pour l''inclusion.<br>3. Markov (Prop. 2.11 (1), \(a=n>0\)) : \(\mu(\{f\ge n\})\le\frac1n\int f\,d\mu<+\infty\) (hypothèse \(\int f\,d\mu<+\infty\)). En particulier \(\mu(\{f\ge1\})<+\infty\).<br>4. Continuité séquentielle décroissante (Prop. 1.23 (4), hypothèse : une mesure finie, ici \(\mu(\{f\ge1\})\)) : \(\mu(\{f=+\infty\})=\lim_{n\to+\infty}\mu(\{f\ge n\})\).<br>5. \(0\le\mu(\{f\ge n\})\le\frac1n\int f\,d\mu\xrightarrow[n\to+\infty]{}0\), donc \(\mu(\{f=+\infty\})=0\) : \(f<+\infty\) \(\mu\)-presque partout (Déf. 1.29).'
+  source: 'Cours Paris Cité, notes du CM du 08/12/2026, p. 4'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-093-7
+  notion: mesure-n-0093
+  recto: 'Preuve : Prop. 2.11 (4) (égalité p.p. ⇒ même intégrale)<br>Montrer que : pour \(f,g\in\mathcal M_+(\mathcal A)\), \(f=g\) \(\mu\)-p.p. \(\Rightarrow\int f\,d\mu=\int g\,d\mu\).'
+  verso: '<b>Idée :</b> \(\max(f,g)\) et \(\min(f,g)\) coïncident p.p. On écrit \(\max=(\max-\min)+\min\) : l''intégrale de \(\max-\min\) est nulle par (3), donc \(\int\max=\int\min\).<br>Enfin \(f\) et \(g\) sont encadrés par \(\min\) et \(\max\).<br><br><b>Preuve détaillée :</b><br>1. \(\max(f,g)\) et \(\min(f,g)\) sont dans \(\mathcal M_+(\mathcal A)\) (Ex. 1.13, Prop. 1.14). Comme \(f=g\) \(\mu\)-p.p., \(\max(f,g)=\min(f,g)\) \(\mu\)-p.p.<br>2. On pose \(h=\max(f,g)-\min(f,g)\in\mathcal M_+(\mathcal A)\) (avec \(h=0\) là où \(\min(f,g)=+\infty\), pour éviter \(\infty-\infty\) ; complément, vérifié par Claude). Alors \(\max(f,g)=h+\min(f,g)\) et \(h=0\) \(\mu\)-p.p.<br>3. Additivité (Prop. 2.10 (1)) : \(\int\max(f,g)\,d\mu=\int h\,d\mu+\int\min(f,g)\,d\mu\).<br>4. \(h=0\) \(\mu\)-p.p., donc \(\int h\,d\mu=0\) (Prop. 2.11 (3)). Ainsi \(\int\max(f,g)\,d\mu=\int\min(f,g)\,d\mu\).<br>5. \(\min(f,g)\le f\le\max(f,g)\), donc (Rem. 2.8) \(\int\min(f,g)\,d\mu\le\int f\,d\mu\le\int\max(f,g)\,d\mu\) : les deux bornes sont égales, donc \(\int f\,d\mu=\int\min(f,g)\,d\mu\).<br>6. De même \(\int g\,d\mu=\int\min(f,g)\,d\mu\). Ainsi \(\int f\,d\mu=\int g\,d\mu\).'
+  source: 'Cours Paris Cité, notes du CM du 08/12/2026, p. 4'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-094-1
+  notion: mesure-n-0094
+  recto: 'Exemple 2.12 (1 à 3) : intégrales nulles pour la mesure de Lebesgue'
+  verso: '1. Pour \(f=\mathbf 1_{\mathbb Q}\), \(\int f\,d\lambda=0\).<br>2. \(K\) compact de Cantor et \(f=\mathbf 1_K\) : \(\int f\,d\lambda=0\).<br>3. Si \(f=g\mathbf 1_A\) avec \(g\ge0\) et \(\lambda(A)=0\), alors \(\int f\,d\lambda=0\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Ex. 2.12, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 3
+  tags: [exemple]
+
+- id: mesure-a-094-2
+  notion: mesure-n-0094
+  recto: 'Exemple 2.12 (4 et 5) : intégrale pour la mesure de comptage et pour une mesure discrète'
+  verso: '4. \(X=\mathbb N\), \(\mathcal A=\mathcal P(\mathbb N)\) et \(\mu(A)=\mathrm{Card}(A)\). On a alors \(\mathcal M_+(\mathcal A)=\{\text{suite }(u_n)_n\text{ à valeurs dans }\overline{\mathbb R}_+\}\), et \(\int_{\mathbb N}u_n\,\mu(dn)=\sum_nu_n\).<br>5. \((X,\mathcal A)\) un espace mesurable tel que \(\mathcal A\) contient les singletons. Soit \(N\) une partie dénombrable de \(X\) et \(m:a\in N\mapsto m(a)\in]0,+\infty[\). Pour \(A\in\mathcal A\), on définit \(\mu(A)=\sum_{a\in A\cap N}m(a)=\sum_{a\in N}m(a)\mathbf 1_A(a)\).<br>Pour \(f\in\mathcal M_+(\mathcal A)\), on a \(\int f\,d\mu=\sum_{a\in N}f(a)m(a)\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Ex. 2.12, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 3
+  tags: [exemple]
+
+- id: mesure-a-094-3
+  notion: mesure-n-0094
+  recto: 'Rem. 2.13 : \(f<+\infty\) p.p. n''implique pas \(\int f\,d\mu<+\infty\)'
+  verso: '<b>Attention :</b> \(f<+\infty\) \(\mu\)-p.p. <b>n''implique pas</b> \(\int f\,d\mu<+\infty\) (la réciproque de la Prop. 2.11 (2) est fausse).<br>Contre-exemple : l''espace mesurable \((\mathbb N,\mathcal P(\mathbb N))\) muni de la mesure de comptage \(\mu\). Soit \(u_0=0\) et \(u_n=1/n\), \(n\ge1\). Alors \(\int u_n\,\mu(dn)=\sum_nu_n=+\infty\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Rem. 2.13, p. 12'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 3
+  tags: [exemple]
+
+- id: mesure-a-095-1
+  notion: mesure-n-0095
+  recto: 'Déf. 2.14 : fonction \(\mu\)-intégrable, espace \(\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)\)'
+  verso: 'Dans cette partie \(\mathbb K=\mathbb R\), \(\overline{\mathbb R}\) ou \(\mathbb C\).<br>Soit \(f:(X,\mathcal A)\to(\mathbb K,\mathcal B(\mathbb K))\) mesurable. On dit que \(f\) est \(\mu\)-intégrable si \(|f|\) est \(\mu\)-intégrable (i.e. \(\int|f|\,d\mu<+\infty\)).<br>On note \(\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)\) l''ensemble des fonctions de \((X,\mathcal A)\) dans \((\mathbb K,\mathcal B(\mathbb K))\) \(\mu\)-intégrables.<br>(Rem. 2.15 : on note aussi, sans ambiguïté, \(\mathcal L^1_{\mathbb K}(\mu)\) ou \(\mathcal L^1_{\mathbb K}\).)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Déf. 2.14, p. 13'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-095-2
+  notion: mesure-n-0095
+  recto: 'Rem. 2.16 : intégrabilité par parties positive et négative, réelle et imaginaire'
+  verso: '— Si \(f\) est à valeurs dans \(\overline{\mathbb R}\), on a \(|f|=f_++f_-\). Donc \(f\in\mathcal L^1_{\overline{\mathbb R}}(\mu)\iff f_+,f_-\in\mathcal L^1_{\overline{\mathbb R}}(\mu)\).<br>— Si \(f\) est à valeurs dans \(\mathbb C\), \(f\in\mathcal L^1_{\mathbb C}(\mu)\iff\Re(f),\Im(f)\in\mathcal L^1_{\mathbb R}(\mu)\) (coquille du poly corrigée : « \(\mathcal L_{\mathbb R}d^1\) »).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Rem. 2.16, p. 13'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-096-1
+  notion: mesure-n-0096
+  recto: 'Déf. 2.17 : intégrale d''une fonction intégrable (réelle, complexe)'
+  verso: '— Si \(f\in\mathcal L^1_{\overline{\mathbb R}}(\mu)\), on pose \(\int f\,d\mu=\int f_+\,d\mu-\int f_-\,d\mu\).<br>— Si \(f\in\mathcal L^1_{\mathbb C}(\mu)\), on pose \(\int f\,d\mu=\int\Re(f)\,d\mu+i\int\Im(f)\,d\mu\).<br>(Les deux intégrales de droite sont finies par la Rem. 2.16 : pas de forme \(\infty-\infty\).)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Déf. 2.17, p. 13'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-097-1
+  notion: mesure-n-0097
+  recto: 'Prop. 2.18 (1) : \(\left|\int f\,d\mu\right|\le\int|f|\,d\mu\)'
+  verso: 'Soit \(f\in\mathcal L^1_{\mathbb K}(\mu)\) avec \(\mathbb K=\mathbb R\) ou \(\mathbb C\). Alors \(\left|\int f\,d\mu\right|\le\int|f|\,d\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.18, p. 13'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-097-2
+  notion: mesure-n-0097
+  recto: 'Prop. 2.18 (2) : \(\mathcal L^1_{\mathbb K}(\mu)\) espace vectoriel, intégrale linéaire'
+  verso: '\(\mathbb K=\mathbb R\) ou \(\mathbb C\). \(\mathcal L^1_{\mathbb K}(\mu)\) est un \(\mathbb K\)-espace vectoriel et \(f\mapsto\int f\,d\mu\) est une forme linéaire positive sur cet espace vectoriel.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.18, p. 13'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-097-3
+  notion: mesure-n-0097
+  recto: 'Prop. 2.18 (3) et Rem. 2.19 : croissance de l''intégrale sur \(\mathcal L^1_{\mathbb R}\)'
+  verso: 'Soit \(f,g\in\mathcal L^1_{\mathbb R}(\mu)\).<br>Prop. 2.18 (3) : si \(f\le g\), alors \(\int f\,d\mu\le\int g\,d\mu\).<br>Rem. 2.19 : si \(f\le g\) \(\mu\)-presque partout, alors \(\int f\,d\mu\le\int g\,d\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.18 et Rem. 2.19, p. 13'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-097-4
+  notion: mesure-n-0097
+  recto: 'Prop. 2.18 (4) : égalité presque partout et intégrale (fonctions intégrables)'
+  verso: 'Soit \(f,g\in\mathcal L^1_{\mathbb K}(\mu)\) avec \(\mathbb K=\mathbb R\) ou \(\mathbb C\). Si \(f=g\) \(\mu\)-presque partout, alors \(\int f\,d\mu=\int g\,d\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.18, p. 13'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-098-1
+  notion: mesure-n-0098
+  recto: 'Exemple 2.20 : intégrabilité pour une mesure discrète, \(\mathcal L^1\) de la mesure de comptage'
+  verso: '1. \(X\) dénombrable, \(\mathcal A=\mathcal P(X)\) et \(\mu(A)=\sum_{x\in A}m(x)\) où \(m:x\in X\mapsto m(x)\in\mathbb R_+\). Alors \(f:X\to\overline{\mathbb R}\) est \(\mu\)-intégrable si et seulement si \(\sum_{x\in X}|f(x)|m(x)<+\infty\), et dans ce cas \(\int f\,d\mu=\sum_{x\in X}f(x)m(x)<+\infty\).<br>2. Sur \((\mathbb N,\mathcal P(\mathbb N))\) muni de la mesure de comptage \(\mu\), il y a identité entre fonctions \(\mu\)-intégrables et séries absolument convergentes : \(\mathcal L^1_{\mathbb K}(\mu)=\ell^1_{\mathbb K}(\mathbb N)\). (On parle de familles « absolument sommables » si l''on remplace \(\mathbb N\) par un ensemble \(X\) dénombrable.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Ex. 2.20, p. 13'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 3
+  tags: [exemple]
+
+- id: mesure-a-099-1
+  notion: mesure-n-0099
+  recto: 'Déf. 2.21 : semi-norme'
+  verso: 'Soit \(X\) un \(\mathbb K\)-espace vectoriel (avec \(\mathbb K=\mathbb R\) ou \(\mathbb C\)). On dit que \(N:X\to\mathbb R_+\) est une semi-norme si<br>1. \(\forall x\in X\), \(N(x)\ge0\),<br>2. \(\forall\lambda\in\mathbb K\), \(N(\lambda x)=|\lambda|N(x)\),<br>3. \(\forall x\in X,\ \forall y\in X\), \(N(x+y)\le N(x)+N(y)\).<br>(Différence avec une norme : \(N(x)=0\) n''implique pas \(x=0\).)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Déf. 2.21, p. 13'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-099-2
+  notion: mesure-n-0099
+  recto: 'Déf. 2.22 : noyau d''une semi-norme'
+  verso: 'On appelle noyau de la semi-norme \(N\) l''ensemble \(\{x\in X : N(x)=0\}\). C''est un sous-espace vectoriel de \(X\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Déf. 2.22, p. 14'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-100-1
+  notion: mesure-n-0100
+  recto: 'Lemme 2.23 : la semi-norme \(N_1\) sur \(\mathcal L^1_{\mathbb K}(\mu)\)'
+  verso: 'L''application<br>\[N_1:\mathcal L^1_{\mathbb K}(\mu)\to\mathbb R_+,\quad f\mapsto\int|f|\,d\mu=\|f\|_1\]<br>est une semi-norme dont le noyau est l''ensemble des fonctions \(\mu\)-presque partout nulles.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Lemme 2.23, p. 14'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-101-1
+  notion: mesure-n-0101
+  recto: 'Prop. 2.24 : cas d''égalité dans \(\left|\int f\,d\mu\right|\le\int|f|\,d\mu\)'
+  verso: 'Soit \(f\in\mathcal L^1_{\mathbb K}(\mu)\). Si \(\left|\int f\,d\mu\right|=\int|f|\,d\mu\), alors il existe \(\lambda\in\mathbb K\) tel que \(f(x)=\lambda|f(x)|\) pour \(\mu\)-presque tout \(x\in X\). Et donc \(|\lambda|=1\).<br>(La réciproque est vraie également.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.24, p. 14'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 3
+  tags: [propriete]
+
+- id: mesure-a-102-1
+  notion: mesure-n-0102
+  recto: 'Prop. 2.25 (admise) : intégrale de Riemann et intégrale de Lebesgue'
+  verso: 'Soit \(f:[a,b]\to\mathbb R\) Riemann-intégrable. Alors \(f\) est mesurable pour la tribu complétée \(\overline{\mathcal B}([a,b])\) et<br>\[I(f)=\int_a^bf(x)\,dx=\int_{[a,b]}f\,d\lambda.\]<br>Autrement dit, il existe une fonction \(\tilde f\in\mathcal L^1_{\mathbb K}([a,b],\mathcal B([a,b]),\lambda)\) telle que<br>1. \(f=\tilde f\) \(\lambda\)-presque partout,<br>2. \(\int_a^bf(x)\,dx=\int_{[a,b]}\tilde f\,d\lambda\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 2, Prop. 2.25, p. 14'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 2
+  tags: [theoreme]

@@ -1097,3 +1097,207 @@
     fichier: mesure/cours/poly-mesure-integration-complet.pdf
     page: 10
   confiance: sure
+- id: mesure-a-086
+  origine: cours_l3
+  notion: mesure-n-0086
+  titre: 'Intégrale d''une fonction étagée positive'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td5-ex01]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 11
+  confiance: sure
+- id: mesure-a-087
+  origine: cours_l3
+  notion: mesure-n-0087
+  titre: 'Propriétés de l''intégrale des fonctions étagées positives'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 11
+  confiance: sure
+- id: mesure-a-088
+  origine: cours_l3
+  notion: mesure-n-0088
+  titre: 'Intégrale sur une partie mesurable'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 11
+  confiance: sure
+- id: mesure-a-089
+  origine: cours_l3
+  notion: mesure-n-0089
+  titre: 'Intégrale d''une étagée positive sur une suite croissante d''ensembles'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 11
+  confiance: sure
+- id: mesure-a-090
+  origine: cours_l3
+  notion: mesure-n-0090
+  titre: 'Intégrale d''une fonction mesurable positive'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td5-ex02]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 12
+  confiance: sure
+- id: mesure-a-091
+  origine: cours_l3
+  notion: mesure-n-0091
+  titre: 'Théorème de Beppo-Levi (convergence monotone)'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td5-ex05, mes-td5-ex01, mes-td5-ex02, mes-ex-2324-ex02q1]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 12
+  confiance: sure
+- id: mesure-a-092
+  origine: cours_l3
+  notion: mesure-n-0092
+  titre: 'Additivité et homogénéité de l''intégrale des fonctions mesurables positives'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 12
+  confiance: sure
+- id: mesure-a-093
+  origine: cours_l3
+  notion: mesure-n-0093
+  titre: 'Inégalité de Markov ; intégrale finie, nulle, égalité presque partout'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-cc1-2324-ex03]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 12
+  confiance: sure
+- id: mesure-a-094
+  origine: cours_l3
+  notion: mesure-n-0094
+  titre: 'Exemples d''intégrales de fonctions positives ; finitude p.p. sans intégrabilité'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 3
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 12
+  confiance: sure
+- id: mesure-a-095
+  origine: cours_l3
+  notion: mesure-n-0095
+  titre: 'Fonction μ-intégrable, espace L1'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-cc2-2324-ex02]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 13
+  confiance: sure
+- id: mesure-a-096
+  origine: cours_l3
+  notion: mesure-n-0096
+  titre: 'Intégrale d''une fonction intégrable réelle ou complexe'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 13
+  confiance: sure
+- id: mesure-a-097
+  origine: cours_l3
+  notion: mesure-n-0097
+  titre: 'Propriétés de l''intégrale sur L1'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 13
+  confiance: sure
+- id: mesure-a-098
+  origine: cours_l3
+  notion: mesure-n-0098
+  titre: 'Intégrabilité pour une mesure discrète ; L1 de la mesure de comptage'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 3
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 13
+  confiance: sure
+- id: mesure-a-099
+  origine: cours_l3
+  notion: mesure-n-0099
+  titre: 'Semi-norme et noyau d''une semi-norme'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 13
+  confiance: sure
+- id: mesure-a-100
+  origine: cours_l3
+  notion: mesure-n-0100
+  titre: 'La semi-norme N1 sur L1'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 14
+  confiance: sure
+- id: mesure-a-101
+  origine: cours_l3
+  notion: mesure-n-0101
+  titre: 'Cas d''égalité dans |∫f| ≤ ∫|f|'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 3
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 14
+  confiance: sure
+- id: mesure-a-102
+  origine: cours_l3
+  notion: mesure-n-0102
+  titre: 'Intégrale de Riemann et intégrale de Lebesgue'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 14
+  confiance: sure

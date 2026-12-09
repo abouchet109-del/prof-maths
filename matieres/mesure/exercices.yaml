@@ -1114,13 +1114,10 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ) > Comment calculer une intégrale de Lebesgue
+  sous_chapitre: 'Chapitre 2 - Intégration par rapport à une mesure > 2.2 Intégration d''une fonction mesurable positive'
   methodes:
   - mes-m-12
-  notions:
-  - mesure-n-0023
-  - mesure-n-0049
-  - mesure-n-0050
+  notions: [mesure-n-0023, mesure-n-0090, mesure-n-0091]
   importance: secondaire
   justification: méthode standard étagées puis positives, déjà vitale via ex-2526-ex02
   difficulte: 2
@@ -1145,13 +1142,11 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 2 - Intégration par rapport à une mesure > 2.2 Intégration d''une fonction mesurable positive'
   methodes:
   - mes-m-12
   - mes-m-14
-  notions:
-  - mesure-n-0050
-  - mesure-n-0051
+  notions: [mesure-n-0091, mesure-n-0095, mesure-n-0097]
   importance: secondaire
   justification: additivité sur une partition par Beppo-Levi, court
   difficulte: 1
@@ -1240,11 +1235,10 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 3 - Théorèmes de convergence (UVSQ) > Les théorèmes
+  sous_chapitre: 'Chapitre 2 - Intégration par rapport à une mesure > 2.2 Intégration d''une fonction mesurable positive'
   methodes:
   - mes-m-13
-  notions:
-  - mesure-n-0050
+  notions: [mesure-n-0091]
   importance: secondaire
   justification: Beppo-Levi direct, déjà vital via ex-2324-ex02q1
   difficulte: 2
@@ -2299,14 +2293,11 @@
     nature: partiel
     annee: 2023-24
   disponible: true
-  sous_chapitre: Chapitre 2 - Application mesurable et intégrale de Lebesgue (UVSQ) > Notions à maîtriser
+  sous_chapitre: 'Chapitre 2 - Intégration par rapport à une mesure > 2.2 Intégration d''une fonction mesurable positive'
   methodes:
   - mes-m-11
   - mes-m-09
-  notions:
-  - mesure-n-0051
-  - mesure-n-0036
-  - mesure-n-0052
+  notions: [mesure-n-0093, mesure-n-0095, mesure-n-0097, mesure-n-0036]
   importance: vital
   justification: Markov et continuité décroissante, réutilisés dans 5 annales
   difficulte: 1
@@ -3439,11 +3430,10 @@
     nature: exam
     annee: 2023-24
   disponible: true
-  sous_chapitre: Chapitre 3 - Théorèmes de convergence (UVSQ) > Les théorèmes
+  sous_chapitre: 'Chapitre 2 - Intégration par rapport à une mesure > 2.2 Intégration d''une fonction mesurable positive'
   methodes:
   - mes-m-13
-  notions:
-  - mesure-n-0050
+  notions: [mesure-n-0091]
   importance: vital
   justification: limite par Beppo-Levi (monotonie à établir), seule annale de BL pur
   difficulte: 2
