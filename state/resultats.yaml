@@ -854,3 +854,34 @@
   resultat: reussi
   palier_aide: 0
   note: tranché par l'utilisateur ; reprise du 08/12, correction demandée ensuite, rédaction non vue
+- date: 2026-12-09
+  exercice: mes-cc1-2425-ex04
+  resultat: aide
+  palier_aide: 4
+  note: indices puis corrigé (conversation de côté) ; Q3 réussie déclarée par l'utilisateur après lecture du corrigé, sans rédaction envoyée ; temps non donné
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: reussi
+  points:
+    Q1: 'justifier B réunion des traces : les [n,n+1[ recouvrent R'
+    Q2: 'par l''absurde : sigma-additivité puis croissance, corrigé lu'
+- date: 2026-12-09
+  exercice: mes-td4-ex04
+  resultat: presque
+  palier_aide: 0
+  note: tranché par l'utilisateur ; preuve trouvée avant l'indice (indice sans rapport) ; hésitation sur le passage N→∞ ; sans rédaction envoyée ; temps non donné
+- date: 2026-12-09
+  exercice: mes-cc1-2526-ex03
+  resultat: aide
+  palier_aide: 4
+  note: Q3 presque tranché par l'utilisateur, corrigé demandé ; Q4 faite seul ; sans rédaction envoyée ; temps non donné
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: presque
+    Q4: reussi
+  points:
+    Q1: prendre N points distincts, borne N≤kμ(X_n), corrigé lu
+    Q2: A réunion des E_{n,k}, puis réunion de singletons, corrigé lu
+    Q3: 'léger : rédiger seul, A∩B_n disjoints, B=(A∩B)∪(A^c∩B)'

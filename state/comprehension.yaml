@@ -402,7 +402,12 @@ notions:
       source: cours
       extrait: limsup, liminf de la suite A,B,A,B,… calculés justes sans recalcul « par analogie » (A∪B et A∩B)
       verdict: juste
-    maj: 2026-11-23
+    - date: 2026-12-09
+      source: exercice
+      extrait: "Borel-Cantelli : preuve trouvée avant indice (queue de série) ; hésite sur le rôle de N dans l'intersection et le passage à la limite"
+      verdict: partiel
+      exercice: mes-td4-ex04
+    maj: 2026-12-09
   mesure-n-0003:
     niveau: fragile
     vision: 'indicatrice = 0 ou 1 ; 1_{A^c}=1-1_A, 1_{A inter B}=produit ; reunion : a dit min puis corrige en max ; formule 1_A+1_B-1_AB retrouvee'
@@ -1482,6 +1487,9 @@ notions:
     - date: 2026-12-06
       texte: présente la σ-additivité comme un résultat à démontrer par l'intersection vide ; c'est un axiome, la σ-sous-additivité est le théorème. Pense que l'inégalité stricte vient d'une intersection non vide (il faut μ(A∩B)>0)
       statut: ouverte
+    - date: 2026-12-09
+      texte: "redit que l'inégalité stricte vient d'une intersection non vide, contre son propre cas [0,1],[1,2] ; reconnaît « de mesure non nulle » après correction"
+      statut: ouverte
     preuves:
     - date: 2026-12-06
       source: cours
@@ -1491,7 +1499,16 @@ notions:
       source: question
       extrait: 'μ(∪N_n)=0 pour N_n négligeables dans T : stabilité de T par réunion dénombrable puis σ-sous-additivité et μ≥0, juste à froid'
       verdict: juste
-    maj: 2026-12-06
+    - date: 2026-12-09
+      source: cours
+      extrait: "connaît les deux preuves (récurrence puis continuité croissante, disjonction) ; exemple strict juste, cause fausse (non vide)"
+      verdict: partiel
+    - date: 2026-12-09
+      source: exercice
+      extrait: "Borel-Cantelli : croissance puis sigma-sous-additivité sur la queue de la série, trouvées avant l'indice"
+      verdict: juste
+      exercice: mes-td4-ex04
+    maj: 2026-12-09
   mesure-n-0022:
     niveau: fragile
     vision: f mesurable si f^{-1}(B) ∈ T pour tout borélien ; stable par combinaison linéaire, produit, sup, inf, min, max, limsup ; {sup f_n ≤ a} = ∩{f_n ≤ a}
@@ -1977,10 +1994,62 @@ notions:
       extrait: 'relecture de la carte : demande « c''est quoi cette histoire de générateur » à la question 7'
       verdict: partiel
     maj: *id004
+  mesure-p-0002:
+    niveau: inconnue
+    vision: 'Ses mots : « prendre un point de tous les éléments de la partition » ; « on a passé trop de temps, je comprends rien du tout » sur les classes de Vitali'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: 2026-12-09
+      texte: "dit « au moins un » représentant par classe au lieu d'exactement un ; ne voit pas qu'une classe a plusieurs éléments dans [0,1["
+      statut: ouverte
+    - date: 2026-12-09
+      texte: "teste l'appartenance à la classe de x avec y - x mal posé (soustrait 1/3 au lieu de x) ; réparé sur les cas pi après correction"
+      statut: ouverte
+    preuves:
+    - date: 2026-12-09
+      source: cours
+      extrait: "pi-3/4 dans la classe de pi, pi+racine(2) non : juste après deux corrections ; -racine(2) mod 1 et « exactement un » non compris"
+      verdict: partiel
+    maj: 2026-12-09
+  mesure-n-0031:
+    niveau: fragile
+    vision: "mesure telle que lambda([0,1])=1 et invariante par translation ; « c'est très très fort »"
+    liens:
+    - vers: mesure-n-0039
+      texte: "par translation tous les singletons ont la même mesure (trouvé avec la propriété 2 rappelée)"
+    liens_manquants: []
+    confusions:
+    - date: 2026-12-09
+      texte: "appelle le théorème 1.22 « Borel-Cantelli » au lieu de Borel-Lebesgue"
+      statut: ouverte
+    preuves:
+    - date: 2026-12-09
+      source: cours
+      extrait: "propriétés 1 et 2 retrouvées après rappel ; {x} = x + {0} donc même mesure, juste"
+      verdict: partiel
+    maj: 2026-12-09
+  mesure-n-0039:
+    niveau: fragile
+    vision: "« ça fait partie de la définition, mais on le démontre » ; les crochets ne comptent pas car un point est de mesure nulle"
+    liens: []
+    liens_manquants:
+    - vers: mesure-n-0038
+      texte: "pour lambda({x})=0, ne pense pas seul à une partie infinie dénombrable de [0,1] (dénombrabilité puis sigma-additivité)"
+    confusions:
+    - date: 2026-12-09
+      texte: "justifie lambda({x})=0 par « les dénombrables sont négligeables » (circulaire) ; prend lambda(I)=longueur pour la définition"
+      statut: ouverte
+    preuves:
+    - date: 2026-12-09
+      source: cours
+      extrait: "avec indications : singletons égaux par translation, c>0 donne lambda(S)=+inf > 1, donc c=0"
+      verdict: partiel
+    maj: 2026-12-09
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
 - 'bloque plus sur la redaction ecrite que sur l''idee ; saute les justifications qu''il juge ''immediates'' (vide dans T_n, denombrabilite, bien defini) : lui faire ecrire la sous-partie manquante'
 - 'dit « inattention » ou « c''est l''oral » pour des confusions de fond (ouvert/boule ouverte, point dans la boule / boule dans l''ensemble, ponctuel/uniforme) : trancher cas par cas, lui faire écrire la définition avant d''appliquer'
 - 'bon réflexe : retrouve seul des identités et fait des liens (sup dans l''adhérence) ; en fin de séance, fatigué, il bâcle et écrit faux (exo 5) : lui faire relire les ensembles calculés'
-- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice ; 08/12 : dictée vocale (« 1,5 » pour 1/2, « ellipsis » pour Lipschitz, « 3 inversé » pour ε) : s''agace si on lui reprend un mot mal transcrit, vérifier le sens avant de corriger ; un exemple chiffré puis un dessin débloquent ; 08/12 exercices : demande indice puis correction question par question, veut tous les « arguments vitaux » écrits'
+- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice ; 08/12 : dictée vocale (« 1,5 » pour 1/2, « ellipsis » pour Lipschitz, « 3 inversé » pour ε) : s''agace si on lui reprend un mot mal transcrit, vérifier le sens avant de corriger ; un exemple chiffré puis un dessin débloquent ; 08/12 exercices : demande indice puis correction question par question, veut tous les « arguments vitaux » écrits ; 09/12 : le soir, fatigué, lâche une notion longue (« on a passé trop de temps ») ; demande le corrigé puis dit « réussi » : demander la rédaction'

@@ -2851,3 +2851,99 @@
   chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
   priorite: 2
   tags: [propriete]
+
+- id: ex-mes-cc1-2425-ex04
+  exercice: mes-cc1-2425-ex04
+  notion: mesure-n-0039
+  recto: |-
+    <b>Exo mes-cc1-2425-ex04 : Invariance par translation, deux points à distance entière</b><br>
+    Sur \((\mathbb R,\mathcal B(\mathbb R))\), \(\lambda\) mesure de Lebesgue, invariante par translation : \(\lambda(A-x)=\lambda(A)\) où \(A-x=\{a-x,\ a\in A\}\). Soit \(B\in\mathcal B(\mathbb R)\) tel que \(\lambda(B)>1\).<br>
+    1. Montrer que \(\lambda(B)=\sum_{n\in\mathbb Z}\lambda(B\cap[n,n+1[)\), puis que \(\lambda(B)=\sum_{n\in\mathbb Z}\lambda((B-n)\cap[0,1[)\).<br>
+    2. En déduire que les \((B-n)\cap[0,1[\), \(n\in\mathbb Z\), ne sont pas deux à deux disjoints.<br>
+    3. Conclure qu'il existe \(a,b\in B\) tels que \(a-b\) est un entier \(\ge1\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> découper \(B\) selon les intervalles \([n,n+1[\) et tout ramener dans \([0,1[\) : des morceaux de mesure totale \(>1\) ne tiennent pas sans se chevaucher.<br>
+    <br>
+    <b>Correction (corrigé officiel) :</b><br>
+    1a. Les \([n,n+1[\), \(n\in\mathbb Z\), recouvrent \(\mathbb R\) : tout réel \(x\) vérifie \(n\le x\lt n+1\) avec \(n=\lfloor x\rfloor\) <i>(ajout)</i> (définition de la partie entière).<br>
+    1b. Donc \(B=\bigcup_{n\in\mathbb Z}\big(B\cap[n,n+1[\big)\) (distributivité de \(\cap\) sur \(\cup\)).<br>
+    1c. Ces morceaux sont boréliens <i>(ajout)</i> (Déf. 1.1 : tribu, stabilité par intersection) et deux à deux disjoints : si \(n\lt m\), alors \(n+1\le m\) <i>(ajout)</i>.<br>
+    1d. Donc \(\lambda(B)=\sum_{n\in\mathbb Z}\lambda(B\cap[n,n+1[)\) (Déf 1.18 : mesure, σ-additivité ; \(\mathbb Z\) dénombrable ✓, disjoints ✓).<br>
+    1e. Soit \(A_n=B\cap[n,n+1[\). \(x\in A_n-n\iff x+n\in B\cap[n,n+1[\iff x\in(B-n)\cap[0,1[\) (définition de \(A-x\)).<br>
+    1f. Donc \(\lambda(A_n)=\lambda(A_n-n)=\lambda((B-n)\cap[0,1[)\) (hypothèse : invariance par translation), puis on somme sur \(n\) avec 1d.<br>
+    2. Supposons les \(C_n=(B-n)\cap[0,1[\) deux à deux disjoints. Alors
+    \[\lambda(B)=\sum_{n\in\mathbb Z}\lambda(C_n)=\lambda\Big(\bigcup_{n\in\mathbb Z}C_n\Big)\le\lambda([0,1[)=1\]
+    (question 1 ; Déf 1.18 : σ-additivité ; \(\bigcup C_n\subset[0,1[\) et Prop. (i) : croissance ; Prop. : mesure de Lebesgue d'un intervalle). Contradiction avec \(\lambda(B)>1\).<br>
+    3. Il existe donc \(n\ne m\) et \(x\in C_n\cap C_m\) (question 2 : négation de « deux à deux disjoints »). Quitte à échanger, \(n>m\).<br>
+    4. \(x\in B-n\), donc \(a=x+n\in B\) ; \(x\in B-m\), donc \(b=x+m\in B\) (définition de \(B-n\)). Alors \(a-b=n-m\in\mathbb N^*\). \(\square\)<br>
+    <br>
+    <b>Piège :</b> à la question 3, « intersection non vide » suffit (on veut un point) ; pour une inégalité stricte entre mesures il faudrait une intersection de mesure \(>0\).<br>
+    <b>Coquilles / points d'attention :</b> justifier \(B=\bigcup_n(B\cap[n,n+1[)\) par le recouvrement de \(\mathbb R\) (c'est là que tu bloquais) ; écrire la disjonction pour tous les \(n\ne m\), même si elle paraît immédiate.
+  source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/CC1-2024-2025.pdf p.2 (Ex 4). Corrigé officiel : CC1-corrige-2024-2025.pdf p.4.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+
+- id: ex-mes-td4-ex04
+  exercice: mes-td4-ex04
+  notion: mesure-n-0038
+  recto: |-
+    <b>Exo mes-td4-ex04 : Lemme de Borel-Cantelli</b><br>
+    \((E,\mathcal E)\) espace mesurable, \(\mu\) une mesure, \((A_n)_{n\in\mathbb N}\) une suite d'éléments de \(\mathcal E\). Montrer que si \(\sum_n\mu(A_n)\) converge, alors \(\mu(\limsup_nA_n)=0\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(\limsup A_n\) est dans chaque « queue » \(\bigcup_{n\ge N}A_n\), dont la mesure est au plus le reste de la série.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    1. \(\limsup_nA_n=\bigcap_{N\in\mathbb N}\bigcup_{n\ge N}A_n\) (Déf : limite supérieure d'une suite d'ensembles), et il est dans \(\mathcal E\) (Déf. 1.1 : tribu, réunions dénombrables ; Prop. 1.3 (point 2) : intersection dénombrable).<br>
+    2. <b>On fixe</b> \(N\in\mathbb N\). Alors \(\limsup A_n\subset\bigcup_{n\ge N}A_n\) (une intersection est incluse dans chacun de ses termes).<br>
+    3. Donc \(\mu(\limsup A_n)\le\mu\Big(\bigcup_{n\ge N}A_n\Big)\) (Prop. (i) : croissance de \(\mu\)).<br>
+    4. Et \(\mu\Big(\bigcup_{n\ge N}A_n\Big)\le\sum_{n\ge N}\mu(A_n)\) (Prop. (v) : σ-sous-additivité).<br>
+    5. L'inégalité \(\mu(\limsup A_n)\le\sum_{n\ge N}\mu(A_n)\) vaut <b>pour tout</b> \(N\). Le membre de gauche ne dépend pas de \(N\).<br>
+    6. Quand \(N\to+\infty\), \(\sum_{n\ge N}\mu(A_n)\to0\) (reste d'une série convergente ; hypothèse). Donc \(\mu(\limsup A_n)\le0\).<br>
+    7. Une mesure est à valeurs dans \([0,+\infty]\) (Déf 1.18 : mesure), donc \(\mu(\limsup A_n)=0\). \(\square\)<br>
+    <br>
+    <b>Piège :</b> ne pas faire tendre \(N\to\infty\) avant d'avoir l'inégalité pour un \(N\) fixé.<br>
+    <b>Coquilles / points d'attention :</b> le rôle de \(N\) (indice muet dans l'intersection) : fixer, montrer, « vrai pour tout \(N\) », puis passer à la limite. Preuve trouvée seul.
+  source: 'Énoncé : mesure/td/td4.pdf p.1 (Ex 4). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Séance du 2026-12-09.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+
+- id: ex-mes-cc1-2526-ex03
+  exercice: mes-cc1-2526-ex03
+  notion: mesure-n-0047
+  recto: |-
+    <b>Exo mes-cc1-2526-ex03 : Décomposition atomique d'une mesure σ-finie</b><br>
+    \((X,\mathcal T,\mu)\) espace mesuré, \(\{x\}\in\mathcal T\) pour tout \(x\). \(X=\bigcup_{n\in\mathbb N}X_n\) avec \(X_n\in\mathcal T\), \(\mu(X_n)\lt+\infty\).<br>
+    1. Pour \(n\in\mathbb N\), \(k\in\mathbb N^*\), montrer que \(A_{n,k}=\{x\in X_n:\mu(\{x\})\ge\frac1k\}\) est fini.<br>
+    2. En déduire que \(A=\{x\in X:\mu(\{x\})>0\}\) est dénombrable et que \(A\in\mathcal T\).<br>
+    3. \(\mu_1(B)=\mu(A\cap B)\), \(\mu_2(B)=\mu(A^c\cap B)\). Montrer que \(\mu_1\) est une mesure et que \(\mu=\mu_1+\mu_2\).<br>
+    4. Montrer que \(\mu_2(\{x\})=0\) pour tout \(x\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> dans un ensemble de mesure finie, il n'y a qu'un nombre fini de points de masse \(\ge1/k\) ; une réunion dénombrable donne tous les atomes.<br>
+    <br>
+    <b>Correction (corrigé officiel) :</b><br>
+    1a. Soient \(x_1,\dots,x_p\) des points distincts de \(A_{n,k}\) et \(F=\{x_1,\dots,x_p\}\). <i>(corrigé officiel faux ici : il écrit \(\mu(A_{n,k})\ge p/k\) sans savoir que \(A_{n,k}\in\mathcal T\) ; on passe par \(F\))</i><br>
+    1b. \(F\in\mathcal T\) (hypothèse \(\{x\}\in\mathcal T\) ; Déf. 1.1 : tribu, réunion finie).<br>
+    1c. \(\mu(F)=\sum_{i=1}^p\mu(\{x_i\})\ge\frac pk\) (Déf 1.18 : additivité, singletons disjoints ; définition de \(A_{n,k}\)).<br>
+    1d. \(F\subset X_n\), donc \(\frac pk\le\mu(F)\le\mu(X_n)\) (Prop. (i) : croissance). D'où \(p\le k\,\mu(X_n)\lt+\infty\) : \(A_{n,k}\) est fini.<br>
+    2a. \(\mu(\{x\})>0\iff\exists k\in\mathbb N^*,\ \mu(\{x\})\ge\frac1k\) (car \(\frac1k\to0\)).<br>
+    2b. Comme \(X=\bigcup_nX_n\) (hypothèse) : \(A=\bigcup_{(n,k)\in\mathbb N\times\mathbb N^*}A_{n,k}\) (2a).<br>
+    2c. \(\mathbb N\times\mathbb N^*\) est dénombrable et les \(A_{n,k}\) finis, donc \(A\) est dénombrable (Propriété : union dénombrable d'ensembles dénombrables ; question 1).<br>
+    2d. \(A=\bigcup_{x\in A}\{x\}\), réunion dénombrable d'éléments de \(\mathcal T\), donc \(A\in\mathcal T\) (2c ; hypothèse ; Déf. 1.1 : stabilité par réunion dénombrable).<br>
+    3a. \(\mu_1\) est définie sur \(\mathcal T\) (\(A\cap B\in\mathcal T\)), à valeurs dans \([0,+\infty]\) <i>(ajout)</i>, et \(\mu_1(\varnothing)=\mu(\varnothing)=0\) (Déf 1.18).<br>
+    3b. Pour \((B_n)\) dans \(\mathcal T\) deux à deux disjoints, les \(A\cap B_n\) le sont aussi, donc
+    \[\mu_1\Big(\bigcup_nB_n\Big)=\mu\Big(\bigcup_n(A\cap B_n)\Big)=\sum_n\mu(A\cap B_n)=\sum_n\mu_1(B_n)\]
+    (distributivité ; Déf 1.18 : σ-additivité de \(\mu\), disjoints ✓).<br>
+    3c. \(B=(A\cap B)\cup(A^c\cap B)\), réunion disjointe d'éléments de \(\mathcal T\), donc \(\mu(B)=\mu_1(B)+\mu_2(B)\) (Déf 1.18 : additivité ; \(A^c\in\mathcal T\), Déf. 1.1).<br>
+    4. Si \(x\in A\) : \(A^c\cap\{x\}=\varnothing\), donc \(\mu_2(\{x\})=0\). Si \(x\notin A\) : \(\mu_2(\{x\})=\mu(\{x\})=0\) (définition de \(A\) ; \(\mu\ge0\)). \(\square\)<br>
+    <br>
+    <b>Piège :</b> ne pas sommer sur \(A_{n,k}\) avant de savoir qu'il est fini ; « \(A\) dénombrable » ne suffit pas pour \(A\in\mathcal T\), il faut les singletons mesurables.<br>
+    <b>Coquilles / points d'attention :</b> Q1 et Q2 faites avec le corrigé : retenir « points distincts, borne indépendante du choix » et « réunion des \(A_{n,k}\), puis réunion de singletons » ; Q4 faite seul.
+  source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/CC1.pdf p.2 (Ex 3). Corrigé officiel : CC1-corrige.pdf p.3-4 (étape 1 corrigée).'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
