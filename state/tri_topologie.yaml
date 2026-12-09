@@ -1,0 +1,1217 @@
+# Tri des anciennes cartes de topologie, chapitres 1, 2, 3 et 5 (09/12/2026) : notes AoutLicenceMath et autres
+# anciennes notes actives dans les sous-paquets ::Cours, comparées (verso manuscrit lu) aux cartes du système.
+# verdict doublon : dit la même chose que `cartes_poly` ; retirée de couverture.yaml, puis
+#   `python tools/anki_connect.py transferer` recopie sa progression sur la carte du système encore neuve
+#   et la suspend (jamais supprimée ; `transfert` garde l'état d'avant). Paquets ECG jamais touchés.
+# verdict complement : apporte quelque chose (raison) ; elle reste rattachée à sa notion, en second.
+paires:
+  nid:1737815026888:
+    chapitre: 1
+    notions:
+    - topo-n-0049
+    recto: Proposition sur image réciproque lié à f + demo à ( à laquelle j'ai rien compris ) / /
+    verdict: doublon
+    cartes_poly:
+    - topo-a-073-1
+    - topo-a-073-2
+    raison: Prop. 23 = caractérisation par images réciproques (ii)/(iii) et sa preuve ; la remarque est couverte.
+    transfert: null
+  nid:1737815063067:
+    chapitre: 1
+    notions:
+    - topo-n-0049
+    recto: Corrolaire du fait que image réciproque d'un ouvert par f continue est un ouvert / /
+    verdict: complement
+    raison: apporte le corollaire {f<a} ouvert et {f<=a} fermé, absent des cartes
+  nid:1765020913909:
+    chapitre: 1
+    notions:
+    - topo-n-0010
+    recto: 'Exemple : Exemple d''espace métrique sur R / Rn / suite et autre'
+    verdict: complement
+    raison: apporte l'exemple ℓ^∞ (suites bornées, distance sup), absent ; le reste est couvert
+  nid:1765021066764:
+    chapitre: 1
+    notions:
+    - topo-n-0040
+    recto: 'Def : suite et convergence dans un espace métrique'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-066-1
+    raison: Définition de convergence epsilon-N ; la définition de suite est triviale.
+    transfert: null
+  nid:1765021188070:
+    chapitre: 1
+    notions:
+    - topo-n-0040
+    recto: 'Prop : particularité des limites dans les espaces métriques + démo'
+    verdict: complement
+    raison: apporte la preuve directe de l'unicité de la limite métrique, epsilon=d(x,y)/3
+    faux: lignes écrites d(x,y)<=epsilon au lieu de d(x_n,x) et d(x_n,y) (probable lapsus)
+  nid:1765021312818:
+    chapitre: 1
+    notions:
+    - topo-n-0174
+    recto: 'Def : Convergence en norme / Remarque : Différences entre dimension fini et infini'
+    verdict: complement
+    raison: apporte la convergence en norme et les espaces de dimension infinie (C[a,b], ℓ^1, L^2, L^∞)
+  nid:1770140824703:
+    chapitre: 1
+    notions:
+    - topo-n-0003
+    recto: 'Def : espace topologique'
+    verdict: complement
+    raison: inclut aussi la définition de fermé (complémentaire ouvert), non couverte par topo-a-043-1
+  nid:1770140867658:
+    chapitre: 1
+    notions:
+    - topo-n-0012
+    recto: 'Prop : lien entre espace métrique et espace topologique'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-046-1
+    raison: 'Les parties à boule incluse forment une topologie : Prop. 4.'
+    transfert: null
+  nid:1770140956173:
+    chapitre: 1
+    notions:
+    - topo-n-0016
+    recto: 'Def : voisinage d''un point dans un espace topologique'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-048-1
+    raison: 'Définition de voisinage : même énoncé.'
+    transfert: null
+  nid:1770140975407:
+    chapitre: 1
+    notions:
+    - topo-n-0017
+    recto: Propriétés du voisinage d'un point (3)
+    verdict: doublon
+    cartes_poly:
+    - topo-a-049-1
+    - topo-a-049-2
+    - topo-a-048-2
+    raison: Surensemble, intersection finie, ouvert voisin de tous ses points.
+    transfert: null
+  nid:1770141008352:
+    chapitre: 1
+    notions:
+    - topo-n-0039
+    recto: 'Def: convergence d''une suite d''élément dans un espace topologique'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-065-1
+    raison: 'Définition de suite convergente en espace topologique : même énoncé.'
+    transfert: null
+  nid:1770141107552:
+    chapitre: 1
+    notions: []
+    recto: 'prop : topologie produit'
+    verdict: complement
+    raison: apporte la topologie produit et la convergence composante par composante, absentes
+  nid:1770141171624:
+    chapitre: 1
+    notions:
+    - topo-n-0006
+    recto: 'Prop : espace métrique et espaces topologiques séparées / espace topologiques séparé et si'
+    verdict: complement
+    raison: apporte singletons fermés dans un séparé ; métrique séparé et unicité de la limite sont couverts
+  nid:1770141239338:
+    chapitre: 1
+    notions:
+    - topo-n-0022
+    recto: 'def : / point adhérent à une partie / adhérence d''une partie / point isolés / points d''acc'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-052-1
+    - topo-a-057-1
+    - topo-a-057-2
+    - topo-a-057-3
+    - topo-a-058-1
+    - topo-a-059-1
+    raison: 'Adhérent, isolé, accumulation, réunion = adhérence, dense, séparable : tous couverts.'
+    transfert: null
+  nid:1770141260190:
+    chapitre: 1
+    notions:
+    - topo-n-0024
+    recto: 'Prop : prop sur ensemble dans un espace topologique'
+    verdict: complement
+    raison: apporte les limites de suites de A dans Ā en topologie générale ; le reste est couvert
+  nid:1770141348553:
+    chapitre: 1
+    notions:
+    - topo-n-0020
+    recto: 'Prop : prop calculatoire et intérieur d''une partie d''un ensemble'
+    verdict: complement
+    raison: apporte ∂A fermé et ∂A vide ssi A ouvert et fermé, absents
+  nid:1770141760483:
+    chapitre: 1
+    notions:
+    - topo-n-0048
+    recto: 'Def : / limite dans un espace métrique / continuitié en un point et sur une partie d''un es'
+    verdict: complement
+    raison: apporte la limite d'une fonction en un point de Ā (epsilon-alpha), absente
+  nid:1770141878445:
+    chapitre: 1
+    notions:
+    - topo-n-0048
+    recto: Prop des limites dans espace métrique / limite et espaces métrique / limite en un point et
+    verdict: complement
+    raison: apporte unicité et caractérisation séquentielle de la limite de fonction, absentes ; continuité séquentielle couverte
+  nid:1772215405816:
+    chapitre: 1
+    notions:
+    - topo-n-0028
+    recto: 'Prop : irrationnels et densité'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-058-2
+    raison: Q et son complémentaire sont denses dans R.
+    transfert: null
+  nid:1772219007501:
+    chapitre: 1
+    notions:
+    - topo-n-0041
+    recto: 'Def : suite extraites'
+    verdict: complement
+    raison: 'apporte les exemples d''extractrices : 2n, 2n+1, n^2'
+  nid:1772647483015:
+    chapitre: 1
+    notions:
+    - topo-n-0012
+    recto: 'def : topologie métrique'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-046-1
+    raison: 'Topologie associée à la distance = ensemble des ouverts : même énoncé.'
+    transfert: null
+  nid:1786441421315:
+    chapitre: 1
+    notions:
+    - topo-n-0150
+    recto: 'Méthode : Comment montrer qu''une application est une norme'
+    verdict: complement
+    raison: apporte la méthode pour montrer une norme, avec le piège de la séparation (équivalence)
+  nid:1786441456819:
+    chapitre: 1
+    notions:
+    - topo-n-0151
+    recto: 'Prop : maximum des fonctions positives ( à savoir redémontrer )'
+    verdict: complement
+    raison: apporte max(a_i+b_i) <= max a_i + max b_i, absent des cartes
+  nid:1786441479984:
+    chapitre: 1
+    notions:
+    - topo-n-0008
+    recto: 'Prop : inégalité triangulaire'
+    verdict: complement
+    raison: apporte l'inégalité triangulaire dans R et sa conséquence |x-2y|<=|x|+2|y|
+  nid:1786441536174:
+    chapitre: 1
+    notions:
+    - topo-n-0169
+    recto: 'Prop : inclusion des boules unités'
+    verdict: complement
+    raison: apporte B2⊂B1 ssi N1<=N2, boules unité, absente de Prop. 60
+  nid:1786441560763:
+    chapitre: 1
+    notions:
+    - topo-n-0169
+    recto: Formulation géométrique de l'équivalence des normes
+    verdict: complement
+    raison: apporte la formulation géométrique 1/2 B1 ⊂ B2 ⊂ 2 B1 de l'équivalence
+  nid:1786441602579:
+    chapitre: 1
+    notions:
+    - topo-n-0035
+    recto: 'Prop : normes équivalentes et topologie'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-158-1
+    - topo-a-042-11
+    raison: 'Normes équivalentes : mêmes ouverts, mêmes suites, donc même topologie.'
+    transfert: null
+  nid:1786441623382:
+    chapitre: 1
+    notions:
+    - topo-n-0286
+    recto: 'Prop : inégalité de Young'
+    verdict: complement
+    raison: apporte l'énoncé de Young seul (a,b>=0), présent seulement dans la preuve de Hölder
+  nid:1786441638452:
+    chapitre: 1
+    notions:
+    - topo-n-0284
+    recto: 'Prop : inégalité de Holer'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-254-1
+    raison: Cas discret de Hölder sur R^n (mesure de comptage) de Prop. 82.
+    transfert: null
+  nid:1786441654395:
+    chapitre: 1
+    notions:
+    - topo-n-0237
+    recto: 'Prop : inégalité de Cauchy Schwarz'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-217-1
+    raison: 'Cauchy-Schwarz sur R^n : cas particulier de la carte préhilbertienne.'
+    transfert: null
+  nid:1786441914114:
+    chapitre: 1
+    notions:
+    - topo-n-0003
+    recto: Propriétés des ouverts
+    verdict: complement
+    raison: 'apporte l''avertissement : intersection infinie d''ouverts non nécessairement ouverte'
+  nid:1786441932447:
+    chapitre: 1
+    notions:
+    - topo-n-0005
+    recto: Def et propriétés des fermés
+    verdict: complement
+    raison: apporte la définition de fermé et ∅, X fermés ; stabilité seulement dans topo-e002
+  nid:1786442325818:
+    chapitre: 1
+    notions:
+    - topo-n-0024
+    recto: 'Prop : adhérence d''un fermé'
+    verdict: complement
+    raison: 'apporte la remarque : un fermé peut être d''intérieur vide, B°≠B'
+  nid:1786442418924:
+    chapitre: 1
+    notions:
+    - topo-n-0049
+    recto: 'DDef : image réciproque'
+    verdict: complement
+    raison: apporte la définition de l'image réciproque f^{-1}(A), absente des cartes
+  nid:1786442900580:
+    chapitre: 1
+    notions:
+    - topo-n-0035
+    recto: Normes équivalentes et topologie
+    verdict: doublon
+    cartes_poly:
+    - topo-a-158-1
+    - topo-a-042-11
+    raison: 'Normes équivalentes : mêmes ouverts, fermés, suites convergentes.'
+    transfert: null
+  nid:1786448354098:
+    chapitre: 1
+    notions:
+    - topo-n-0008
+    recto: 'Def : distance'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-044-1
+    raison: 'Définition de distance : même énoncé.'
+    transfert: null
+  nid:1786448393166:
+    chapitre: 1
+    notions:
+    - topo-n-0034
+    recto: 'Def: distance équivalente'
+    verdict: complement
+    raison: apporte la définition lipschitz-équivalente alpha d1<=d2<=beta d1, absente
+  nid:1786448404932:
+    chapitre: 1
+    notions:
+    - topo-n-0034
+    recto: 'ef : normes équivalentes'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-159-1
+    - topo-a-042-11
+    raison: Normes équivalentes par encadrement C1||x||_1<=||x||_2<=C2||x||_1.
+    transfert: null
+  nid:1786448415251:
+    chapitre: 1
+    notions:
+    - topo-n-0012
+    recto: 'Def: ouvert'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-046-1
+    raison: 'Définition d''ouvert en espace métrique : même énoncé.'
+    transfert: null
+  nid:1786448424876:
+    chapitre: 1
+    notions:
+    - topo-n-0035
+    recto: 'Prop : ouvert et distances équivalentes'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-004-1
+    - topo-a-009-1
+    - topo-a-063-1
+    raison: Boule ouverte ouverte ; distances équivalentes donnent mêmes ouverts.
+    transfert: null
+  nid:1786448433279:
+    chapitre: 1
+    notions:
+    - topo-n-0004
+    recto: 'Def : fermé'
+    verdict: complement
+    raison: apporte la définition de fermé (complémentaire ouvert), absente des cartes
+  nid:1786448462203:
+    chapitre: 1
+    notions:
+    - topo-n-0040
+    recto: 'Def topologique : convergence d''une suite'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-066-1
+    raison: 'Convergence d''une suite en espace métrique, epsilon-N : même énoncé.'
+    transfert: null
+  nid:1786448482473:
+    chapitre: 1
+    notions:
+    - topo-n-0043
+    recto: 'Prop : caractérisation d''un ferm" par des suites'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-069-2
+    raison: 'Caractérisation séquentielle des fermés : même énoncé.'
+    transfert: null
+  nid:1786448496760:
+    chapitre: 1
+    notions:
+    - topo-n-0003
+    recto: Propriétés d'un ouvert dans un espace métrique
+    verdict: doublon
+    cartes_poly:
+    - topo-a-043-1
+    - topo-a-046-1
+    - topo-a-046-2
+    raison: 'X, ∅, réunion quelconque, intersection finie : Prop. 4 et sa preuve.'
+    transfert: null
+  nid:1786448507951:
+    chapitre: 1
+    notions:
+    - topo-n-0005
+    recto: Propriété des fermé dans un espace métrique
+    verdict: complement
+    raison: 'apporte l''énoncé propre : ∅, X, intersection quelconque, réunion finie de fermés'
+  nid:1786448519325:
+    chapitre: 1
+    notions:
+    - topo-n-0030
+    recto: 'Prop : topologie restreinte'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-061-1
+    - topo-a-060-1
+    raison: 'Ouverts du sous-espace = traces d''ouverts de X : même énoncé.'
+    transfert: null
+  nid:1786448736462:
+    chapitre: 1
+    notions:
+    - topo-n-0008
+    recto: 'Def : espace métrique'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-044-1
+    raison: 'Définition d''espace métrique : même énoncé.'
+    transfert: null
+  nid:1786448903783:
+    chapitre: 1
+    notions:
+    - topo-n-0011
+    recto: 'Ddef : boule ouverte et boule fermée'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-045-1
+    - topo-a-045-2
+    raison: 'Boule ouverte (<r) et boule fermée (<=r) : mêmes définitions.'
+    transfert: null
+  nid:1786450317326:
+    chapitre: 1
+    notions:
+    - topo-n-0157
+    recto: 'Def : boule unité'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-147-1
+    raison: Boule unité = boule fermée B(0,1) de l'evn ; seul le nom diffère.
+    transfert: null
+  nid:1786458087545:
+    chapitre: 1
+    notions:
+    - topo-n-0028
+    recto: 'Def : densité'
+    verdict: complement
+    raison: 'apporte les caractérisations de la densité : tout ouvert non vide rencontre A ; suites'
+  nid:1786466200180:
+    chapitre: 1
+    notions:
+    - topo-n-0050
+    recto: 'De : fonction K lipschitzienne'
+    verdict: complement
+    raison: apporte la définition de k-lipschitzienne et la constante de Lipschitz, absentes du système
+  nid:1786466212983:
+    chapitre: 1
+    notions:
+    - topo-n-0050
+    recto: Fonction Lisschitzienne d'une fonction réelle
+    verdict: complement
+    raison: apporte la définition lipschitzienne pour une fonction réelle, absente du système
+  nid:1786466245773:
+    chapitre: 1
+    notions:
+    - topo-n-0066
+    recto: Caractérisation d'une fonction Lipschitzienne par dérivabilité
+    verdict: complement
+    raison: 'apporte le théorème : f dérivable k-lipschitzienne ssi |f''| bornée par k'
+  nid:1786466270955:
+    chapitre: 1
+    notions:
+    - topo-n-0065
+    recto: 'Def : application dite contractante et isométrie'
+    verdict: complement
+    raison: contractante couverte (topo-a-082-2) ; apporte la définition d'isométrie, absente des cartes
+  nid:1786467336208:
+    chapitre: 1
+    notions:
+    - topo-n-0022
+    recto: 'Ddef : adhérence ( def topo et def par les boules )'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-052-1
+    - topo-a-052-2
+    - topo-a-054-5
+    raison: 'adhérence : plus petit fermé et caractérisation par les boules'
+    transfert: null
+  nid:1786467355412:
+    chapitre: 1
+    notions:
+    - topo-n-0043
+    recto: Cractérisation séquentiel de l'adhérence
+    verdict: doublon
+    cartes_poly:
+    - topo-a-069-1
+    raison: caractérisation séquentielle de l'adhérence, même énoncé
+    transfert: null
+  nid:1786467377084:
+    chapitre: 1
+    notions:
+    - topo-n-0024
+    recto: lien entre adhérence et ensemble fermé
+    verdict: doublon
+    cartes_poly:
+    - topo-a-054-6
+    - topo-a-054-5
+    raison: fermé ssi égal à son adhérence ; adhérence toujours fermée
+    transfert: null
+  nid:1786467405624:
+    chapitre: 1
+    notions:
+    - topo-n-0024
+    recto: 'Prop: adhérence d''une réunion'
+    verdict: complement
+    raison: apporte l'inclusion pour une réunion infinie dénombrable, absente (union finie couverte)
+  nid:1786484059886:
+    chapitre: 1
+    notions:
+    - topo-n-0018
+    recto: 'Def : intérieur'
+    verdict: complement
+    raison: apporte la définition de l'intérieur (réunion des ouverts, boules), absente de la notion
+  nid:1786484077090:
+    chapitre: 1
+    notions:
+    - topo-n-0020
+    recto: Proposition calculatoire sur l'intérieur (1 rond )
+    verdict: doublon
+    cartes_poly:
+    - topo-a-050-1
+    - topo-a-050-2
+    - topo-a-006-1
+    - topo-a-006-2
+    raison: plus grand ouvert, caractérisation des ouverts, idempotence, croissance
+    transfert: null
+  nid:1786484126572:
+    chapitre: 1
+    notions:
+    - topo-n-0020
+    recto: 'Prop : intérieur d''une intersection et intersection'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-050-3
+    - topo-a-050-4
+    - topo-a-051-1
+    raison: intérieur d'intersection, inclusion pour la réunion, exemple d'inclusion stricte
+    transfert: null
+  nid:1786484150966:
+    chapitre: 1
+    notions:
+    - topo-n-0020
+    recto: 'prop : intérieur d''une union et union d''intérieur'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-050-3
+    - topo-a-050-4
+    - topo-a-051-1
+    raison: 'même verso que la carte précédente : intersection, réunion, exemple'
+    transfert: null
+  nid:1786484163414:
+    chapitre: 1
+    notions:
+    - topo-n-0025
+    recto: 'Def : frrontière'
+    verdict: complement
+    raison: 'apporte les formes équivalentes : voisinages rencontrant A et A^c, adhérence de A ∩ adhérence de A^c'
+  nid:1786484189113:
+    chapitre: 1
+    notions:
+    - topo-n-0026
+    recto: Prop calculatoire des frontières
+    verdict: complement
+    raison: apporte ∂A fermé et adhérence = intérieur ⊔ frontière (∂A=∂A^c déjà couvert)
+  nid:1786484202934:
+    chapitre: 1
+    notions:
+    - topo-n-0026
+    recto: 'Prop : frontières et ouvert/fermé'
+    verdict: complement
+    raison: 'apporte frontière et ouvert/fermé/clopen : ∂A⊂A, ∂A∩A=∅, ∂A=∅'
+  nid:1786484399694:
+    chapitre: 1
+    notions:
+    - topo-n-0024
+    recto: Prop calculatoire de l'addhérence
+    verdict: doublon
+    cartes_poly:
+    - topo-a-054-1
+    - topo-a-054-2
+    - topo-a-054-5
+    - topo-a-054-6
+    raison: adhérence fermée, A⊂Ā, fermé ssi A=Ā, idempotence, croissance
+    transfert: null
+  nid:1786484431523:
+    chapitre: 1
+    notions:
+    - topo-n-0024
+    recto: Prop calculatoire ensembliste de l'adhérence
+    verdict: complement
+    raison: apporte le contre-exemple ]0,1[ et ]1,2[ pour l'adhérence d'une intersection
+  nid:1786484452246:
+    chapitre: 1
+    notions:
+    - topo-n-0023
+    recto: 'Prop calculatoire : adhérence et passage au complémentaire'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-053-1
+    - topo-a-053-2
+    raison: complémentaire de l'adhérence et de l'intérieur, même énoncé
+    transfert: null
+  nid:1786485182087:
+    chapitre: 1
+    notions:
+    - topo-n-0024
+    recto: 'Prop : Ensemble vide et adhérence'
+    verdict: complement
+    raison: apporte la démonstration que l'adhérence de l'ensemble vide est vide
+  nid:1786488160527:
+    chapitre: 1
+    notions:
+    - topo-n-0049
+    recto: 'Th : image réciproque ouvert et fermé'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-073-1
+    raison: images réciproques d'ouverts et de fermés par application continue
+    transfert: null
+  nid:1786488577325:
+    chapitre: 1
+    notions: []
+    recto: 'Def : application d''évaluation'
+    verdict: complement
+    raison: apporte la définition de l'application d'évaluation, absente du système
+  nid:1786488606592:
+    chapitre: 1
+    notions: []
+    recto: 2 propriétés fondamentales applications d'évaluation
+    verdict: complement
+    raison: 'apporte évaluation : forme linéaire, continue, 1-lipschitzienne pour la norme sup'
+  nid:1786525261017:
+    chapitre: 1
+    notions:
+    - topo-n-0030
+    recto: 'Prop : Caractérisation des fermés induits'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-060-2
+    raison: fermés de la topologie induite, même énoncé
+    transfert: null
+  nid:1786525277287:
+    chapitre: 1
+    notions:
+    - topo-n-0030
+    recto: 'Prop : Transitivité des fermés et des ouverts'
+    verdict: complement
+    raison: apporte la transitivité ouvert/fermé de ouvert/fermé relatif, absente du système
+  nid:1786525296595:
+    chapitre: 1
+    notions:
+    - topo-n-0013
+    recto: 'Prop : Séparation de Hausdorf'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-047-1
+    - topo-e001
+    raison: espace métrique séparé et unicité de la limite
+    transfert: null
+  nid:1786525315382:
+    chapitre: 1
+    notions:
+    - topo-n-0037
+    recto: 'Prop : Distance bornée équivalente'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-064-1
+    - topo-a-064-2
+    - topo-a-064-3
+    raison: d/(1+d) est une distance, équivalente à d (mêmes ouverts)
+    transfert: null
+  nid:1786525328168:
+    chapitre: 1
+    notions:
+    - topo-n-0035
+    recto: 'Def : équivalence topologique'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-063-1
+    - topo-a-063-2
+    raison: équivalence topologique = mêmes ouverts, énoncé de la Prop. 17
+    transfert: null
+  nid:1786525351001:
+    chapitre: 1
+    notions:
+    - topo-n-0033
+    recto: 'Prop : Distance sur un espace produit'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-062-1
+    - topo-a-062-2
+    raison: distance somme sur le produit (cas n=2)
+    transfert: null
+  nid:1786525378426:
+    chapitre: 1
+    notions:
+    - topo-n-0033
+    recto: 'Prop : caractérisation des ouverts du produit'
+    verdict: complement
+    raison: apporte la caractérisation des ouverts du produit par les produits de boules
+  nid:1786525411486:
+    chapitre: 1
+    notions:
+    - topo-n-0033
+    recto: 'Remarque : autres distance topologique équivalent à distance sur un espace produit ( dista'
+    verdict: complement
+    raison: apporte les distances produit d_infini et d_p, topologiquement équivalentes à la somme
+  nid:1786526255846:
+    chapitre: 1
+    notions:
+    - topo-n-0023
+    recto: 'Prop: complémentaire intérieur et adhérence'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-053-1
+    - topo-a-053-2
+    raison: dualité intérieur/adhérence par passage au complémentaire
+    transfert: null
+  nid:1786526285701:
+    chapitre: 1
+    notions:
+    - topo-n-0048
+    recto: 'Def : continuité d''application sur un espaCE M2TRIQQUE'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-072-1
+    - topo-a-071-2
+    raison: continue en tout point, définition epsilon-eta
+    transfert: null
+  nid:1786526306402:
+    chapitre: 1
+    notions:
+    - topo-n-0049
+    recto: 'Prop : caractérisation topologique dde la continuité'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-073-1
+    raison: continuité ssi images réciproques d'ouverts, de fermés ; remarque topologique
+    transfert: null
+  nid:1786526323201:
+    chapitre: 1
+    notions:
+    - topo-n-0047
+    recto: 'Prop : continuité topologique et composition'
+    verdict: complement
+    raison: apporte la continuité de la composée de deux applications continues
+  nid:1786526335449:
+    chapitre: 1
+    notions:
+    - topo-n-0048
+    recto: 'Prop : caractérisation séquentielle de la continuité'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-072-1
+    - topo-a-072-3
+    raison: caractérisation séquentielle de la continuité en un point
+    transfert: null
+  nid:1786526368323:
+    chapitre: 1
+    notions:
+    - topo-n-0049
+    recto: 'Prop : image direct par application continue ouvert et fermé'
+    verdict: complement
+    raison: 'apporte la mise en garde : image directe d''un ouvert ou fermé non ouvert/fermé'
+  nid:1786539563424:
+    chapitre: 1
+    notions:
+    - topo-n-0006
+    recto: 'Prop : limite et topologie séparée'
+    verdict: doublon
+    cartes_poly:
+    - topo-e001
+    raison: 'espace séparé : unicité de la limite d''une suite convergente'
+    transfert: null
+  nid:1786540287802:
+    chapitre: 1
+    notions:
+    - topo-n-0003
+    recto: 'DDef : espace topologique'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-043-1
+    raison: définition d'une topologie, trois axiomes
+    transfert: null
+  nid:1786540307329:
+    chapitre: 1
+    notions:
+    - topo-n-0030
+    recto: 'ef : topologie indudite'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-060-1
+    raison: définition de la topologie induite (traces d'ouverts)
+    transfert: null
+  nid:1786540678493:
+    chapitre: 1
+    notions:
+    - topo-n-0052
+    recto: 'Prop : Contiuité et applications topologiquement équivalentes'
+    verdict: complement
+    raison: apporte l'invariance de la continuité par distances topologiquement équivalentes
+  nid:1786559135422:
+    chapitre: 1
+    notions:
+    - topo-n-0033
+    recto: Condition nécessaire et suffisante de convergence dans l'espace produit XxY
+    verdict: complement
+    raison: apporte la convergence dans un produit ssi convergence de chaque coordonnée
+  nid:1786562376695:
+    chapitre: 1
+    notions:
+    - topo-n-0030
+    recto: 'Def: ouvert et ferme relatif ( autre nom pour un truc que t''as déja introduis )'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-060-1
+    - topo-a-060-2
+    raison: ouverts et fermés relatifs = traces d'ouverts et de fermés
+    transfert: null
+  nid:1786629459668:
+    chapitre: 1
+    notions:
+    - topo-n-0300
+    recto: 'Prop : norme L1 et EVN associé'
+    verdict: complement
+    raison: apporte la norme L1 sur C([a,b]), evn non complet
+  nid:1786891449425:
+    chapitre: 1
+    notions:
+    - topo-n-0236
+    recto: 'Prop : propriétés calculatoire produit scalaire et norme euclydienne'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-216-1
+    - topo-a-216-2
+    - topo-a-210-1
+    raison: norme²=<x,x>, symétrie, bilinéarité, développement de ||u+v||²
+    transfert: null
+  nid:1786959988742:
+    chapitre: 1
+    notions:
+    - topo-n-0050
+    recto: 'Def: continuité uniforme'
+    verdict: complement
+    raison: apporte la définition de la continuité uniforme, absente du système
+  nid:1786960247773:
+    chapitre: 1
+    notions:
+    - topo-n-0041
+    recto: 'Def: extractrice d''une suite extraite + Prop calcul immédiate'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-067-1
+    - topo-a-068-2
+    raison: définition d'extractrice, suite extraite, φ(n)≥n
+    transfert: null
+  nid:1786960267606:
+    chapitre: 1
+    notions:
+    - topo-n-0042
+    recto: 'Prop : convergence d''une suite et suite extraite'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-068-1
+    - topo-a-068-2
+    raison: 'suite convergente : ses suites extraites convergent vers la même limite'
+    transfert: null
+  nid:1786960283839:
+    chapitre: 1
+    notions:
+    - topo-n-0042
+    recto: 'Prop : critère de divergence par suite extraite'
+    verdict: complement
+    raison: apporte le critère de divergence par deux sous-suites de limites différentes
+  nid:1786960309989:
+    chapitre: 1
+    notions:
+    - topo-n-0042
+    recto: 'Prop : Convergence et suite extraites complémentaires ( aussi dit lemme de recouvrement )'
+    verdict: complement
+    raison: apporte le théorème des sous-suites paire et impaire de même limite
+  nid:1786960326722:
+    chapitre: 1
+    notions:
+    - topo-n-0044
+    recto: 'Def : valeur d''adhérence'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-011-1
+    - topo-a-070-1
+    raison: 'valeur d''adhérence : limite d''une sous-suite, définition par voisinages'
+    transfert: null
+  nid:1765021326999:
+    chapitre: 2
+    notions:
+    - topo-n-0053
+    recto: 'Def : Suite de Cauchy'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-074-1
+    raison: Même définition de suite de Cauchy ; l'idée intuitive est triviale.
+    transfert: null
+  nid:1765021343166:
+    chapitre: 2
+    notions:
+    - topo-n-0054
+    recto: 'Prop : suite convergente et suite de Cauchy'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-075-1
+    - topo-a-075-2
+    raison: Énoncé et preuve par ε/2 et inégalité triangulaire identiques.
+    transfert: null
+  nid:1765021366209:
+    chapitre: 2
+    notions:
+    - topo-n-0056
+    recto: 'Def: Espace de complet et espace de banach'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-077-1
+    - topo-a-175-1
+    raison: Déf. complet (077-1) ; espace de Banach = evn complet (175-1, autre notion).
+    transfert: null
+  nid:1765021403032:
+    chapitre: 2
+    notions:
+    - topo-n-0057
+    recto: 'Exemple : espace complet, espace pas complet et espace qui est complet avec normes usuelle'
+    verdict: complement
+    raison: apporte K^n complet (normes usuelles) et Q non complet via ∑1/k! → e.
+  nid:1765287268013:
+    chapitre: 2
+    notions:
+    - topo-p-0005
+    recto: 'Def: Suite de fonction'
+    verdict: complement
+    raison: 'apporte la définition même de suite de fonctions f_n : D → R ou C.'
+  nid:1765287298573:
+    chapitre: 2
+    notions:
+    - topo-p-0005
+    recto: 'Def : convergence uniforme de suites de fonction'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-041-3
+    - topo-a-041-1
+    raison: Convergence simple et uniforme, formes sup et quantificateurs, déjà écrites.
+    transfert: null
+  nid:1765287451888:
+    chapitre: 2
+    notions:
+    - topo-n-0063
+    recto: 'Cas particulier : convergence uniforme sur espace fonction bornées'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-081-2
+    - topo-a-081-4
+    raison: Distance sup sur fonctions bornées ; CU équivaut à D(f_n,f)→0 ; fin de preuve couverte.
+    transfert: null
+  nid:1765287472236:
+    chapitre: 2
+    notions:
+    - topo-n-0063
+    recto: 'Théorème : limite uniforme des fonctions continues + démo'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-081-5
+    raison: Limite uniforme de continues continue, preuve ε/3 déjà dans 081-5.
+    transfert: null
+  nid:1770141418217:
+    chapitre: 2
+    notions:
+    - topo-n-0054
+    recto: 'Prop : suite de Cuahcy et espace métrique prop (4)'
+    verdict: complement
+    raison: apporte sous-suite de Cauchy est de Cauchy, Cauchy est bornée, Cauchy+sous-suite convergente.
+  nid:1770141449086:
+    chapitre: 2
+    notions:
+    - topo-n-0060
+    recto: 'Prop : lien entre partie complète et partie fermée'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-080-1
+    - topo-a-080-2
+    raison: Complet implique fermé, fermé dans complet implique complet ; cas evn est un cas particulier.
+    transfert: null
+  nid:1770198218785:
+    chapitre: 2
+    notions:
+    - topo-p-0005
+    recto: 'def : uniformément Cauchy'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-041-4
+    raison: Condition « uniformément Cauchy » écrite dans le critère de Cauchy uniforme.
+    transfert: null
+  nid:1770198304877:
+    chapitre: 2
+    notions:
+    - topo-p-0005
+    recto: 'Th : interchangement de limite et continuité'
+    verdict: complement
+    raison: apporte l'interversion de deux limites (n→∞ et x→a) sous convergence uniforme.
+  nid:1771251237309:
+    chapitre: 2
+    notions:
+    - topo-n-0063
+    recto: 'prop : espace de fonction bornées et type d''espace métrique'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-081-2
+    raison: B(X,Y) muni de la distance sup est complet si Y complet.
+    transfert: null
+  nid:1771259222926:
+    chapitre: 2
+    notions:
+    - topo-n-0055
+    recto: 'Prop : sous suite extraite et converge'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-076-1
+    - topo-a-076-2
+    raison: 'Sous-suite convergente équivaut à valeur d''adhérence : Cauchy donc convergente.'
+    transfert: null
+  nid:1786542645882:
+    chapitre: 2
+    notions:
+    - topo-n-0054
+    recto: 'Prop : Lien entre convergence et suite de Cauchy et corrolaire'
+    verdict: complement
+    raison: 'apporte le corollaire contraposé : non Cauchy implique non convergente (critère de divergence).'
+  nid:1786629634299:
+    chapitre: 2
+    notions:
+    - topo-n-0056
+    recto: 'Prop : caractérisation de la non complétude'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-077-1
+    - topo-a-078-2
+    raison: Non-complétude = négation de la définition ; exemple Q appliqué.
+    transfert: null
+  nid:1786960389772:
+    chapitre: 2
+    notions:
+    - topo-p-0005
+    recto: 'Def : convergence uniforme'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-041-1
+    - topo-a-041-3
+    raison: Convergence uniforme en sup→0 et en quantificateurs, déjà couverte.
+    transfert: null
+  nid:1786960429402:
+    chapitre: 2
+    notions:
+    - topo-p-0005
+    recto: 'Prop : hiérarchie des convergences'
+    verdict: complement
+    raison: apporte la convergence uniforme sur tout compact, intermédiaire de la hiérarchie.
+  nid:1786960459470:
+    chapitre: 2
+    notions:
+    - topo-n-0063
+    recto: 'Prop : continuité et convergence uniforme/sur tout compact'
+    verdict: complement
+    raison: apporte continuité de la limite avec CU sur tout compact, D espace topologique.
+  nid:1787136943964:
+    chapitre: 2
+    notions:
+    - topo-n-0065
+    recto: 'Def: Point fixe d''application'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-082-1
+    raison: Même définition de point fixe.
+    transfert: null
+  nid:1787136964616:
+    chapitre: 2
+    notions:
+    - topo-n-0067
+    recto: Théorème du point fixe de Banach Picard
+    verdict: complement
+    raison: 'théorème de Banach : notion sans carte propre, gardée par prudence (relu par Claude).'
+  nid:1786488214838:
+    chapitre: 3
+    notions:
+    - topo-n-0092
+    recto: 'Th : th de Weierstrass ( des bornes atteintes )'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-092-1
+    raison: 'Continue sur compact : bornée et atteint ses bornes ; même énoncé.'
+    transfert: null
+  nid:1786531953268:
+    chapitre: 3
+    notions:
+    - topo-n-0089
+    recto: 'Théorème : produit d''espace compacts'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-089-1
+    raison: Produit fini de compacts est compact, déjà plus général.
+    transfert: null
+  nid:1786531967279:
+    chapitre: 3
+    notions:
+    - topo-n-0091
+    recto: 'Prop : image d''un compact par une application continue'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-091-1
+    raison: Image d'un compact par une application continue est compacte.
+    transfert: null
+  nid:1786532058479:
+    chapitre: 3
+    notions:
+    - topo-n-0075
+    recto: 'DDef : compacit'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-084-1
+    raison: 'Séparé plus Borel-Lebesgue : même définition de compact.'
+    transfert: null
+  nid:1786532074719:
+    chapitre: 3
+    notions:
+    - topo-n-0077
+    recto: 'Def : Partie compact d''un espace topologique'
+    verdict: complement
+    raison: apporte caractérisation par recouvrements de K par ouverts de X.
+  nid:1786532090921:
+    chapitre: 3
+    notions:
+    - topo-n-0082
+    recto: Caractérisation d'un compact
+    verdict: complement
+    raison: apporte équivalence compact, séquentiellement compact, complet et précompact.
+  nid:1786540547855:
+    chapitre: 3
+    notions:
+    - topo-n-0082
+    recto: 'Def : espace séquentiellement compact'
+    verdict: complement
+    raison: apporte définition « séquentiellement compact » par sous-suite convergente (hors valeur d'adhérence).
+  nid:1786542701362:
+    chapitre: 3
+    notions:
+    - topo-n-0082
+    recto: 'Prop : critère séquentiel de non compacité'
+    verdict: complement
+    raison: 'apporte critère de non-compacité : suite à termes distants d''au moins δ.'
+  nid:1786544302569:
+    chapitre: 3
+    notions:
+    - topo-n-0093
+    recto: Théorème de Heine
+    verdict: doublon
+    cartes_poly:
+    - topo-a-093-1
+    raison: Heine ; l'application à [a,b] est une conséquence immédiate.
+    transfert: null
+  nid:1786959959699:
+    chapitre: 3
+    notions:
+    - topo-n-0084
+    recto: 'Prop : pré compacité'
+    verdict: doublon
+    cartes_poly:
+    - topo-a-087-1
+    raison: Même définition d'espace précompact.
+    transfert: null
+  nid:1786960349488:
+    chapitre: 3
+    notions:
+    - topo-n-0087
+    recto: 'Prop : Lemme de Bolzano-Weierstrass'
+    verdict: complement
+    raison: 'apporte Bolzano-Weierstrass : suite bornée de R^d a une valeur d''adhérence.'
+  nid:1787147492560:
+    chapitre: 3
+    notions:
+    - topo-n-0197
+    recto: 'Prop : Equivalence des normes et sous norme multiplicative en dimension fini'
+    verdict: complement
+    raison: apporte équivalence des normes en dim finie et norme sous-multiplicative sur M_n.
+  nid:1786534207685:
+    chapitre: 5
+    notions:
+    - topo-n-0181
+    recto: 'Prop: contintuié des application multilinéaire'
+    verdict: complement
+    raison: apporte multilinéaire continue en dim finie ; exemples produit matriciel, transposition, A^tA.
+  nid:1786630618335:
+    chapitre: 5
+    notions:
+    - topo-n-0197
+    recto: 'Def : norme d''algèbre'
+    verdict: complement
+    raison: 'apporte la définition de norme d''algèbre : ||AB|| ≤ ||A|| ||B||.'
+  nid:1786630642807:
+    chapitre: 5
+    notions:
+    - topo-n-0198
+    recto: 'Prop : Majoration des puissance par la norme d''algèbre'
+    verdict: complement
+    raison: apporte ||A^k|| ≤ ||A||^k pour matrices, énoncé isolé absent (étape de 188-2).

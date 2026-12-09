@@ -586,8 +586,14 @@ def poser_etat(carte: int, e: dict) -> None:
 
 
 def infos_par_id(ids) -> dict:
-    """cardsInfo des cartes du système (par leur champ Id), par lots."""
-    res, ids = {}, sorted(ids)
+    """cardsInfo des cartes du système (par leur champ Id), par lots ; une clé `nid:<n>` désigne la carte d'une
+    ancienne note (tri des anciennes cartes de topologie, 09/12/2026)."""
+    res = {}
+    for i in sorted(i for i in ids if i.startswith("nid:")):
+        cartes = appel("findCards", query=i, delai=20)
+        if len(cartes) == 1:                     # une note à plusieurs cartes n'est pas transférée
+            res[i] = appel("cardsInfo", cards=cartes, delai=20)[0]
+    ids = sorted(i for i in ids if not i.startswith("nid:"))
     for k in range(0, len(ids), ClientAnki.LOT):
         requete = " or ".join(f'"Id:{i}"' for i in ids[k:k + ClientAnki.LOT])
         cartes = appel("findCards", query=f"({requete})", delai=20)
@@ -604,9 +610,10 @@ def ecrire_journal(chemin: Path, data: dict) -> None:
 
 
 def transferer(dry_run: bool, racine=RACINE) -> int:
-    journaux = sorted((Path(racine) / "state").glob("tri_uvsq_*.yaml"))
+    journaux = [f for f in sorted((Path(racine) / "state").glob("tri_*.yaml"))
+                if "paires" in (E.charger_yaml(f, {}) or {})]    # tri_anciennes.yaml n'a pas ce format
     if not journaux:
-        print("Aucun journal state/tri_uvsq_*.yaml.")
+        print("Aucun journal state/tri_*.yaml avec des paires.")
         return 0
     jour = dt.date.today().isoformat()
     for chemin in journaux:
