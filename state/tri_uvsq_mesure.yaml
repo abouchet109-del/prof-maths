@@ -1,0 +1,361 @@
+# Tri des doublons UVSQ / Paris Cité en mesure (09/12/2026, après le poly complet).
+# verdict doublon : la carte UVSQ dit la même chose qu'une carte du poly. Elle sort du plan (plan.py),
+#   puis `python tools/anki_connect.py transferer` recopie sa progression sur la carte du poly encore neuve
+#   et la suspend (jamais supprimée : son historique de révisions reste sur elle). `transfert` garde ce qui
+#   a été fait et l'état d'avant de la carte du poly, pour revenir en arrière.
+# verdict plus : la carte UVSQ apporte quelque chose : elle reste, rattachée en second après le poly.
+# Sans entrée ici : notions UVSQ sans équivalent dans le poly (0047, 0048, 0063, 0064, 0078, espaces Lp).
+paires:
+  mesure-a-059-1:
+    notion_uvsq: mesure-n-0049
+    recto: 'Déf : intégrale d''une fonction étagée positive'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-086-1
+    raison: même définition (somme sur une partition finie, convention 0×∞=0)
+    transfert: null
+  mesure-a-059-2:
+    notion_uvsq: mesure-n-0049
+    recto: 'Prop. : propriétés de l''intégrale sur \(\mathcal E^+\)'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-087-1
+    - mesure-a-087-2
+    - mesure-a-087-3
+    raison: les trois points de la Prop. 2.4
+    transfert: null
+  mesure-a-059-3:
+    notion_uvsq: mesure-n-0049
+    recto: 'Déf : intégrale d''une fonction mesurable positive'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-090-1
+    raison: même définition par le sup ; la remarque est la Rem. 2.8
+    transfert: null
+  mesure-a-059-4:
+    notion_uvsq: mesure-n-0049
+    recto: 'Prop. : croissance, additivité et homogénéité de l''intégrale sur \(\mathcal M^+\'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-090-2
+    - mesure-a-092-1
+    - mesure-a-092-2
+    raison: croissance (Rem. 2.8), additivité et homogénéité (Prop. 2.10)
+    transfert: null
+  mesure-a-060-1:
+    notion_uvsq: mesure-n-0050
+    recto: 'Thm : théorème de Beppo-Levi ou de convergence monotone'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-091-1
+    raison: même énoncé de Beppo-Levi
+    transfert: null
+  mesure-a-062-1:
+    notion_uvsq: mesure-n-0077
+    recto: 'Prop. : inégalité de Markov'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-093-1
+    raison: même inégalité de Markov
+    transfert: null
+  mesure-a-063-1:
+    notion_uvsq: mesure-n-0052
+    recto: 'Prop. : \(\int_Xf\,d\mu=0\iff f=0\) p.p. (et corollaire)'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-093-3
+    - mesure-a-093-4
+    raison: Prop. 2.11 (3) et (4)
+    transfert: null
+  mesure-a-064-1:
+    notion_uvsq: mesure-n-0051
+    recto: 'Déf-Prop. : fonction intégrable à valeurs dans \(\overline{\mathbb R}\)'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-095-1
+    - mesure-a-097-1
+    raison: intégrabilité, f = f+ - f-, |∫f| ≤ ∫|f| (le poly traite R et C)
+    transfert: null
+  mesure-a-064-2:
+    notion_uvsq: mesure-n-0051
+    recto: 'Déf et Prop. : l''espace \(\mathcal L^1(X;\overline{\mathbb R})\)'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-097-2
+    - mesure-a-097-3
+    raison: L1 espace vectoriel, intégrale linéaire et croissante
+    transfert: null
+  mesure-a-064-3:
+    notion_uvsq: mesure-n-0051
+    recto: 'Déf : intégrale d''une fonction à valeurs complexes'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-096-1
+    raison: intégrale d'une fonction complexe
+    transfert: null
+  mesure-a-064-4:
+    notion_uvsq: mesure-n-0051
+    recto: 'Déf et Prop. : l''espace \(\mathcal L^1(X;\mathbb C)\)'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-097-2
+    raison: L1 complexe espace vectoriel, intégrale linéaire
+    transfert: null
+  mesure-a-021-1:
+    notion_uvsq: mesure-n-0053
+    recto: 'Mesure de comptage sur \(\mathbb N\) : que vaut \(\int f\,d\mu\) ?'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-094-2
+    raison: intégrale pour la mesure de comptage (Ex. 2.12, 4)
+    transfert: null
+  mesure-a-021-2:
+    notion_uvsq: mesure-n-0053
+    recto: 'Mesure de Dirac \(\delta_a\) : que vaut \(\int f\,d\delta_a\) ?'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-094-2
+    raison: Dirac = mesure discrète à un point (Ex. 2.12, 5)
+    transfert: null
+  mesure-a-061-1:
+    notion_uvsq: mesure-n-0076
+    recto: 'Prop. : interversion série-intégrale pour des fonctions positives (conséquence d'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-105-1
+    raison: même interversion série-intégrale pour des fonctions positives
+    transfert: null
+  mesure-a-065-1:
+    notion_uvsq: mesure-n-0055
+    recto: Lemme de Fatou
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-103-1
+    raison: même lemme de Fatou
+    transfert: null
+  mesure-a-066-1:
+    notion_uvsq: mesure-n-0056
+    recto: 'Thm : convergence dominée de Lebesgue'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-104-1
+    raison: même TCD, y compris ∫|f_n - f| → 0
+    transfert: null
+  mesure-a-067-1:
+    notion_uvsq: mesure-n-0057
+    recto: 'Thm : continuité d''une intégrale dépendant d''un paramètre'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-106-1
+    raison: même continuité sous le signe somme
+    transfert: null
+  mesure-a-068-1:
+    notion_uvsq: mesure-n-0058
+    recto: 'Thm : dérivation d''une intégrale dépendant d''un paramètre'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-107-1
+    raison: même dérivation sous le signe somme
+    transfert: null
+  mesure-a-071-1:
+    notion_uvsq: mesure-n-0059
+    recto: 'Déf : tribu produit, espace mesurable produit'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-110-1
+    raison: même définition de la tribu produit
+    transfert: null
+  mesure-a-071-2:
+    notion_uvsq: mesure-n-0059
+    recto: 'Prop. : \(\mathcal B(\mathbb R^d)\otimes\mathcal B(\mathbb R^{d''})=\mathcal B(\m'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-114-2
+    raison: B(R^d) ⊗ B(R^d') = B(R^{d+d'}) (Ex. 4.7)
+    transfert: null
+  mesure-a-071-3:
+    notion_uvsq: mesure-n-0059
+    recto: 'Prop. : les sections d''une partie mesurable de \(X\times Y\) sont mesurables'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-116-1
+    raison: sections d'un ensemble mesurable (Prop. 4.9)
+    transfert: null
+  mesure-a-071-4:
+    notion_uvsq: mesure-n-0059
+    recto: 'Thm et Déf : mesure produit'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-120-1
+    - mesure-a-120-2
+    raison: mesure produit et mesure par les sections (Thm 4.14)
+    transfert: null
+  mesure-a-072-1:
+    notion_uvsq: mesure-n-0079
+    recto: 'Déf : mesure de Lebesgue sur \(\mathbb R^d\) (mesure produit)'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-124-1
+    raison: λ_d comme mesure produit (Prop. 4.19)
+    transfert: null
+  mesure-a-073-1:
+    notion_uvsq: mesure-n-0060
+    recto: Thm de Fubini-Tonelli
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-125-1
+    raison: même Fubini-Tonelli
+    transfert: null
+  mesure-a-074-1:
+    notion_uvsq: mesure-n-0061
+    recto: Thm de Fubini
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-126-1
+    raison: même Fubini (Fubini-Lebesgue)
+    transfert: null
+  mesure-a-075-1:
+    notion_uvsq: mesure-n-0080
+    recto: 'Déf-Prop. : mesure image'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-128-1
+    raison: même mesure image
+    transfert: null
+  mesure-a-075-2:
+    notion_uvsq: mesure-n-0080
+    recto: 'Thm : intégrale par rapport à une mesure image (transfert)'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-129-1
+    raison: même théorème de transfert
+    transfert: null
+  mesure-a-076-1:
+    notion_uvsq: mesure-n-0081
+    recto: 'Déf : matrice jacobienne et jacobien'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-131-1
+    raison: jacobien (Déf. du §5.2)
+    transfert: null
+  mesure-a-076-2:
+    notion_uvsq: mesure-n-0081
+    recto: 'Déf et Prop. : \(C^1\)-difféomorphisme'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-133-1
+    raison: C1-difféomorphisme et critère par le jacobien (Thm 5.9)
+    transfert: null
+  mesure-a-077-1:
+    notion_uvsq: mesure-n-0062
+    recto: 'Thm : formule de changement de variables'
+    verdict: doublon
+    cartes_poly:
+    - mesure-a-134-2
+    - mesure-a-134-3
+    raison: changement de variables, cas positif et intégrable (Thm 5.10)
+    transfert: null
+  mesure-a-060-2:
+    notion_uvsq: mesure-n-0050
+    recto: 'Remarque : Beppo-Levi pour une suite croissante de \(\mathcal L^1(X;\mathbb R)\)'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-091-1
+    raison: 'Beppo-Levi pour une suite croissante de L1 : absent du poly'
+  mesure-a-065-2:
+    notion_uvsq: mesure-n-0055
+    recto: 'Exemple : cas d''inégalité stricte dans le lemme de Fatou'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-103-1
+    raison: 'exemple d''inégalité stricte dans Fatou : absent du poly'
+  mesure-a-066-2:
+    notion_uvsq: mesure-n-0056
+    recto: 'Exemples : cas où la convergence dominée ne s''applique pas'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-104-2
+    raison: le second contre-exemple (1/n 1_[0,n]) n'est pas dans le poly
+  mesure-a-074-2:
+    notion_uvsq: mesure-n-0061
+    recto: 'Remarques : vérifier les hypothèses de Fubini, intégrer sur une partie \(\Omega\'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-126-1
+    raison: 'méthode : Tonelli sur |f| avant Fubini, intégrale sur une partie'
+  mesure-a-021-3:
+    notion_uvsq: mesure-n-0053
+    recto: 'Mesure à densité \(\rho\) : comment calculer \(\int f\,d\mu\) ?'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-108-1
+    raison: formule ∫f dμ = ∫f ρ dλ pour une mesure à densité, pas écrite dans le poly
+  mesure-a-069-1:
+    notion_uvsq: mesure-n-0054
+    recto: 'Thm : intégrale de Riemann et intégrale de Lebesgue d''une fonction continue'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-102-1
+    raison: définition par les sommes de Riemann
+  mesure-a-053-1:
+    notion_uvsq: mesure-n-0070
+    recto: 'Remarques : propriétés de la tribu engendrée \(\mathcal T(\mathcal E)\)'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-028-1
+    raison: monotonie de la tribu engendrée et exemple
+  mesure-a-054-1:
+    notion_uvsq: mesure-n-0071
+    recto: 'Prop. : \(\mathcal B(\mathbb R^d)\) engendrée par les pavés ouverts'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-029-1
+    raison: B(R^d) engendrée par les pavés ouverts
+  mesure-a-054-2:
+    notion_uvsq: mesure-n-0071
+    recto: 'Prop. : familles génératrices de \(\mathcal B(\mathbb R)\) (demi-droites)'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-030-1
+    raison: familles ]-∞,a[ et ]-∞,a] en plus
+  mesure-a-055-1:
+    notion_uvsq: mesure-n-0072
+    recto: 'Propriétés de la mesure de Lebesgue : points, intervalles, ensembles dénombrable'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-043-1
+    raison: λ d'un ensemble dénombrable nulle
+  mesure-a-056-1:
+    notion_uvsq: mesure-n-0073
+    recto: 'Déf : distance sur la droite réelle achevée \(\overline{\mathbb R}\), tribu \(\m'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-008-3
+    raison: distance sur la droite achevée
+  mesure-a-057-1:
+    notion_uvsq: mesure-n-0074
+    recto: 'Prop. : mesurabilité par les ensembles \(\{f>\alpha\}\)'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-031-2
+    raison: critère par {f > α}, α rationnel
+  mesure-a-057-2:
+    notion_uvsq: mesure-n-0074
+    recto: 'Prop. : mesurabilité d''une fonction à valeurs complexes'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-032-2
+    raison: fonction complexe mesurable ssi Re et Im
+  mesure-a-057-3:
+    notion_uvsq: mesure-n-0074
+    recto: 'Prop. : mesurabilité de \(|f|^p\)'
+    verdict: plus
+    cartes_poly:
+    - mesure-a-034-1
+    raison: '|f|^p mesurable'
+  mesure-a-058-1:
+    notion_uvsq: mesure-n-0075
+    recto: 'Prop. : limite presque partout d''une suite de fonctions mesurables'
+    verdict: plus
+    cartes_poly: []
+    raison: limite presque partout d'une suite de fonctions mesurables

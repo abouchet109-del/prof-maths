@@ -1676,3 +1676,59 @@ def test_poly_avant_uvsq_dans_un_sous_chapitre():
     c = ctx(exos, notions=notions, cartes=cartes, dispo={"notions_par_jour": 100})
     p = P.plan_jour(c, D(2026, 11, 4))
     assert anki_ids(c, p)[:2] == ["c1", "cuv"]
+
+
+# ------------------------------------------------ tri des doublons UVSQ / Paris Cité (09/12/2026)
+def info_carte(cid, type=0, queue=0, ivl=0, reps=0, due=0, factor=0, lapses=0, left=0):
+    return {"cardId": cid, "type": type, "queue": queue, "due": due, "interval": ivl, "factor": factor,
+            "reps": reps, "lapses": lapses, "left": left}
+
+
+def paire(*poly, verdict="doublon", transfert=None):
+    return {"verdict": verdict, "cartes_poly": list(poly), "transfert": transfert}
+
+
+def test_transfert_recopie_sur_la_carte_du_poly_neuve():
+    import anki_connect as AC
+    paires = {"u1": paire("p1"), "u2": paire("p2"), "u3": paire("p3")}
+    infos = {"u1": info_carte(1, type=2, queue=-1, ivl=12, reps=5, due=900, factor=2500),   # suspendue
+             "p1": info_carte(2),
+             "u2": info_carte(3),                                    # UVSQ neuve : rien à recopier
+             "p2": info_carte(4),
+             "u3": info_carte(5, type=2, queue=2, ivl=3, reps=2),
+             "p3": info_carte(6, type=2, queue=2, ivl=1, reps=1)}   # poly déjà travaillée : on n'y touche pas
+    a = {x["uvsq"]: x for x in AC.plan_transfert(paires, infos)}
+    (p, etat, avant), = a["u1"]["copies"]
+    assert p == "p1" and etat["ivl"] == 12 and etat["reps"] == 5 and etat["due"] == 900
+    assert etat["queue"] == 2                   # la suspension de la carte UVSQ n'est pas recopiée
+    assert avant["type"] == 0
+    assert a["u2"]["statut"] == "pret" and a["u2"]["copies"] == []      # suspendue quand même
+    assert a["u3"]["statut"] == "pret" and a["u3"]["copies"] == []
+
+
+def test_transfert_attente_absente_et_deja_fait():
+    import anki_connect as AC
+    paires = {"u1": paire("p1"), "u2": paire("p2"), "u3": paire("p3", transfert={"date": "2026-12-09"}),
+              "u4": paire("p4", verdict="plus")}
+    infos = {"u1": info_carte(1, type=2, ivl=5), "p2": info_carte(2),
+             "u3": info_carte(3, type=2), "p3": info_carte(4), "u4": info_carte(5, type=2), "p4": info_carte(6)}
+    a = {x["uvsq"]: x["statut"] for x in AC.plan_transfert(paires, infos)}
+    assert a == {"u1": "attente", "u2": "absente"}    # u3 déjà traitée, u4 n'est pas un doublon
+
+
+def test_transfert_plusieurs_uvsq_pour_une_carte_du_poly():
+    import anki_connect as AC
+    paires = {"u1": paire("p1"), "u2": paire("p1", "p2")}
+    infos = {"u1": info_carte(1, type=2, ivl=4, reps=3), "u2": info_carte(2, type=2, ivl=20, reps=6),
+             "p1": info_carte(3), "p2": info_carte(4)}
+    a = {x["uvsq"]: x for x in AC.plan_transfert(paires, infos)}
+    assert a["u1"]["copies"] == []                                   # la plus avancée l'emporte
+    assert [p for p, _, _ in a["u2"]["copies"]] == ["p1", "p2"]
+
+
+def test_doublons_hors_du_plan(tmp_path):
+    (tmp_path / "state").mkdir()
+    (tmp_path / "state" / "tri_uvsq_mesure.yaml").write_text(
+        "# journal\npaires:\n  c1: {verdict: doublon, cartes_poly: [p1]}\n  c2: {verdict: plus, cartes_poly: [p2]}\n",
+        encoding="utf-8")
+    assert P.charger_doublons(tmp_path) == {"c1"}

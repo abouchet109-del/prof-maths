@@ -46,12 +46,13 @@ PART_CAPACITE = 1.25 / len(E.MATIERES)   # part de la capacité restante au-del�
 def contexte(racine=E.RACINE) -> dict:
     """Charge toutes les données nécessaires au plan."""
     racine = Path(racine)
+    doublons = charger_doublons(racine)
     return {
         "exercices": E.charger_exercices(racine),
         "resultats": E.charger_resultats(racine),
         "dispo": E.charger_yaml(racine / "state" / "dispo.yaml", {}),
         "notions": E.charger_notions(racine),
-        "cartes": E.charger_cartes(racine),
+        "cartes": [c for c in E.charger_cartes(racine) if c["id"] not in doublons],
         "anki_plan": E.charger_yaml(racine / "state" / "anki_plan.yaml", {}),
         "a_revoir": E.charger_yaml(racine / "state" / "a_revoir.yaml", []),
         "couverture": charger_couverture(racine),
@@ -62,6 +63,17 @@ def contexte(racine=E.RACINE) -> dict:
         "exportees": charger_exportees(racine),
         "comprehension": E.charger_yaml(racine / "state" / "comprehension.yaml", {}),
     }
+
+
+def charger_doublons(racine=E.RACINE) -> set[str]:
+    """Cartes UVSQ jugées doublons d'une carte du poly (`state/tri_uvsq_*.yaml`, verdict `doublon`, 09/12/2026) :
+    hors du plan (ni apprises, ni comptées dans les notions restantes) ; `anki_connect.py transferer` les suspend
+    dans Anki après avoir recopié leur progression sur la carte du poly. Une carte de verdict `plus` reste."""
+    ids: set[str] = set()
+    for f in sorted((Path(racine) / "state").glob("tri_uvsq_*.yaml")):
+        paires = (E.charger_yaml(f, {}) or {}).get("paires") or {}
+        ids |= {i for i, e in paires.items() if (e or {}).get("verdict") == "doublon"}
+    return ids
 
 
 def charger_exportees(racine=E.RACINE):

@@ -5,6 +5,15 @@ Usage (depuis la racine du projet, Anki ouvert avec AnkiConnect pour tout sauf -
     python tools/anki_connect.py fusionner [--dry-run] [--prerequis]
     python tools/anki_connect.py ranger [--dry-run]
     python tools/anki_connect.py annuler anki/export/fusion-AAAA-MM-JJ.csv
+    python tools/anki_connect.py transferer [--dry-run]
+
+`transferer` (09/12/2026, tri des doublons UVSQ / Paris Cité, journal `state/tri_uvsq_*.yaml`) : pour chaque
+carte UVSQ de verdict `doublon` pas encore traitée, recopie son état (type, queue, due, ivl, factor, reps,
+lapses, left) sur la carte du poly qui dit la même chose, si celle-ci est encore neuve et la carte UVSQ déjà
+travaillée, puis suspend la carte UVSQ. Jamais de suppression : l'historique de révisions (revlog) reste sur la
+carte UVSQ. Une carte du poly pas encore importée met la paire en attente. Le journal note ce qui a été fait et
+l'état d'avant de la carte du poly. Les paquets ECG ne sont jamais touchés (seules les cartes du système, par
+leur champ Id, sont lues ou modifiées).
 
 `ranger` (09/11/2026) met les cartes posées directement dans un paquet de chapitre L3 dans son sous-paquet
 `::Cours` (les exercices sont déjà dans `::Exercices`), pour réviser le cours seul. Le sous-paquet reprend
@@ -50,6 +59,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import anki as A  # noqa: E402
 import etat as E  # noqa: E402
+import yaml  # noqa: E402  (déjà requis par etat)
 
 RACINE = E.RACINE
 URL = "http://127.0.0.1:8765"
@@ -497,6 +507,124 @@ def importer(paquets: list[str]) -> int:
     return 0
 
 
+# ------------------------------------------------------------------ transfert de progression (09/12/2026)
+CHAMPS_ETAT = ("type", "queue", "due", "ivl", "factor", "reps", "lapses", "left")
+
+
+def etat_carte(info: dict) -> dict:
+    """État de planification d'une carte (cardsInfo) sous les noms de `setSpecificValueOfCard`. Une carte
+    suspendue ou enfouie (queue < 0) reprend la file de son type, pour ne pas suspendre la carte du poly."""
+    e = {k: info.get("interval" if k == "ivl" else k, 0) for k in CHAMPS_ETAT}
+    if e["queue"] < 0:
+        e["queue"] = {0: 0, 1: 1, 2: 2, 3: 1}.get(e["type"], 0)
+    return e
+
+
+def plan_transfert(paires: dict, infos: dict) -> list[dict]:
+    """Fonction pure. `paires` : le journal (id UVSQ -> entrée) ; `infos` : id de carte du système -> cardsInfo
+    (carte absente d'Anki : pas de clé). Une action par carte UVSQ `doublon` dont `transfert` est vide :
+      « absente » (carte UVSQ pas dans Anki : rien à faire, on le note) ;
+      « attente » (une carte du poly pas encore importée : rien maintenant, on réessaiera) ;
+      « pret » : `copies` [(id du poly, état à poser, état d'avant)], puis suspension de la carte UVSQ.
+    On ne recopie que sur une carte du poly neuve (type 0), depuis une carte UVSQ déjà travaillée ; si plusieurs
+    cartes UVSQ visent la même carte du poly, la plus avancée (intervalle, puis nombre de révisions) l'emporte."""
+    a_faire = {u: e for u, e in paires.items()
+               if (e or {}).get("verdict") == "doublon" and not e.get("transfert")}
+    actions, prets = [], []
+    for u, e in a_faire.items():
+        pcs = list(e.get("cartes_poly") or [])
+        if u not in infos:
+            actions.append({"uvsq": u, "statut": "absente", "copies": [], "note": "carte UVSQ absente d'Anki"})
+        elif not pcs or any(p not in infos for p in pcs):
+            manque = [p for p in pcs if p not in infos]
+            actions.append({"uvsq": u, "statut": "attente", "copies": [],
+                            "note": "carte du poly pas encore dans Anki : " + ", ".join(manque)})
+        else:
+            prets.append(u)
+
+    def rang(u):
+        return infos[u].get("interval", 0), infos[u].get("reps", 0)
+
+    meilleure: dict[str, str] = {}
+    for u in prets:
+        if infos[u].get("type", 0) != 0:
+            for p in a_faire[u]["cartes_poly"]:
+                if p not in meilleure or rang(u) > rang(meilleure[p]):
+                    meilleure[p] = u
+    for u in prets:
+        copies, notes = [], []
+        for p in a_faire[u]["cartes_poly"]:
+            if infos[u].get("type", 0) == 0:
+                notes.append(f"{p} : rien à recopier (carte UVSQ neuve)")
+            elif infos[p].get("type", 0) != 0:
+                notes.append(f"{p} : rien (carte du poly déjà travaillée)")
+            elif meilleure.get(p) != u:
+                notes.append(f"{p} : rien (reçoit l'état de {meilleure.get(p)}, plus avancée)")
+            else:
+                copies.append((p, etat_carte(infos[u]), etat_carte(infos[p])))
+        actions.append({"uvsq": u, "statut": "pret", "copies": copies, "note": " ; ".join(notes)})
+    return actions
+
+
+def infos_par_id(ids) -> dict:
+    """cardsInfo des cartes du système (par leur champ Id), par lots."""
+    res, ids = {}, sorted(ids)
+    for k in range(0, len(ids), ClientAnki.LOT):
+        requete = " or ".join(f'"Id:{i}"' for i in ids[k:k + ClientAnki.LOT])
+        cartes = appel("findCards", query=f"({requete})", delai=20)
+        for info in (appel("cardsInfo", cards=cartes, delai=20) if cartes else []):
+            res[info["fields"]["Id"]["value"]] = info
+    return res
+
+
+def ecrire_journal(chemin: Path, data: dict) -> None:
+    """Réécrit le journal en gardant son en-tête de commentaires."""
+    entete = [l for l in chemin.read_text(encoding="utf-8").splitlines(True) if l.startswith("#")]
+    corps = yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=1000)
+    chemin.write_text("".join(entete) + corps, encoding="utf-8")
+
+
+def transferer(dry_run: bool, racine=RACINE) -> int:
+    journaux = sorted((Path(racine) / "state").glob("tri_uvsq_*.yaml"))
+    if not journaux:
+        print("Aucun journal state/tri_uvsq_*.yaml.")
+        return 0
+    jour = dt.date.today().isoformat()
+    for chemin in journaux:
+        data = E.charger_yaml(chemin, {}) or {}
+        paires = data.get("paires") or {}
+        ids = {i for u, e in paires.items() if (e or {}).get("verdict") == "doublon"
+               for i in [u, *((e or {}).get("cartes_poly") or [])]}
+        infos = infos_par_id(ids)
+        actions = plan_transfert(paires, infos)
+        compte = Counter(a["statut"] for a in actions)
+        print(f"{chemin.name} : {len(actions)} doublons à traiter {dict(compte)}, "
+              f"{sum(len(a['copies']) for a in actions)} états à recopier")
+        for a in actions:
+            copies = ", ".join(f"{p} <- ivl {e['ivl']} j, {e['reps']} rév." for p, e, _ in a["copies"])
+            sep = " ; " if copies and a["note"] else ""
+            print(f"  {a['uvsq']} [{a['statut']}] {copies}{sep}{a['note']}")
+        if dry_run:
+            continue
+        for a in actions:
+            if a["statut"] == "attente":
+                continue
+            for p, e, _ in a["copies"]:
+                appel("setSpecificValueOfCard", card=infos[p]["cardId"], keys=list(CHAMPS_ETAT),
+                      newValues=[str(e[k]) for k in CHAMPS_ETAT], warning_check=True)
+            if a["statut"] == "pret":
+                appel("suspend", cards=[infos[a["uvsq"]]["cardId"]])
+            paires[a["uvsq"]]["transfert"] = {
+                "date": jour, "suspendue": a["statut"] == "pret",
+                "copie": [{"carte_poly": p, "etat": e, "avant": av} for p, e, av in a["copies"]] or None,
+                "note": a["note"] or None}
+        ecrire_journal(chemin, data)
+        print(f"Journal mis à jour : {chemin.as_posix()}")
+    if dry_run:
+        print("[dry-run] rien n'a été modifié dans Anki ni dans le journal")
+    return 0
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -508,6 +636,7 @@ def main() -> int:
                    help="ranger aussi les notes citées par un prérequis L1-L2 (jamais une note ECG)")
     sp.add_parser("ranger").add_argument("--dry-run", action="store_true")
     sp.add_parser("annuler").add_argument("fichier")
+    sp.add_parser("transferer").add_argument("--dry-run", action="store_true")
     a = p.parse_args()
     try:
         if a.cmd == "importer":
@@ -516,6 +645,8 @@ def main() -> int:
             return fusionner(a.dry_run, prerequis=a.prerequis)
         if a.cmd == "ranger":
             return ranger(a.dry_run)
+        if a.cmd == "transferer":
+            return transferer(a.dry_run)
         return annuler(a.fichier)
     except ErreurAnki as ex:
         raise SystemExit(str(ex))

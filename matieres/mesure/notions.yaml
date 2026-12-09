@@ -500,6 +500,7 @@
   type: definition
   chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
   sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
+  couverte_par: 'mesure-n-0095'
   enonce: '$f$ intégrable si $\int|f|<\infty$, alors $\int f=\int f^+-\int f^-$ ; linéarité, croissance, $|\int f|\le\int|f|$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
@@ -508,6 +509,7 @@
   type: propriete
   chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
   sous_chapitre: '2.3 Espace $\mathcal L^1_{\mathbb K}(X,\mathcal A,\mu)$ des fonctions intégrables'
+  couverte_par: 'mesure-n-0093'
   enonce: 'Modifier $f$ sur un négligeable ne change pas $\int f$ ; $f=0$ pp $\iff\int|f|=0$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
@@ -593,6 +595,7 @@
   type: definition
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   sous_chapitre: '4.4.1 Construction et caractérisation'
+  couverte_par: 'mesure-n-0110'
   enonce: 'Tribu produit $\mathcal A\otimes\mathcal B$ et mesure produit $\mu\otimes\nu$ (existence et unicité pour des mesures $\sigma$-finies).'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
@@ -633,6 +636,7 @@
   type: theoreme
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   sous_chapitre: '5.1 Mesure image'
+  couverte_par: 'mesure-n-0128'
   enonce: $\theta_*\mu(B)=\mu(\theta^{-1}(B))$ ; $\int_Yf\,d(\theta_*\mu)=\int_Xf\circ\theta\,d\mu$ pour $f$ positive ou $\theta_*\mu$-intégrable.
   source:
     etab: uvsq
