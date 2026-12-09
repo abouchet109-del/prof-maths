@@ -532,8 +532,9 @@
 - id: mesure-n-0076
   titre: Interversion série-intégrale pour des fonctions positives
   type: propriete
-  chapitre: Chapitre 3 - Théorèmes de convergence (UVSQ)
-  sous_chapitre: I Conséquences du théorème de Beppo-Levi
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.1 Lemme de Fatou et théorème de convergence dominée'
+  couverte_par: 'mesure-n-0105'
   enonce: 'Pour $f_n\in\mathcal M^+$ : $\sum_nf_n\in\mathcal M^+$ et $\int_X\sum_nf_n\,d\mu=\sum_n\int_Xf_n\,d\mu$.'
   source:
     etab: uvsq
@@ -543,8 +544,9 @@
 - id: mesure-n-0055
   titre: 'Lemme de Fatou'
   type: theoreme
-  chapitre: 'Chapitre 3 - Théorèmes de convergence (UVSQ)'
-  sous_chapitre: 'Les théorèmes'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.1 Lemme de Fatou et théorème de convergence dominée'
+  couverte_par: 'mesure-n-0103'
   enonce: 'Si $f_n\ge0$ mesurables, $\int\liminf f_n\le\liminf\int f_n$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
@@ -552,24 +554,27 @@
   meme_que: [proba-n-0036]
   titre: 'Théorème de convergence dominée'
   type: theoreme
-  chapitre: 'Chapitre 3 - Théorèmes de convergence (UVSQ)'
-  sous_chapitre: 'Les théorèmes'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.1 Lemme de Fatou et théorème de convergence dominée'
+  couverte_par: 'mesure-n-0104'
   enonce: 'Si $f_n\to f$ pp et $|f_n|\le g$ avec $g$ intégrable indépendante de $n$, alors $f$ intégrable, $\int f_n\to\int f$ et $\int|f_n-f|\to0$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
 - id: mesure-n-0057
   titre: 'Continuité d''une intégrale à paramètre'
   type: theoreme
-  chapitre: 'Chapitre 3 - Théorèmes de convergence (UVSQ)'
-  sous_chapitre: 'Intégrales à paramètre'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.2 Application aux intégrales dépendants d''un paramètre'
+  couverte_par: 'mesure-n-0106'
   enonce: 'Si $t\mapsto f(x,t)$ est continue et $|f(x,t)|\le g(x)$ intégrable, $F(t)=\int f(x,t)dx$ est continue.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
 - id: mesure-n-0058
   titre: 'Dérivation sous le signe intégral'
   type: theoreme
-  chapitre: 'Chapitre 3 - Théorèmes de convergence (UVSQ)'
-  sous_chapitre: 'Intégrales à paramètre'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.2 Application aux intégrales dépendants d''un paramètre'
+  couverte_par: 'mesure-n-0107'
   enonce: 'Si $t\mapsto f(x,t)$ est dérivable et $|\partial_tf(x,t)|\le h(x)$ intégrable, $F$ est dérivable et $F''(t)=\int\partial_tf(x,t)dx$.'
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: true
@@ -905,4 +910,60 @@
   sous_chapitre: '2.4 Intégrale de Riemann et intégrale de Lebesgue'
   enonce: 'Si $f:[a,b]\to\mathbb R$ est Riemann-intégrable, $f$ est mesurable pour la tribu complétée $\overline{\mathcal B}([a,b])$ et $\int_a^bf(x)\,dx=\int_{[a,b]}f\,d\lambda$ (Prop. 2.25, admise).'
   source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 14}
+  essentiel: true
+- id: mesure-n-0103
+  titre: 'Lemme de Fatou'
+  type: theoreme
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.1 Lemme de Fatou et théorème de convergence dominée'
+  enonce: 'Pour $(f_n)$ mesurables positives : $0\le\int\liminf_nf_n\,d\mu\le\liminf_n\int f_n\,d\mu\le+\infty$ (Thm 3.1) ; conséquence : $\sup_n\int|f_n|<+\infty$ et $f_n\to f$ partout $\Rightarrow f\in\mathcal L^1$ (Ex. 3.2).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 15}
+  essentiel: true
+- id: mesure-n-0104
+  titre: 'Théorème de convergence dominée (TCD)'
+  type: theoreme
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.1 Lemme de Fatou et théorème de convergence dominée'
+  enonce: 'Si $f_n\in\mathcal L^1_{\mathbb K}(\mu)$, $f_n\to f$ $\mu$-p.p. et $|f_n|\le g$ p.p. avec $g\in\mathcal L^1_{\mathbb R_+}(\mu)$ indépendante de $n$, alors $f\in\mathcal L^1$, $\int f_n\to\int f$ et $\int|f_n-f|\to0$ (Thm 3.3) ; $g$ intégrable indispensable (Rem. 3.4, Ex. 3.5).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 15}
+  essentiel: true
+- id: mesure-n-0105
+  titre: 'Interversion série-intégrale'
+  type: theoreme
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.1 Lemme de Fatou et théorème de convergence dominée'
+  enonce: 'Si $u_n\ge0$ mesurables : $\int\sum_nu_n\,d\mu=\sum_n\int u_n\,d\mu$ ; si $\sum_n\int|u_n|\,d\mu<+\infty$ : $\sum_nu_n\in\mathcal L^1$ (définie p.p.) et même égalité (Thm 3.6).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 16}
+  essentiel: true
+- id: mesure-n-0106
+  titre: 'Continuité sous le signe somme'
+  type: theoreme
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.2 Application aux intégrales dépendants d''un paramètre'
+  enonce: '$F(u)=\int f(x,u)\,\mu(dx)$ est continue en $u_0$ si $x\mapsto f(x,u)$ mesurable, $u\mapsto f(x,u)$ continue en $u_0$ p.p., et $|f(x,u)|\le g(x)$ p.p. avec $g\in\mathcal L^1_{\mathbb R_+}(\mu)$ (Thm 3.8, Rem. 3.9, Ex. 3.10).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 16}
+  essentiel: true
+- id: mesure-n-0107
+  titre: 'Dérivation sous le signe somme'
+  type: theoreme
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.2 Application aux intégrales dépendants d''un paramètre'
+  enonce: 'Sur $I$ intervalle ouvert : si $x\mapsto f(x,u)\in\mathcal L^1$, $u\mapsto f(x,u)$ dérivable sur $I$ p.p., $|\partial_uf(x,u)|\le g(x)$ p.p. avec $g\in\mathcal L^1_{\mathbb R_+}$, alors $F$ dérivable et $F''(u)=\int\partial_uf(x,u)\,\mu(dx)$ (Thm 3.11).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 16}
+  essentiel: true
+- id: mesure-n-0108
+  titre: 'Mesure à densité'
+  type: propriete
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.3 Mesures à densité'
+  enonce: 'Pour $f:(X,\mathcal A)\to\mathbb R_+$, $\nu(A)=\int_Af\,d\mu$ définit une mesure $f\cdot\mu$, avec $\mu(A)=0\Rightarrow\nu(A)=0$ ; $\nu$ finie $\iff f\in\mathcal L^1_{\mathbb R_+}(\mu)$, alors $\nu(X)=\int f\,d\mu$ ; $g\cdot(f\cdot\mu)=(gf)\cdot\mu$ (Prop. 3.14, Rem. 3.15).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 17}
+  essentiel: true
+- id: mesure-n-0109
+  titre: 'Absolue continuité, densité, Radon-Nikodym'
+  type: definition
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  sous_chapitre: '3.3 Mesures à densité'
+  enonce: '$\nu\ll\mu$ si $\mu(A)=0\Rightarrow\nu(A)=0$ ; si $\nu=f\cdot\mu$, $f=\frac{d\nu}{d\mu}$ est la densité (dérivée de Radon-Nikodym) ; pour $\mu,\nu$ finies, $\nu\ll\mu\iff\nu=f\cdot\mu$ avec $f\in\mathcal L^1_{\mathbb R_+}(\mu)$ (Déf. 3.16, Rem. 3.17).'
+  source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration-complet.pdf, page: 17}
   essentiel: true

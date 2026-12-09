@@ -2275,3 +2275,165 @@
   chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
   priorite: 2
   tags: [theoreme]
+
+- id: mesure-a-103-1
+  notion: mesure-n-0103
+  recto: 'Thm 3.1 : lemme de Fatou'
+  verso: 'Soit \(f_n\), \(n\in\mathbb N\), une suite de fonctions mesurables positives. Alors<br>\[0\le\int\liminf_nf_n\,d\mu\le\liminf_n\left(\int f_n\,d\mu\right)\le+\infty.\]<br>(Aucune hypothèse de convergence ni de domination : seulement la positivité.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.1, p. 15'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-103-2
+  notion: mesure-n-0103
+  recto: 'Exemple 3.2 : intégrabilité de la limite par le lemme de Fatou'
+  verso: 'Soit \(f_n\), \(n\ge1\), une suite de fonctions intégrables telle que \(\sup_n\int|f_n|\,d\mu<+\infty\) et \(\lim_{n\to+\infty}f_n(x)=f(x)\) pour tout \(x\in X\). Alors \(f\in\mathcal L^1_{\mathbb K}(\mu)\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Ex. 3.2, p. 15'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-104-1
+  notion: mesure-n-0104
+  recto: 'Thm 3.3 : théorème de convergence dominée (TCD)'
+  verso: 'Soit \(f_n\), \(n\in\mathbb N\), une suite de fonctions de \(\mathcal L^1_{\mathbb K}(\mu)\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) telle que<br>1. il existe \(f:X\to\mathbb K\) mesurable telle que \(\lim_{n\to+\infty}f_n(x)=f(x)\) \(\mu\)-presque partout,<br>2. il existe \(g\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que pour tout \(n\in\mathbb N\), \(|f_n|\le g\) \(\mu\)-presque partout.<br>Alors \(f\in\mathcal L^1_{\mathbb K}(\mu)\) et<br>\[\lim_{n\to+\infty}\int f_n\,d\mu=\int f\,d\mu,\quad\text{et même}\quad\lim_{n\to+\infty}\int|f_n-f|\,d\mu=0.\]'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.3, p. 15'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-104-2
+  notion: mesure-n-0104
+  recto: 'Rem. 3.4 : la domination doit être intégrable'
+  verso: 'L''hypothèse « \(g\) intégrable sur \(X\) » est indispensable ! Par exemple, dans le cas \(X=\mathbb R\) et \(\mu=\lambda\), \(g\) égale à une constante n''est pas valable comme fonction dominante.<br>Contre-exemple (Ex. 3.5, 1) : \(f_n=\mathbf 1_{[n,n+1]}\), \(n\ge0\). Pour tout \(n\), \(\int f_n\,d\lambda=1\), et pour tout \(x\in\mathbb R\), \(f_n(x)\to0\). Avec \(f=0\) : \(\lim\int f_n\,d\lambda=1\neq\int f\,d\lambda=0\). Il n''existe pas de fonction dominante intégrable.'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.4, p. 15'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-104-3
+  notion: mesure-n-0104
+  recto: 'Exemple 3.5 (2) : une application du TCD'
+  verso: 'Soit \(f_n(x)=\left(1-\frac xn\right)^n\exp\left(\frac x2\right)\mathbf 1_{[0,n]}(x)\).<br>Pour tout \(x\), \(\lim_{n\to+\infty}f_n(x)=f(x):=\exp\left(-\frac x2\right)\mathbf 1_{\mathbb R_+^*}(x)\). De plus, pour tout \(n\in\mathbb N\) et tout \(x\in\mathbb R\), \(|f_n(x)|\le f(x)\), et \(\int f\,d\lambda=2<+\infty\).<br>Ainsi, par le TCD, \(\lim_{n\to+\infty}\int f_n(x)\,\lambda(dx)=2\).<br>(Domination : \(\left(1-\frac xn\right)^n\le e^{-x}\) sur \([0,n]\), par \(\ln(1-u)\le-u\). En \(x=0\), \(f_n(0)=1\) et \(f(0)=0\) : convergence et domination valent pour \(x\neq0\), donc \(\lambda\)-p.p., ce qui suffit au TCD ; compléments, vérifiés par Claude.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Ex. 3.5, p. 15'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-105-1
+  notion: mesure-n-0105
+  recto: 'Thm 3.6 (1) : interversion série-intégrale, termes positifs'
+  verso: 'Soit \((u_n)_n\) une suite de fonctions mesurables. Si pour tout \(n\in\mathbb N\), \(u_n\ge0\), alors<br>\[\int\Big(\sum_nu_n\Big)\,d\mu=\sum_n\int u_n\,d\mu.\]<br>(Égalité dans \(\overline{\mathbb R}_+\), sans autre hypothèse.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.6, p. 16'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-105-2
+  notion: mesure-n-0105
+  recto: 'Thm 3.6 (2) : interversion série-intégrale, cas intégrable'
+  verso: 'Soit \((u_n)_n\) une suite de fonctions mesurables. Si \(\sum_n\int|u_n|\,d\mu<+\infty\), alors \(u_n\), \(\sum_n|u_n|\), \(\sum_nu_n\in\mathcal L^1_{\mathbb K}(\mu)\) (\(\sum_nu_n\) est définie \(\mu\)-presque partout), et<br>\[\int\Big(\sum_nu_n\Big)\,d\mu=\sum_n\int u_n\,d\mu.\]<br>(Exercice 3.7 : redémontrer le lemme de Borel-Cantelli à l''aide de ce théorème.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.6, p. 16'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-106-1
+  notion: mesure-n-0106
+  recto: 'Thm 3.8 : continuité sous le signe somme'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) un espace mesuré, \((E,d)\) un espace métrique et \(f:X\times E\to\mathbb K\).<br>Supposons :<br>1. \(\forall u\in E\), \(x\mapsto f(x,u)\) est mesurable de \((X,\mathcal A)\) dans \((\mathbb K,\mathcal B(\mathbb K))\),<br>2. \(\mu(dx)\)-p.p., \(u\mapsto f(x,u)\) est continue en \(u_0\in E\),<br>3. il existe \(g\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\forall u\in E\), \(|f(x,u)|\le g(x)\) \(\mu(dx)\)-p.p.,<br>alors la fonction \(F\) définie par \(F(u)=\int f(x,u)\,\mu(dx)\) est bien définie pour tout \(u\in E\) et \(F\) est continue en \(u_0\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.8, p. 16'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-106-2
+  notion: mesure-n-0106
+  recto: 'Rem. 3.9 : limite sous le signe somme'
+  verso: 'Dans le Thm 3.8, on peut remplacer dans l''hypothèse 2 le terme « continue » par « a pour limite finie \(\ell(x)\) ». La conclusion devient « \(\ell\) est \(\mu\)-intégrable et \(F\) a pour limite finie \(\int\ell\,d\mu\) en \(u_0\) ».'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.9, p. 16'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-106-3
+  notion: mesure-n-0106
+  recto: 'Exemple 3.10 : continuité de la transformée de Fourier et d''une convolution'
+  verso: '1. Transformée de Fourier. Soit \(f\in\mathcal L^1_{\mathbb R}(\lambda)\) ; alors la fonction \(\hat f\) définie par \(\hat f(u)=\int e^{iux}f(x)\,\lambda(dx)\) est continue sur \(\mathbb R\).<br>2. Convolution. Soit \(\varphi\) une fonction continue bornée et \(f\in\mathcal L^1_{\mathbb R}(\lambda)\) ; alors la fonction \(\varphi\star f\) définie par \(\varphi\star f(u)=\int\varphi(u-x)f(x)\,\lambda(dx)\) est continue sur \(\mathbb R\).<br>(Dominations : \(|e^{iux}f(x)|=|f(x)|\) et \(|\varphi(u-x)f(x)|\le\|\varphi\|_\infty|f(x)|\) ; complément, vérifié par Claude.)'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Ex. 3.10, p. 16'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-107-1
+  notion: mesure-n-0107
+  recto: 'Thm 3.11 : dérivation sous le signe somme'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) un espace mesuré, \(f:X\times I\to\mathbb K\), où \(I\) est un intervalle ouvert non vide de \(\mathbb R\).<br>Supposons :<br>1. \(\forall u\in I\), \(x\mapsto f(x,u)\in\mathcal L^1_{\mathbb R}(\mu)\),<br>2. \(\mu(dx)\)-p.p., \(u\mapsto f(x,u)\) est dérivable sur tout l''intervalle \(I\),<br>3. il existe \(g\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\forall u\in I\), \(\left|\frac{\partial f}{\partial u}(x,u)\right|\le g(x)\) \(\mu(dx)\)-p.p.,<br>alors la fonction \(F\) définie par \(F(u)=\int f(x,u)\,\mu(dx)\) est bien définie pour tout \(u\in I\), est dérivable, de dérivée<br>\[F''(u)=\int\frac{\partial f}{\partial u}(x,u)\,\mu(dx).\]'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.11, p. 17'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-107-2
+  notion: mesure-n-0107
+  recto: 'Rem. 3.12 : mesurabilité de la dérivée partielle'
+  verso: '\(x\mapsto\frac{\partial f}{\partial u}(x,u)\) est mesurable pour tout \(u\in I\) car<br>\[\frac{\partial f}{\partial u}(x,u)=\lim_{n\to+\infty}\frac{f(x,u+h_n)-f(x,u)}{h_n},\]<br>où \((h_n)_n\) est une suite de réels non nuls convergeant vers \(0\) (limite simple de fonctions mesurables).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.12, p. 17'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [theoreme]
+
+- id: mesure-a-107-3
+  notion: mesure-n-0107
+  recto: 'Exemple 3.13 : dérivée de la transformée de Fourier et d''une convolution'
+  verso: '1. Soit \(f\in\mathcal L^1_{\mathbb R}(\lambda)\) telle que \(x\mapsto xf(x)\in\mathcal L^1_{\mathbb R}(\lambda)\). Alors \(\hat f\) est dérivable et \((\hat f)''(u)=i\int e^{iux}xf(x)\,\lambda(dx)\).<br>2. Soit \(\varphi\) une fonction dérivable bornée, de dérivée bornée, et \(f\in\mathcal L^1_{\mathbb R}(\lambda)\). Alors \(\varphi\star f\) est dérivable et \((\varphi\star f)''=\varphi''\star f\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Ex. 3.13, p. 17'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [exemple]
+
+- id: mesure-a-108-1
+  notion: mesure-n-0108
+  recto: 'Prop. 3.14 : mesure de densité \(f\) par rapport à \(\mu\)'
+  verso: 'Soit \(f:(X,\mathcal A)\to\mathbb R_+\) (mesurable). On pose pour tout \(A\in\mathcal A\),<br>\[\nu(A)=\int_Af\,d\mu=\int f\mathbf 1_A\,d\mu.\]<br>Alors \(\nu\) est une mesure sur \(\mathcal A\) notée \(f\cdot\mu\), vérifiant pour tout \(A\in\mathcal A\), \(\mu(A)=0\Rightarrow\nu(A)=0\).<br>De plus, \(\nu\) est une mesure finie si et seulement si \(f\in\mathcal L^1_{\mathbb R_+}(\mu)\), et dans ce cas \(\nu(X)=\int f\,d\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Prop. 3.14, p. 17'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-108-2
+  notion: mesure-n-0108
+  recto: 'Rem. 3.15 : composition et somme de densités'
+  verso: 'Soit \(g:(X,\mathcal A)\to\mathbb R_+\) mesurable, et \(\nu=f\cdot\mu\). Alors \(g\cdot\nu=g\cdot(f\cdot\mu)=(gf)\cdot\mu\), et \((f+g)\cdot\mu=f\cdot\mu+g\cdot\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.15, p. 17'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [propriete]
+
+- id: mesure-a-109-1
+  notion: mesure-n-0109
+  recto: 'Déf. 3.16 (1) : mesure absolument continue'
+  verso: 'Si \(\mu\) et \(\nu\) vérifient la relation \(\forall A\in\mathcal A\), \(\mu(A)=0\Rightarrow\nu(A)=0\), alors on dit que \(\nu\) est absolument continue par rapport à \(\mu\), et on note \(\nu\ll\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Déf. 3.16, p. 17'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-109-2
+  notion: mesure-n-0109
+  recto: 'Déf. 3.16 (2) : densité, dérivée de Radon-Nikodym'
+  verso: 'Si \(\nu=f\cdot\mu\), \(f\) est appelée densité de \(\nu\) par rapport à \(\mu\), ou dérivée de Radon-Nikodym de \(\nu\) par rapport à \(\mu\). On note aussi \(f=\frac{d\nu}{d\mu}\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Déf. 3.16, p. 17'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [definition]
+
+- id: mesure-a-109-3
+  notion: mesure-n-0109
+  recto: 'Rem. 3.17 : théorème de Radon-Nikodym'
+  verso: 'On a la réciproque de la Prop. 3.14 (théorème de Radon-Nikodym) : si \(\mu\) et \(\nu\) sont finies, alors on a équivalence entre \(\nu\ll\mu\) et l''existence de \(f\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\nu=f\cdot\mu\).'
+  source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.17, p. 17'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 2
+  tags: [theoreme]

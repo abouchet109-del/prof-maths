@@ -1301,3 +1301,87 @@
     fichier: mesure/cours/poly-mesure-integration-complet.pdf
     page: 14
   confiance: sure
+- id: mesure-a-103
+  origine: cours_l3
+  notion: mesure-n-0103
+  titre: 'Lemme de Fatou'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-cc2l3-2425-ex01, mes-td5-ex08, mes-cc2l3-2425-ex03q1]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 15
+  confiance: sure
+- id: mesure-a-104
+  origine: cours_l3
+  notion: mesure-n-0104
+  titre: 'Théorème de convergence dominée (TCD)'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td5-ex06, mes-td5-ex08, mes-td5-ex03, mes-cc2-2324-ex01q1, mes-cc2-2324-ex02]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 15
+  confiance: sure
+- id: mesure-a-105
+  origine: cours_l3
+  notion: mesure-n-0105
+  titre: 'Interversion série-intégrale'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td5-ex04, mes-td5-ex07q1, mes-ex-2425-ex02q3, mes-cc1-2526-ex02]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 16
+  confiance: sure
+- id: mesure-a-106
+  origine: cours_l3
+  notion: mesure-n-0106
+  titre: 'Continuité sous le signe somme'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td6-ex01, mes-td6-ex04, mes-td6-ex05, mes-cc2-2324-ex04]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 16
+  confiance: sure
+- id: mesure-a-107
+  origine: cours_l3
+  notion: mesure-n-0107
+  titre: 'Dérivation sous le signe somme'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-td6-ex02, mes-td6-ex03, mes-td6-ex05, mes-ex-2526-ex04]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 16
+  confiance: sure
+- id: mesure-a-108
+  origine: cours_l3
+  notion: mesure-n-0108
+  titre: 'Mesure à densité'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: [mes-ex-2526-ex02]
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 17
+  confiance: sure
+- id: mesure-a-109
+  origine: cours_l3
+  notion: mesure-n-0109
+  titre: 'Absolue continuité, densité, Radon-Nikodym'
+  raison: 'poly complet de Paris Cité reçu le 09/12/2026 : notion du poly sans carte (règle « Le poly d''abord »)'
+  programme_ecg: false
+  exercices: []
+  priorite: 2
+  source:
+    fichier: mesure/cours/poly-mesure-integration-complet.pdf
+    page: 17
+  confiance: sure
