@@ -885,3 +885,77 @@
     Q1: prendre N points distincts, borne N≤kμ(X_n), corrigé lu
     Q2: A réunion des E_{n,k}, puis réunion de singletons, corrigé lu
     Q3: 'léger : rédiger seul, A∩B_n disjoints, B=(A∩B)∪(A^c∩B)'
+- date: 2026-12-10
+  exercice: pro-td4-ex02
+  resultat: aide
+  palier_aide: 4
+  note: Q3 pas réussie (déclaré) ; corrigés rédigés par Claude lus
+  questions:
+    Q1: reussi
+    Q2: aide
+    Q3: aide
+  points:
+    Q2: indice puis corrigé demandés pour E[f(Y)]
+    Q3: 'corrigé lu : mélange densité et masse de Dirac'
+- date: 2026-12-10
+  exercice: pro-td4-ex01
+  resultat: reussi
+  palier_aide: 0
+  note: déclaré fait avant lecture du corrigé, rédaction non montrée
+  questions:
+    Q1: reussi
+    Q2: reussi
+- date: 2026-12-10
+  exercice: pro-td4-ex07
+  resultat: reussi
+  palier_aide: 0
+  note: déclaré fait avant lecture du corrigé, rédaction non montrée ; Q1 par la fonction génératrice
+  questions:
+    Q1: reussi
+    Q2: reussi
+- date: 2026-12-10
+  exercice: pro-uvsq-chap-3-ccr-2024-ex2
+  resultat: reussi
+  palier_aide: 0
+  note: déclaré fait avant lecture du corrigé, rédaction non montrée
+- date: 2026-12-10
+  exercice: pro-uvsq-chap-4-ex-11
+  resultat: reussi
+  palier_aide: 0
+  note: 5 min, rédigé avant le corrigé
+- date: 2026-12-10
+  exercice: pro-uvsq-chap-6-ex-3
+  resultat: reussi
+  palier_aide: 0
+  note: déclaré fait avant lecture du corrigé, rédaction non montrée ; détour sur la rigueur de Q1
+- date: 2026-12-10
+  exercice: pro-uvsq-chap-6-ex-4
+  resultat: presque
+  palier_aide: 0
+  note: déclaré fait avant lecture du corrigé, rédaction non montrée (Q1-Q4)
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: reussi
+    Q4: reussi
+    Q5: presque
+    Q6: presque
+    Q7: presque
+  points:
+    Q5: presque déclaré, blocage non précisé (Gamma, prolongement analytique)
+    Q6: presque déclaré, blocage non précisé (somme d'exponentielles)
+    Q7: presque déclaré, blocage non précisé (somme de gaussiennes)
+- date: 2026-12-10
+  exercice: pro-uvsq-chap-6-exam-24-25-ex6
+  resultat: presque
+  palier_aide: 0
+  note: seule la 2a faite, comme proposé en séance
+  questions:
+    Q1: non_fait
+    Q2a: reussi
+    Q2b: non_fait
+    Q2c: non_fait
+  points:
+    Q1: non traitée (convergences, au-delà du chapitre du jour)
+    Q2b: non traitée (convergence en loi de Y_n)
+    Q2c: non traitée (convergence en loi de Z_n)

@@ -404,7 +404,7 @@ notions:
       verdict: juste
     - date: 2026-12-09
       source: exercice
-      extrait: "Borel-Cantelli : preuve trouvée avant indice (queue de série) ; hésite sur le rôle de N dans l'intersection et le passage à la limite"
+      extrait: 'Borel-Cantelli : preuve trouvée avant indice (queue de série) ; hésite sur le rôle de N dans l''intersection et le passage à la limite'
       verdict: partiel
       exercice: mes-td4-ex04
     maj: 2026-12-09
@@ -534,14 +534,14 @@ notions:
     maj: 2026-11-09
   proba-p-0001:
     niveau: fragile
-    vision: limsup = infiniment souvent = inter des unions ; liminf = a partir d'un rang = union des inter ; le complementaire de limsup est le liminf des complementaires
+    vision: 'limsup : une infinité de fois (après chaque rang, au moins un) ; liminf : à partir d’un certain rang toujours'
     liens:
     - vers: proba-n-0117
       texte: 'Borel-Cantelli : P(limsup A_n)=0 si la serie converge ; la definition ∩∪ sert a majorer P(∪ k>=n)'
     liens_manquants: []
     confusions:
     - date: 2026-11-10
-      statut: ouverte
+      statut: reparee
       texte: inverse encore inter et union (ex05 Q1 ecrit union-inter pour limsup) ; dit une coquille orale, mais revient ; associe d'abord limsup a a partir d'un rang
     preuves:
     - date: 2026-11-10
@@ -557,7 +557,11 @@ notions:
       extrait: 'ex05 Q1 : limsup ecrit union-inter, correction donnee ; Q2 (complementaire) et Q3.1 justes'
       verdict: partiel
       exercice: pro-td1-ex05
-    maj: 2026-11-10
+    - date: '2026-12-10'
+      source: cours
+      verdict: juste
+      extrait: écrit limsup = inter des unions, interprète liminf, classe la suite pile-face alternée
+    maj: '2026-12-10'
   proba-n-0002:
     confusions:
     - date: 2026-11-10
@@ -568,7 +572,7 @@ notions:
       texte: dit les événements {X>=t} croissants en t (ex6 td3) ; le 07/12 prouve seul à froid que t'>t donne {X>=t'} inclus dans {X>=t}, donc décroissants
     liens: []
     liens_manquants: []
-    maj: '2026-12-07'
+    maj: '2026-12-10'
     niveau: fragile
     preuves:
     - date: 2026-11-10
@@ -579,7 +583,15 @@ notions:
       extrait: '{X>=t''} inclus dans {X>=t} pour t''>t, donc décroissant ; la réciproque est fausse'
       source: question
       verdict: juste
-    vision: la continuite en croissant (reunion) et en decroissant (intersection) equivaut a la sigma-additivite ; passe de l'une a l'autre par complementaire
+    - date: '2026-12-10'
+      source: cours
+      verdict: partiel
+      extrait: B_n décroissante mais d’abord « réunion » ; retrouve en testant un ω
+    - date: '2026-12-10'
+      source: cours
+      verdict: partiel
+      extrait: 'réunion des {X<=x-1/n} : dit vide, puis {X<x} en posant par écrit'
+    vision: 'croissante : réunion (tout ce qui est attrapé un jour) ; décroissante : intersection (ce qui survit à tout)'
   proba-n-0117:
     niveau: fragile
     vision: 'si la serie des P(A_n) converge, P(limsup A_n)=0 : limsup inclus dans ∪ k>=n A_k, dont la proba est majoree par la queue de serie'
@@ -1150,7 +1162,7 @@ notions:
     liens_manquants:
     - texte: ne voit pas que phi bornee rend E[phi(Y)] toujours definie, sans condition sur E[X]
       vers: proba-n-0027
-    maj: '2026-12-06'
+    maj: '2026-12-10'
     niveau: fragile
     preuves:
     - date: 2026-11-24
@@ -1166,6 +1178,10 @@ notions:
       extrait: 'décrit seul : phi bornée donc E[phi(X)] existe, changement de variable, lecture de la densité, découpage ; contrôle Y=2X+1 non fait ; dx/dy non cité'
       source: cours
       verdict: partiel
+    - date: '2026-12-10'
+      source: cours
+      verdict: partiel
+      extrait: 'Y=X^2 : phi mesurable bornée et changement de variable cités, densité non calculée'
     vision: 'ecrit E[phi(g(X))] par transfert, change de variable pour lire la densite h devant phi(y)dy ; Y=2X : dx=dy/2, bornes [0,2], h=indicatrice/2 (apres guidage)'
   proba-n-0048:
     confusions:
@@ -1176,15 +1192,18 @@ notions:
       statut: ouverte
       texte: appelle convergence monotone le theoreme de continuite monotone de la mesure ; inverse union/intersection pour la suite decroissante
     - date: '2026-12-06'
-      statut: ouverte
+      statut: reparee
       texte: écrit P(X=t)=F(t)-F(t-1) (vrai pour entiers seulement), s'est corrigé seul en F(t)-P(X<t) ; borne 0 à 1 au lieu de 0 à t en intégrant f (coquille)
+    - date: '2026-12-10'
+      texte: à droite d'un intervalle strict, garde F(b), qui contient la masse en b, au lieu de F(b^-)
+      statut: ouverte
     liens:
     - texte: utilise F_Y(t)=P(g(X)<=t) puis derive quand g est monotone
       vers: proba-n-0030
     liens_manquants:
     - texte: preuve de la prop 3.7, melange croissante/decroissante et union/intersection, oublie la condition mesure finie
       vers: proba-n-0002
-    maj: '2026-12-06'
+    maj: '2026-12-10'
     niveau: fragile
     preuves:
     - date: 2026-11-24
@@ -1200,7 +1219,15 @@ notions:
       extrait: propriétés de F justes, F continue pour une densité, saut F(t)-F(t^-) retrouvé seul ; F(t)=intégrale de f écrite avec une borne fausse (0 à 1)
       source: cours
       verdict: juste
-    vision: F_X(t)=P(X<=t), croissante, limites 0 et 1, continue a droite, caracterise la loi ; voit seul que P(X<=t)=P(X<t) n est vrai que sans masse ponctuelle
+    - date: '2026-12-10'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : quatre propriétés, F(-1), F(0), F(3/2) sur une loi mixte ; F(-1)=0 d’abord justifié par le support'
+    - date: '2026-12-10'
+      source: cours
+      verdict: juste
+      extrait: retrouve P(X=0)=F(0)-lim à gauche, en se corrigeant seul
+    vision: F_X(t)=P(X<=t) ; croissante, 0 et 1 aux infinis, continue à droite ; le saut est P(X=t), la limite à gauche ne contient pas la masse en t
   proba-n-0027:
     confusions:
     - date: 2026-11-24
@@ -1346,7 +1373,9 @@ notions:
     niveau: fragile
     vision: phi_{aX}(t)=phi_X(at) et produit pour une somme indépendante utilisés en 1.5, propriétés vues le soir même
     liens: []
-    liens_manquants: []
+    liens_manquants:
+    - vers: proba-n-0047
+      texte: ne savait pas ce qu’est une loi symétrique (-X de même loi que X)
     confusions: []
     preuves:
     - date: '2026-12-02'
@@ -1354,7 +1383,12 @@ notions:
       exercice: pro-par2425-ex03
       extrait: '1.5 : phi_{S_n}=produit des phi(t/k) juste'
       verdict: juste
-    maj: '2026-12-03'
+    - date: '2026-12-10'
+      source: exercice
+      verdict: partiel
+      extrait: 'ex3 : existence par e^{itX} bornée ; corrigés lus au fil, Q1 : détour par un produit d’intégrales'
+      exercice: pro-uvsq-chap-6-ex-3
+    maj: '2026-12-10'
   proba-n-0069:
     niveau: fragile
     vision: phi(t)=1/(1-it) de l'exponentielle obtenue par la question 1.3 puis réutilisée en 1.5
@@ -1488,7 +1522,7 @@ notions:
       texte: présente la σ-additivité comme un résultat à démontrer par l'intersection vide ; c'est un axiome, la σ-sous-additivité est le théorème. Pense que l'inégalité stricte vient d'une intersection non vide (il faut μ(A∩B)>0)
       statut: ouverte
     - date: 2026-12-09
-      texte: "redit que l'inégalité stricte vient d'une intersection non vide, contre son propre cas [0,1],[1,2] ; reconnaît « de mesure non nulle » après correction"
+      texte: redit que l'inégalité stricte vient d'une intersection non vide, contre son propre cas [0,1],[1,2] ; reconnaît « de mesure non nulle » après correction
       statut: ouverte
     preuves:
     - date: 2026-12-06
@@ -1501,11 +1535,11 @@ notions:
       verdict: juste
     - date: 2026-12-09
       source: cours
-      extrait: "connaît les deux preuves (récurrence puis continuité croissante, disjonction) ; exemple strict juste, cause fausse (non vide)"
+      extrait: connaît les deux preuves (récurrence puis continuité croissante, disjonction) ; exemple strict juste, cause fausse (non vide)
       verdict: partiel
     - date: 2026-12-09
       source: exercice
-      extrait: "Borel-Cantelli : croissance puis sigma-sous-additivité sur la queue de la série, trouvées avant l'indice"
+      extrait: 'Borel-Cantelli : croissance puis sigma-sous-additivité sur la queue de la série, trouvées avant l''indice'
       verdict: juste
       exercice: mes-td4-ex04
     maj: 2026-12-09
@@ -1563,18 +1597,33 @@ notions:
     - date: '2026-12-06'
       statut: ouverte
       texte: 'écrit P(A)=intégrale de f sur A avec A « événement de la tribu » : A est un borélien de R, X^{-1}(A) est dans la tribu de Omega ; n''avait pas la 3e condition P(]a,b])=intégrale ; dit que la densité se définit avec l''indicatrice du support (le support se lit sur f)'
+    - date: '2026-12-10'
+      texte: dit d’abord qu’une loi « est une intégrale » et prend le borélien B dans la tribu de départ
+      statut: ouverte
     liens:
     - texte: transfert et espérance utilisent la densité
       vers: proba-n-0027
     liens_manquants: []
-    maj: '2026-12-06'
+    maj: '2026-12-10'
     niveau: fragile
     preuves:
     - date: '2026-12-06'
       extrait: test Dirac/1_[0,1] corrigé après un échange ; trouve seul la non-unicité (égales p.p.) et que f positive d'intégrale 1 définit une densité
       source: cours
       verdict: partiel
-    vision: 'P loi à densité f : f positive, régulière, d''intégrale 1, avec P(]a,b])=intégrale de a à b de f ; la densité n''est pas unique (classe L^1, égales presque partout) ; pas d''atome'
+    - date: '2026-12-10'
+      source: cours
+      verdict: juste
+      extrait: les trois conditions de la densité, la troisième comprise
+    - date: '2026-12-10'
+      source: cours
+      verdict: partiel
+      extrait: 'P(X=x)=0 : cherche du côté du support, puis intersection décroissante et intégrale'
+    - date: '2026-12-10'
+      source: cours
+      verdict: partiel
+      extrait: 'loi discrète : somme de Dirac, mais intégrale « contre quelle mesure » pas claire'
+    vision: 'densité : f>=0, intégrale 1, P(a<X<=b) = intégrale de f ; singleton de longueur nulle, retrouvé par continuité'
   mod-n-0015:
     niveau: fragile
     vision: 'm<1 : extinction sûre ; m>1 : probabilité < 1 ; m=1 : dépend (X=1 p.s. donne 0, 0 ou 2 enfants donne 1)'
@@ -2001,55 +2050,124 @@ notions:
     liens_manquants: []
     confusions:
     - date: 2026-12-09
-      texte: "dit « au moins un » représentant par classe au lieu d'exactement un ; ne voit pas qu'une classe a plusieurs éléments dans [0,1["
+      texte: dit « au moins un » représentant par classe au lieu d'exactement un ; ne voit pas qu'une classe a plusieurs éléments dans [0,1[
       statut: ouverte
     - date: 2026-12-09
-      texte: "teste l'appartenance à la classe de x avec y - x mal posé (soustrait 1/3 au lieu de x) ; réparé sur les cas pi après correction"
+      texte: teste l'appartenance à la classe de x avec y - x mal posé (soustrait 1/3 au lieu de x) ; réparé sur les cas pi après correction
       statut: ouverte
     preuves:
     - date: 2026-12-09
       source: cours
-      extrait: "pi-3/4 dans la classe de pi, pi+racine(2) non : juste après deux corrections ; -racine(2) mod 1 et « exactement un » non compris"
+      extrait: 'pi-3/4 dans la classe de pi, pi+racine(2) non : juste après deux corrections ; -racine(2) mod 1 et « exactement un » non compris'
       verdict: partiel
     maj: 2026-12-09
   mesure-n-0031:
     niveau: fragile
-    vision: "mesure telle que lambda([0,1])=1 et invariante par translation ; « c'est très très fort »"
+    vision: mesure telle que lambda([0,1])=1 et invariante par translation ; « c'est très très fort »
     liens:
     - vers: mesure-n-0039
-      texte: "par translation tous les singletons ont la même mesure (trouvé avec la propriété 2 rappelée)"
+      texte: par translation tous les singletons ont la même mesure (trouvé avec la propriété 2 rappelée)
     liens_manquants: []
     confusions:
     - date: 2026-12-09
-      texte: "appelle le théorème 1.22 « Borel-Cantelli » au lieu de Borel-Lebesgue"
+      texte: appelle le théorème 1.22 « Borel-Cantelli » au lieu de Borel-Lebesgue
       statut: ouverte
     preuves:
     - date: 2026-12-09
       source: cours
-      extrait: "propriétés 1 et 2 retrouvées après rappel ; {x} = x + {0} donc même mesure, juste"
+      extrait: propriétés 1 et 2 retrouvées après rappel ; {x} = x + {0} donc même mesure, juste
       verdict: partiel
     maj: 2026-12-09
   mesure-n-0039:
     niveau: fragile
-    vision: "« ça fait partie de la définition, mais on le démontre » ; les crochets ne comptent pas car un point est de mesure nulle"
+    vision: « ça fait partie de la définition, mais on le démontre » ; les crochets ne comptent pas car un point est de mesure nulle
     liens: []
     liens_manquants:
     - vers: mesure-n-0038
-      texte: "pour lambda({x})=0, ne pense pas seul à une partie infinie dénombrable de [0,1] (dénombrabilité puis sigma-additivité)"
+      texte: pour lambda({x})=0, ne pense pas seul à une partie infinie dénombrable de [0,1] (dénombrabilité puis sigma-additivité)
     confusions:
     - date: 2026-12-09
-      texte: "justifie lambda({x})=0 par « les dénombrables sont négligeables » (circulaire) ; prend lambda(I)=longueur pour la définition"
+      texte: justifie lambda({x})=0 par « les dénombrables sont négligeables » (circulaire) ; prend lambda(I)=longueur pour la définition
       statut: ouverte
     preuves:
     - date: 2026-12-09
       source: cours
-      extrait: "avec indications : singletons égaux par translation, c>0 donne lambda(S)=+inf > 1, donc c=0"
+      extrait: 'avec indications : singletons égaux par translation, c>0 donne lambda(S)=+inf > 1, donc c=0'
       verdict: partiel
     maj: 2026-12-09
+  proba-n-0050:
+    niveau: fragile
+    vision: '« une demi-droite privée d’une autre » : F mesure ]-inf,t], F(t^-) mesure ]-inf,t['
+    confusions:
+    - date: '2026-12-10'
+      texte: sur P(0<X<1) et P(0<X<=3/2), retire la limite à gauche en a au lieu de F(a) quand a est exclu
+      statut: ouverte
+    liens: []
+    liens_manquants: []
+    preuves:
+    - date: '2026-12-10'
+      source: cours
+      verdict: juste
+      extrait: 'après explication : P(0<X<=3/2)=F(3/2)-F(0), demi-droites bien identifiées'
+    maj: '2026-12-10'
+  proba-n-0047:
+    niveau: fragile
+    vision: fonction muette, répartition, caractéristique = trois choix de fonctions tests ; l’espérance d’une indicatrice est une probabilité
+    confusions:
+    - date: '2026-12-10'
+      texte: ne savait pas ce qu’est le poids d’une masse de Dirac (c’est P(Y=a)) ; ne lit pas « densité + Dirac » dans E[f(Y)]
+      statut: ouverte
+    liens: []
+    liens_manquants: []
+    preuves:
+    - date: '2026-12-10'
+      source: cours
+      verdict: partiel
+      extrait: « j’ai rien compris aux fonctions test » ; trouve ensuite seul l’indicatrice de ]-inf,x] et la loi de 1-U
+    - date: '2026-12-10'
+      source: question
+      verdict: partiel
+      extrait: 'loi de max(X,a) : sait qu’il y a densité et masse, pas le poids'
+      exercice: pro-td4-ex02
+    - date: '2026-12-10'
+      source: exercice
+      verdict: faux
+      extrait: ex02 Q3 (loi = densité + Dirac) non réussie
+      exercice: pro-td4-ex02
+    maj: '2026-12-10'
+  proba-n-0006:
+    niveau: fragile
+    vision: A partie de Omega négligeable s’il existe B dans la tribu, A inclus dans B, P(B)=0
+    confusions: []
+    liens: []
+    liens_manquants: []
+    preuves:
+    - date: '2026-12-10'
+      source: cours
+      verdict: juste
+      extrait: définition complète à froid, B dans la tribu écrit
+    - date: '2026-12-10'
+      source: cours
+      verdict: partiel
+      extrait: 'X uniforme p.s. irrationnelle : détour par la densité de Q avant « dénombrable »'
+    maj: '2026-12-10'
+  proba-n-0060:
+    niveau: fragile
+    vision: centrer l’intervalle sur l’espérance puis complémentaire
+    confusions: []
+    liens: []
+    liens_manquants: []
+    preuves:
+    - date: '2026-12-10'
+      source: exercice
+      verdict: juste
+      extrait: minoration par Bienaymé-Tchebychev rédigée avant le corrigé, 5 min
+      exercice: pro-uvsq-chap-4-ex-11
+    maj: '2026-12-10'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
 - 'bloque plus sur la redaction ecrite que sur l''idee ; saute les justifications qu''il juge ''immediates'' (vide dans T_n, denombrabilite, bien defini) : lui faire ecrire la sous-partie manquante'
 - 'dit « inattention » ou « c''est l''oral » pour des confusions de fond (ouvert/boule ouverte, point dans la boule / boule dans l''ensemble, ponctuel/uniforme) : trancher cas par cas, lui faire écrire la définition avant d''appliquer'
 - 'bon réflexe : retrouve seul des identités et fait des liens (sup dans l''adhérence) ; en fin de séance, fatigué, il bâcle et écrit faux (exo 5) : lui faire relire les ensembles calculés'
-- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice ; 08/12 : dictée vocale (« 1,5 » pour 1/2, « ellipsis » pour Lipschitz, « 3 inversé » pour ε) : s''agace si on lui reprend un mot mal transcrit, vérifier le sens avant de corriger ; un exemple chiffré puis un dessin débloquent ; 08/12 exercices : demande indice puis correction question par question, veut tous les « arguments vitaux » écrits ; 09/12 : le soir, fatigué, lâche une notion longue (« on a passé trop de temps ») ; demande le corrigé puis dit « réussi » : demander la rédaction'
+- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice ; 08/12 : dictée vocale (« 1,5 » pour 1/2, « ellipsis » pour Lipschitz, « 3 inversé » pour ε) : s''agace si on lui reprend un mot mal transcrit, vérifier le sens avant de corriger ; un exemple chiffré puis un dessin débloquent ; 08/12 exercices : demande indice puis correction question par question, veut tous les « arguments vitaux » écrits ; 09/12 : le soir, fatigué, lâche une notion longue (« on a passé trop de temps ») ; demande le corrigé puis dit « réussi » : demander la rédaction ; 10/12 : de tête il se trompe, poser par écrit ou tester sur un chiffre le débloque'

@@ -4020,3 +4020,261 @@
   chapitre: 'Chapitre 3 - Caractériser une loi'
   priorite: 1
   tags: [exercice]
+- id: ex-pro-td4-ex02
+  exercice: pro-td4-ex02
+  notion: proba-n-0050
+  recto: |-
+    <b>Exo pro-td4-ex02 : minimum d'une uniforme et d'une constante</b><br>
+    \(X\) suit la loi uniforme sur \([0,1]\), \(a\in]0,1[\) et \(Y=\min(X,a)\).<br>
+    1. Déterminer et tracer la fonction de répartition de \(Y\).<br>
+    2. Soit \(f\) réelle continue bornée. Déterminer \(\mathbb E[f(Y)]\).<br>
+    3. En déduire que la loi de \(Y\) est une combinaison linéaire d'une loi à densité et d'une mesure de Dirac.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> écrire \(\{Y\le t\}\), puis couper l'intégrale en \(a\) : la partie \(x\ge a\) devient une masse \(1-a\) au point \(a\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • \(f\) bornée : \(\mathbb E[f(Y)]\) existe, et le transfert s'applique à la densité de \(X\) (pas de \(Y\), qui n'en a pas).<br>
+    • Les fonctions continues bornées caractérisent la loi (fonctions tests).<br>
+    • Poids : \(a+(1-a)=1\).<br><br>
+    <b>Correction :</b><br>
+    <i>1.</i> Soit \(t\in\mathbb R\).<br>
+    1a. \(t\lt 0\) : \(F_Y(t)=0\) (\(Y\ge0\) p.s., car \(X\in[0,1]\) et \(a\gt 0\)).<br>
+    1b. \(0\le t\lt a\) : \(\{\min(X,a)\le t\}=\{X\le t\}\) (car \(a\gt t\)), donc \(F_Y(t)=t\) (Déf. 3.6 ; loi uniforme).<br>
+    1c. \(t\ge a\) : \(Y\le a\le t\), donc \(F_Y(t)=1\).<br>
+    Tracé : \(0\), puis la droite \(t\) sur \([0,a[\), un saut de \(a\) à \(1\) en \(a\) (hauteur \(1-a\)), puis \(1\).<br>
+    <i>2.</i> \[\mathbb E[f(Y)]=\mathbb E[f(\min(X,a))]=\int_0^1 f(\min(x,a))\,dx\] (Prop. 2.21 : transfert, \(f\) bornée)<br>
+    2a. On coupe en \(a\) : \[\mathbb E[f(Y)]=\int_0^a f(x)\,dx+(1-a)\,f(a)\] (relation de Chasles ; \(\min(x,a)=x\) sur \([0,a]\), \(a\) sur \([a,1]\)).<br>
+    <i>3.</i> \[\mathbb E[f(Y)]=a\int_{\mathbb R}f(x)\,\frac{\mathbf 1_{[0,a]}(x)}{a}\,dx+(1-a)\int_{\mathbb R}f\,d\delta_a\] (réécriture, \(\int f\,d\delta_a=f(a)\)).<br>
+    3a. Vrai pour toute \(f\) continue bornée, donc \[P_Y=a\,\mathcal U([0,a])+(1-a)\,\delta_a\] (fonctions tests continues bornées, poly §3.2).<br><br>
+    <b>Piège :</b> la fonction de répartition saute en \(a\) : \(Y\) n'a pas de densité, car \(\mathbb P(Y=a)=1-a\gt 0\) (Prop. 2.15). Ne pas dériver \(F_Y\) sur \(\mathbb R\).<br>
+    <b>Coquilles / points d'attention :</b> Q3 non réussie : savoir lire \(\mathbb E[f(Y)]\) comme « densité + masse de Dirac ». Q2 : faite avec un indice.
+  source: 'Énoncé : TD4 Paris Cité, p.1 (Ex 2). Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - exercice
+- id: ex-pro-td4-ex01
+  exercice: pro-td4-ex01
+  notion: proba-n-0053
+  recto: |-
+    <b>Exo pro-td4-ex01 : fonction de répartition logistique</b><br>
+    Soit \(F(x)=\dfrac{1}{1+e^{-bx}}\) sur \(\mathbb R\), avec \(b\gt 0\).<br>
+    1. Montrer que \(F\) est la fonction de répartition d'une loi, dont on déterminera la densité si elle existe.<br>
+    2. \(X\) a pour fonction de répartition \(F\) et \(Y=e^{-bX}\). Calculer la fonction de répartition de \(Y\) et sa loi.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> vérifier les trois conditions du Thm 3.12, puis ramener \(\{Y\le y\}\) à un événement sur \(X\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Thm 3.12 : croissante, limites \(0\) et \(1\), continue à droite : les trois à écrire.<br>
+    • Densité : \(F\) continue et \(C^1\) (Prop. 3.11).<br>
+    • Cas \(y\le0\) traité à part, car \(Y\gt 0\) ; l'inégalité se retourne quand on divise par \(-b\).<br><br>
+    <b>Correction :</b><br>
+    <i>1.</i> \(F\) est définie et \(C^1\) sur \(\mathbb R\) (\(1+e^{-bx}\gt 0\)), donc continue à droite.<br>
+    1a. \[F'(x)=\frac{b\,e^{-bx}}{(1+e^{-bx})^2}\gt 0\] (dérivée d'un quotient, \(b\gt 0\)), donc \(F\) croissante.<br>
+    1b. En \(-\infty\), \(e^{-bx}\to+\infty\) donc \(F\to0\) ; en \(+\infty\), \(e^{-bx}\to0\) donc \(F\to1\) (\(b\gt 0\)).<br>
+    1c. \(F\) est une fonction de répartition (Thm 3.12 : croissante ✓, limites ✓, continue à droite ✓).<br>
+    1d. Elle est continue et \(C^1\), donc la loi a pour densité \(f=F'\) (Prop. 3.11).<br>
+    <i>2.</i> \(Y\gt 0\), donc \(F_Y(y)=0\) si \(y\le0\) (une exponentielle est strictement positive).<br>
+    2a. Pour \(y\gt 0\) : \[\{e^{-bX}\le y\}=\{-bX\le\ln y\}=\Big\{X\ge-\tfrac{\ln y}{b}\Big\}\] (\(\ln\) croissante ; division par \(-b\lt 0\)).<br>
+    2b. \(\mathbb P(X\ge x_0)=1-F(x_0)\) (Cor. 3.8, \(F\) continue donc limite à gauche \(=F(x_0)\)).<br>
+    2c. \(F(-\ln y/b)=\dfrac{1}{1+y}\), donc \[F_Y(y)=1-\frac{1}{1+y}=\frac{y}{1+y}\]<br>
+    2d. \(F_Y\) est continue sur \(\mathbb R\) (valeur \(0\) en \(0\)) et \(C^1\) par morceaux, donc \(Y\) a pour densité \[f_Y(y)=\frac{1}{(1+y)^2}\,\mathbf 1_{]0,+\infty[}(y)\] (Prop. 3.11).<br><br>
+    <b>Piège :</b> oublier le cas \(y\le0\) ou le changement de sens de l'inégalité.<br>
+    <b>Coquilles / points d'attention :</b> Non relevées : rédaction non montrée.
+  source: 'Énoncé : TD4 Paris Cité, p.1 (Ex 1). Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - exercice
+- id: ex-pro-td4-ex07
+  exercice: pro-td4-ex07
+  notion: proba-n-0055
+  recto: |-
+    <b>Exo pro-td4-ex07 : moments factoriels (Poisson, géométrique)</b><br>
+    On note \(m_{(n)}(X)=\mathbb E[X(X-1)\cdots(X-n+1)]\) pour \(n\ge1\).<br>
+    1. \(X\) suit une loi de Poisson de paramètre \(\lambda\gt 0\) : montrer que \(X\) a des moments de tous ordres et calculer \(m_{(n)}(X)\).<br>
+    2. Même question pour \(X\) géométrique de paramètre \(p\in]0,1[\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> transfert discret : les termes \(k\lt n\) sont nuls et \(\dfrac{k!}{(k-n)!}\) simplifie ; en géométrique, c'est la dérivée \(n\)-ième de \(\sum x^k\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Existence des moments : \(\sum k^n\,\mathbb P(X=k)\) converge (règle de d'Alembert).<br>
+    • Transfert pour une fonction positive (Prop. 2.12).<br>
+    • Dérivation terme à terme d'une série entière à l'intérieur du disque (\(q\lt 1\)).<br><br>
+    <b>Correction :</b><br>
+    <i>1.</i> Moments : \(\sum_k k^n e^{-\lambda}\lambda^k/k!\) converge (d'Alembert : rapport \(\big(\tfrac{k+1}{k}\big)^n\tfrac{\lambda}{k+1}\to0\)) (Déf. 3.14).<br>
+    1a. \[m_{(n)}=\sum_{k\ge n}\frac{k!}{(k-n)!}\,e^{-\lambda}\frac{\lambda^k}{k!}\] (Prop. 2.12 : transfert, termes positifs ; nuls pour \(k\lt n\)).<br>
+    1b. \[m_{(n)}=e^{-\lambda}\lambda^n\sum_{j\ge0}\frac{\lambda^j}{j!}=\lambda^n\] (changement d'indice \(j=k-n\) ; série de l'exponentielle).<br>
+    <i>2.</i> Avec \(q=1-p\), \(\mathbb P(X=k)=p\,q^{k-1}\) pour \(k\ge1\) (Déf. 2.7). Moments : rapport \(\to q\lt 1\) (d'Alembert).<br>
+    2a. \[S(x)=\sum_{k\ge0}x^k=\frac1{1-x}\ (|x|\lt 1),\qquad S^{(n)}(x)=\sum_{k\ge n}\frac{k!}{(k-n)!}x^{k-n}=\frac{n!}{(1-x)^{n+1}}\] (série entière dérivable terme à terme).<br>
+    2b. \[m_{(n)}=p\,q^{n-1}\sum_{k\ge n}\frac{k!}{(k-n)!}q^{k-n}=\frac{n!\,q^{n-1}}{p^n}\] (Prop. 2.12, puis 2a en \(x=q\) et \(1-q=p\)).<br>
+    <b>Autre méthode :</b> \(m_{(n)}=\lim_{s\to1^-}G_X^{(n)}(s)\) : la limite à gauche en \(1\) vient de la convergence monotone des termes positifs (le rayon est \(\ge1\)). Poisson : \(G(s)=e^{\lambda(s-1)}\).<br><br>
+    <b>Piège :</b> sommer à partir de \(k=0\) sans voir que les termes \(k\lt n\) sont nuls ; en \(s=1\), écrire \(G^{(n)}(1)\) sans justifier la limite.<br>
+    <b>Coquilles / points d'attention :</b> Passage par la fonction génératrice : écrire la limite en \(1^-\) et sa raison.
+  source: 'Énoncé : TD4 Paris Cité, p.2 (Ex 7). Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - exercice
+- id: ex-pro-uvsq-chap-3-ccr-2024-ex2
+  exercice: pro-uvsq-chap-3-ccr-2024-ex2
+  notion: proba-n-0056
+  recto: |-
+    <b>Exo pro-uvsq-chap-3-ccr-2024-ex2 : densité de Pareto, moments, partie entière</b><br>
+    Pour \(\alpha,k\gt 0\), \(f_\alpha(x)=\dfrac{k}{x^\alpha}\mathbf 1_{[1,\infty[}(x)\).<br>
+    1a. Pour quels \(\alpha\) peut-on choisir \(k\) pour que \(f_\alpha\) soit une densité ? Lequel ?<br>
+    1b. \(Z\) a pour densité \(f_\alpha\) : selon \(\alpha\), existence d'un moment d'ordre 2.<br>
+    \(T\) a pour densité \(x^{-2}\mathbf 1_{[1,\infty[}(x)\).<br>
+    2a. Fonction de répartition de \(T\), puis de \(1/T\) ; en déduire la densité de \(1/T\).<br>
+    2b. Loi de \(\lfloor T\rfloor\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> intégrales de Riemann en \(+\infty\), puis tout ramener à la fonction de répartition de \(T\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • \(\int_1^\infty x^{-\beta}dx\) converge si et seulement si \(\beta\gt 1\).<br>
+    • \(T\) à densité : \(F_T\) continue, donc \(\mathbb P(T\ge t)=1-F_T(t)\).<br>
+    • Une partie entière donne une loi discrète : calculer \(\mathbb P(\lfloor T\rfloor=n)\) pour chaque \(n\).<br><br>
+    <b>Correction :</b><br>
+    <i>1a.</i> \(f_\alpha\ge0\) ; \(\int_1^\infty x^{-\alpha}dx\) converge ssi \(\alpha\gt 1\), et vaut \(\dfrac1{\alpha-1}\) (Riemann). Donc densité ssi \(\alpha\gt 1\), avec \(k=\alpha-1\) (Prop. 3.3 : positive, d'intégrale 1).<br>
+    <i>1b.</i> \[\mathbb E[Z^2]=\int_1^\infty(\alpha-1)\,x^{2-\alpha}dx\] (Prop. 2.21 : transfert, \(x^2\ge0\)).<br>
+    Fini ssi \(\alpha-2\gt 1\), soit \(\alpha\gt 3\), et alors \(\mathbb E[Z^2]=\dfrac{\alpha-1}{\alpha-3}\) (Riemann).<br>
+    <i>2a.</i> \(F_T(t)=0\) si \(t\lt 1\) ; \(F_T(t)=\int_1^t x^{-2}dx=1-\dfrac1t\) si \(t\ge1\) (Déf. 3.6).<br>
+    \(U=1/T\in]0,1]\) p.s. Pour \(0\lt u\lt 1\) : \[\mathbb P(1/T\le u)=\mathbb P(T\ge 1/u)=1-F_T(1/u)=u\] (inverse décroissante sur \(\mathbb R_+^*\) ; \(F_T\) continue, Cor. 3.10).<br>
+    \(F_U=0\) sur \(]-\infty,0]\) et \(1\) sur \([1,\infty[\). Donc \(U\) suit la loi uniforme sur \([0,1]\), de densité \(\mathbf 1_{[0,1]}\) (Thm 3.13 ; Prop. 3.11).<br>
+    <i>2b.</i> \(\lfloor T\rfloor\in\mathbb N^*\) (\(T\ge1\) p.s.). Pour \(n\ge1\) : \[\mathbb P(\lfloor T\rfloor=n)=\mathbb P(n\le T\lt n+1)=F_T(n+1)-F_T(n)=\frac1{n(n+1)}\] (Cor. 3.8, \(F_T\) continue). La somme vaut \(1\) (télescopage) ✓.<br><br>
+    <b>Piège :</b> \(\mathbb E[Z^2]\) exige \(\alpha\gt 3\), pas seulement \(\alpha\gt 1\). L'énoncé écrit « densité de \(T\) » en 2a : c'est celle de \(1/T\) (coquille probable).<br>
+    <b>Coquilles / points d'attention :</b> Non relevées : rédaction non montrée.
+  source: 'Énoncé : UVSQ, MA631 CCR 2024, Ex 2. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - exercice
+- id: ex-pro-uvsq-chap-4-ex-11
+  exercice: pro-uvsq-chap-4-ex-11
+  notion: proba-n-0060
+  recto: |-
+    <b>Exo pro-uvsq-chap-4-ex-11 : minoration par Bienaymé-Tchebychev</b><br>
+    Les \((Y_n)_{n\ge1}\) vérifient \(\mathbb E(Y_n)=10\) et \(\mathrm{Var}(Y_n)=10/n\).<br>
+    1. Minorer \(\mathbb P(5\lt Y_n\lt 15)\) avec Bienaymé-Tchebychev.<br>
+    2. Déterminer \(n_0\) tel que \(\mathbb P(5\lt Y_n\lt 15)\ge0{,}95\) pour tout \(n\ge n_0\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> centrer l'intervalle sur l'espérance, puis passer au complémentaire.<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • \(\{5\lt Y_n\lt 15\}=\{|Y_n-\mathbb E Y_n|\lt 5\}\).<br>
+    • Moment d'ordre 2 : la variance est donnée, hypothèse de la Prop. 3.22 ✓.<br>
+    • Complémentaire : \(\ge5\), pas \(\gt 5\).<br><br>
+    <b>Correction :</b><br>
+    <i>1.</i> \(\{5\lt Y_n\lt 15\}=\{|Y_n-10|\lt 5\}\) (\(10\) est le centre de l'intervalle).<br>
+    1a. \[\mathbb P(|Y_n-10|\ge5)\le\frac{10/n}{25}=\frac{2}{5n}\] (Prop. 3.22 : Bienaymé-Tchebychev, moment d'ordre 2 ✓).<br>
+    1b. \[\mathbb P(5\lt Y_n\lt 15)\ge1-\frac{2}{5n}\] (complémentaire).<br>
+    <i>2.</i> Il suffit que \(1-\dfrac{2}{5n}\ge0{,}95\), soit \(n\ge8\). On prend \(n_0=8\) (la minoration croît avec \(n\)).<br><br>
+    <b>Piège :</b> on obtient un \(n_0\) suffisant, pas forcément le plus petit.<br>
+    <b>Coquilles / points d'attention :</b> Aucune relevée (réussi en 5 minutes).
+  source: 'Énoncé : UVSQ, MA631 TD4 2023, Ex 11. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - exercice
+- id: ex-pro-uvsq-chap-6-ex-3
+  exercice: pro-uvsq-chap-6-ex-3
+  notion: proba-n-0065
+  recto: |-
+    <b>Exo pro-uvsq-chap-6-ex-3 : propriétés de la fonction caractéristique</b><br>
+    \(\varphi_X(t)=\mathbb E(e^{itX})\).<br>
+    1. \(Y=aX+b\) : exprimer \(\varphi_Y\) avec \(\varphi_X\).<br>
+    2. Montrer que \(\varphi_{-X}(t)=\overline{\varphi_X(t)}\).<br>
+    3. Si la loi de \(X\) est symétrique (\(-X\) a même loi que \(X\)), montrer que \(\varphi_X\) est réelle.<br>
+    4. \(Z\) indépendante de \(X\), de même loi : \(\varphi_U\) pour \(U=X-Z\). \(U\) est-elle symétrique ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> les constantes sortent par linéarité ; le signe moins conjugue ; l'indépendance sépare l'espérance.<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Existence : \(|e^{itx}|=1\), fonction bornée.<br>
+    • Même loi \(\Rightarrow\) même fonction caractéristique ; la réciproque est le Thm 3.28.<br>
+    • Q4 : indépendance de \(X\) et \(Z\) écrite avant de séparer.<br><br>
+    <b>Correction :</b><br>
+    <i>1.</i> \[\varphi_Y(t)=\mathbb E[e^{itaX}e^{itb}]=e^{itb}\,\varphi_X(at)\] (linéarité : \(e^{itb}\) est une constante ; Prop. 3.26 (3)).<br>
+    <i>2.</i> \[\varphi_{-X}(t)=\mathbb E[\cos tX]-i\,\mathbb E[\sin tX]=\overline{\varphi_X(t)}\] (Déf. 3.25 ; \(\cos\) paire, \(\sin\) impaire).<br>
+    <i>3.</i> \(-X\) et \(X\) ont même loi, donc \(\varphi_{-X}=\varphi_X\) (transfert ; Thm 3.28). Avec 2 : \(\varphi_X=\overline{\varphi_X}\), donc \(\varphi_X\) est réelle.<br>
+    <i>4.</i> \[\varphi_U(t)=\mathbb E[e^{itX}]\,\mathbb E[e^{-itZ}]\] (\(e^{itX}\) et \(e^{-itZ}\) indépendantes, Prop. 4.11 ; bornées).<br>
+    4a. \(\varphi_U(t)=\varphi_X(t)\,\overline{\varphi_X(t)}=|\varphi_X(t)|^2\) (\(Z\) de même loi que \(X\), puis 2).<br>
+    4b. \(\varphi_{-U}=\overline{\varphi_U}=\varphi_U\) (réelle), donc \(-U\) a la même loi que \(U\) (Thm 3.28) : \(U\) est symétrique.<br><br>
+    <b>Piège :</b> \(\varphi_X\) réelle ne se déduit pas de « \(X\) paire » : la symétrie porte sur la loi, pas sur les valeurs.<br>
+    <b>Coquilles / points d'attention :</b> Q1 : ne pas se perdre dans la théorie : une seule intégrale, \(e^{itb}\) sort par linéarité.
+  source: 'Énoncé : UVSQ, MA631 TD6 2023, Ex 3. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - exercice
+- id: ex-pro-uvsq-chap-6-ex-4
+  exercice: pro-uvsq-chap-6-ex-4
+  notion: proba-n-0069
+  recto: |-
+    <b>Exo pro-uvsq-chap-6-ex-4 : fonctions caractéristiques des lois classiques</b><br>
+    Calculer la fonction caractéristique de :<br>
+    1. \(b(p)\). 2. Uniforme sur \([a,b]\), \(a\lt b\). 3. Densité \(\tfrac12e^{-|x|}\). 4. Cauchy \(\dfrac1{\pi(1+x^2)}\) (utiliser 3).<br>
+    5. Gamma \(\Gamma(a,\lambda)\) : calculer \(\mathbb E(e^{uX})\) pour \(u\lt \lambda\), puis \(L_X(u+it)=\mathbb E(e^{(u+it)X})\).<br>
+    6. Loi de la somme de \(n\) variables indépendantes \(\mathcal E(\lambda)\).<br>
+    7. \(\mathcal N(m,\sigma^2)\) : en déduire la loi de \(X_7+X_7'\), \(X_7'\sim\mathcal N(m',\sigma'^2)\) indépendante de \(X_7\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> transfert (somme ou intégrale) ; pour Cauchy l'inversion ; pour Gamma le prolongement analytique ; pour les sommes, le produit des fonctions caractéristiques.<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Cauchy : \(\varphi_{X_3}\) intégrable ✓ et densité continue ✓ avant d'inverser (Thm 3.31).<br>
+    • Gamma : deux fonctions analytiques égales sur un intervalle réel sont égales sur tout le demi-plan.<br>
+    • Sommes : indépendance, produit, puis unicité (Thm 3.28).<br><br>
+    <b>Correction :</b><br>
+    <i>1.</i> \(\varphi(t)=1-p+pe^{it}\) (Prop. 2.12 : transfert discret).<br>
+    <i>2.</i> Pour \(t\ne0\) : \[\varphi(t)=\frac{1}{b-a}\int_a^b e^{itx}dx=\frac{e^{itb}-e^{ita}}{it(b-a)}\] (Prop. 2.21) ; \(\varphi(0)=1\) (Prop. 3.26).<br>
+    <i>3.</i> \[\varphi(t)=\frac12\int_{-\infty}^0 e^{(1+it)x}dx+\frac12\int_0^{+\infty}e^{(-1+it)x}dx=\frac12\Big(\frac1{1+it}+\frac1{1-it}\Big)=\frac1{1+t^2}\] (Prop. 2.21 ; termes de bord nuls car \(|e^{(-1+it)x}|=e^{-x}\to0\)).<br>
+    <i>4.</i> \(\varphi_{X_3}\) est intégrable ✓ et la densité de \(X_3\) continue ✓, donc \[\tfrac12e^{-|x|}=\frac1{2\pi}\int_{\mathbb R}\frac{e^{-itx}}{1+t^2}\,dt\] (Thm 3.31 : inversion).<br>
+    4a. On remplace \(x\) par \(-u\) : \(\varphi_{X_4}(u)=\displaystyle\int_{\mathbb R}\frac{e^{iut}}{\pi(1+t^2)}dt=e^{-|u|}\).<br>
+    <i>5.</i> Pour \(u\lt \lambda\), avec \(y=(\lambda-u)x\) : \[\mathbb E[e^{uX}]=\int_0^\infty\frac{\lambda^a}{\Gamma(a)}x^{a-1}e^{-(\lambda-u)x}dx=\Big(\frac{\lambda}{\lambda-u}\Big)^a\] (Prop. 2.21 ; définition de \(\Gamma\)).<br>
+    5a. \(L_X\) est analytique sur \(\{\mathrm{Re}\,z\lt \lambda\}\), comme \(z\mapsto(\lambda/(\lambda-z))^a\) (branche principale). Elles coïncident sur \(]-\infty,\lambda[\), donc partout (prolongement analytique).<br>
+    5b. En \(z=it\) : \[\varphi(t)=\Big(\frac{\lambda}{\lambda-it}\Big)^a\]<br>
+    <i>6.</i> \(\mathcal E(\lambda)=\Gamma(1,\lambda)\). Par indépendance : \[\varphi_{S_n}(t)=\Big(\frac{\lambda}{\lambda-it}\Big)^n\] (Prop. 4.11 : espérance du produit). Donc \(S_n\sim\Gamma(n,\lambda)\) (Thm 3.28).<br>
+    <i>7.</i> Pour \(N\sim\mathcal N(0,1)\) : \(\varphi(t)=\mathbb E[\cos tN]\), et \(\varphi'(t)=-\mathbb E[N\sin tN]=-t\,\varphi(t)\) (dérivation sous l'intégrale, domination par \(|x|\) ; IPP). Avec \(\varphi(0)=1\) : \(\varphi(t)=e^{-t^2/2}\).<br>
+    7a. \(X_7=m+\sigma N\), donc \(\varphi_{X_7}(t)=e^{imt-\sigma^2t^2/2}\) (Prop. 3.26 (3)).<br>
+    7b. Par indépendance, \[\varphi_{X_7+X_7'}(t)=e^{i(m+m')t-(\sigma^2+\sigma'^2)t^2/2}\] donc \(X_7+X_7'\sim\mathcal N(m+m',\sigma^2+\sigma'^2)\) (Prop. 4.11 ; Thm 3.28).<br><br>
+    <b>Piège :</b> Gamma : remplacer directement \(u\) par \(it\) dans le changement de variable réel n'est pas justifié.<br>
+    <b>Coquilles / points d'attention :</b> Pour \(X\) à valeurs dans \(\mathbb N\) : \(\varphi_X(t)=G_X(e^{it})\), car \(|e^{it}|=1\) et \(\sum\mathbb P(X=k)z^k\) converge absolument sur le disque unité <b>fermé</b> \(|z|\le1\) (majorée par \(\sum\mathbb P(X=k)=1\)). Dire « dans le rayon de convergence » (\(R\ge1\)) ne suffit pas : \(e^{it}\) est au bord si \(R=1\). Bernoulli : support fini, immédiat. Q5 à Q7 : « presque ».
+  source: 'Énoncé : UVSQ, MA631 TD6 2023, Ex 4. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - exercice
+- id: ex-pro-uvsq-chap-6-exam-24-25-ex6
+  exercice: pro-uvsq-chap-6-exam-24-25-ex6
+  notion: proba-n-0069
+  recto: |-
+    <b>Exo pro-uvsq-chap-6-exam-24-25-ex6 : uniformes : convergences et fonction caractéristique</b><br>
+    1. \((X_n)\) i.i.d. uniformes sur \([-2,2]\), \(S_n=X_1+\cdots+X_n\).<br>
+    a) \(S_n/n\) converge-t-elle p.s. ? en probabilité, en loi, dans \(L^2\), \(L^1\) ? b) \(S_n/\sqrt n\) converge-t-elle en loi ?<br>
+    2. a) Fonction caractéristique de l'uniforme sur \([a,b]\).<br>
+    b) \(Y_n\) uniforme sur \([1-\tfrac1n,2+\tfrac1n]\) : \(\varphi_{Y_n}\), convergence en loi ?<br>
+    c) \(Z_n\) uniforme sur \([-n,n]\) : convergence en loi ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> loi des grands nombres et TCL pour \(S_n\) ; théorème de Lévy pour les convergences en loi.<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • LGN forte : i.i.d. et \(\mathbb E|X_1|\lt \infty\). TCL : i.i.d. et moment d'ordre 2.<br>
+    • \(\mathrm{Var}(X_1)=4^2/12=4/3\).<br>
+    • Non-convergence : la limite des \(\varphi_{Z_n}\) n'est pas continue en \(0\).<br><br>
+    <b>Correction :</b><br>
+    <i>1a.</i> Les \(X_n\) sont i.i.d. et bornées, \(\mathbb E[X_1]=0\) : \(S_n/n\to0\) p.s. (Prop. 5.21 : loi forte des grands nombres).<br>
+    Donc en probabilité (Prop. 5.11) et en loi (Prop. 5.27).<br>
+    \(L^2\) : \[\mathbb E\Big[\Big(\frac{S_n}{n}\Big)^2\Big]=\frac{\mathrm{Var}(X_1)}{n}=\frac{4}{3n}\to0\] (indépendance, moyenne nulle). Donc aussi dans \(L^1\) (Cor. 2.38 : \(\mathbb E|W|\le\sqrt{\mathbb E W^2}\)).<br>
+    <i>1b.</i> \(S_n/\sqrt n\to\mathcal N(0,\tfrac43)\) en loi (Thm 5.34 : TCL, i.i.d. ✓, moment d'ordre 2 ✓, moyenne nulle).<br>
+    <i>2a.</i> \[\varphi(t)=\frac{e^{itb}-e^{ita}}{it(b-a)}\ (t\ne0),\quad\varphi(0)=1\] (Prop. 2.21 : transfert).<br>
+    <i>2b.</i> Longueur \(1+2/n\) : \[\varphi_{Y_n}(t)=\frac{e^{it(2+1/n)}-e^{it(1-1/n)}}{it(1+2/n)}\ (t\ne0)\] et \(\varphi_{Y_n}(0)=1\).<br>
+    Pour tout \(t\), \(\varphi_{Y_n}(t)\) tend vers la fonction caractéristique de \(\mathcal U([1,2])\) (continuité de l'exponentielle). Donc \(Y_n\to\mathcal U([1,2])\) en loi (Thm 5.33 : Lévy).<br>
+    <i>2c.</i> \(\varphi_{Z_n}(t)=\dfrac{\sin nt}{nt}\) si \(t\ne0\) (2a), \(1\) en \(0\) : limite simple \(\mathbf 1_{\{0\}}(t)\).<br>
+    Une fonction caractéristique est continue (Prop. 3.26) : \(\mathbf 1_{\{0\}}\) n'en est pas une, donc pas de convergence en loi (Thm 5.33).<br><br>
+    <b>Piège :</b> convergence simple des \(\varphi_n\) ne suffit pas à elle seule : la limite doit être une fonction caractéristique.<br>
+    <b>Coquilles / points d'attention :</b> Non relevées : rédaction non montrée.
+  source: 'Énoncé : UVSQ, MA631 examen session 1 2024-25, Ex 6. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  chapitre: Chapitre 3 - Caractériser une loi
+  priorite: 1
+  tags:
+  - exercice
