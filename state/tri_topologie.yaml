@@ -15,7 +15,11 @@ paires:
     - topo-a-073-1
     - topo-a-073-2
     raison: Prop. 23 = caractérisation par images réciproques (ii)/(iii) et sa preuve ; la remarque est couverte.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-073-1 : rien (carte du poly déjà travaillée) ; topo-a-073-2 : rien (carte du poly déjà travaillée)'
   nid:1737815063067:
     chapitre: 1
     notions:
@@ -39,7 +43,11 @@ paires:
     cartes_poly:
     - topo-a-066-1
     raison: Définition de convergence epsilon-N ; la définition de suite est triviale.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-066-1 : rien (carte du poly déjà travaillée)'
   nid:1765021188070:
     chapitre: 1
     notions:
@@ -71,7 +79,11 @@ paires:
     cartes_poly:
     - topo-a-046-1
     raison: 'Les parties à boule incluse forment une topologie : Prop. 4.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-046-1 : rien (carte du poly déjà travaillée)'
   nid:1770140956173:
     chapitre: 1
     notions:
@@ -81,7 +93,11 @@ paires:
     cartes_poly:
     - topo-a-048-1
     raison: 'Définition de voisinage : même énoncé.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-048-1 : rien (carte du poly déjà travaillée)'
   nid:1770140975407:
     chapitre: 1
     notions:
@@ -93,7 +109,11 @@ paires:
     - topo-a-049-2
     - topo-a-048-2
     raison: Surensemble, intersection finie, ouvert voisin de tous ses points.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-049-1 : rien (carte du poly déjà travaillée) ; topo-a-049-2 : rien (carte du poly déjà travaillée) ; topo-a-048-2 : rien (carte du poly déjà travaillée)'
   nid:1770141008352:
     chapitre: 1
     notions:
@@ -103,7 +123,11 @@ paires:
     cartes_poly:
     - topo-a-065-1
     raison: 'Définition de suite convergente en espace topologique : même énoncé.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-065-1 : rien (carte du poly déjà travaillée)'
   nid:1770141107552:
     chapitre: 1
     notions: []
@@ -131,7 +155,11 @@ paires:
     - topo-a-058-1
     - topo-a-059-1
     raison: 'Adhérent, isolé, accumulation, réunion = adhérence, dense, séparable : tous couverts.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-052-1 : rien (carte du poly déjà travaillée) ; topo-a-057-1 : rien (carte du poly déjà travaillée) ; topo-a-057-2 : rien (carte du poly déjà travaillée) ; topo-a-057-3 : rien (carte du poly déjà travaillée) ; topo-a-058-1 : rien (carte du poly déjà travaillée) ; topo-a-059-1 : rien (carte du poly déjà travaillée)'
   nid:1770141260190:
     chapitre: 1
     notions:
@@ -169,7 +197,11 @@ paires:
     cartes_poly:
     - topo-a-058-2
     raison: Q et son complémentaire sont denses dans R.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-058-2 : rien (carte du poly déjà travaillée)'
   nid:1772219007501:
     chapitre: 1
     notions:
@@ -186,7 +218,11 @@ paires:
     cartes_poly:
     - topo-a-046-1
     raison: 'Topologie associée à la distance = ensemble des ouverts : même énoncé.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-046-1 : rien (carte du poly déjà travaillée)'
   nid:1786441421315:
     chapitre: 1
     notions:
@@ -232,7 +268,11 @@ paires:
     - topo-a-158-1
     - topo-a-042-11
     raison: 'Normes équivalentes : mêmes ouverts, mêmes suites, donc même topologie.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-158-1 : rien (reçoit l''état de nid:1786442900580, plus avancée) ; topo-a-042-11 : rien (reçoit l''état de nid:1786442900580, plus avancée)'
   nid:1786441623382:
     chapitre: 1
     notions:
@@ -249,7 +289,30 @@ paires:
     cartes_poly:
     - topo-a-254-1
     raison: Cas discret de Hölder sur R^n (mesure de comptage) de Prop. 82.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-254-1
+        etat:
+          type: 2
+          queue: 2
+          due: 374
+          ivl: 2
+          factor: 2300
+          reps: 8
+          lapses: 1
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   nid:1786441654395:
     chapitre: 1
     notions:
@@ -259,7 +322,11 @@ paires:
     cartes_poly:
     - topo-a-217-1
     raison: 'Cauchy-Schwarz sur R^n : cas particulier de la carte préhilbertienne.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-217-1 : rien à recopier (carte UVSQ neuve)'
   nid:1786441914114:
     chapitre: 1
     notions:
@@ -298,7 +365,49 @@ paires:
     - topo-a-158-1
     - topo-a-042-11
     raison: 'Normes équivalentes : mêmes ouverts, fermés, suites convergentes.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-158-1
+        etat:
+          type: 2
+          queue: 2
+          due: 395
+          ivl: 23
+          factor: 2500
+          reps: 3
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      - carte_poly: topo-a-042-11
+        etat:
+          type: 2
+          queue: 2
+          due: 395
+          ivl: 23
+          factor: 2500
+          reps: 3
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   nid:1786448354098:
     chapitre: 1
     notions:
@@ -308,7 +417,11 @@ paires:
     cartes_poly:
     - topo-a-044-1
     raison: 'Définition de distance : même énoncé.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-044-1 : rien (carte du poly déjà travaillée)'
   nid:1786448393166:
     chapitre: 1
     notions:
@@ -326,7 +439,30 @@ paires:
     - topo-a-159-1
     - topo-a-042-11
     raison: Normes équivalentes par encadrement C1||x||_1<=||x||_2<=C2||x||_1.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-159-1
+        etat:
+          type: 2
+          queue: 2
+          due: 384
+          ivl: 12
+          factor: 2300
+          reps: 10
+          lapses: 1
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: 'topo-a-042-11 : rien (reçoit l''état de nid:1786442900580, plus avancée)'
   nid:1786448415251:
     chapitre: 1
     notions:
@@ -336,7 +472,11 @@ paires:
     cartes_poly:
     - topo-a-046-1
     raison: 'Définition d''ouvert en espace métrique : même énoncé.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-046-1 : rien (carte du poly déjà travaillée)'
   nid:1786448424876:
     chapitre: 1
     notions:
@@ -348,7 +488,11 @@ paires:
     - topo-a-009-1
     - topo-a-063-1
     raison: Boule ouverte ouverte ; distances équivalentes donnent mêmes ouverts.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-004-1 : rien (carte du poly déjà travaillée) ; topo-a-009-1 : rien (carte du poly déjà travaillée) ; topo-a-063-1 : rien (carte du poly déjà travaillée)'
   nid:1786448433279:
     chapitre: 1
     notions:
@@ -365,7 +509,11 @@ paires:
     cartes_poly:
     - topo-a-066-1
     raison: 'Convergence d''une suite en espace métrique, epsilon-N : même énoncé.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-066-1 : rien (carte du poly déjà travaillée)'
   nid:1786448482473:
     chapitre: 1
     notions:
@@ -375,7 +523,11 @@ paires:
     cartes_poly:
     - topo-a-069-2
     raison: 'Caractérisation séquentielle des fermés : même énoncé.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-069-2 : rien (carte du poly déjà travaillée)'
   nid:1786448496760:
     chapitre: 1
     notions:
@@ -387,7 +539,11 @@ paires:
     - topo-a-046-1
     - topo-a-046-2
     raison: 'X, ∅, réunion quelconque, intersection finie : Prop. 4 et sa preuve.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-043-1 : rien (carte du poly déjà travaillée) ; topo-a-046-1 : rien (carte du poly déjà travaillée) ; topo-a-046-2 : rien (carte du poly déjà travaillée)'
   nid:1786448507951:
     chapitre: 1
     notions:
@@ -405,7 +561,11 @@ paires:
     - topo-a-061-1
     - topo-a-060-1
     raison: 'Ouverts du sous-espace = traces d''ouverts de X : même énoncé.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-061-1 : rien (carte du poly déjà travaillée) ; topo-a-060-1 : rien (carte du poly déjà travaillée)'
   nid:1786448736462:
     chapitre: 1
     notions:
@@ -415,7 +575,11 @@ paires:
     cartes_poly:
     - topo-a-044-1
     raison: 'Définition d''espace métrique : même énoncé.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-044-1 : rien (carte du poly déjà travaillée)'
   nid:1786448903783:
     chapitre: 1
     notions:
@@ -426,7 +590,11 @@ paires:
     - topo-a-045-1
     - topo-a-045-2
     raison: 'Boule ouverte (<r) et boule fermée (<=r) : mêmes définitions.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-045-1 : rien (carte du poly déjà travaillée) ; topo-a-045-2 : rien (carte du poly déjà travaillée)'
   nid:1786450317326:
     chapitre: 1
     notions:
@@ -436,7 +604,30 @@ paires:
     cartes_poly:
     - topo-a-147-1
     raison: Boule unité = boule fermée B(0,1) de l'evn ; seul le nom diffère.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-147-1
+        etat:
+          type: 2
+          queue: 2
+          due: 536
+          ivl: 171
+          factor: 2500
+          reps: 4
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   nid:1786458087545:
     chapitre: 1
     notions:
@@ -483,7 +674,11 @@ paires:
     - topo-a-052-2
     - topo-a-054-5
     raison: 'adhérence : plus petit fermé et caractérisation par les boules'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-052-1 : rien (carte du poly déjà travaillée) ; topo-a-052-2 : rien (carte du poly déjà travaillée) ; topo-a-054-5 : rien (carte du poly déjà travaillée)'
   nid:1786467355412:
     chapitre: 1
     notions:
@@ -493,7 +688,11 @@ paires:
     cartes_poly:
     - topo-a-069-1
     raison: caractérisation séquentielle de l'adhérence, même énoncé
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-069-1 : rien (carte du poly déjà travaillée)'
   nid:1786467377084:
     chapitre: 1
     notions:
@@ -504,7 +703,11 @@ paires:
     - topo-a-054-6
     - topo-a-054-5
     raison: fermé ssi égal à son adhérence ; adhérence toujours fermée
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-054-6 : rien (carte du poly déjà travaillée) ; topo-a-054-5 : rien (carte du poly déjà travaillée)'
   nid:1786467405624:
     chapitre: 1
     notions:
@@ -531,7 +734,11 @@ paires:
     - topo-a-006-1
     - topo-a-006-2
     raison: plus grand ouvert, caractérisation des ouverts, idempotence, croissance
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-050-1 : rien (carte du poly déjà travaillée) ; topo-a-050-2 : rien (carte du poly déjà travaillée) ; topo-a-006-1 : rien (carte du poly déjà travaillée) ; topo-a-006-2 : rien (carte du poly déjà travaillée)'
   nid:1786484126572:
     chapitre: 1
     notions:
@@ -543,7 +750,11 @@ paires:
     - topo-a-050-4
     - topo-a-051-1
     raison: intérieur d'intersection, inclusion pour la réunion, exemple d'inclusion stricte
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-050-3 : rien (carte du poly déjà travaillée) ; topo-a-050-4 : rien (carte du poly déjà travaillée) ; topo-a-051-1 : rien (carte du poly déjà travaillée)'
   nid:1786484150966:
     chapitre: 1
     notions:
@@ -555,7 +766,11 @@ paires:
     - topo-a-050-4
     - topo-a-051-1
     raison: 'même verso que la carte précédente : intersection, réunion, exemple'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-050-3 : rien (carte du poly déjà travaillée) ; topo-a-050-4 : rien (carte du poly déjà travaillée) ; topo-a-051-1 : rien (carte du poly déjà travaillée)'
   nid:1786484163414:
     chapitre: 1
     notions:
@@ -589,7 +804,11 @@ paires:
     - topo-a-054-5
     - topo-a-054-6
     raison: adhérence fermée, A⊂Ā, fermé ssi A=Ā, idempotence, croissance
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-054-1 : rien (carte du poly déjà travaillée) ; topo-a-054-2 : rien (carte du poly déjà travaillée) ; topo-a-054-5 : rien (carte du poly déjà travaillée) ; topo-a-054-6 : rien (carte du poly déjà travaillée)'
   nid:1786484431523:
     chapitre: 1
     notions:
@@ -607,7 +826,11 @@ paires:
     - topo-a-053-1
     - topo-a-053-2
     raison: complémentaire de l'adhérence et de l'intérieur, même énoncé
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-053-1 : rien (carte du poly déjà travaillée) ; topo-a-053-2 : rien (carte du poly déjà travaillée)'
   nid:1786485182087:
     chapitre: 1
     notions:
@@ -624,7 +847,11 @@ paires:
     cartes_poly:
     - topo-a-073-1
     raison: images réciproques d'ouverts et de fermés par application continue
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-073-1 : rien (carte du poly déjà travaillée)'
   nid:1786488577325:
     chapitre: 1
     notions: []
@@ -646,7 +873,11 @@ paires:
     cartes_poly:
     - topo-a-060-2
     raison: fermés de la topologie induite, même énoncé
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-060-2 : rien (carte du poly déjà travaillée)'
   nid:1786525277287:
     chapitre: 1
     notions:
@@ -664,7 +895,11 @@ paires:
     - topo-a-047-1
     - topo-e001
     raison: espace métrique séparé et unicité de la limite
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-047-1 : rien (carte du poly déjà travaillée) ; topo-e001 : rien (carte du poly déjà travaillée)'
   nid:1786525315382:
     chapitre: 1
     notions:
@@ -676,7 +911,11 @@ paires:
     - topo-a-064-2
     - topo-a-064-3
     raison: d/(1+d) est une distance, équivalente à d (mêmes ouverts)
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-064-1 : rien (carte du poly déjà travaillée) ; topo-a-064-2 : rien (carte du poly déjà travaillée) ; topo-a-064-3 : rien (carte du poly déjà travaillée)'
   nid:1786525328168:
     chapitre: 1
     notions:
@@ -687,7 +926,11 @@ paires:
     - topo-a-063-1
     - topo-a-063-2
     raison: équivalence topologique = mêmes ouverts, énoncé de la Prop. 17
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-063-1 : rien (carte du poly déjà travaillée) ; topo-a-063-2 : rien (carte du poly déjà travaillée)'
   nid:1786525351001:
     chapitre: 1
     notions:
@@ -698,7 +941,11 @@ paires:
     - topo-a-062-1
     - topo-a-062-2
     raison: distance somme sur le produit (cas n=2)
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-062-1 : rien (carte du poly déjà travaillée) ; topo-a-062-2 : rien (carte du poly déjà travaillée)'
   nid:1786525378426:
     chapitre: 1
     notions:
@@ -723,7 +970,11 @@ paires:
     - topo-a-053-1
     - topo-a-053-2
     raison: dualité intérieur/adhérence par passage au complémentaire
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-053-1 : rien (carte du poly déjà travaillée) ; topo-a-053-2 : rien (carte du poly déjà travaillée)'
   nid:1786526285701:
     chapitre: 1
     notions:
@@ -734,7 +985,11 @@ paires:
     - topo-a-072-1
     - topo-a-071-2
     raison: continue en tout point, définition epsilon-eta
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-072-1 : rien (carte du poly déjà travaillée) ; topo-a-071-2 : rien (carte du poly déjà travaillée)'
   nid:1786526306402:
     chapitre: 1
     notions:
@@ -744,7 +999,11 @@ paires:
     cartes_poly:
     - topo-a-073-1
     raison: continuité ssi images réciproques d'ouverts, de fermés ; remarque topologique
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-073-1 : rien (carte du poly déjà travaillée)'
   nid:1786526323201:
     chapitre: 1
     notions:
@@ -762,7 +1021,11 @@ paires:
     - topo-a-072-1
     - topo-a-072-3
     raison: caractérisation séquentielle de la continuité en un point
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-072-1 : rien (carte du poly déjà travaillée) ; topo-a-072-3 : rien (carte du poly déjà travaillée)'
   nid:1786526368323:
     chapitre: 1
     notions:
@@ -779,7 +1042,11 @@ paires:
     cartes_poly:
     - topo-e001
     raison: 'espace séparé : unicité de la limite d''une suite convergente'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-e001 : rien (carte du poly déjà travaillée)'
   nid:1786540287802:
     chapitre: 1
     notions:
@@ -789,7 +1056,11 @@ paires:
     cartes_poly:
     - topo-a-043-1
     raison: définition d'une topologie, trois axiomes
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-043-1 : rien (carte du poly déjà travaillée)'
   nid:1786540307329:
     chapitre: 1
     notions:
@@ -799,7 +1070,11 @@ paires:
     cartes_poly:
     - topo-a-060-1
     raison: définition de la topologie induite (traces d'ouverts)
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-060-1 : rien (carte du poly déjà travaillée)'
   nid:1786540678493:
     chapitre: 1
     notions:
@@ -824,7 +1099,11 @@ paires:
     - topo-a-060-1
     - topo-a-060-2
     raison: ouverts et fermés relatifs = traces d'ouverts et de fermés
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-060-1 : rien (carte du poly déjà travaillée) ; topo-a-060-2 : rien (carte du poly déjà travaillée)'
   nid:1786629459668:
     chapitre: 1
     notions:
@@ -843,7 +1122,68 @@ paires:
     - topo-a-216-2
     - topo-a-210-1
     raison: norme²=<x,x>, symétrie, bilinéarité, développement de ||u+v||²
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-216-1
+        etat:
+          type: 2
+          queue: 2
+          due: 421
+          ivl: 56
+          factor: 2500
+          reps: 3
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      - carte_poly: topo-a-216-2
+        etat:
+          type: 2
+          queue: 2
+          due: 421
+          ivl: 56
+          factor: 2500
+          reps: 3
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      - carte_poly: topo-a-210-1
+        etat:
+          type: 2
+          queue: 2
+          due: 421
+          ivl: 56
+          factor: 2500
+          reps: 3
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   nid:1786959988742:
     chapitre: 1
     notions:
@@ -861,7 +1201,11 @@ paires:
     - topo-a-067-1
     - topo-a-068-2
     raison: définition d'extractrice, suite extraite, φ(n)≥n
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-067-1 : rien (carte du poly déjà travaillée) ; topo-a-068-2 : rien (carte du poly déjà travaillée)'
   nid:1786960267606:
     chapitre: 1
     notions:
@@ -872,7 +1216,11 @@ paires:
     - topo-a-068-1
     - topo-a-068-2
     raison: 'suite convergente : ses suites extraites convergent vers la même limite'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-068-1 : rien (carte du poly déjà travaillée) ; topo-a-068-2 : rien (carte du poly déjà travaillée)'
   nid:1786960283839:
     chapitre: 1
     notions:
@@ -897,7 +1245,11 @@ paires:
     - topo-a-011-1
     - topo-a-070-1
     raison: 'valeur d''adhérence : limite d''une sous-suite, définition par voisinages'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-011-1 : rien (carte du poly déjà travaillée) ; topo-a-070-1 : rien (carte du poly déjà travaillée)'
   nid:1765021326999:
     chapitre: 2
     notions:
@@ -907,7 +1259,11 @@ paires:
     cartes_poly:
     - topo-a-074-1
     raison: Même définition de suite de Cauchy ; l'idée intuitive est triviale.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-074-1 : rien (carte du poly déjà travaillée)'
   nid:1765021343166:
     chapitre: 2
     notions:
@@ -918,7 +1274,11 @@ paires:
     - topo-a-075-1
     - topo-a-075-2
     raison: Énoncé et preuve par ε/2 et inégalité triangulaire identiques.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-075-1 : rien (carte du poly déjà travaillée) ; topo-a-075-2 : rien (carte du poly déjà travaillée)'
   nid:1765021366209:
     chapitre: 2
     notions:
@@ -929,7 +1289,30 @@ paires:
     - topo-a-077-1
     - topo-a-175-1
     raison: Déf. complet (077-1) ; espace de Banach = evn complet (175-1, autre notion).
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-175-1
+        etat:
+          type: 2
+          queue: 2
+          due: 374
+          ivl: 2
+          factor: 2500
+          reps: 15
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: 'topo-a-077-1 : rien (carte du poly déjà travaillée)'
   nid:1765021403032:
     chapitre: 2
     notions:
@@ -954,7 +1337,11 @@ paires:
     - topo-a-041-3
     - topo-a-041-1
     raison: Convergence simple et uniforme, formes sup et quantificateurs, déjà écrites.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-041-3 : rien (carte du poly déjà travaillée) ; topo-a-041-1 : rien (carte du poly déjà travaillée)'
   nid:1765287451888:
     chapitre: 2
     notions:
@@ -965,7 +1352,11 @@ paires:
     - topo-a-081-2
     - topo-a-081-4
     raison: Distance sup sur fonctions bornées ; CU équivaut à D(f_n,f)→0 ; fin de preuve couverte.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-081-2 : rien (carte du poly déjà travaillée) ; topo-a-081-4 : rien (carte du poly déjà travaillée)'
   nid:1765287472236:
     chapitre: 2
     notions:
@@ -975,7 +1366,11 @@ paires:
     cartes_poly:
     - topo-a-081-5
     raison: Limite uniforme de continues continue, preuve ε/3 déjà dans 081-5.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-081-5 : rien (carte du poly déjà travaillée)'
   nid:1770141418217:
     chapitre: 2
     notions:
@@ -993,7 +1388,11 @@ paires:
     - topo-a-080-1
     - topo-a-080-2
     raison: Complet implique fermé, fermé dans complet implique complet ; cas evn est un cas particulier.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-080-1 : rien (carte du poly déjà travaillée) ; topo-a-080-2 : rien (carte du poly déjà travaillée)'
   nid:1770198218785:
     chapitre: 2
     notions:
@@ -1003,7 +1402,11 @@ paires:
     cartes_poly:
     - topo-a-041-4
     raison: Condition « uniformément Cauchy » écrite dans le critère de Cauchy uniforme.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-041-4 : rien (carte du poly déjà travaillée)'
   nid:1770198304877:
     chapitre: 2
     notions:
@@ -1020,7 +1423,11 @@ paires:
     cartes_poly:
     - topo-a-081-2
     raison: B(X,Y) muni de la distance sup est complet si Y complet.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-081-2 : rien (carte du poly déjà travaillée)'
   nid:1771259222926:
     chapitre: 2
     notions:
@@ -1031,7 +1438,11 @@ paires:
     - topo-a-076-1
     - topo-a-076-2
     raison: 'Sous-suite convergente équivaut à valeur d''adhérence : Cauchy donc convergente.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-076-1 : rien (carte du poly déjà travaillée) ; topo-a-076-2 : rien (carte du poly déjà travaillée)'
   nid:1786542645882:
     chapitre: 2
     notions:
@@ -1049,7 +1460,11 @@ paires:
     - topo-a-077-1
     - topo-a-078-2
     raison: Non-complétude = négation de la définition ; exemple Q appliqué.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-077-1 : rien (carte du poly déjà travaillée) ; topo-a-078-2 : rien (carte du poly déjà travaillée)'
   nid:1786960389772:
     chapitre: 2
     notions:
@@ -1060,7 +1475,11 @@ paires:
     - topo-a-041-1
     - topo-a-041-3
     raison: Convergence uniforme en sup→0 et en quantificateurs, déjà couverte.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-041-1 : rien (carte du poly déjà travaillée) ; topo-a-041-3 : rien (carte du poly déjà travaillée)'
   nid:1786960429402:
     chapitre: 2
     notions:
@@ -1084,7 +1503,11 @@ paires:
     cartes_poly:
     - topo-a-082-1
     raison: Même définition de point fixe.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie: null
+      note: 'topo-a-082-1 : rien à recopier (carte UVSQ neuve)'
   nid:1787136964616:
     chapitre: 2
     notions:
@@ -1101,7 +1524,30 @@ paires:
     cartes_poly:
     - topo-a-092-1
     raison: 'Continue sur compact : bornée et atteint ses bornes ; même énoncé.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-092-1
+        etat:
+          type: 2
+          queue: 2
+          due: 264
+          ivl: 6
+          factor: 2500
+          reps: 4
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   nid:1786531953268:
     chapitre: 3
     notions:
@@ -1111,7 +1557,30 @@ paires:
     cartes_poly:
     - topo-a-089-1
     raison: Produit fini de compacts est compact, déjà plus général.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-089-1
+        etat:
+          type: 2
+          queue: 2
+          due: 346
+          ivl: 1
+          factor: 2300
+          reps: 10
+          lapses: 1
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   nid:1786531967279:
     chapitre: 3
     notions:
@@ -1121,7 +1590,30 @@ paires:
     cartes_poly:
     - topo-a-091-1
     raison: Image d'un compact par une application continue est compacte.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-091-1
+        etat:
+          type: 2
+          queue: 2
+          due: 265
+          ivl: 7
+          factor: 2500
+          reps: 4
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   nid:1786532058479:
     chapitre: 3
     notions:
@@ -1131,7 +1623,30 @@ paires:
     cartes_poly:
     - topo-a-084-1
     raison: 'Séparé plus Borel-Lebesgue : même définition de compact.'
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-084-1
+        etat:
+          type: 2
+          queue: 2
+          due: 264
+          ivl: 6
+          factor: 2500
+          reps: 4
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   nid:1786532074719:
     chapitre: 3
     notions:
@@ -1169,7 +1684,30 @@ paires:
     cartes_poly:
     - topo-a-093-1
     raison: Heine ; l'application à [a,b] est une conséquence immédiate.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-093-1
+        etat:
+          type: 2
+          queue: 2
+          due: 259
+          ivl: 1
+          factor: 2500
+          reps: 3
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   nid:1786959959699:
     chapitre: 3
     notions:
@@ -1179,7 +1717,30 @@ paires:
     cartes_poly:
     - topo-a-087-1
     raison: Même définition d'espace précompact.
-    transfert: null
+    transfert:
+      date: '2026-12-10'
+      suspendue: true
+      copie:
+      - carte_poly: topo-a-087-1
+        etat:
+          type: 2
+          queue: 2
+          due: 259
+          ivl: 1
+          factor: 2500
+          reps: 3
+          lapses: 0
+          left: 0
+        avant:
+          type: 0
+          queue: 0
+          due: 0
+          ivl: 0
+          factor: 0
+          reps: 0
+          lapses: 0
+          left: 0
+      note: null
   nid:1786960349488:
     chapitre: 3
     notions:
