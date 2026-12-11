@@ -30,11 +30,21 @@ Exercices, dans l'ordre (détail et corrigés dans la copie du NOW.md plus bas) 
 - **Fait** : le plan est calculé, commité et poussé (2f24685), et la séance a été présentée (section « Échéance » comprise).
 - **Anki** (lecture sur le premier PC au moment de l'arrêt) : 284 cartes revues dans la journée, toutes recherches confondues, dont 9 des cartes « déjà données » liées aux exercices. **Restent** : les 70 nouvelles du cours des exercices (aucune revue), les 10 nouvelles d'exercices à revoir (aucune), puis les 2 nouvelles et 2 anciennes « à apprendre ensuite » (aucune). Ce relevé ne voit pas des révisions faites ailleurs et pas encore synchronisées.
 - **Cours** : pas commencé. Première question posée sur `mesure-n-0008`, sans réponse : « avec tes mots, qu'est-ce qu'une tribu sur un ensemble X, et pourquoi ne prend-on pas simplement toutes les parties de X ? »
-- **Exercices** : aucun signalé commencé ni fini.
+- **Exercices** : l'utilisateur a travaillé les ex. 1 à 6 et commencé l'ex. 7, d'après ses verdicts ci-dessous (section « Ce qu'il a dit »). Les cases ci-dessus restent décochées tant que rien n'est enregistré.
 
 ## Ce qu'il a dit en vue du debrief
 
-Rien pour l'instant : aucun exercice fait seul, aucun corrigé lu, aucune aide demandée, aucune remarque.
+Verdicts donnés par l'utilisateur dans une conversation annexe (« Correction exercice 1 »), relayés par message. **Rien n'est enregistré** ; ce sont des déclarations à confirmer avec lui au debrief.
+
+- **Ex 1** `mes-tdrev-ex02` (union de deux tribus) : il conclut « faux », ce qui est correct. A lu le corrigé donné dans la conversation annexe. À lui demander : avait-il trouvé seul son contre-exemple ? Sinon `aide`.
+- **Ex 2** `mes-tdrev-ex06` (continue ⇒ mesurable) : réussi, tranché par lui. Il avait supposé seul la tribu borélienne, que l'énoncé ne précise pas.
+- **Ex 3** `mes-tdrev-ex07` (indicatrice) : réussi, deux sens traités. Sens direct par la contraposée avec le singleton {1}, tranché par lui.
+- **Ex 4** `mes-tdrev-ex03` (tribu trace) : presque, tranché par lui. Il a demandé comment montrer la stabilité de la tribu trace. À lui demander : la raison exacte du « presque » (pour la carte).
+- **Ex 5** `mes-cc1-2324-ex03` (Markov) : réussi. Il a demandé s'il fallait redémontrer Markov (oui, c'est l'énoncé).
+- **Ex 6** `mes-ex-2324-ex02q1` (\(f(e^{-x/n})\), Beppo-Levi) : réussi, tranché par lui. Il croyait d'abord que ce n'était ni la convergence dominée ni Beppo-Levi ; indices de palier 1 à 3 (monotonie en \(n\), cas \(f(1)>0\) / \(f(1)=0\)), puis correction complète lue. À lui demander : quelle limite avait-il trouvée avant ? Selon la réponse, `aide` possible. **Le corrigé officiel** (examen-2023-2024-corrige, p. 1) écrit \(f(0)\) au lieu de \(f(1)\) pour la limite simple : à noter sur la carte.
+- **Ex 7** `mes-cc2l3-2425-ex04` : en cours. Q1 faite « sans faire exprès » avec Beppo-Levi envisagé ; indices de palier 1 et 2 sur Q1, puis correction complète de Q1 et Q2 lue (donc `aide` sur Q1 et Q2 s'il le compte ainsi). Il a utilisé Markov pour Q2 avec \(0<a<1\). Q3 pas faite.
+- **Ex 8 à 11** : pas commencés à la connaissance de cette conversation annexe.
+- Remarque de plan : le titre de `mes-cc2-2324-ex01q1` dans `NOW.md` dit \((1+x^n)^n\), l'énoncé du PDF est \((1+\frac xn)^n\) (vérifié sur le PDF). Corriger le titre à la source.
 
 ## Au debrief
 
