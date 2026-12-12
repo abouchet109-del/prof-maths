@@ -2491,7 +2491,7 @@
       page: null
   qualite_extraction: ok
 - id: mes-cc2-2324-ex01q1
-  titre: Limite de ∫ x^{1/n}/(1+x^n)^n
+  titre: Limite de ∫ x^{1/n}/(1+x/n)^n
   enonce: |
     Déterminer la limite quand $n$ tend vers l'infini de
     $$I_n=\int_0^1\frac{x^{1/n}}{\big(1+\frac xn\big)^n}\,dx$$
