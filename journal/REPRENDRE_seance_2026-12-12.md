@@ -5,6 +5,7 @@ Notes prises à 20 h 40, à la demande de l'utilisateur, avant un compactage de 
 ## La séance
 
 - Plan calculé à 17 h 14, commité et poussé (b956607). Détail dans `NOW.md` : topologie §1.8, 10 exercices (200 min), ne pas recalculer.
+- **Quota de cartes non recalculé** (à la demande de l'utilisateur, à signaler) : cette séance utilise le plan de 17 h 14. Le calcul du quota a été modifié ensuite, à 17 h 24, par une autre conversation (commit d75e637) ; le plan du jour n'en tient pas compte.
 - Cartes d'exercices du 11/12 : les 10 sont dans Anki (vérifié), rien à importer.
 - L'utilisateur trouvait le nombre de cartes du jour faible : expliqué (chapitres 1 et 2 presque entièrement vus, 47 cartes de cours de topologie, aucune absente d'Anki).
 - Il a voulu un cours plus long, jusqu'à la complétude et si possible la compacité, avec les points fragiles. Puis, à 20 h 05 environ : **50 minutes de cours au total** (jusqu'à 20 h 55 environ). Il a vu la compacité en cartes aujourd'hui et la trouve « loin d'être triviale ».
@@ -34,7 +35,8 @@ Notes prises à 20 h 40, à la demande de l'utilisateur, avant un compactage de 
 
 - **Théorème de Picard** : à froid « X complet, f contractante de X dans X admet un point fixe » ; manquaient non vide et **unique** (pas sûr de l'unicité). Suite itérée donnée.
 - **Contractante** : définition non donnée par lui (∃k<1) ; donnée avec le contre-exemple x+1/x sur [1,+∞[.
-- **Unicité** : part sur ε-α (impasse), puis avec l'indication d(a1,a2)=d(f(a1),f(a2)) écrit **d(a1,a2) ≤ k d(a1,a2)** ; reste à conclure ((1−k)d ≤ 0, d ≥ 0, donc d = 0).
+- **Unicité** : part sur ε-α (impasse), puis avec l'indication d(a1,a2)=d(f(a1),f(a2)) écrit **d(a1,a2) ≤ k d(a1,a2)** ; conclusion (1−k)d ≤ 0 donnée, qu'il justifie ensuite correctement (produit de positifs ≤ 0).
+- **Existence** : trouve seul d(u_{n+1},u_n) ≤ k^n d(u1,u0), et **voit seul** que « deux termes consécutifs se rapprochent » ne suffit pas pour Cauchy. En cours : majorer d(u_p,u_q).
 
 ## Reste à faire
 
