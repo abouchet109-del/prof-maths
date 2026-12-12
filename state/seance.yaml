@@ -1528,3 +1528,86 @@
   anki: true
   marge_debut: 495
   restant_debut: 4915
+'2026-12-12':
+  heure: '17:14'
+  exercices:
+  - topo-td2-ex10
+  - topo-uvsq-td1-ex16q2
+  - topo-uvsq-cc1-2024-ex00q1
+  - topo-uvsq-td3-ex01q1
+  - topo-td3-ex02
+  - topo-uvsq-td3-ex01q2
+  - topo-td3-ex03
+  - topo-td3-ex06
+  - topo-td3-ex07
+  - topo-uvsq-cc2-2025-ex02q0
+  cartes:
+  - mesure-a-025-2
+  - mesure-a-025-3
+  - proba-a-159-1
+  - proba-a-159-2
+  - topo-a-063-2
+  - topo-a-072-2
+  - topo-a-073-2
+  - topo-a-073-3
+  - topo-a-073-4
+  - topo-a-079-4
+  - topo-a-080-3
+  - topo-a-018-2
+  - topo-a-081-4
+  - topo-a-081-5
+  - topo-a-292-1
+  - topo-a-019-1
+  - topo-a-019-2
+  - topo-a-020-1
+  - topo-a-020-2
+  - topo-a-020-3
+  - topo-a-020-4
+  - topo-a-021-1
+  - topo-a-082-1
+  - topo-a-082-2
+  - topo-a-022-1
+  - topo-a-023-1
+  - topo-a-023-2
+  - topo-a-023-3
+  - topo-a-024-1
+  - topo-a-024-2
+  - topo-a-025-1
+  - topo-a-025-2
+  - topo-a-026-1
+  - topo-a-026-2
+  - topo-a-027-1
+  - topo-a-027-2
+  - topo-a-027-3
+  - topo-a-028-1
+  - topo-a-029-1
+  - topo-a-030-1
+  - topo-a-030-2
+  - topo-a-030-3
+  - topo-a-031-1
+  - topo-a-031-2
+  - topo-a-085-1
+  - topo-a-037-1
+  - topo-a-037-2
+  - topo-a-032-1
+  - topo-a-032-2
+  - topo-a-033-1
+  - topo-a-033-2
+  - ex-topo-td1-ex14
+  - ex-topo-dm2020-21-ex01
+  - ex-topo-uvsq-td1-ex15q1
+  - ex-topo-uvsq-td1-ex08
+  - ex-topo-uvsq-td1-ex09q2
+  - ex-topo-uvsq-td1-ex15q2
+  - ex-topo-uvsq-cc1-2024-ex03q3
+  - ex-topo-uvsq-cc1-2024-ex03q2
+  - ex-topo-uvsq-cc1-2025-ex03q1
+  - ex-topo-uvsq-td1-ex12
+  anciennes:
+  - 1786466270955
+  - 1786466245773
+  - 1787136964616
+  - 1786532074719
+  anki: true
+  marge_debut: 484
+  restant_debut: 4730
