@@ -33,3 +33,4 @@
 | 09/12/2026 | Matière du bloc : la plus chargée en vital + important restant (jamais celle de la veille) ; la modélisation au moins une fois par semaine | PLAN « Matière du jour », dispo.yaml |
 | 10/12/2026 | Cartes d'exercices : les arguments importants à écrire sont listés en tête du verso, après l'idée clé | FORMATS « Cartes d'exercices » |
 | 12/12/2026 | Quota de cartes de cours en vraies nouvelles : une notion dont les cartes sont toutes déjà commencées dans Anki (vues en avance) ne prend plus de place du quota ni du reste à apprendre | PLAN « Cartes de cours » / plan.py / anki_connect.py |
+| 12/12/2026 | Mesure : un paquet Anki par chapitre du poly de Paris Cité ; les cartes des chapitres UVSQ rejoignent le chapitre de leur notion (131 déplacées, paquets UVSQ vides supprimés, annulation dans anki/export/), Lp reste à part en « Chapitre 6 - Espaces Lp (UVSQ) » | cartes.yaml (chapitre) |
