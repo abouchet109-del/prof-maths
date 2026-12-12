@@ -38,6 +38,13 @@ Notes prises à 20 h 40, à la demande de l'utilisateur, avant un compactage de 
 - **Unicité** : part sur ε-α (impasse), puis avec l'indication d(a1,a2)=d(f(a1),f(a2)) écrit **d(a1,a2) ≤ k d(a1,a2)** ; conclusion (1−k)d ≤ 0 donnée, qu'il justifie ensuite correctement (produit de positifs ≤ 0).
 - **Existence** : trouve seul d(u_{n+1},u_n) ≤ k^n d(u1,u0), et **voit seul** que « deux termes consécutifs se rapprochent » ne suffit pas pour Cauchy. En cours : majorer d(u_p,u_q).
 
+## Fin du cours (21 h)
+
+- Existence : propose d(u_p,u_q) ≤ kⁿ d(u1,u0) (faux tel quel) ; correction donnée (k^q d(u_{p−q},u0), somme géométrique) ; **pas comprise** (« d'où vient le 1−k »), réexpliquée avec des nombres, puis « je reprendrai la démo une autre fois ». Point fixe = limite (f continue) : question posée, jamais traitée.
+- Espaces de fonctions (`0063`) : énoncé et preuve en trois temps donnés ; voit seul que x^n illustre « convergence simple n'implique pas uniforme ». Demande à y revenir : expliqué, non testé.
+- Cours arrêté vers 21 h. Niveaux provisoires annoncés : rien de `tenue`, tout au plus `fragile`.
+- Énoncés des 10 exercices redonnés dans la conversation ; corrigés absents pour les 10 dans `exercices.yaml`.
+
 ## Reste à faire
 
 1. Conclure l'unicité, puis convergence de la suite itérée et son usage (`0068`) ; exercices 8 à 10.
