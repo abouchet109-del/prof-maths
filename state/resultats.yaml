@@ -1019,3 +1019,8 @@
     Q4: presque
   points:
     Q4: réponse en tête, non rédigée ; mesure à densité |x|
+- date: 2026-12-11
+  exercice: mes-tdrev-ex02
+  resultat: aide
+  palier_aide: 4
+  note: conclut « faux » (correct) mais contre-exemple non trouvé seul ; corrigé lu
