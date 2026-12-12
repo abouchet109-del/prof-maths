@@ -32,3 +32,4 @@
 | 09/12/2026 | Tri des doublons UVSQ / Paris Cité en mesure : une carte UVSQ `doublon` d'une carte du poly sort du plan et est suspendue dans Anki après transfert de sa progression (`anki_connect.py transferer`, journal `state/tri_uvsq_mesure.yaml`) ; une carte qui apporte quelque chose (`plus`) reste en second | FORMATS « Notions » / plan.py / anki_connect.py |
 | 09/12/2026 | Matière du bloc : la plus chargée en vital + important restant (jamais celle de la veille) ; la modélisation au moins une fois par semaine | PLAN « Matière du jour », dispo.yaml |
 | 10/12/2026 | Cartes d'exercices : les arguments importants à écrire sont listés en tête du verso, après l'idée clé | FORMATS « Cartes d'exercices » |
+| 12/12/2026 | Quota de cartes de cours en vraies nouvelles : une notion dont les cartes sont toutes déjà commencées dans Anki (vues en avance) ne prend plus de place du quota ni du reste à apprendre | PLAN « Cartes de cours » / plan.py / anki_connect.py |

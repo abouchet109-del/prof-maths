@@ -863,15 +863,18 @@ def ids_a_apprendre(client, ids, donnees=None) -> set[str]:
         ({f"nid:{n}" for n in client.nids_a_apprendre(nids, donnees)} if nids else set())
 
 
-def premieres_notions(ids, a_apprendre, notion_de, n, seules=frozenset()) -> list[str]:
+def premieres_notions(ids, a_apprendre, notion_de, n, seules=frozenset(), neuves=None) -> list[str]:
     """Les cartes à apprendre des `n` premières unités (ordre de `ids`) : une unité est une notion, qui vient
     entière (toutes ses cartes, système et anciennes notes), sauf une carte de `seules` (erreur, `a_revoir`
-    due), qui compte seule et n'entraîne pas sa notion."""
+    due), qui compte seule et n'entraîne pas sa notion. `neuves` (12/12/2026) : seule une notion qui a encore
+    une carte jamais vue dans Anki prend une place du quota ; une notion dont les cartes sont toutes commencées
+    (rouges ou orange, vues en avance) n'en prend pas, Anki les redonne seul."""
+    neuves = a_apprendre if neuves is None else neuves
     def unite(i):
         return ("carte", i) if i in seules else ("notion", notion_de.get(i))
     choisies: list = []
     for i in ids:
-        if i in a_apprendre and unite(i) not in choisies and len(choisies) < n:
+        if i in a_apprendre and (i in neuves or i in seules) and unite(i) not in choisies and len(choisies) < n:
             choisies.append(unite(i))
     garde = set(choisies)
     return [i for i in ids if i in a_apprendre and unite(i) in garde]
@@ -910,7 +913,12 @@ def anki(ctx, plan, client=None) -> dict:
     # Tag `hors_quota` (25/11/2026 : tableau des lois, revu d'un coup) : ces cartes ne comptent pas comme notions
     # nouvelles ; tant qu'elles ne sont pas apprises, elles s'ajoutent toutes, hors quota, sans plafond.
     hors = {c["id"] for c in libres if "hors_quota" in (c.get("tags") or [])}
-    plafond = plafond_notions(ctx, plan["date"], len({notion_de[i] for i in a_apprendre - hors}))
+    # 12/12/2026 : une carte déjà commencée dans Anki (vue en avance, encore rouge ou orange) n'est plus une
+    # nouvelle : le quota et le reste à apprendre se comptent en notions qui ont une carte jamais vue.
+    neufs = getattr(client, "ids_neufs", None) if client else None
+    neuves = (neufs([i for i in a_apprendre if not i.startswith("nid:")]) |
+              {i for i in a_apprendre if i.startswith("nid:")}) if neufs else a_apprendre
+    plafond = plafond_notions(ctx, plan["date"], len({notion_de[i] for i in neuves - hors}))
     limite = 0 if off else plafond["plafond"]
     limite_exos = 0 if off else ctx["dispo"].get("exercices_par_jour", EXERCICES_DEFAUT)
     ids_tous = [c["id"] for c in ordre if not est_carte_exercice(c)]
@@ -919,7 +927,7 @@ def anki(ctx, plan, client=None) -> dict:
     requis = set() if off else notions_requises(ctx, plan)
     seules = {c["id"] for c in libres if TAGS_PRIORITAIRES & set(c.get("tags") or [])} | \
         {e["id"] for e in a_revoir_dus(ctx.get("a_revoir"), d, faits) if e.get("id")}
-    nouvelles = premieres_notions(ids, a_apprendre, notion_de, limite, seules)
+    nouvelles = premieres_notions(ids, a_apprendre, notion_de, limite, seules, neuves)
     # Notions dont les exercices du jour ont besoin et pas encore apprises : toutes, sans plafond (23/11/2026).
     deja = set(nouvelles)
     requises = [i for i in ids + [i for i in cours if i not in set(ids) and i not in hors]
@@ -927,7 +935,7 @@ def anki(ctx, plan, client=None) -> dict:
     # 02/12/2026 (annale pro-par2425-ex03 : 15 notions du poly de modélisation apprises, aucune de celles de
     # l'annale) : celles qui dépassent le quota y comptent quand même ; on retire autant de notions prises
     # seulement pour suivre l'ordre du poly (les dernières), jamais une notion requise ni une carte « seule ».
-    n_requises = len({notion_de.get(i) for i in requises})
+    n_requises = len({notion_de.get(i) for i in requises if i in neuves})
     if n_requises:
         libres_poly = [u for u in dict.fromkeys(notion_de.get(i) for i in nouvelles if i not in seules)
                        if u not in requis and not est_prerequis(ctx["notions"].get(u))]

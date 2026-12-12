@@ -142,6 +142,18 @@ class ClientAnki:
                 res |= {n["fields"]["Id"]["value"] for n in appel("notesInfo", notes=notes, delai=20)}
         return res
 
+    def ids_neufs(self, ids) -> set[str]:
+        """Parmi les ids de cartes du système, ceux dont la carte n'a jamais été vue dans Anki (`is:new`) :
+        une carte commencée (en apprentissage) n'en est plus une (12/12/2026 : quota en vraies nouvelles)."""
+        res: set[str] = set()
+        ids = list(ids)
+        for k in range(0, len(ids), self.LOT):
+            requete = " or ".join(f'"Id:{i}"' for i in ids[k:k + self.LOT])
+            notes = appel("findNotes", query=f"({requete}) is:new -is:suspended", delai=20)
+            if notes:
+                res |= {n["fields"]["Id"]["value"] for n in appel("notesInfo", notes=notes, delai=20)}
+        return res
+
     def nids_nouveaux(self, nids) -> set[int]:
         """Parmi ces notes (anciennes cartes), celles qui ont encore une carte nouvelle."""
         res: set[int] = set()

@@ -863,9 +863,13 @@ def test_replanifier_la_meme_date_redonne_le_meme_bloc(tmp_path):
 class FauxAnki:
     """Faux client Anki : `nouvelles` = ids de cartes encore is:new, `nids` = anciennes notes encore is:new,
     `hors_ecg` = anciennes notes hors ECG déjà apprises, `revues` = {nid: dernier jour de révision}."""
-    def __init__(self, nouvelles=(), nids=(), hors_ecg=(), revues=None):
+    def __init__(self, nouvelles=(), nids=(), hors_ecg=(), revues=None, commencees=()):
         self.nouvelles, self.nids, self.appels = set(nouvelles), set(nids), 0
         self.hors_ecg, self.revues = set(hors_ecg), dict(revues or {})
+        self.commencees = set(commencees)      # dans `nouvelles` (pas encore apprises) mais déjà vues : rouges/orange
+
+    def ids_neufs(self, ids):
+        return {i for i in ids if i in self.nouvelles and i not in self.commencees}
 
     def disponible(self):
         return True
@@ -915,6 +919,20 @@ def test_cartes_vues_si_et_seulement_si_plus_nouvelles_dans_anki():
     petit = FauxAnki({"x0", "x41", "x80"})
     assert P.premieres_nouvelles(petit, ["x%d" % k for k in range(200)], 2) == ["x0", "x41"]
     assert petit.appels == 2
+
+
+def test_quota_en_vraies_nouvelles_une_notion_commencee_ne_prend_pas_de_place():
+    # 12/12/2026 : cA1 et cA3 (notion n-a) vues en avance, encore en apprentissage : n-a ne prend plus de place
+    # du quota, la place va à la notion suivante (n-a2), et le reste à apprendre ne compte plus n-a
+    c = ctx_cartes(dispo={"notions_par_jour": 4})
+    p = P.plan_jour(c, D(2026, 11, 4), seance=True)
+    tout = P.anki(c, p, FauxAnki(TOUTES))
+    commence = P.anki(c, p, FauxAnki(TOUTES, commencees={"cA1", "cA3"}))
+    assert tout["nouvelles"] == ["eT", "eM", "rev", "cA1", "cA3"]
+    assert commence["nouvelles"] == ["eT", "eM", "rev", "cA2"]
+    assert commence["plafond"]["restantes"] == tout["plafond"]["restantes"] - 1
+    # une carte « seule » (erreur) commencée garde sa place
+    assert P.anki(c, p, FauxAnki(TOUTES, commencees={"eT"}))["nouvelles"][:1] == ["eT"]
 
 
 def test_anciennes_notes_lues_dans_anki():
