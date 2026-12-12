@@ -332,29 +332,52 @@ def bilan(ctx, d: dt.date, exos, etats, info=None) -> dict:
         elif E.categorie(e) in ("vital", "important"):
             par[e["matiere"]][E.categorie(e)] += e["temps_min"]
     dispo = ctx["dispo"]
-    fin = E.en_date(dispo["fin"]) if dispo.get("fin") else E.en_date(dispo["examens"]) - dt.timedelta(1)
+    fin = E.fin_globale(dispo)
     minutes = [E.jour_info(dispo, j)["minutes_exercices"] for j in E.jours(d, fin)]
     if info is not None and minutes:
         minutes[0] = info["minutes_exercices"]
-    total = sum(sum(v.values()) for v in par.values())
+    # Échéances par matière (règle du 12/12/2026) : une matière dont l'échéance est passée n'est plus planifiée,
+    # sa charge ne compte plus ; chaque échéance D doit tenir la charge des matières qui finissent au plus tard à D.
+    fins = {m: E.fin_matiere(dispo, m) for m in E.MATIERES}
+    actives = [m for m in E.MATIERES if fins[m] >= d]
+    total = sum(sum(par[m].values()) for m in actives)
+    groupes = []
+    for D in sorted({fins[m] for m in actives}):
+        n = (D - d).days + 1
+        groupes.append({"fin": D, "charge": sum(sum(par[m].values()) for m in actives if fins[m] <= D),
+                        "minutes": minutes[:n], "jours": sum(1 for x in minutes[:n] if x > 0)})
     # Calibrage (demande du 04/12/2026 : « je travaille plus s'il le faut ») : chaque jour de travail reçoit au moins
-    # la charge restante divisée par le nombre de jours de travail restants, pour tout finir avant `fin`.
-    jours = sum(1 for m in minutes if m > 0)
-    besoin = math.ceil(total / jours) if dispo.get("calibrer_exercices") and jours else 0
+    # la charge restante divisée par le nombre de jours de travail restants, pour tout finir avant `fin` ; avec des
+    # échéances par matière, le plus exigeant des groupes (charge jusqu'à D / jours jusqu'à D).
+    besoin = max((math.ceil(g["charge"] / g["jours"]) for g in groupes if g["jours"]), default=0) \
+        if dispo.get("calibrer_exercices") else 0
     besoin_brut = besoin
     if dispo.get("minutes_exercices_max"):           # relecture du 04/12/2026 : plafond, avec alerte au-delà
         besoin = min(besoin, dispo["minutes_exercices_max"])
-    capacite = sum(max(m, besoin) if m > 0 else 0 for m in minutes)
-    return {"par": par, "total": total, "capacite": capacite, "marge": capacite - total, "fin": fin,
+
+    def cap(ms):
+        return sum(max(m, besoin) if m > 0 else 0 for m in ms)
+
+    capacite = cap(minutes)
+    marge = min((cap(g["minutes"]) - g["charge"] for g in groupes), default=capacite - total)
+    return {"par": par, "total": total, "capacite": capacite, "marge": marge, "fin": fin, "fins": fins,
             "besoin_jour": besoin, "besoin_brut": besoin_brut}
 
 
+def jours_travail(dispo, d: dt.date, fin: dt.date) -> int:
+    """Jours de travail (minutes d'exercices > 0) de `d` à `fin` inclus."""
+    return sum(1 for j in E.jours(d, fin) if E.jour_info(dispo, j)["minutes_exercices"] > 0)
+
+
 # ------------------------------------------------------------------ plan du jour
-def phase_annales(exos, etats) -> bool:
+def phase_annales(exos, etats, fins=None, jusqu_a=None) -> bool:
     """Vrai quand tous les exercices vitaux et importants hors annales, toutes matières, sont réussis seul
-    une fois (état acquis ou maîtrisé) : les annales peuvent commencer (règle du 04/12/2026)."""
+    une fois (état acquis ou maîtrisé) : les annales peuvent commencer (règle du 04/12/2026).
+    `fins`, `jusqu_a` (12/12/2026) : seules comptent les matières dont l'échéance n'est pas après `jusqu_a`
+    (la mesure, examinée une semaine plus tard, ne bloque pas les annales des autres)."""
     return all(etats[e["id"]]["etat"] in E.ACQUIS for e in exos
-               if not e.get("annale_prioritaire") and E.categorie(e) in ("vital", "important"))
+               if not e.get("annale_prioritaire") and E.categorie(e) in ("vital", "important")
+               and (jusqu_a is None or fins[e["matiere"]] <= jusqu_a))
 
 
 def annale_eligible(e, d: dt.date, dispo, courants, limites, marge: int) -> bool:
@@ -462,13 +485,15 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
 
     marge = plan["bilan"]["marge"]
     fin_annales = ctx["dispo"].get("annales_a_la_fin")
-    plan["phase_annales"] = phase_annales(exos, etats) if fin_annales else None
+    fins = plan["bilan"]["fins"]
+    plan["phase_annales"] = phase_annales(exos, etats, fins, E.fin_base(ctx["dispo"])) if fin_annales else None
     if fin_annales:
         # Règle du 04/12/2026 : aucune annale tant qu'un exercice vital ou important (hors annales), toutes
         # matières, n'est pas réussi seul une fois ; ensuite, les annales remplissent la séance.
-        annales = [e for e in exos if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais"]
-        if not plan["phase_annales"]:
-            annales = []
+        # 12/12/2026 : « toutes matières » = celles dont l'échéance n'est pas après celle de l'annale.
+        ouvertes = {m: phase_annales(exos, etats, fins, fins[m]) for m in E.MATIERES}
+        annales = [e for e in exos if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais"
+                   and ouvertes.get(e["matiere"], plan["phase_annales"])]
     else:
         annales = [e for e in exos if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais"
                    and annale_eligible(e, d, ctx["dispo"], courants, limites, marge)]
@@ -486,6 +511,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
             rang[e["id"]] = (vus_m[e["matiere"]] + 0.5) / nb[e["matiere"]]
             vus_m[e["matiere"]] += 1
         annales.sort(key=lambda e: (rang[e["id"]], E.MATIERES.index(e["matiere"]) if e["matiere"] in E.MATIERES else 9))
+    annales = [e for e in annales if fins.get(e["matiere"], d) >= d]     # 12/12/2026 : échéance passée
     for e in annales:
         if ajouter(e, "annale " + _annee(e)) and not info["quota"] and not fin_annales:
             break   # hors période quota : une annale par jour au plus
@@ -495,12 +521,16 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     # l'objectif (ligne principale) ; le secondaire et l'exotique seulement quand il n'y en a plus nulle part.
     objectif = {k: v for k, v in cands.items() if courants.get(k) is not None}
     rotation = objectif if (fin_annales or ctx["dispo"].get("calibrer_exercices")) and objectif else cands
+    rotation = {k: v for k, v in rotation.items() if fins.get(k, d) >= d}   # 12/12/2026 : échéance passée
     if fin_annales and plan["phase_annales"] and restant < min((e["temps_min"] for e in exos), default=0):
         rotation = {}
     charge = None
     if ctx["dispo"].get("rotation_ponderee"):     # règle du 09/12/2026 : la matière la plus chargée d'abord
+        # 12/12/2026 : rapportée aux jours de travail jusqu'à l'échéance de la matière (rythme requis), pour
+        # qu'une matière examinée plus tard s'étale ; même échéance partout = même ordre qu'avant.
         par = plan["bilan"]["par"]
-        charge = {k: v["vital"] + v["important"] for k, v in par.items()}
+        charge = {k: (v["vital"] + v["important"]) / max(1, jours_travail(ctx["dispo"], d, fins[k]))
+                  for k, v in par.items()}
     m = matiere_du_jour(ctx.get("blocs"), resultats, d, rotation, charge,
                         ctx["dispo"].get("au_moins_une_fois_par_semaine"))
     if m:
@@ -832,17 +862,20 @@ def cartes_anciennes(ctx, exclues=frozenset()) -> list[dict]:
     return res
 
 
-def fin_cartes(ctx) -> dt.date:
+def fin_cartes(ctx, m=None) -> dt.date:
     """Date à laquelle toutes les cartes de cours doivent être apprises : `fin_cartes` de dispo.yaml, sinon une
-    semaine avant la fin des révisions (la dernière semaine sert à réviser, pas à apprendre)."""
+    semaine avant la fin des révisions (la dernière semaine sert à réviser, pas à apprendre).
+    `m` (12/12/2026) : `fin_cartes_par_matiere[m]` s'il existe (mesure, examinée une semaine plus tard)."""
     dispo = ctx["dispo"]
+    propre = (dispo.get("fin_cartes_par_matiere") or {}).get(m)
+    if propre:
+        return E.en_date(propre)
     if dispo.get("fin_cartes"):
         return E.en_date(dispo["fin_cartes"])
-    fin = E.en_date(dispo["fin"]) if dispo.get("fin") else E.en_date(dispo["examens"]) - dt.timedelta(1)
-    return fin - dt.timedelta(JOURS_REVISION_CARTES)
+    return E.fin_base(dispo) - dt.timedelta(JOURS_REVISION_CARTES)
 
 
-def plafond_notions(ctx, d, restantes: int) -> dict:
+def plafond_notions(ctx, d, restantes: int, par_matiere=None) -> dict:
     """Nombre de notions nouvelles du jour (règle du 23/11/2026 : on raisonne en notions, définitions et
     propriétés comprises, plus en cartes ; demande du 18/11/2026 : tout apprendre avant les examens) :
     `notions_par_jour` au moins, et assez pour finir les `restantes` notions d'ici `fin_cartes`, sur les jours
@@ -852,6 +885,16 @@ def plafond_notions(ctx, d, restantes: int) -> dict:
     fin = fin_cartes(ctx)
     jours = sum(1 for j in E.jours(E.en_date(d), fin) if E.jour_info(dispo, j)["minutes_exercices"] > 0)
     besoin = (math.ceil(restantes / jours) if jours else restantes) if restantes else 0
+    if par_matiere:
+        # 12/12/2026 : une échéance de cartes par matière ; chaque échéance D tient les notions des matières qui
+        # finissent au plus tard à D (recalculé chaque jour, donc un jour pris par une autre matière se rattrape).
+        fins = {m: fin_cartes(ctx, m) for m in par_matiere}
+        besoins = []
+        for D in sorted(set(fins.values())):
+            n = sum(v for m, v in par_matiere.items() if fins[m] <= D)
+            j = jours_travail(dispo, E.en_date(d), D)
+            besoins.append((math.ceil(n / j) if j else n) if n else 0)
+        besoin = max(besoins)
     return {"plafond": max(base, besoin), "restantes": restantes, "jours": jours, "fin": fin, "base": base}
 
 
@@ -918,7 +961,9 @@ def anki(ctx, plan, client=None) -> dict:
     neufs = getattr(client, "ids_neufs", None) if client else None
     neuves = (neufs([i for i in a_apprendre if not i.startswith("nid:")]) |
               {i for i in a_apprendre if i.startswith("nid:")}) if neufs else a_apprendre
-    plafond = plafond_notions(ctx, plan["date"], len({notion_de[i] for i in neuves - hors}))
+    unites = {notion_de[i] for i in neuves - hors}
+    par_m = collections.Counter((ctx["notions"].get(u) or {}).get("matiere") for u in unites)
+    plafond = plafond_notions(ctx, plan["date"], len(unites), par_m)
     limite = 0 if off else plafond["plafond"]
     limite_exos = 0 if off else ctx["dispo"].get("exercices_par_jour", EXERCICES_DEFAUT)
     ids_tous = [c["id"] for c in ordre if not est_carte_exercice(c)]
@@ -1032,21 +1077,41 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
     objectif = [e for e in exos if dans_objectif(e)]
     reste = [e for e in objectif if etats[e["id"]]["etat"] not in E.ACQUIS]
     qmap = E.questions(resultats, d)
+    nb_reste = len(reste)
+    dispo = ctx["dispo"]
+    # Échéances par matière (12/12/2026) : le rythme requis et la projection sont ceux du groupe le plus en
+    # retard (matières qui finissent au plus tard à D, jours de travail jusqu'à D).
+    fins = {m: E.fin_matiere(dispo, m) for m in E.MATIERES}
+    reste = [e for e in reste if fins.get(e["matiere"], d) >= d]
     charge = sum(reprise_partielle(e, qmap.get(e["id"]))["temps_min"] if etats[e["id"]]["etat"] == "a_revoir"
                  else e["temps_min"] for e in reste)
-    dispo = ctx["dispo"]
-    fin = E.en_date(dispo["fin"]) if dispo.get("fin") else E.en_date(dispo["examens"]) - dt.timedelta(1)
-    jours = sum(1 for j in E.jours(d, fin) if E.jour_info(dispo, j)["minutes_exercices"] > 0)
+    groupes = []
+    for D in sorted({fins.get(e["matiere"], E.fin_base(dispo)) for e in reste} or {E.fin_base(dispo)}):
+        rs = [e for e in reste if fins.get(e["matiere"], d) <= D]
+        groupes.append((D, rs, jours_travail(dispo, d, D)))
     avant = _etats(objectif, resultats, d - dt.timedelta(8), premier_passage(ctx))
     hier = _etats(objectif, resultats, d - dt.timedelta(1), premier_passage(ctx))
     observe = sum(1 for e in objectif if hier[e["id"]]["etat"] in E.ACQUIS and avant[e["id"]]["etat"] not in E.ACQUIS)
     recents = [r for r in resultats if d - dt.timedelta(7) <= E.en_date(r["date"]) < d]
-    projetee = d + dt.timedelta(math.ceil(len(reste) * 7 / observe)) if observe and reste else None
-    return {"objectif": len(objectif), "acquis": len(objectif) - len(reste), "reste": len(reste), "charge": charge,
-            "jours": jours, "fin": fin, "requis": math.ceil(len(reste) * 7 / jours) if jours else None,
+
+    def projection(rs):
+        return d + dt.timedelta(math.ceil(len(rs) * 7 / observe)) if observe and rs else None
+
+    def retard(g):
+        p = projection(g[1])
+        return ((p or dt.date.max) - g[0]) if g[1] else dt.timedelta.min
+
+    fin, rs, jours = max(groupes, key=retard)
+
+    def mins(rs):
+        return sum(reprise_partielle(e, qmap.get(e["id"]))["temps_min"] if etats[e["id"]]["etat"] == "a_revoir"
+                   else e["temps_min"] for e in rs)
+    return {"objectif": len(objectif), "acquis": len(objectif) - nb_reste, "reste": len(reste), "charge": charge,
+            "jours": jours, "fin": fin, "requis": math.ceil(len(rs) * 7 / jours) if jours else None,
             "observe": observe, "tentatives": len(recents),
             "seuls": sum(1 for r in recents if r["resultat"] == "reussi"),
-            "fin_projetee": projetee, "minutes_jour": math.ceil(charge / jours) if jours else None}
+            "fin_projetee": projection(rs),
+            "minutes_jour": max((math.ceil(mins(r) / j) for _, r, j in groupes if j), default=None)}
 
 
 def lignes_rythme(r, capacite: int, premier=False) -> list[str]:
@@ -1091,7 +1156,8 @@ def echeance(ctx, plan) -> list[str]:
                                         + ("vus." if pp else "réussis seul.")
                                         if plan.get("phase_annales") else
                                         "après tous les vitaux et importants " + ("vus une fois" if pp else "réussis seul")
-                                        + " (toutes matières)."))
+                                        + (" (matières d'échéance au plus tard le " + str(E.fin_base(ctx["dispo"]))
+                                           + ")." if ctx["dispo"].get("fin_par_matiere") else " (toutes matières).")))
     part = b["capacite"] * PART_CAPACITE
     for m in E.MATIERES:
         v = b["par"][m]
@@ -1102,8 +1168,15 @@ def echeance(ctx, plan) -> list[str]:
         lignes.append(ligne)
     if b["marge"] < 0:
         lignes.append(f"- **ALERTE** : il manque {-b['marge']} min. Réduire le périmètre ou ajouter du temps.")
+    propres = ctx["dispo"].get("fin_par_matiere") or {}
+    if propres:
+        autres = [m for m in E.MATIERES if m not in propres]
+        lignes.append("- Échéances : " + " ; ".join(f"{m} le {E.fin_matiere(ctx['dispo'], m)}" for m in propres)
+                      + (f" ; {', '.join(autres)} le {E.fin_base(ctx['dispo'])}" if autres else "") + ".")
     if ctx["dispo"].get("examens_a_confirmer"):
-        lignes.append(f"- Examens : semaine du {ctx['dispo']['examens']} (dates à confirmer).")
+        lignes.append(f"- Examens : semaine du {ctx['dispo']['examens']} (dates à confirmer)."
+                      + "".join(f" {m} : semaine du {v}." for m, v in
+                                (ctx["dispo"].get("examens_par_matiere") or {}).items()))
     return lignes
 
 

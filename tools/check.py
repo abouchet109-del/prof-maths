@@ -133,6 +133,10 @@ def verifier(racine=E.RACINE) -> list[str]:
             for c in ["debut", "fin", "examens", "annales_libres_des"]:
                 if c in dispo:
                     E.en_date(dispo[c])
+            for c in ["fin_par_matiere", "fin_cartes_par_matiere", "examens_par_matiere"]:   # 12/12/2026
+                for m, v in (dispo.get(c) or {}).items():
+                    assert m in E.MATIERES, f"{c} : matière inconnue ({m})"
+                    E.en_date(v)
             for c in ["minutes_reprises_max", "cartes_par_jour"]:
                 assert c not in dispo or (isinstance(dispo[c], int) and dispo[c] >= 0), f"{c} : entier positif attendu"
             for x in dispo.get("exceptions", []):

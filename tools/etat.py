@@ -236,10 +236,27 @@ def type_exception(ex) -> str:
     return "off" if ex["type"] is False else ex["type"]
 
 
+def fin_base(dispo) -> dt.date:
+    """Échéance des matières sans date propre : `fin`, sinon la veille de `examens`."""
+    return en_date(dispo["fin"]) if dispo.get("fin") else en_date(dispo["examens"]) - dt.timedelta(1)
+
+
+def fin_matiere(dispo, m) -> dt.date:
+    """Échéance d'une matière : `fin_par_matiere[m]` (règle du 12/12/2026 : la mesure a son examen la semaine
+    du 11/01, ses révisions vont jusqu'au dimanche 10/01), sinon `fin_base`."""
+    propre = (dispo.get("fin_par_matiere") or {}).get(m)
+    return en_date(propre) if propre else fin_base(dispo)
+
+
+def fin_globale(dispo) -> dt.date:
+    """Dernier jour planifiable : la plus tardive des échéances."""
+    return max([fin_base(dispo)] + [en_date(v) for v in (dispo.get("fin_par_matiere") or {}).values()])
+
+
 def jour_info(dispo, d: dt.date) -> dict:
     """Budget d'un jour : off, quota, minutes d'exercices et de cours."""
     debut = en_date(dispo["debut"])
-    fin = en_date(dispo["fin"]) if dispo.get("fin") else en_date(dispo["examens"]) - dt.timedelta(1)
+    fin = fin_globale(dispo)
     info = {"off": False, "quota": False, "raison": "",
             "minutes_exercices": dispo["minutes_exercices_jour"],
             "minutes_cours": dispo["minutes_cours_jour"]}

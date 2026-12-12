@@ -1772,3 +1772,39 @@ def test_doublons_hors_du_plan(tmp_path):
         "# journal\npaires:\n  c1: {verdict: doublon, cartes_poly: [p1]}\n  c2: {verdict: plus, cartes_poly: [p2]}\n",
         encoding="utf-8")
     assert P.charger_doublons(tmp_path) == {"c1"}
+
+
+def test_echeance_par_matiere_mesure_plus_tard():
+    # 12/12/2026 : la mesure a son examen la semaine du 11/01 (révisions jusqu'au 10/01), les autres finissent
+    # le 03/01. Calibrage : le plus exigeant des groupes ; annales des autres non bloquées par la mesure ;
+    # après le 03/01, seule la mesure est planifiée.
+    exos = [ex("t1", "topologie", t=600), ex("m1", "mesure", t=600),
+            dict(annale("a1", "2024-25"), importance="vital")]
+    dispo = {"fin": "2027-01-03", "fin_par_matiere": {"mesure": "2027-01-10"}, "calibrer_exercices": True,
+             "annales_a_la_fin": True, "rotation_ponderee": True, "exceptions": []}
+    d = D(2026, 12, 28)               # 7 jours jusqu'au 03/01, 14 jusqu'au 10/01
+    c = ctx(exos, [], dispo=dispo)
+    b = P.bilan(c, d, c["exercices"], P._etats(c["exercices"], [], d))
+    # groupe 03/01 : t1 + a1 = 610 min / 7 jours = 88 ; groupe 10/01 : 1210 / 14 = 87 -> 88
+    assert b["besoin_jour"] == 88 and b["fins"]["mesure"] == D(2027, 1, 10)
+    sans = ctx(exos, [], dispo={**dispo, "fin_par_matiere": {}})
+    assert P.bilan(sans, d, sans["exercices"], P._etats(sans["exercices"], [], d))["besoin_jour"] == 173
+    # la topologie (rythme requis le plus fort) passe avant la mesure
+    assert P.plan_jour(c, d)["matiere"] == "topologie"
+    # t1 vu : les annales s'ouvrent même si la mesure n'est pas finie
+    p = P.plan_jour(ctx(exos, [res("2026-12-28", "t1")], dispo=dispo), D(2026, 12, 29))
+    assert p["phase_annales"] is True and any(g.startswith("annale") for _, g in p["items"])
+    # après le 03/01 : la topologie et ses annales ne sont plus planifiées, la mesure oui
+    p = P.plan_jour(ctx(exos, [], dispo=dispo), D(2027, 1, 5))
+    assert p["matiere"] == "mesure" and not any(g.startswith("annale") for _, g in p["items"])
+    assert p["bilan"]["total"] == 600
+
+
+def test_quota_de_notions_avec_echeance_de_cartes_par_matiere():
+    # 12/12/2026 : cartes de mesure jusqu'au 31/12, les autres jusqu'au 24/12
+    c = ctx([], dispo={"fin_cartes": "2026-12-24", "fin_cartes_par_matiere": {"mesure": "2026-12-31"},
+                       "notions_par_jour": 1, "exceptions": []})
+    d = D(2026, 12, 15)               # 10 jours jusqu'au 24/12, 17 jusqu'au 31/12
+    assert P.plafond_notions(c, d, 240)["plafond"] == 24
+    # 200 notions d'ici le 24/12 (20/jour) ; 240 d'ici le 31/12 (15/jour) -> 20
+    assert P.plafond_notions(c, d, 240, {"topologie": 200, "mesure": 40})["plafond"] == 20

@@ -3,6 +3,9 @@ debut: 2026-11-03
 fin: 2027-01-03                  # rien n'est planifié après cette date
 examens: 2027-01-04              # « semaine du 9 janvier » (un samedi) : on vise le lundi 04/01 par prudence
 examens_a_confirmer: true        # dates exactes à confirmer
+examens_par_matiere: {mesure: 2027-01-11}   # 12/12/2026 : examen final de mesure la semaine du 11/01 (annoncé par l'utilisateur)
+fin_par_matiere: {mesure: 2027-01-10}       # 12/12/2026 : révisions de mesure jusqu'au dimanche 10/01 ; les autres matières
+                                 # gardent `fin` ; le calibrage tient chaque échéance (etat.fin_matiere)
 minutes_exercices_jour: 150            # 2 h d'exercices nouveaux + 30 min de reprises (choix du 10/11/2026)
 minutes_cours_jour: 30
 notions_cours_jour: 4            # notions au « Cours » par séance (choix du 12/11/2026 : 4 au lieu de 3 ; elles vont vite, les cartes couvrent les énoncés)
@@ -12,6 +15,8 @@ notions_par_jour: 8              # minimum de notions nouvelles par jour, chacun
                                  # jour ont besoin s'ajoutent sans plafond
 fin_cartes: 2026-12-24           # 07/12/2026 : avancé au 24/12 (demande de l'utilisateur, ~50 cartes/jour) pour garder 10 jours de révision ; avant : 2027-01-03 ;
                                  # sans cette ligne : une semaine avant `fin`
+fin_cartes_par_matiere: {mesure: 2026-12-31}   # 12/12/2026 : cartes de mesure apprises d'ici le 31/12 (examen une semaine
+                                 # plus tard) ; les autres matières gardent `fin_cartes`
 minutes_reprises_max: 30         # plafond de minutes de reprises par jour (toutes matières)
 minutes_exercices_max: 360       # 04/12/2026 : plafond du calibrage (6 h) ; au-delà, alerte dans « Échéance »
 premier_passage: true           # 04/12/2026 : le plan ne gère que les exercices jamais vus ; les reprises des exercices
