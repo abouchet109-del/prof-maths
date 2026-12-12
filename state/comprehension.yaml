@@ -444,12 +444,10 @@ notions:
     - date: 2026-11-23
       texte: 'croit qu''une partie d''un élément de T est dans T (liminf ⊂ limsup donc liminf ∈ T) ; faux : [0,1/4[ ⊂ A ∈ T mais ∉ T'
       statut: ouverte
+    - date: '2026-12-11'
+      statut: ouverte
+      texte: écrit « x inclus dans Y » pour ∈, « f(x) inclus dans l'union » (encore à l'oral le 11/12) ; dit « ensemble d'éléments » au lieu de ensemble de parties
     preuves:
-    - date: 2026-11-09
-      source: exercice
-      extrait: 'T inter T_n : 3 axiomes justes, reprise 5 jours apres ; question denombrabilite et vide dans T_n non ecrits'
-      verdict: partiel
-      exercice: mes-cc1-2425-ex03
     - date: 2026-11-09
       source: exercice
       extrait: 'Q1 : T''={mu(E)=0 ou mu(X\E)=0} tribu, deux cas sur les E_n, sous-additivite puis monotonie'
@@ -468,7 +466,16 @@ notions:
       extrait: contre-exemple X=ℕ, A_n={n} faux (ℕ ∈ 𝒜, complémentaire vide fini) ; A_n={2n} trouvé après un indice
       verdict: partiel
       exercice: mes-cc1-2526-ex01
-    maj: 2026-11-23
+    - date: '2026-12-11'
+      source: cours
+      verdict: juste
+      extrait: 'définition à froid juste (∅, complémentaire, réunion dénombrable) ; pourquoi pas P(X) : compris après (la mesure n''existe pas, pas la tribu)'
+    - date: '2026-12-11'
+      source: exercice
+      verdict: partiel
+      extrait: 'tribu trace : arguments manquants pour la stabilité par complémentaire (presque)'
+      exercice: mes-tdrev-ex03
+    maj: '2026-12-11'
   mesure-n-0026:
     niveau: fragile
     vision: 'mesure : T → [0,+∞], σ-additive sur des suites disjointes ; μ(∅)=0 permet de passer à l''additivité finie en complétant par ∅'
@@ -478,6 +485,12 @@ notions:
     - date: 2026-11-23
       texte: oublie μ(∅)=0 (2e fois) ; dit que la σ-additivité est la seule propriété utile alors que sa preuve de μ(A∪B) utilise μ(∅)=0 ; juge μ≡+∞ non σ-additive (elle l'est)
       statut: ouverte
+    - date: '2026-12-11'
+      statut: ouverte
+      texte: dit R+ au lieu de [0,+∞] (valeur +∞ oubliée)
+    - date: '2026-12-11'
+      statut: ouverte
+      texte: continuité décroissante énoncée sans μ(A_1)<+∞ ; contre-exemple [n,+∞[ pour λ trouvé après un indice
     preuves:
     - date: 2026-11-09
       source: exercice
@@ -488,7 +501,11 @@ notions:
       source: cours
       extrait: additivité finie par A,B,∅,… juste ; oubli de « deux à deux disjoints » dans la définition ; μ≡+∞ comprise après explication
       verdict: partiel
-    maj: 2026-11-23
+    - date: '2026-12-11'
+      source: cours
+      verdict: partiel
+      extrait: 'définition à froid : μ(∅)=0 et σ-additivité justes ; continuités croissante et décroissante retrouvées, mais valeurs dans R+ et hypothèse de finie manquante'
+    maj: '2026-12-11'
   mesure-n-0042:
     niveau: fragile
     vision: 'négligeable : A ⊂ B avec B ∈ T et μ(B)=0 ; A n''est pas forcément mesurable (exemple [0,1/4[ ⊂ A, μ(A)=0)'
@@ -500,10 +517,10 @@ notions:
       texte: 'de mu(inter E_n^c)=0 et inter E_n^c inclus dans E_i^c, conclut mu(E_i^c)=0 : la monotonie dit qu''une PARTIE d''un negligeable est negligeable, pas l''inverse'
     - date: 2026-11-23
       texte: croit qu'une partie négligeable doit appartenir à T pour être mesurée ; la définition passe par B ∈ T justement parce que A peut ne pas y être
-      statut: ouverte
+      statut: reparee
     - date: 2026-12-06
       texte: oublie encore B ∈ T en énonçant la définition (2e fois) ; se reprend seul en se demandant « c'est pas dans les tribus ? »
-      statut: ouverte
+      statut: reparee
     preuves:
     - date: 2026-11-09
       source: exercice
@@ -518,7 +535,15 @@ notions:
       source: cours
       extrait: 'définition juste (B ∈ T retrouvé seul) ; « A pas forcément dans T » sans exemple seul ; partie d''un négligeable : même B ; réciproque réfutée par ∅ ⊂ X'
       verdict: partiel
-    maj: 2026-12-06
+    - date: '2026-12-11'
+      source: cours
+      verdict: juste
+      extrait: définition à froid juste avec B ∈ T du premier coup ; A pas forcément dans T ; presque partout bien défini ; exemple Q (dénombrable) trouvé seul
+    - date: '2026-12-11'
+      source: cours
+      verdict: partiel
+      extrait: 'réunion dénombrable de négligeables : σ-sous-additivité dite, mais passage aux B_n mesurables non écrit'
+    maj: '2026-12-11'
   proba-n-0022:
     niveau: fragile
     vision: E(X^k)=somme x^k P(X=x) ; E(X) de Poisson juste ; convergence justifiee par 'k! ecrase tout' (intuition)
@@ -1089,7 +1114,7 @@ notions:
     confusions:
     - date: 2026-11-23
       texte: 'croit qu''une intersection de tribus n''est tribu que si la famille de tribus est dénombrable ; faux : seule la dénombrabilité à l''intérieur d''une tribu compte'
-      statut: ouverte
+      statut: reparee
     preuves:
     - date: 2026-11-23
       source: cours
@@ -1100,7 +1125,11 @@ notions:
       extrait: 'σ(S)=P(X) puis σ(S)=𝒜 : inclusion σ(S)⊂𝒜 oubliée, « dénombrable donc ça marche » compris après explication (énumération)'
       verdict: partiel
       exercice: mes-td2-ex03
-    maj: 2026-11-23
+    - date: '2026-12-11'
+      source: cours
+      verdict: partiel
+      extrait: 'σ(C) juste ; existence : « intersection » devinée, justification non donnée seul ; ∩ de tribus : I quelconque, A_n dénombrable dit seul ; ∅ oublié'
+    maj: '2026-12-11'
   mesure-n-0012:
     niveau: fragile
     vision: 'borélien : ouvert ou fermé, puis réunion/intersection dénombrable et complémentaire ; un fermé est l''image réciproque d''un fermé par une fonction continue'
@@ -1591,7 +1620,11 @@ notions:
       source: question
       extrait: 'sans surjectivité, pas d''existence de μ : idée juste, contre-exemple E={a}, F={1,2} non produit seul'
       verdict: partiel
-    maj: 2026-12-06
+    - date: '2026-12-11'
+      source: cours
+      verdict: juste
+      extrait: complémentaire et réunion justes (équivalences) ; lien avec fonction mesurable et tribu induite retrouvé ; écrit x ∈ Y au lieu de X
+    maj: '2026-12-11'
   proba-n-0024:
     confusions:
     - date: '2026-12-06'
@@ -2164,10 +2197,73 @@ notions:
       extrait: minoration par Bienaymé-Tchebychev rédigée avant le corrigé, 5 min
       exercice: pro-uvsq-chap-4-ex-11
     maj: '2026-12-10'
+  mesure-n-0091:
+    niveau: fragile
+    vision: 'Beppo-Levi : suite croissante de fonctions positives mesurables, on échange limite et intégrale'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-11'
+      statut: ouverte
+      texte: 'ne reconnaît pas Beppo-Levi seul sur f(e^{-x/n}) : croit que ce n''est ni convergence dominée ni Beppo-Levi ; ne pense pas à étudier la monotonie en n'
+    preuves:
+    - date: '2026-12-11'
+      source: exercice
+      verdict: faux
+      extrait: 'ex. 6 : indices de palier 1 à 3 (monotonie, cas f(1)>0 / f(1)=0) avant de trouver ; corrigé officiel faux (f(0) au lieu de f(1))'
+      exercice: mes-ex-2324-ex02q1
+    - date: '2026-12-11'
+      source: exercice
+      verdict: juste
+      extrait: 'ex. 10 Q3 (a) : sait que Beppo-Levi demande la croissance de la suite'
+      exercice: mes-td5-ex03
+    maj: '2026-12-11'
+  mesure-n-0104:
+    niveau: fragile
+    vision: 'TCD : convergence simple, domination par une fonction intégrable indépendante de n'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-11'
+      statut: ouverte
+      texte: 'domination : « mesurable donc finie p.p. donc bornée » (fausses implications) ; croit que des f_n bornées chacune donnent la domination (il faut une borne uniforme en n, contre-exemple f_n=n) ; cite « intégrable donc finie p.p. » en oubliant l''intégrabilité'
+    preuves:
+    - date: '2026-12-11'
+      source: exercice
+      verdict: partiel
+      extrait: 'ex. 8 : reconnaît la convergence dominée, mais l''étape de domination (te^{-t} ≤ 1/e) manquée avant le corrigé (presque)'
+      exercice: mes-ex-2425-ex02q1
+    - date: '2026-12-11'
+      source: exercice
+      verdict: partiel
+      extrait: 'ex. 7 Q1 : TCD sur |f|1_{E_n} trouvé avec indices palier 1-2, Beppo-Levi envisagé à tort (suite décroissante) ; Q3 limsup/liminf non réussie'
+      exercice: mes-cc2l3-2425-ex04
+    - date: '2026-12-11'
+      source: exercice
+      verdict: juste
+      extrait: ex. 10 Q1 à Q3 réussies seul (limite simple, intégrales, hypothèses manquantes) ; Q4 domination par 1/x pour la mesure à densité non rédigée
+      exercice: mes-td5-ex03
+    maj: '2026-12-11'
+  mesure-n-0044:
+    niveau: fragile
+    vision: 'p.p. : l''ensemble où la propriété est fausse est négligeable'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-11'
+      statut: ouverte
+      texte: « intégrable ⇒ fini p.p. » dit sans l'hypothèse d'intégrabilité ; confond fonction à valeurs réelles (finie partout) et finie presque partout
+    preuves:
+    - date: '2026-12-11'
+      source: exercice
+      verdict: partiel
+      extrait: 'ex. 9 : tout fait sauf la disjonction de cas sur la partie négligeable P_Z (léger)'
+      exercice: mes-td5-ex09
+    maj: '2026-12-11'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
 - 'bloque plus sur la redaction ecrite que sur l''idee ; saute les justifications qu''il juge ''immediates'' (vide dans T_n, denombrabilite, bien defini) : lui faire ecrire la sous-partie manquante'
 - 'dit « inattention » ou « c''est l''oral » pour des confusions de fond (ouvert/boule ouverte, point dans la boule / boule dans l''ensemble, ponctuel/uniforme) : trancher cas par cas, lui faire écrire la définition avant d''appliquer'
 - 'bon réflexe : retrouve seul des identités et fait des liens (sup dans l''adhérence) ; en fin de séance, fatigué, il bâcle et écrit faux (exo 5) : lui faire relire les ensembles calculés'
-- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice ; 08/12 : dictée vocale (« 1,5 » pour 1/2, « ellipsis » pour Lipschitz, « 3 inversé » pour ε) : s''agace si on lui reprend un mot mal transcrit, vérifier le sens avant de corriger ; un exemple chiffré puis un dessin débloquent ; 08/12 exercices : demande indice puis correction question par question, veut tous les « arguments vitaux » écrits ; 09/12 : le soir, fatigué, lâche une notion longue (« on a passé trop de temps ») ; demande le corrigé puis dit « réussi » : demander la rédaction ; 10/12 : de tête il se trompe, poser par écrit ou tester sur un chiffre le débloque'
+- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice ; 08/12 : dictée vocale (« 1,5 » pour 1/2, « ellipsis » pour Lipschitz, « 3 inversé » pour ε) : s''agace si on lui reprend un mot mal transcrit, vérifier le sens avant de corriger ; un exemple chiffré puis un dessin débloquent ; 08/12 exercices : demande indice puis correction question par question, veut tous les « arguments vitaux » écrits ; 09/12 : le soir, fatigué, lâche une notion longue (« on a passé trop de temps ») ; demande le corrigé puis dit « réussi » : demander la rédaction ; 10/12 : de tête il se trompe, poser par écrit ou tester sur un chiffre le débloque ; 11/12 : cours à voix haute juste mais rapide, oublie ∅, B_n mesurables et hypothèses (finitude) quand il rédige de tête ; veut passer vite d''un exercice à l''autre'

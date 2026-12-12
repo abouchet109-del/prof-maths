@@ -959,3 +959,63 @@
     Q1: non traitée (convergences, au-delà du chapitre du jour)
     Q2b: non traitée (convergence en loi de Y_n)
     Q2c: non traitée (convergence en loi de Z_n)
+- date: 2026-12-11
+  exercice: mes-tdrev-ex06
+  resultat: reussi
+  palier_aide: 0
+  note: tranché par l'utilisateur ; tribu borélienne supposée seul
+- date: 2026-12-11
+  exercice: mes-tdrev-ex07
+  resultat: reussi
+  palier_aide: 0
+  note: tranché par l'utilisateur ; deux sens traités, sens direct par contraposée avec {1}
+- date: 2026-12-11
+  exercice: mes-tdrev-ex03
+  resultat: presque
+  palier_aide: 0
+  note: tranché par l'utilisateur ; arguments manquants pour la stabilité par complémentaire de la tribu trace
+- date: 2026-12-11
+  exercice: mes-cc1-2324-ex03
+  resultat: reussi
+  palier_aide: 0
+  note: Markov redémontré (c'est l'énoncé)
+- date: 2026-12-11
+  exercice: mes-ex-2324-ex02q1
+  resultat: aide
+  palier_aide: 3
+  note: 'utilisateur : réussi, mais indices palier 1 à 3 (monotonie en n, cas f(1)>0 / f(1)=0) avant de reconnaître Beppo-Levi ; corrigé officiel faux (f(0) au lieu de f(1))'
+- date: 2026-12-11
+  exercice: mes-cc2l3-2425-ex04
+  resultat: aide
+  palier_aide: 4
+  note: Q1 et Q2 avec indices palier 1-2 puis corrigé lu ; Q3 non réussie
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: non_fait
+  points:
+    Q1: 'TCD sur h_n=|f|1_{E_n} : reconnu avec indices'
+    Q2: 'Markov + Q1 pour o(1/n) : corrigé lu'
+    Q3: limsup/liminf de E_n non réussi
+- date: 2026-12-11
+  exercice: mes-ex-2425-ex02q1
+  resultat: presque
+  palier_aide: 0
+  note: 'tranché par l''utilisateur ; vraie faute sur l''étape clé (domination) : bornée confondue avec finie p.p., borne non uniforme en n, hypothèse d''intégrabilité oubliée ; corrigé lu après rédaction'
+- date: 2026-12-11
+  exercice: mes-td5-ex09
+  resultat: presque
+  palier_aide: 0
+  note: 'tranché par l''utilisateur ; léger : disjonction de cas oubliée sur la partie négligeable P_Z'
+- date: 2026-12-11
+  exercice: mes-td5-ex03
+  resultat: presque
+  palier_aide: 0
+  note: Q4 non rédigée, à confirmer par l'utilisateur
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: reussi
+    Q4: presque
+  points:
+    Q4: réponse en tête, non rédigée ; mesure à densité |x|

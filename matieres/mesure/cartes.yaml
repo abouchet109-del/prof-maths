@@ -2947,3 +2947,311 @@
   chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
   priorite: 1
   tags: [exercice]
+- id: ex-mes-tdrev-ex02
+  exercice: mes-tdrev-ex02
+  notion: mesure-n-0008
+  recto: |-
+    <b>Exo mes-tdrev-ex02 : Union de deux tribus</b><br>
+    Vrai ou faux (justifier par une preuve ou un contre-exemple) : soient \(\mathcal F\) et \(\mathcal G\) deux tribus sur un ensemble \(E\). \(\mathcal F\cup\mathcal G\) est une tribu sur \(E\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> faux. Un contre-exemple minimal : deux tribus engendrées par deux singletons différents d'un ensemble à 3 éléments ; leur union n'est pas stable par réunion.<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Pour réfuter : un contre-exemple <i>complet</i>, avec la liste des éléments de \(\mathcal F\) et de \(\mathcal G\), et la preuve que ce sont bien des tribus.<br>
+    • Dire précisément quel axiome de la Déf. 1.1 échoue (stabilité par réunion), pas seulement « ce n'est pas une tribu ».<br><br>
+    <b>Correction (corrigé officiel) :</b><br>
+    1. Réponse : <b>faux</b>.<br>
+    2. Contre-exemple : \(E=\{a,b,c\}\), \(\mathcal F=\sigma(\{a\})\), \(\mathcal G=\sigma(\{c\})\) (Prop. 1.4 : tribu engendrée).<br>
+    3. Par l'Exemple 1.2 (3) (tribu engendrée par une partie \(A\) : \(\{\emptyset,A,A^c,X\}\)) <i>(ajout : cette forme explicite)</i> :
+    \[\mathcal F=\big\{\emptyset,\{a\},\{b,c\},E\big\},\qquad \mathcal G=\big\{\emptyset,\{c\},\{a,b\},E\big\}.\]
+    4. \(\{a\}\in\mathcal F\subset\mathcal F\cup\mathcal G\) et \(\{c\}\in\mathcal G\subset\mathcal F\cup\mathcal G\).<br>
+    5. Mais \(\{a\}\cup\{c\}=\{a,c\}\notin\mathcal F\) (éléments de \(\mathcal F\) : \(\emptyset,\{a\},\{b,c\},E\)) et \(\{a,c\}\notin\mathcal G\) (éléments de \(\mathcal G\) : \(\emptyset,\{c\},\{a,b\},E\)). Donc \(\{a,c\}\notin\mathcal F\cup\mathcal G\).<br>
+    6. \(\mathcal F\cup\mathcal G\) n'est pas stable par réunion <i>(ajout : réunion de deux ensembles = réunion dénombrable \(A_1\cup A_2\cup\emptyset\cup\emptyset\cup\cdots\), \(\emptyset\) étant dans la famille)</i> : l'axiome 2 de la Déf. 1.1 échoue, \(\mathcal F\cup\mathcal G\) n'est pas une tribu. \(\square\)<br><br>
+    <b>Piège :</b> l'<i>intersection</i> de tribus est une tribu (Prop. 1.3, point 5), la <i>réunion</i> non ; un seul couple \(A,B\) dont la réunion sort de la famille suffit pour réfuter.<br>
+    <b>Coquilles / points d'attention :</b> conclusion « faux » donnée juste ; retenir le contre-exemple à deux tribus engendrées par deux singletons distincts.
+  source: 'Énoncé et corrigé officiel : mesure/td/td-revisions-corrige.pdf p.1 (Assertion 2). Séance du 2026-12-11.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-tdrev-ex06
+  exercice: mes-tdrev-ex06
+  notion: mesure-n-0014
+  recto: |-
+    <b>Exo mes-tdrev-ex06 : Une fonction continue est mesurable</b><br>
+    Vrai ou faux (justifier par une preuve ou un contre-exemple) : soient \((X,d)\) un espace métrique et \(f:X\to\mathbb R\) une application continue. Alors \(f\) est mesurable.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> vrai, avec les tribus boréliennes. L'image réciproque d'un ouvert par une application continue est un ouvert, donc un borélien ; comme \(\mathcal B(\mathbb R)\) est engendrée par les ouverts, le critère de la Prop. 1.8 suffit.<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Préciser les tribus : \(\mathcal B(X)\) au départ, \(\mathcal B(\mathbb R)\) à l'arrivée (l'énoncé ne les donne pas ; avec une autre tribu sur \(X\), c'est faux).<br>
+    • Passer par la famille génératrice (Prop. 1.8) : tester seulement les ouverts, pas tous les boréliens.<br><br>
+    <b>Correction (corrigé officiel : « Vrai. C'est une propriété du cours » ; preuve complétée) :</b><br>
+    1. Convention <i>(ajout)</i> : \(X\) est muni de \(\mathcal B(X)=\sigma(\mathcal O(X))\) et \(\mathbb R\) de \(\mathcal B(\mathbb R)=\sigma(\mathcal O(\mathbb R))\) (Déf. 1.5 : tribu borélienne). « Mesurable » veut dire borélienne (Déf. 1.6).<br>
+    2. Soit \(O\) un ouvert de \(\mathbb R\). \(f^{-1}(O)\) est un ouvert de \(X\) <i>(ajout)</i> (\(f\) continue : l'image réciproque d'un ouvert est un ouvert).<br>
+    3. Donc \(f^{-1}(O)\in\mathcal O(X)\subset\mathcal B(X)\) (Déf. 1.5 : un ouvert est un borélien).<br>
+    4. \(\mathcal B(\mathbb R)=\sigma(\mathcal O(\mathbb R))\) est engendrée par les ouverts, et \(f^{-1}(O)\in\mathcal B(X)\) pour tout \(O\in\mathcal O(\mathbb R)\) : par la Prop. 1.8 (critère de mesurabilité sur une famille génératrice), \(f\) est \((\mathcal B(X),\mathcal B(\mathbb R))\)-mesurable. \(\square\)<br>
+    (Cas particulier du poly, Prop. 1.8 (conséquence) : une fonction continue de \(\mathbb R\) dans \(\mathbb R\) est mesurable.)<br><br>
+    <b>Piège :</b> si \(X\) est muni d'une autre tribu, l'énoncé devient faux : \(X=\mathbb R\) avec la tribu \(\{\emptyset,\mathbb R\}\), \(f=\mathrm{id}\) est continue, mais \(f^{-1}(]-\infty,0])=]-\infty,0]\notin\{\emptyset,\mathbb R\}\) <i>(complément vérifié par Claude)</i>.<br>
+    <b>Coquilles / points d'attention :</b> il avait supposé seul la tribu borélienne, que l'énoncé ne précise pas : bon réflexe, à écrire explicitement.
+  source: 'Énoncé et corrigé officiel : mesure/td/td-revisions-corrige.pdf p.2 (Assertion 6). Le corrigé ne donne que « propriété du cours » : preuve complétée (ajouts vérifiés par Claude). Séance du 2026-12-11.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-tdrev-ex07
+  exercice: mes-tdrev-ex07
+  notion: mesure-n-0015
+  recto: |-
+    <b>Exo mes-tdrev-ex07 : Indicatrice mesurable si et seulement si A mesurable</b><br>
+    Vrai ou faux (justifier) : soient \((E,\mathcal E)\) un espace mesurable et \(A\subset E\). La fonction \(\mathbf 1_A\), vue comme application de \(E\) dans \(\mathbb R\), est mesurable si et seulement si \(A\in\mathcal E\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> vrai (Rem. 1.7). Sens direct : l'image réciproque d'un borélien bien choisi redonne \(A\) ou \(E\setminus A\). Sens réciproque : on teste seulement les demi-droites \(]-\infty,x]\), dont l'image réciproque vaut \(\emptyset\), \(E\setminus A\) ou \(E\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Tribu d'arrivée : \(\mathcal B(\mathbb R)\).<br>
+    • Sens réciproque : critère sur une famille génératrice (Prop. 1.8), puis trois cas pour \(x\) : \(x\lt 0\), \(0\le x\lt 1\), \(x\ge1\).<br><br>
+    <b>Correction (corrigé officiel) :</b><br>
+    1. Réponse : <b>vrai</b>. Sens direct : on suppose \(\mathbf 1_A\) \((\mathcal E,\mathcal B(\mathbb R))\)-mesurable.<br>
+    2. \(]-\infty,1/2]\in\mathcal B(\mathbb R)\) <i>(ajout : fermé, donc complémentaire d'un ouvert)</i>.<br>
+    3. \(\mathbf 1_A^{-1}(]-\infty,1/2])=\{x\in E\mid\mathbf 1_A(x)\le1/2\}=\{x\in E\mid x\notin A\}=E\setminus A\) (\(\mathbf 1_A\) vaut \(0\) ou \(1\) : \(\mathbf 1_A(x)\le1/2\iff\mathbf 1_A(x)=0\iff x\notin A\)).<br>
+    4. \(\mathbf 1_A\) mesurable (Déf. 1.6), donc \(E\setminus A\in\mathcal E\) ; par stabilité par complémentaire (Déf. 1.1, point 3), \(A=E\setminus(E\setminus A)\in\mathcal E\).<br>
+    5. Sens réciproque : on suppose \(A\in\mathcal E\). Pour \(x\in\mathbb R\) :
+    \[\mathbf 1_A^{-1}(]-\infty,x])=\begin{cases}\emptyset&\text{si }x\lt 0,\\ E\setminus A&\text{si }0\le x\lt 1,\\ E&\text{si }x\ge1.\end{cases}\]
+    6. Ces trois ensembles sont dans \(\mathcal E\) : \(\emptyset\) (Déf. 1.1, point 1), \(E\setminus A\) (\(A\in\mathcal E\) ; Déf. 1.1, point 3), \(E\) (Prop. 1.3, point 1).<br>
+    7. Les demi-droites \(]-\infty,x]\) engendrent \(\mathcal B(\mathbb R)\) <i>(ajout : ce sont les complémentaires des \(]x,+\infty[\), famille génératrice du poly, Déf. 1.5 (application))</i>. Par la Prop. 1.8, \(\mathbf 1_A:(E,\mathcal E)\to(\mathbb R,\mathcal B(\mathbb R))\) est mesurable. \(\square\)<br>
+    <b>Autre méthode (sens direct) :</b> \(\mathbf 1_A^{-1}(\{1\})=A\) avec \(\{1\}\) fermé, donc borélien : Déf. 1.6 donne directement \(A\in\mathcal E\) <i>(ajout)</i>.<br><br>
+    <b>Piège :</b> penser \(\mathbf 1_A\) comme une fonction de \(E\) dans \(\mathbb R\) (tribu \(\mathcal B(\mathbb R)\)) ; ne pas oublier les trois cas pour \(x\) (en particulier \(x\lt 0\) donne \(\emptyset\), \(x\ge1\) donne \(E\)).<br>
+    <b>Coquilles / points d'attention :</b> aucune erreur relevée ; les deux sens sont traités, le sens direct par le singleton \(\{1\}\).
+  source: 'Énoncé et corrigé officiel : mesure/td/td-revisions-corrige.pdf p.2 (Assertion 7). Séance du 2026-12-11.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-tdrev-ex03
+  exercice: mes-tdrev-ex03
+  notion: mesure-n-0017
+  recto: |-
+    <b>Exo mes-tdrev-ex03 : Tribu trace sur B</b><br>
+    Vrai ou faux (justifier) : soient \((E,\mathcal E)\) un espace mesurable et \(B\subset E\). \(\{A\cap B\mid A\in\mathcal E\}\) est une tribu sur \(B\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> vrai (tribu trace, Lemme 1.9). On vérifie les trois axiomes de la Déf. 1.1 <i>sur l'ensemble \(B\)</i> : le complémentaire se prend dans \(B\), et l'union passe par la distributivité \((\bigcup A_n)\cap B=\bigcup(A_n\cap B)\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Le complémentaire de \(T\) se prend <b>dans \(B\)</b> : \(B\setminus T\), pas \(T^c\).<br>
+    • Pour chaque \(T_n\), choisir \(A_n\in\mathcal E\) avec \(T_n=A_n\cap B\), puis utiliser \(\bigcup A_n\in\mathcal E\).<br><br>
+    <b>Correction (corrigé officiel) :</b> notons \(\Gamma_B=\{A\cap B\mid A\in\mathcal E\}\).<br>
+    1. Réponse : <b>vrai</b>.<br>
+    2. \(\emptyset\in\Gamma_B\) : \(\emptyset=\emptyset\cap B\) et \(\emptyset\in\mathcal E\) (Déf. 1.1, point 1).<br>
+    3. Complémentaire dans \(B\) : soit \(T\in\Gamma_B\), \(T=A\cap B\) avec \(A\in\mathcal E\). Alors
+    \[B\setminus T=B\cap(A\cap B)^c=B\cap(A^c\cup B^c)=(B\cap A^c)\cup(B\cap B^c)=B\cap A^c\]
+    (lois de Morgan, Prop. 0.3 ; distributivité ; \(B\cap B^c=\emptyset\) <i>(ajout : ces deux justifications)</i>).<br>
+    4. \(A^c\in\mathcal E\) (Déf. 1.1, point 3), donc \(B\setminus T=A^c\cap B\in\Gamma_B\).<br>
+    5. Réunion dénombrable : soit \((T_n)\) dans \(\Gamma_B\) ; pour chaque \(n\), \(T_n=A_n\cap B\) avec \(A_n\in\mathcal E\). Alors
+    \[\bigcup_nT_n=\bigcup_n(A_n\cap B)=\Big(\bigcup_nA_n\Big)\cap B\]
+    (distributivité de \(\cap\) sur \(\bigcup\)).<br>
+    6. \(\bigcup_nA_n\in\mathcal E\) (Déf. 1.1, point 2), donc \(\bigcup_nT_n\in\Gamma_B\).<br>
+    7. Les trois axiomes de la Déf. 1.1 sont vérifiés sur \(B\) : \(\Gamma_B\) est une tribu sur \(B\). \(\square\)<br>
+    <b>Autre méthode :</b> avec \(i:B\to E\) l'inclusion, \(i^{-1}(A)=A\cap B\), donc \(\Gamma_B=i^{-1}(\mathcal E)\) : c'est une tribu sur \(B\) par le Lemme 1.9 (tribu image réciproque) <i>(ajout)</i>.<br><br>
+    <b>Piège :</b> c'est une tribu sur \(B\), pas sur \(E\) ; et si \(B\notin\mathcal E\), \(\Gamma_B\) n'est pas contenue dans \(\mathcal E\) (\(B=B\cap E\in\Gamma_B\)) <i>(complément vérifié par Claude)</i>.<br>
+    <b>Coquilles / points d'attention :</b> il a demandé comment montrer la stabilité de la tribu trace : retenir « complémentaire dans \(B\) » puis « union via la distributivité ».
+  source: 'Énoncé et corrigé officiel : mesure/td/td-revisions-corrige.pdf p.1 (Assertion 3). Séance du 2026-12-11.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-cc1-2324-ex03
+  exercice: mes-cc1-2324-ex03
+  notion: mesure-n-0093
+  recto: |-
+    <b>Exo mes-cc1-2324-ex03 : Inégalité de Markov et ensemble {f=+inf}</b><br>
+    Soit \((X,\mathcal T,\mu)\) un espace mesuré et \(f:X\to\mathbb R^+\) une fonction intégrable. Montrer que, pour tout \(n\in\mathbb N^*\),
+    \[\mu(\{f\ge n\})\le\frac1n\int_Xf\,d\mu.\]
+    En déduire que \(\mu(\{f=+\infty\})=0\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(n\mathbf 1_{\{f\ge n\}}\le f\) partout, on intègre ; puis \(\mu(\{f\ge n\})\to0\) et \(\{f=+\infty\}\) est contenu dans chaque \(\{f\ge n\}\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Il faut <b>redémontrer</b> l'inégalité de Markov (c'est l'énoncé) : ne pas citer la Prop. 2.11 (1).<br>
+    • \(f\) et \(\mathbf 1_{\{f\ge n\}}f\) sont mesurables positives : l'intégrale est croissante sur \(\mathcal M_+\).<br>
+    • Continuité décroissante : elle exige \(\mu(A_{n_0})\lt+\infty\), donné ici par Markov et \(\int f\lt+\infty\).<br><br>
+    <b>Correction (corrigé officiel) :</b> notons \(A_n=\{f\ge n\}\).<br>
+    1. \(A_n\in\mathcal T\) <i>(ajout)</i> (\(f\) mesurable ; Prop. 1.8 (conséquence) : \(\{f\ge a\}\in\mathcal T\)).<br>
+    2. Pour tout \(x\), \(\mathbf 1_{A_n}(x)f(x)\le f(x)\) (\(f\ge0\)). Ces fonctions sont mesurables positives (Rem. 1.7 : indicatrice mesurable ; Prop. 1.14 (1) : produit), donc
+    \[\int_X\mathbf 1_{A_n}f\,d\mu\le\int_Xf\,d\mu\]
+    (Rem. 2.8 : croissance de l'intégrale des fonctions positives).<br>
+    3. Pour tout \(x\), \(\mathbf 1_{A_n}(x)f(x)\ge n\mathbf 1_{A_n}(x)\) (sur \(A_n\), \(f\ge n\) ; ailleurs les deux valent \(0\)). Donc
+    \[\int_X\mathbf 1_{A_n}f\,d\mu\ge\int_Xn\mathbf 1_{A_n}\,d\mu=n\,\mu(A_n)\]
+    (croissance ; Prop. 2.10 (2) : homogénéité ; \(\int\mathbf 1_A\,d\mu=\mu(A)\) <i>(ajout : intégrale d'une étagée, Déf. 2.1)</i>).<br>
+    4. Donc \(n\mu(A_n)\le\int_Xf\,d\mu\), soit \(\mu(\{f\ge n\})\le\frac1n\int_Xf\,d\mu\) pour tout \(n\in\mathbb N^*\).<br>
+    5. \(f\) intégrable : \(\int_Xf\,d\mu\lt+\infty\), donc \(\mu(A_n)\lt+\infty\) pour tout \(n\) et \(0\le\mu(A_n)\le\frac1n\int_Xf\,d\mu\to0\) (encadrement).<br>
+    6. \(A_{n+1}\subset A_n\) (\(f\ge n+1\Rightarrow f\ge n\)) : suite décroissante, avec \(\mu(A_1)\lt+\infty\). La Prop. (iv) (continuité séquentielle décroissante) donne \(\mu\big(\bigcap_{n\ge1}A_n\big)=\lim_n\mu(A_n)=0\).<br>
+    7. \(\bigcap_{n\ge1}A_n=\{x\mid\forall n\ge1,\ f(x)\ge n\}=\{f=+\infty\}\). Donc \(\mu(\{f=+\infty\})=0\). \(\square\)<br>
+    <b>Autre méthode (étape 6-7) :</b> \(\{f=+\infty\}\subset A_n\) pour tout \(n\), donc \(\mu(\{f=+\infty\})\le\mu(A_n)\le\frac1n\int_Xf\,d\mu\to0\) (Prop. (i) : croissance de \(\mu\)) : on évite la continuité décroissante <i>(ajout)</i>.<br><br>
+    <b>Piège :</b> l'énoncé écrit \(f:X\to\mathbb R^+\), mais \(\{f=+\infty\}\) n'a de sens que si \(f\) peut valoir \(+\infty\) : lire \(f\) à valeurs dans \([0,+\infty]\) (cf. Prop. 2.11 (2)). Ne pas appliquer la continuité décroissante sans \(\mu(A_{n_0})\lt+\infty\).<br>
+    <b>Coquilles / points d'attention :</b> il a demandé s'il fallait redémontrer Markov : oui, c'est l'énoncé.
+  source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/CC1-2023-2024.pdf p.1 (Ex 3). Corrigé officiel : CC1-corrige-2023-2024.pdf p.2. Séance du 2026-12-11.'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-ex-2324-ex02q1
+  exercice: mes-ex-2324-ex02q1
+  notion: mesure-n-0091
+  recto: |-
+    <b>Exo mes-ex-2324-ex02q1 : Limite de \(\int f(e^{-x/n})\) avec \(f\) croissante</b><br>
+    Soit \(f:\mathbb R\to\mathbb R\) une fonction positive, continue et croissante. Déterminer la limite, quand \(n\to+\infty\), de
+    \[\int_0^{+\infty}f(e^{-x/n})\,dx.\]
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(g_n(x)=f(e^{-x/n})\) est croissante en \(n\) (car \(e^{-x/n}\) l'est et \(f\) aussi) et positive : c'est Beppo-Levi, pas la convergence dominée. La limite simple est \(f(1)\), donc la limite vaut \(+\infty\) si \(f(1)\gt0\) et \(0\) si \(f(1)=0\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Monotonie en \(n\) : pour \(x\ge0\), \(n\mapsto e^{-x/n}\) est croissante, et \(f\) croissante.<br>
+    • Positivité des \(g_n\) (hypothèse \(f\ge0\)) et mesurabilité (continues).<br>
+    • Limite simple : \(e^{-x/n}\to1\), donc \(g_n(x)\to f(1)\) (continuité de \(f\)).<br>
+    • Deux cas : \(f(1)\gt0\) et \(f(1)=0\).<br><br>
+    <b>Correction (corrigé officiel, avec une correction) :</b><br>
+    1. Posons \(g_n(x)=f(e^{-x/n})\), \(x\ge0\), \(n\in\mathbb N^*\). Les \(g_n\) sont continues, donc mesurables <i>(ajout)</i> (Prop. 1.8 (conséquence) ; Prop. 1.12 (1) : composée), et positives (hypothèse : \(f\ge0\)).<br>
+    2. Pour \(x\ge0\) fixé, \(-x/n\) croît avec \(n\), donc \(e^{-x/n}\) croît avec \(n\) ; \(f\) étant croissante, \(g_n(x)\le g_{n+1}(x)\) : suite croissante de fonctions de \(\mathcal M_+\) <i>(ajout : justification de la monotonie)</i>.<br>
+    3. Théorème de Beppo-Levi (Thm 2.9) : \(g_n\) mesurables ✓, positives ✓, croissantes ✓. Donc
+    \[\lim_{n\to+\infty}\int_0^{+\infty}g_n(x)\,dx=\int_0^{+\infty}\lim_{n\to+\infty}g_n(x)\,dx.\]
+    4. \(e^{-x/n}\to e^0=1\) quand \(n\to+\infty\), et \(f\) est continue en \(1\) : \(\lim_ng_n(x)=f(1)\). <i>(corrigé officiel faux ici : il écrit \(f(0)\) ; l'argument de \(f\) tend vers \(1\), pas vers \(0\))</i><br>
+    5. Donc \(\lim_n\int_0^{+\infty}g_n=\int_0^{+\infty}f(1)\,dx=\begin{cases}+\infty&\text{si }f(1)\gt0,\\ 0&\text{si }f(1)=0.\end{cases}\) (\(f(1)\ge0\) car \(f\) positive.) \(\square\)<br>
+    Vérification du cas \(f(1)=0\) <i>(ajout)</i> : \(0\le f(t)\le f(1)=0\) pour \(t\le1\) (\(f\) positive et croissante), donc \(g_n\equiv0\) et toutes les intégrales valent \(0\).<br><br>
+    <b>Piège :</b> la convergence dominée ne s'applique pas (la limite des intégrales peut être \(+\infty\), pas de domination intégrable) ; la limite simple est \(f(1)\), pas \(f(0)\) ; \(\int_0^{+\infty}c\,dx=+\infty\) dès que \(c\gt0\).<br>
+    <b>Coquilles / points d'attention :</b> Beppo-Levi n'avait pas été reconnu seul : repérer la monotonie en \(n\) de \(f(e^{-x/n})\) ; séparer les deux cas \(f(1)\gt0\) et \(f(1)=0\).
+  source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/examen-2023-2024.pdf p.1 (Ex 2 q1). Corrigé officiel : examen-2023-2024-corrige.pdf p.1 (faux sur la limite simple : \(f(0)\) au lieu de \(f(1)\)). Séance du 2026-12-11.'
+  chapitre: 'Chapitre 2 - Intégration par rapport à une mesure'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-ex-2425-ex02q1
+  exercice: mes-ex-2425-ex02q1
+  notion: mesure-n-0104
+  recto: |-
+    <b>Exo mes-ex-2425-ex02q1 : Convergence dominée pour \(f_ne^{-f_n}\)</b><br>
+    Soit \((f_n)_{n\in\mathbb N}\) une suite de fonctions mesurables et positives définies sur \([0,1]\). On suppose que \((f_n)\) converge presque partout vers une fonction \(f\). Montrer que
+    \[\lim_{n\to+\infty}\int_0^1f_n(x)e^{-f_n(x)}\,dx=\int_0^1f(x)e^{-f(x)}\,dx.\]
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> convergence dominée. La domination ne vient pas des \(f_n\) mais de la fonction \(\varphi(t)=te^{-t}\), bornée par \(1/e\) sur \(\mathbb R^+\) : \(f_ne^{-f_n}\le1/e\) pour tout \(n\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Borne <b>uniforme en \(n\)</b> : \(0\le\varphi\le1/e\) sur \(\mathbb R^+\), donc \(0\le f_ne^{-f_n}\le1/e\) pour tous \(n,x\). (Chaque \(f_n\) bornée ne suffirait pas.)<br>
+    • Positivité des \(f_n\) : indispensable, \(te^{-t}\) n'est pas bornée sur \(\mathbb R^-\).<br>
+    • Une constante est intégrable car \([0,1]\) est de mesure finie.<br>
+    • \(\varphi\) continue : passage à la limite presque partout.<br>
+    • Hypothèses du TCD : \(f_ne^{-f_n}\) mesurables et intégrables.<br><br>
+    <b>Correction (corrigé officiel) :</b><br>
+    1. \(\varphi(t)=te^{-t}\) est continue sur \(\mathbb R^+\), \(\varphi'(t)=(1-t)e^{-t}\), donc \(\varphi\) est maximale en \(t=1\) : \(0\le\varphi(t)\le\varphi(1)=1/e=:C\) sur \(\mathbb R^+\) <i>(ajout : calcul du majorant)</i>.<br>
+    2. Convergence p.p. : \(f_n(x)\to f(x)\) pour presque tout \(x\), \(\varphi\) continue, donc \(f_n(x)e^{-f_n(x)}\to f(x)e^{-f(x)}\) pour presque tout \(x\) (\(f\) à valeurs réelles positives comme limite de positifs <i>(ajout)</i>).<br>
+    3. Mesurabilité <i>(ajout)</i> : \(f_ne^{-f_n}=\varphi\circ f_n\) est mesurable (\(\varphi\) continue donc borélienne, Prop. 1.8 (conséquence) ; Prop. 1.12 (1) : composée), et \(f\) est mesurable (limite presque partout de fonctions mesurables).<br>
+    4. Domination : les \(f_n\) sont positives (hypothèse), donc pour tous \(n\in\mathbb N\) et \(x\in[0,1]\), \(|f_n(x)e^{-f_n(x)}|\le C\).<br>
+    5. La constante \(C\) est intégrable sur \([0,1]\) (\(\int_0^1C\,dx=C\lt+\infty\), mesure finie). Donc \(f_ne^{-f_n}\in\mathcal L^1\) <i>(ajout : \(\int|f_ne^{-f_n}|\le C\lt+\infty\) ; Déf. 2.14 : intégrable ssi \(\int|\cdot|\lt+\infty\) ; Rem. 2.8 : croissance de l'intégrale des fonctions positives)</i>.<br>
+    6. Théorème de convergence dominée (Thm 3.3) : \(f_ne^{-f_n}\in\mathcal L^1\) ✓, convergence p.p. ✓, domination \(|f_ne^{-f_n}|\le C\), \(C\in\mathcal L^1\) ✓. Donc
+    \[\lim_{n\to+\infty}\int_0^1f_ne^{-f_n}\,dx=\int_0^1fe^{-f}\,dx.\ \square\]<br><br>
+    <b>Piège :</b> ne pas chercher à borner les \(f_n\). « mesurable, donc finie presque partout, donc bornée » est faux deux fois : une fonction réelle est finie partout par définition, et finie n'implique pas bornée (\(1/x\) sur \(]0,1]\)). Des \(f_n\) continues sur \([0,1]\) sont bornées une à une, mais pas uniformément en \(n\) (\(f_n=n\)). La Prop. 2.11 (2) (« \(f\) intégrable \(\Rightarrow\) \(f\) finie p.p. ») demande l'intégrabilité, pas la seule mesurabilité.<br>
+    <b>Coquilles / points d'attention :</b> il a reconnu un exercice de convergence dominée mais cherchait la domination en bornant les \(f_n\) ; la bonne idée est de borner \(\varphi(t)=te^{-t}\) (par \(1/e\)).
+  source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/examen-2024-2025.pdf p.1 (Ex 2 q1). Corrigé officiel : examen-corrige-2024-2025.pdf p.1. Séance du 2026-12-11.'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-td5-ex09
+  exercice: mes-td5-ex09
+  notion: mesure-n-0104
+  recto: |-
+    <b>Exo mes-td5-ex09 : Limite avec 1/(1+n sin²x)</b><br>
+    Soit \(f\) une fonction intégrable sur \(\mathbb R\). Calculer
+    \[\lim_{n\to+\infty}\int_{\mathbb R}\frac{f(x)}{1+n\sin(x)^2}\,dx.\]
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> convergence dominée (version « presque partout ») : la limite simple vaut \(0\) hors de \(\pi\mathbb Z\) (ensemble négligeable), et \(|f|\) domine. La limite est \(0\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • La limite simple vaut \(0\) <b>seulement hors de \(\pi\mathbb Z\)</b> : en \(k\pi\), la suite est constante égale à \(f(k\pi)\).<br>
+    • \(\pi\mathbb Z\) est dénombrable, donc \(\lambda\)-négligeable : le TCD s'applique avec une convergence presque partout.<br>
+    • Domination par \(|f|\), intégrable (hypothèse), car \(1+n\sin^2x\ge1\).<br><br>
+    <b>Correction (pas de corrigé officiel : vérifiée par Claude, à confirmer) :</b> posons \(h_n(x)=\dfrac{f(x)}{1+n\sin^2x}\).<br>
+    1. \(h_n\) est mesurable : \(f\) mesurable, \(\sin^2\) continue, quotient par une fonction continue qui ne s'annule pas (Prop. 1.14 (1) : produit ; Prop. 1.8 (conséquence) : continue \(\Rightarrow\) mesurable).<br>
+    2. Domination : \(1+n\sin^2x\ge1\), donc \(|h_n(x)|\le|f(x)|\) pour tous \(n,x\) ; \(|f|\in\mathcal L^1(\lambda)\) (hypothèse : \(f\) intégrable). Donc \(h_n\in\mathcal L^1\).<br>
+    3. Limite simple, \(x\notin\pi\mathbb Z\) : \(\sin x\neq0\), donc \(n\sin^2x\to+\infty\) et \(h_n(x)\to0\). Pour \(x\in\pi\mathbb Z\), \(\sin x=0\) et \(h_n(x)=f(x)\) pour tout \(n\) : pas de limite nulle en général.<br>
+    4. \(\pi\mathbb Z=\bigcup_{k\in\mathbb Z}\{k\pi\}\) est dénombrable avec \(\lambda(\{k\pi\})=0\) (Prop. : mesure de Lebesgue d'un point) ; par \(\sigma\)-sous-additivité (Prop. (v)), \(\lambda(\pi\mathbb Z)\le\sum_k0=0\). Donc \(h_n\to0\) \(\lambda\)-presque partout (Déf. : propriété vraie \(\mu\)-presque partout).<br>
+    5. Théorème de convergence dominée (Thm 3.3) : \(h_n\in\mathcal L^1\) ✓, limite \(0\) presque partout (\(0\) mesurable) ✓, \(|h_n|\le|f|\) avec \(|f|\in\mathcal L^1\) ✓. Donc
+    \[\lim_{n\to+\infty}\int_{\mathbb R}\frac{f(x)}{1+n\sin(x)^2}\,dx=\int_{\mathbb R}0\,d\lambda=0.\ \square\]<br><br>
+    <b>Piège :</b> affirmer « \(h_n\to0\) partout » est faux (en \(k\pi\)). Il faut dire « presque partout » et justifier la négligeabilité de \(\pi\mathbb Z\).<br>
+    <b>Coquilles / points d'attention :</b> à vérifier avant d'écrire la limite : (i) la limite simple est \(0\) seulement hors de \(\pi\mathbb Z\) ; (ii) \(\pi\mathbb Z\) est négligeable ; (iii) domination par \(|f|\).
+  source: 'Énoncé : mesure/td/td5.pdf p.2 (Ex 9). Pas de corrigé officiel : vérifiée par Claude, à confirmer (aucune étape douteuse). Séance du 2026-12-11.'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-cc2l3-2425-ex04
+  exercice: mes-cc2l3-2425-ex04
+  notion: mesure-n-0104
+  recto: |-
+    <b>Exo mes-cc2l3-2425-ex04 : Queue d'une fonction intégrable et limsup/liminf de \(\{|f|\ge n\}\)</b><br>
+    Soit \(f:X\to\mathbb R\) une fonction intégrable de \((X,\mathcal T,\mu)\) dans \((\mathbb R,\mathcal B(\mathbb R),\lambda)\). Pour tout entier \(n\in\mathbb N\), on note \(E_n=\{|f|\ge n\}\).<br>
+    1. Montrer que \(\int_{E_n}|f|\,d\mu\) tend vers \(0\) quand \(n\to\infty\).<br>
+    2. Identifier les valeurs du réel \(a\gt0\) pour lesquelles \(\mu(E_n)=o(n^{-a})\) quand \(n\to\infty\).<br>
+    3. Pour une suite \((A_n)_{n\ge1}\) de parties d'un ensemble \(A\) : \(\liminf A_n=\bigcup_{n\ge1}\bigcap_{k\ge n}A_k\) et \(\limsup A_n=\bigcap_{n\ge1}\bigcup_{k\ge n}A_k\). Déterminer \(\liminf E_n\) et \(\limsup E_n\), puis faire de même pour \(\tilde E_n=\{|f|\ge(-1)^nn\}\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> Q1 : convergence dominée (pas Beppo-Levi) sur \(|f|\mathbf 1_{E_n}\), dominée par \(|f|\) et qui tend vers \(0\) simplement. Q2 : Markov + Q1 donnent \(\mu(E_n)=o(1/n)\), donc \(o(n^{-a})\) pour \(a\le1\). Q3 : \(f\) est réelle (finie partout), donc \(\bigcap_kE_k=\emptyset\).<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Q1 : \(h_n=|f|\mathbf 1_{E_n}\) est <b>décroissante</b> vers \(0\) : Beppo-Levi ne s'applique pas, c'est le TCD (domination par \(|f|\in\mathcal L^1\)).<br>
+    • Convergence simple vers \(0\) : pour \(x\) fixé, \(x\notin E_n\) dès que \(n\gt|f(x)|\) (\(f(x)\in\mathbb R\)).<br>
+    • Q2 : \(a\le1\) seulement par Markov + Q1 ; pour \(a\gt1\), cela dépend de \(f\).<br>
+    • Q3 (\(\tilde E_n\)) : pour \(n\) impair, \(|f|\ge-n\) est toujours vrai.<br><br>
+    <b>Correction (corrigé officiel, manuscrit, avec compléments) :</b><br>
+    <i>Q1.</i><br>
+    1a. \(E_n\in\mathcal T\) <i>(ajout)</i> (\(|f|\) mesurable ; Prop. 1.8 (conséquence)). Posons \(h_n=|f|\mathbf 1_{E_n}\), mesurable (Prop. 1.14 (1) : produit), et \(\int_{E_n}|f|\,d\mu=\int_Xh_n\,d\mu\) (Déf. 2.5 : intégrale sur une partie mesurable).<br>
+    1b. \(0\le h_n\le|f|\), avec \(|f|\in\mathcal L^1\) (hypothèse : \(f\) intégrable).<br>
+    1c. Pour \(x\in X\) fixé, \(f(x)\in\mathbb R\) : dès que \(n\gt|f(x)|\), \(x\notin E_n\) et \(h_n(x)=0\). Donc \(h_n\to0\) simplement.<br>
+    1d. TCD (Thm 3.3) : \(h_n\in\mathcal L^1\) ✓, \(h_n\to0\) ✓, \(|h_n|\le|f|\in\mathcal L^1\) ✓. Donc \(\int_{E_n}|f|\,d\mu\to0\).<br>
+    <i>Q2.</i><br>
+    2a. Sur \(E_n\), \(|f|\ge n\) : \(n\mathbf 1_{E_n}\le|f|\mathbf 1_{E_n}\), donc (croissance, Rem. 2.8) \(n\mu(E_n)\le\int_{E_n}|f|\,d\mu\), qui tend vers \(0\) (Q1). Donc \(n\mu(E_n)\to0\) : \(\mu(E_n)=o(1/n)\).<br>
+    2b. Pour \(0\lt a\le1\) : \(n^a\mu(E_n)=n^{a-1}\cdot n\mu(E_n)\le n\mu(E_n)\to0\) (\(n^{a-1}\le1\)). Donc \(\mu(E_n)=o(n^{-a})\) pour tout \(a\in]0,1]\). <i>(le corrigé écrit \(O(n^{-a})\) : le « petit o » est vrai, grâce à Q1)</i><br>
+    2c. Pour \(a\gt1\), cela dépend de \(f\) (le corrigé : « il faudrait en savoir plus sur \(f\) »). <i>(complément vérifié par Claude)</i> : \(X=]0,1]\) avec \(\lambda\), \(f(x)=x^{-s}\) (\(0\lt s\lt1\), intégrable) : \(E_n=]0,n^{-1/s}]\), \(\mu(E_n)=n^{-1/s}\), qui est \(o(n^{-a})\) ssi \(a\lt1/s\) ; \(f\) bornée : \(E_n=\emptyset\) pour \(n\) grand, tout \(a\) convient.<br>
+    <i>Q3.</i><br>
+    3a. Les \(E_k\) décroissent (\(|f|\ge k+1\Rightarrow|f|\ge k\)). Pour \(n\ge1\) : \(\bigcap_{k\ge n}E_k=\{x\mid\forall k\ge n,\ |f(x)|\ge k\}=\emptyset\) (\(f(x)\in\mathbb R\)). Donc \(\liminf E_n=\bigcup_n\emptyset=\emptyset\).<br>
+    3b. \(\bigcup_{k\ge n}E_k=E_n\) (décroissance), donc \(\limsup E_n=\bigcap_{n\ge1}E_n=\emptyset\) (même argument). Ici \(\liminf=\limsup=\emptyset\) : la suite converge, vers \(\emptyset\).<br>
+    3c. \(\tilde E_n\) : pour \(n\) impair, \((-1)^nn=-n\lt0\) et \(|f|\ge-n\) est toujours vrai : \(\tilde E_n=X\). Pour \(n\) pair, \(\tilde E_n=E_n\).<br>
+    3d. \(\bigcup_{k\ge n}\tilde E_k\supset\tilde E_k=X\) (\(k\ge n\) impair), donc \(=X\) pour tout \(n\) : \(\limsup\tilde E_n=X\).<br>
+    3e. \(\bigcap_{k\ge n}\tilde E_k\subset\bigcap_{k\ge n,\ k\text{ pair}}E_k=\emptyset\), donc \(\liminf\tilde E_n=\emptyset\). La suite \((\tilde E_n)\) ne converge pas (\(\liminf\ne\limsup\)). \(\square\)<br><br>
+    <b>Piège :</b> Suite décroissante vers \(0\) : Beppo-Levi ne s'applique pas, il demande une suite <i>croissante</i> ; ici c'est le TCD. Ne pas oublier que \(f\) est à valeurs réelles : c'est ce qui vide \(\bigcap_kE_k\).<br>
+    <b>Coquilles / points d'attention :</b> Q1 : Beppo-Levi envisagé à tort (la suite \(h_n\) est décroissante) ; TCD trouvé avec indices. Q2 : Markov utilisé pour \(0\lt a\lt1\), mais sans passer par Q1, on n'obtient que \(O\), pas \(o\). Q3 non réussie : écrire \(\bigcap_{k\ge n}E_k=\emptyset\) en utilisant que \(f\) est réelle, puis traiter \(n\) impair pour \(\tilde E_n\).
+  source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/CC2-L3Math-2024-énoncé-et-correction.pdf p.1 (Ex 4). Corrigé officiel manuscrit : même fichier p.2 (écrit \(O\) pour Q2 ; exemples de Q2 pour \(a\gt1\) peu parlants : remplacés par un exemple vérifié par Claude). Séance du 2026-12-11.'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-td5-ex03
+  exercice: mes-td5-ex03
+  notion: mesure-n-0091
+  recto: |-
+    <b>Exo mes-td5-ex03 : Contre-exemple \(n\mathbf 1_{]0,1/n]}\)</b><br>
+    Soit \(\lambda\) la mesure de Lebesgue sur \(\mathbb R\), et \(f_n:=n\mathbf 1_{]0,\frac1n]}\), \(n\in\mathbb N^*\).<br>
+    1. Montrer que \((f_n)\) est une suite de fonctions positives qui converge simplement vers une fonction \(f\) que l'on déterminera.<br>
+    2. Calculer \(\int_{\mathbb R}f_n\,d\lambda\) et montrer que cette intégrale ne converge pas vers \(\int_{\mathbb R}f\,d\lambda\).<br>
+    3. Que manque-t-il pour pouvoir appliquer : (a) le théorème de Beppo-Levi ? (b) le théorème de convergence dominée ?<br>
+    4. Mêmes questions en remplaçant \(\lambda\) par la mesure \(\mu\) définie par \(\mu(A):=\int_A|x|\,d\lambda(x)\) pour tout borélien \(A\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(f_n\to0\) simplement mais \(\int f_n\,d\lambda=1\) : ni croissance (Beppo-Levi), ni domination intégrable (TCD) pour \(\lambda\). Avec la densité \(|x|\), les intégrales valent \(\frac1{2n}\to0\) et la domination par \(\frac1x\mathbf 1_{]0,1]}\) devient intégrable : le TCD s'applique.<br><br>
+    <b>Arguments à écrire absolument :</b><br>
+    • Pour \(x\gt0\), \(f_n(x)=0\) dès que \(n\gt1/x\) : la limite simple est \(0\) partout.<br>
+    • Beppo-Levi : il manque la <b>croissance</b> de \((f_n)\) (\(f_1=1\) sur \(]\frac12,1]\) mais \(f_2=0\) sur \(]\frac12,1]\)).<br>
+    • TCD : il manque une domination <b>intégrable</b> ; la plus petite possible, \(\sup_nf_n=\lfloor1/x\rfloor\mathbf 1_{]0,1]}\), n'est pas \(\lambda\)-intégrable.<br><br>
+    <b>Correction (pas de corrigé officiel : vérifiée par Claude, à confirmer) :</b><br>
+    <i>1.</i><br>
+    1a. \(f_n\ge0\) (\(n\gt0\) et indicatrice \(\ge0\)), mesurable (Rem. 1.7 : \(]0,1/n]\) borélien).<br>
+    1b. Si \(x\le0\) ou \(x\gt1\) : \(f_n(x)=0\) pour tout \(n\). Si \(x\in]0,1]\) : \(f_n(x)=n\) si \(n\le1/x\), et \(f_n(x)=0\) dès que \(n\gt1/x\). Donc \(f_n(x)\to0\) pour tout \(x\) : \(f=0\).<br>
+    <i>2.</i><br>
+    2a. \(\int f_n\,d\lambda=n\,\lambda(]0,1/n])=n\cdot\frac1n=1\) (Prop. : mesure de Lebesgue d'un intervalle ; \(\int\mathbf 1_A\,d\mu=\mu(A)\)).<br>
+    2b. \(\int f\,d\lambda=0\), donc \(\lim\int f_n\,d\lambda=1\ne0=\int f\,d\lambda\). (Inégalité stricte du lemme de Fatou : \(0\le1\).)<br>
+    <i>3 (mesure \(\lambda\)).</i><br>
+    3a. Beppo-Levi (Thm 2.9) : \(f_n\) mesurables positives ✓, mais \((f_n)\) n'est <b>pas croissante</b> : \(f_1(x)=1\gt f_2(x)=0\) pour \(x\in]\frac12,1]\) <i>(ajout : exemple)</i>.<br>
+    3b. TCD (Thm 3.3) : \(f_n\in\mathcal L^1\) ✓, \(f_n\to0\) ✓, mais pas de domination intégrable : pour \(x\in]0,1]\), \(\sup_nf_n(x)=\lfloor1/x\rfloor\) (le plus grand \(n\le1/x\)), et toute \(g\ge\sup_nf_n\) vérifie
+    \[\int g\,d\lambda\ge\int_0^1\lfloor1/x\rfloor\,dx=\sum_{k\ge1}k\Big(\frac1k-\frac1{k+1}\Big)=\sum_{k\ge1}\frac1{k+1}=+\infty.\]
+    <i>(ajout : calcul sur les tranches \(]\frac1{k+1},\frac1k]\))</i><br>
+    <i>4 (mesure \(\mu\), densité \(|x|\)).</i><br>
+    4a. \(\mu\) est la mesure de densité \(|x|\) par rapport à \(\lambda\) (Prop. 3.14) : pour \(h\ge0\) mesurable, \(\int h\,d\mu=\int h(x)|x|\,d\lambda(x)\).<br>
+    4b. Q1 : inchangée, \(f_n\to0\) simplement. Q2 : \(\int f_n\,d\mu=n\int_0^{1/n}x\,dx=n\cdot\frac1{2n^2}=\frac1{2n}\to0=\int f\,d\mu\) : cette fois l'intégrale converge bien vers celle de la limite.<br>
+    4c. (a) Beppo-Levi : toujours pas applicable, la monotonie ne dépend pas de la mesure.<br>
+    4d. (b) TCD : applicable. Pour \(x\in]0,1]\), \(f_n(x)\ne0\Rightarrow n\le1/x\), donc \(0\le f_n\le g:=\frac1x\mathbf 1_{]0,1]}\) ; et \(\int g\,d\mu=\int_0^1\frac1x\cdot x\,dx=1\lt+\infty\), donc \(g\in\mathcal L^1(\mu)\). Hypothèses : \(f_n\in\mathcal L^1(\mu)\) ✓ (\(\int f_n\,d\mu=\frac1{2n}\)), convergence simple ✓, domination ✓. \(\square\)<br><br>
+    <b>Piège :</b> la domination dépend de la <i>mesure</i> : \(\frac1x\mathbf 1_{]0,1]}\) n'est pas \(\lambda\)-intégrable mais est \(\mu\)-intégrable (la densité \(|x|\) compense le \(1/x\)). Beppo-Levi échoue pour une raison indépendante de la mesure : la monotonie.<br>
+    <b>Coquilles / points d'attention :</b> Q1 à Q3 réussies seul. Q4 : réponse en tête mais non rédigée ; pour la mesure à densité \(|x|\), il faut écrire la domination \(f_n\le\frac1x\mathbf 1_{]0,1]}\) et calculer \(\int g\,d\mu=1\).
+  source: 'Énoncé : mesure/td/td5.pdf p.1 (Ex 3). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (formule de densité de la Prop. 3.14 appliquée à \(h\ge0\) ; aucune autre étape douteuse). Séance du 2026-12-11.'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 1
+  tags: [exercice]

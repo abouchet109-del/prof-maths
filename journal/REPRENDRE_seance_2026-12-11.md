@@ -1,5 +1,7 @@
 # À reprendre : séance du 11/12 non finie
 
+> **Mis à jour le 12/12 : debrief fait sur le premier PC (voir `journal/2026-12-11.md`). Ne pas refaire la séance sur l autre PC ; seul le résultat de `mes-tdrev-ex02` reste à enregistrer.**
+
 Séance commencée le 11/12 à 10 h 26, interrompue : l'utilisateur la reprend sur son autre PC. Rien n'est enregistré dans state/resultats.yaml pour ces exercices. Pas de debrief, pas de `journal/2026-12-11.md`.
 
 ## Le plan du jour
