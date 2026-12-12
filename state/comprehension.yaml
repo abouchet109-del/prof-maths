@@ -419,6 +419,9 @@ notions:
     - date: 2026-11-09
       statut: ouverte
       texte: 'Q4 ex06 : ne voit pas limsup 1_{A_n} = 1_{limsup A_n} seul ; part sur epsilon-N alors qu''une suite decroissante de {0,1} est constante'
+    - date: '2026-12-11'
+      statut: ouverte
+      texte: « x dans une infinité de A_n » traduit en « 1_{A_n}(x)=1 à partir d'un rang » (c'est la liminf, pas la limsup)
     preuves:
     - date: 2026-11-09
       source: cours
@@ -429,7 +432,15 @@ notions:
       extrait: 'Q4 refaite avec etapes : M_n=1 ssi exists k>=n, omega dans A_k ; limites 1 ou 0 selon omega dans limsup'
       verdict: partiel
       exercice: mes-td1-ex06
-    maj: 2026-11-09
+    - date: '2026-12-11'
+      source: cours
+      verdict: partiel
+      extrait: '1_A et mesurabilité justes ; limsup 1_{A_n}=1_{limsup A_n} : un sens juste, l''autre mélangé avec la liminf'
+    - date: '2026-12-11'
+      source: question
+      verdict: juste
+      extrait: 'A_n=A, B alternés : limsup=1, liminf=0 pour x dans A ; limsup A_n = A∪B, liminf vide, seul'
+    maj: '2026-12-11'
   mesure-n-0008:
     niveau: fragile
     vision: 'tribu : ∅, complémentaire, réunion dénombrable ; c''est la liste des ensembles qu''on a le droit de mesurer ; pour un contre-exemple, dire quel point échoue'
