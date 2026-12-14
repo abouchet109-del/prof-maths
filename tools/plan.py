@@ -1007,6 +1007,14 @@ def anki(ctx, plan, client=None) -> dict:
                        if u not in requis and not est_prerequis(ctx["notions"].get(u))]
         retirees = set(libres_poly[max(0, len(libres_poly) - n_requises):])
         nouvelles = [i for i in nouvelles if i in seules or notion_de.get(i) not in retirees]
+    # 14/12/2026 (demande de l'utilisateur : finir le cours de modélisation à sa prochaine séance) : un jour dont le
+    # bloc est d'une matière de `cartes_d_un_coup`, toutes ses cartes de cours encore à apprendre s'ajoutent, sans
+    # plafond ; le quota des jours suivants se recalcule sur ce qui reste.
+    m_coup = plan.get("matiere")
+    if not off and m_coup and m_coup in (ctx["dispo"].get("cartes_d_un_coup") or []):
+        deja = set(nouvelles) | set(requises)
+        nouvelles += [i for i in ids if i in a_apprendre and i not in deja
+                      and (ctx["notions"].get(notion_de.get(i)) or {}).get("matiere") == m_coup]
     d_abord = [i for i in nouvelles + requises if i not in seules and notion_de.get(i) in requis]
     revues = [] if off else [i for i in ids_tous + [i for i in cours if i not in set(ids_tous)]
                              if i in hors and i in a_apprendre]

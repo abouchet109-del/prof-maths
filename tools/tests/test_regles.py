@@ -1831,3 +1831,16 @@ def test_bloc_depassement_leger_puis_complement_d_une_autre_matiere():
         assert bloc == ["t1", "t2"] and comp == ["p1"] and p["complement"] == "proba" and "depassement" not in p
     else:
         assert p["matiere"] == "proba" and comp and set(comp) <= {"t1", "t2", "t3"}
+
+
+def test_cartes_d_un_coup_toute_la_matiere_du_bloc():
+    # 14/12/2026 : un jour de bloc d'une matière de `cartes_d_un_coup`, toutes ses cartes à apprendre s'ajoutent
+    c = ctx_cartes(dispo={"notions_par_jour": 4})
+    p = P.plan_jour(c, D(2026, 11, 4), seance=True)
+    assert P.anki(c, p, FauxAnki(TOUTES))["nouvelles"] == ["eT", "eM", "rev", "cA1", "cA3"]
+    c["dispo"]["cartes_d_un_coup"] = ["topologie"]
+    a = P.anki(c, p, FauxAnki(TOUTES))
+    tout = a["nouvelles"] + (a.get("requises") or [])       # celles des exercices du jour restent « requises »
+    assert tout[:5] == ["eT", "eM", "rev", "cA1", "cA3"] and set(tout) == TOUTES and len(tout) == len(TOUTES)
+    c["dispo"]["cartes_d_un_coup"] = ["proba"]                    # autre matière : rien ne change
+    assert P.anki(c, p, FauxAnki(TOUTES))["nouvelles"] == ["eT", "eM", "rev", "cA1", "cA3"]
