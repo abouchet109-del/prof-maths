@@ -1024,3 +1024,8 @@
   resultat: aide
   palier_aide: 4
   note: conclut « faux » (correct) mais contre-exemple non trouvé seul ; corrigé lu
+- date: 2026-12-12
+  exercice: topo-uvsq-cc1-2024-ex00q1
+  resultat: presque
+  palier_aide: 0
+  note: tranché par l'utilisateur ; rédaction non transmise, erreur non précisée
