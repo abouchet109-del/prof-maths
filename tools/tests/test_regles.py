@@ -1844,3 +1844,17 @@ def test_cartes_d_un_coup_toute_la_matiere_du_bloc():
     assert tout[:5] == ["eT", "eM", "rev", "cA1", "cA3"] and set(tout) == TOUTES and len(tout) == len(TOUTES)
     c["dispo"]["cartes_d_un_coup"] = ["proba"]                    # autre matière : rien ne change
     assert P.anki(c, p, FauxAnki(TOUTES))["nouvelles"] == ["eT", "eM", "rev", "cA1", "cA3"]
+
+
+def test_limite_de_cours_hors_charge_objectif_et_annales():
+    # 14/12/2026 : l'examen de proba ne porte que sur les chapitres 1 à 3 : au-delà, ni charge, ni objectif, ni annale
+    exos = [ex("p1", "proba", sc="Chapitre 2 > 2.1", t=30), ex("p2", "proba", sc="Chapitre 4 > 4.1", t=50),
+            dict(annale("a4", "2024-25", "proba"), sous_chapitre="Chapitre 4 > 4.1")]
+    c = ctx(exos, [], dispo={"annales_a_la_fin": True}, avancement={"proba": "Chapitre 3 > 3.5"})
+    d = D(2026, 12, 1)
+    et = P._etats(exos, [], d)
+    assert P.bilan(c, d, exos, et)["par"]["proba"] == {"annales": 0, "vital": 30, "important": 0}
+    assert P.rythme(c, d, exos, et)["objectif"] == 1
+    p = P.plan_jour(ctx(exos, [res("2026-11-30", "p1")], dispo={"annales_a_la_fin": True},
+                        avancement={"proba": "Chapitre 3 > 3.5"}), d)
+    assert p["phase_annales"] is True and not p["items"]          # p2 et a4 hors programme : rien à planifier

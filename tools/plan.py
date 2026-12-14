@@ -228,6 +228,12 @@ def _dans_limite(sc, limite) -> bool:
     return limite is None or E.cle_sc(sc) <= E.cle_sc(limite)
 
 
+def dans_perimetre(ctx, e) -> bool:
+    """14/12/2026 : un exercice au-delà de la limite de cours de sa matière (`avancement_cours.yaml` ; proba :
+    l'examen ne porte que sur les chapitres 1 à 3) n'est ni planifié ni compté dans la charge ou l'objectif."""
+    return _dans_limite(e.get("sous_chapitre"), (ctx.get("avancement") or {}).get(e.get("matiere")))
+
+
 def sous_chapitre_courant(par_sc, etats, limite=None):
     """Premier sous-chapitre (ordre du poly) qui a encore une ligne principale à faire, sinon None."""
     for sc, es in par_sc.items():
@@ -327,7 +333,7 @@ def bilan(ctx, d: dt.date, exos, etats, info=None) -> dict:
     `info` : budget réel du jour `d` si on y travaille alors que le calendrier le dit off (séance)."""
     par = {m: {"annales": 0, "vital": 0, "important": 0} for m in E.MATIERES}
     for e in exos:
-        if etats[e["id"]]["etat"] == "maitrise":
+        if etats[e["id"]]["etat"] == "maitrise" or not dans_perimetre(ctx, e):
             continue
         if e.get("annale_prioritaire"):
             par[e["matiere"]]["annales"] += e["temps_min"]
@@ -488,13 +494,14 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     marge = plan["bilan"]["marge"]
     fin_annales = ctx["dispo"].get("annales_a_la_fin")
     fins = plan["bilan"]["fins"]
-    plan["phase_annales"] = phase_annales(exos, etats, fins, E.fin_base(ctx["dispo"])) if fin_annales else None
+    exos_p = [e for e in exos if dans_perimetre(ctx, e)]      # 14/12/2026 : limite de cours (proba : ch. 1 à 3)
+    plan["phase_annales"] = phase_annales(exos_p, etats, fins, E.fin_base(ctx["dispo"])) if fin_annales else None
     if fin_annales:
         # Règle du 04/12/2026 : aucune annale tant qu'un exercice vital ou important (hors annales), toutes
         # matières, n'est pas réussi seul une fois ; ensuite, les annales remplissent la séance.
         # 12/12/2026 : « toutes matières » = celles dont l'échéance n'est pas après celle de l'annale.
-        ouvertes = {m: phase_annales(exos, etats, fins, fins[m]) for m in E.MATIERES}
-        annales = [e for e in exos if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais"
+        ouvertes = {m: phase_annales(exos_p, etats, fins, fins[m]) for m in E.MATIERES}
+        annales = [e for e in exos_p if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais"
                    and ouvertes.get(e["matiere"], plan["phase_annales"])]
     else:
         annales = [e for e in exos if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais"
@@ -513,7 +520,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
             rang[e["id"]] = (vus_m[e["matiere"]] + 0.5) / nb[e["matiere"]]
             vus_m[e["matiere"]] += 1
         annales.sort(key=lambda e: (rang[e["id"]], E.MATIERES.index(e["matiere"]) if e["matiere"] in E.MATIERES else 9))
-    annales = [e for e in annales if fins.get(e["matiere"], d) >= d]     # 12/12/2026 : échéance passée
+    annales = [e for e in annales if fins.get(e["matiere"], d) >= d and dans_perimetre(ctx, e)]   # 12/12, 14/12/2026
     for e in annales:
         if ajouter(e, "annale " + _annee(e)) and not info["quota"] and not fin_annales:
             break   # hors période quota : une annale par jour au plus
@@ -982,7 +989,10 @@ def anki(ctx, plan, client=None) -> dict:
     neufs = getattr(client, "ids_neufs", None) if client else None
     neuves = (neufs([i for i in a_apprendre if not i.startswith("nid:")]) |
               {i for i in a_apprendre if i.startswith("nid:")}) if neufs else a_apprendre
-    unites = {notion_de[i] for i in neuves - hors}
+    lim = ctx.get("avancement") or {}
+    unites = {u for u in (notion_de[i] for i in neuves - hors)       # 14/12/2026 : au-delà de la limite de cours, rien
+              if not (ctx["notions"].get(u) or {}).get("sous_chapitre")
+              or _dans_limite(_sc_notion(ctx["notions"][u]), lim.get(ctx["notions"][u].get("matiere")))}
     par_m = collections.Counter((ctx["notions"].get(u) or {}).get("matiere") for u in unites)
     plafond = plafond_notions(ctx, plan["date"], len(unites), par_m)
     limite = 0 if off else plafond["plafond"]
@@ -1103,7 +1113,7 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
     - fin_projetee : date à ce rythme (None si aucun acquis sur 7 jours) ;
     - minutes_jour : minutes d'exercices par jour de travail pour tenir la charge."""
     resultats = ctx["resultats"] if resultats is None else resultats
-    objectif = [e for e in exos if dans_objectif(e)]
+    objectif = [e for e in exos if dans_objectif(e) and dans_perimetre(ctx, e)]
     reste = [e for e in objectif if etats[e["id"]]["etat"] not in E.ACQUIS]
     qmap = E.questions(resultats, d)
     nb_reste = len(reste)

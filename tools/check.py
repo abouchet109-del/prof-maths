@@ -338,7 +338,9 @@ def verifier(racine=E.RACINE) -> list[str]:
         for m, sc in av.items():
             if m not in E.MATIERES:
                 erreurs.append(f"avancement_cours : matière inconnue ({m})")
-            elif sc is not None and not any(e.get("sous_chapitre") == sc for e in exos.values()):
+            elif sc is not None and not any(e.get("sous_chapitre") == sc for e in exos.values()) and not any(
+                    n.get("matiere") == m and f"{n.get('chapitre')} > {n.get('sous_chapitre')}" == sc
+                    for n in notions.values()):     # 14/12/2026 : le sous-chapitre d'une notion vaut aussi
                 erreurs.append(f"avancement_cours : sous-chapitre inconnu pour {m} ({sc})")
     return erreurs
 

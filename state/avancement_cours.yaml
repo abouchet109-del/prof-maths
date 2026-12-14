@@ -4,5 +4,5 @@
 # null = pas de limite.
 topologie: null
 mesure: null
-proba: null
+proba: "Chapitre 3 - Caractériser une loi > 3.5.5 Relations avec les moments"   # 14/12/2026 : l'examen ne porte que sur les chapitres 1 à 3 (annoncé par l'utilisateur)
 modelisation: null
