@@ -27,6 +27,8 @@ import etat as E
 
 JOURS = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
 MAX_LIGNES = 60
+DEPASSEMENT_MAX = 15        # 14/12/2026 : minutes de dépassement acceptées pour placer l'exercice suivant du bloc
+COMPLEMENT_MIN = 20         # 14/12/2026 : temps resté libre après le bloc à partir duquel on complète par une autre matière
 MIN_PAR_NOTION = 10         # durée estimée d'une notion de cours
 RESTE_LISIBLE = {E.RESTE: "tout sauf les questions déjà justes"}
 SEUL = ("reussi", "presque")  # dernier résultat -> reprise seul dans Anki, hors séance (12/11/2026)
@@ -535,12 +537,31 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
                         ctx["dispo"].get("au_moins_une_fois_par_semaine"))
     if m:
         # un exercice qui ne tient pas est sauté, mais le bloc ne saute pas à un sous-chapitre plus loin
-        butee = None
+        butee = saute = None
         for e in cands[m]:
             if butee is not None and E.cle_sc(e.get("sous_chapitre")) > E.cle_sc(butee):
                 break
             if not ajouter(e, "bloc") and butee is None and e["id"] not in ids:
-                butee = e.get("sous_chapitre")
+                butee, saute = e.get("sous_chapitre"), e
+        # 14/12/2026 (séance du 14/12 : 115/180 min, l'exercice suivant faisait 70 min pour 65 libres) : le premier
+        # exercice sauté passe quand même s'il ne dépasse le budget que de DEPASSEMENT_MAX minutes au plus.
+        if saute is not None and 0 < saute["temps_min"] - restant <= DEPASSEMENT_MAX:
+            plan["depassement"] = saute["temps_min"] - restant
+            restant = saute["temps_min"]
+            ajouter(saute, "bloc")
+        # 14/12/2026 : s'il reste au moins COMPLEMENT_MIN minutes, on complète avec la ligne principale d'une
+        # deuxième matière (la plus chargée par jour restant, sinon l'ordre du cycle), sans dépassement.
+        autres = [k for k in E.CYCLE if k != m and rotation.get(k)]
+        if restant >= COMPLEMENT_MIN and autres:
+            m2 = max(autres, key=lambda k: charge.get(k, 0)) if charge else autres[0]
+            butee = None
+            for e in cands[m2]:
+                if butee is not None and E.cle_sc(e.get("sous_chapitre")) > E.cle_sc(butee):
+                    break
+                if not ajouter(e, "complément") and butee is None and e["id"] not in ids:
+                    butee = e.get("sous_chapitre")
+            if any(g == "complément" for _, g in plan["items"]):
+                plan["complement"] = m2
         bloc = [e for e, g in plan["items"] if g == "bloc"]
         sc = bloc[0].get("sous_chapitre") if bloc else courants[m]
         if bloc or sc:      # relecture du 04/12/2026 : pas de matière du jour si rien n'a été placé au bloc
@@ -1268,7 +1289,9 @@ def rediger(ctx, plan, cartes) -> list[str]:
         # Ordre de travail : annale, bloc, puis les reprises en fin de séance (seul, sur papier ; demande du 08/11/2026).
         # Le choix des exercices ne change pas : les reprises dues restent réservées en premier dans le temps.
         affiches = plan["items"] + [(e, "plus") for e in plan.get("en_plus") or []]
-        for titre, genre in (("Annale", "annale"), ("Bloc", "bloc"), ("Reprises (en fin de séance)", "reprise"),
+        comp = f"Complément : {NOMS.get(plan.get('complement'), plan.get('complement'))}, après le bloc"
+        for titre, genre in (("Annale", "annale"), ("Bloc", "bloc"), (comp, "complément"),
+                             ("Reprises (en fin de séance)", "reprise"),
                              ("Reprises en plus : toutes les autres à revoir, hors budget, à la toute fin", "plus")):
             groupe = [(e, g) for e, g in affiches if g.split(" ")[0] == genre]
             if not groupe:
@@ -1553,8 +1576,8 @@ def main():
         lignes = seance(racine, client=client, toutes_reprises=a.toutes_reprises)
         print(f"NOW.md écrit pour la séance ({len(lignes)} lignes ; Anki {'lu' if client else 'fermé : cartes estimées'}).")
         if nb_lignes(lignes) > MAX_LIGNES and not a.toutes_reprises:
-            print(f"ATTENTION : plus de {MAX_LIGNES} lignes.", file=sys.stderr)
-            sys.exit(1)
+            # 14/12/2026 : simple avertissement, NOW.md est bien écrit (le code 1 faisait croire à un échec)
+            print(f"ATTENTION : plus de {MAX_LIGNES} lignes (NOW.md est écrit quand même).", file=sys.stderr)
         return
     if a.cmd == "bilan":
         d = E.en_date(a.date) if a.date else dt.date.today()

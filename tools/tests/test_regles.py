@@ -157,9 +157,13 @@ def test_jour_off_et_hors_periode():
 def test_un_seul_bloc_par_jour_une_matiere():
     exos = [ex("t1", "topologie", sc="A"), ex("t2", "topologie", sc="A"),
             ex("p1", "proba", sc="B", t=10), ex("p2", "proba", sc="B", t=10)]
-    p = P.plan_jour(ctx(exos, dispo={"minutes_exercices_jour": 50}), D(2026, 11, 4))
+    p = P.plan_jour(ctx(exos, dispo={"minutes_exercices_jour": 25}), D(2026, 11, 4))
     assert {e["matiere"] for e, _ in p["items"]} == {"topologie"}      # première du cycle
     assert p["matiere"] == "topologie" and all(g == "bloc" for _, g in p["items"])
+    # 14/12/2026 : 30 min libres après le bloc -> la proba complète, sous son propre genre
+    p = P.plan_jour(ctx(exos, dispo={"minutes_exercices_jour": 50}), D(2026, 11, 4))
+    assert [e["id"] for e, g in p["items"] if g == "bloc"] == ["t1", "t2"]
+    assert [e["id"] for e, g in p["items"] if g == "complément"] == ["p1", "p2"] and p["complement"] == "proba"
 
 
 def test_bloc_dans_l_ordre_du_poly():
@@ -1001,7 +1005,8 @@ def monter_depot(tmp_path):
         yaml.safe_dump([notion("n1", "Chapitre 1 - X", "1.1")], f)
     with open(tmp_path / "matieres" / "topologie" / "cartes.yaml", "w", encoding="utf-8") as f:
         yaml.safe_dump([carte("c1", "n1"), carte("c2", "n1")], f)
-    for nom, d in {"dispo.yaml": ctx([])["dispo"], "resultats.yaml": []}.items():
+    # budget de 15 min : un seul exercice de 10 min, pas de complément (14/12/2026) qui changerait les comptes
+    for nom, d in {"dispo.yaml": ctx([], dispo={"minutes_exercices_jour": 15})["dispo"], "resultats.yaml": []}.items():
         with open(tmp_path / "state" / nom, "w", encoding="utf-8") as f:
             yaml.safe_dump(d, f)
 
@@ -1808,3 +1813,21 @@ def test_quota_de_notions_avec_echeance_de_cartes_par_matiere():
     assert P.plafond_notions(c, d, 240)["plafond"] == 24
     # 200 notions d'ici le 24/12 (20/jour) ; 240 d'ici le 31/12 (15/jour) -> 20
     assert P.plafond_notions(c, d, 240, {"topologie": 200, "mesure": 40})["plafond"] == 20
+
+
+def test_bloc_depassement_leger_puis_complement_d_une_autre_matiere():
+    # 14/12/2026 : séance du 14/12 à 115/180 min. Le premier exercice sauté passe s'il dépasse de 15 min au plus ;
+    # s'il reste encore 20 min ou plus, une deuxième matière complète la séance (genre « complément »).
+    exos = [ex("t1", "topologie", t=50), ex("t2", "topologie", t=50), ex("t3", "topologie", t=30)]
+    p = P.plan_jour(ctx(exos), D(2026, 11, 10))                     # budget 120 : 100 + 30 (dépasse de 10)
+    assert [e["id"] for e, g in p["items"] if g == "bloc"] == ["t1", "t2", "t3"] and p["depassement"] == 10
+    exos = [ex("t1", "topologie", t=50), ex("t2", "topologie", t=50), ex("t3", "topologie", t=40),
+            ex("p1", "proba", t=10), ex("p2", "proba", t=60)]
+    p = P.plan_jour(ctx(exos), D(2026, 11, 10))
+    bloc = [e["id"] for e, g in p["items"] if g == "bloc"]
+    comp = [e["id"] for e, g in p["items"] if g == "complément"]
+    if p["matiere"] == "topologie":
+        # 100 placés, t3 dépasse de 20 : sauté ; 20 min libres -> p1 (10) en complément, p2 ne tient pas
+        assert bloc == ["t1", "t2"] and comp == ["p1"] and p["complement"] == "proba" and "depassement" not in p
+    else:
+        assert p["matiere"] == "proba" and comp and set(comp) <= {"t1", "t2", "t3"}
