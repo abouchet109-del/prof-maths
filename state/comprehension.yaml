@@ -235,11 +235,14 @@ notions:
     - vers: topo-n-0022
       texte: utilise la continuité par suites f(lim t_n)=lim f(t_n) seulement après qu'on la lui a rappelée
     confusions:
-    - date: *id002
+    - date: 2026-12-08
       texte: 'suite de suites (l^inf) : mélange l''indice de la suite et l''indice du terme'
       statut: ouverte
-    - date: *id002
+    - date: 2026-12-08
       texte: pour montrer « fermé », part sur la complétude (Cauchy) au lieu de la caractérisation séquentielle
+      statut: ouverte
+    - date: 2026-12-12
+      texte: énonce la caractérisation séquentielle des fermés de façon circulaire
       statut: ouverte
     preuves:
     - date: 2026-11-08
@@ -256,17 +259,21 @@ notions:
       exercice: topo-uvsq-td1-ex09q2
       extrait: 'ex09q2 : 1/n -> 0 et 0 dans K donc K fermé (oral) ; produit de fermés fermé utilisé sans preuve (hors poly)'
       verdict: partiel
-    - date: *id002
+    - date: 2026-12-08
       source: exercice
       exercice: topo-td2-ex05
       extrait: '« bornée croissante converge, donc toute Cauchy converge » : confond u^k et son terme u^k_n'
       verdict: faux
-    - date: *id002
+    - date: 2026-12-08
       source: exercice
       exercice: topo-uvsq-cc1-2025-ex00q1
       extrait: preuve du cours (fermé ssi limites dedans) pas retrouvée après deux indices
       verdict: faux
-    maj: *id002
+    - date: 2026-12-12
+      source: cours
+      extrait: dans « fermé d'un complet est complet », caractérisation séquentielle énoncée de façon circulaire ; reformulée
+      verdict: partiel
+    maj: 2026-12-12
   topo-n-0028:
     niveau: fragile
     vision: 'dense = adhérence égale à tout l''espace ; il a l''intuition du « mince filet » du bord qui se rattrape par l''adhérence ; a retrouvé seul : dense dans X <=> int(complémentaire) vide, à condition de préciser l''espace ambiant X ; dense <=> rencontre tout ouvert non vide'
@@ -1046,13 +1053,16 @@ notions:
       verdict: juste
     maj: *id001
   topo-n-0047:
-    niveau: recitee
-    vision: 'continuité en un point x0 : pour tout eps il existe alpha tel que d(x,x0)<alpha => d''(f(x),f(x0))<eps ; a d''abord écrit la continuité uniforme (deux points quelconques) ; sait que phi(f)=f(0) est 1-lipschitzienne pour la norme sup'
+    niveau: fragile
+    vision: 'Voisinages : sent que sa formulation cloche, sans la retrouver.'
     liens: []
     liens_manquants: []
     confusions:
     - date: 2026-11-23
       texte: écrit la définition de la continuité UNIFORME (pour tous a,b) quand on lui demande la continuité en un point
+      statut: reparee
+    - date: 2026-12-12
+      texte: place le voisinage V autour de x au lieu de f(x) dans la continuité en un point
       statut: ouverte
     preuves:
     - date: 2026-11-21
@@ -1064,7 +1074,15 @@ notions:
       source: question
       extrait: 'définition de la continuité en un point : écrit la version uniforme, corrigée ; application à f(0) non faite'
       verdict: partiel
-    maj: 2026-11-23
+    - date: 2026-12-12
+      source: cours
+      extrait: 'définition topologique : écrit V voisinage de x au lieu de f(x), ne retrouve pas ; corrigé'
+      verdict: faux
+    - date: 2026-12-12
+      source: cours
+      extrait: 'ε-α en un point juste à froid, α dépend de ε et du point (test x² en a = 10) : plus de version uniforme'
+      verdict: juste
+    maj: 2026-12-12
   topo-n-0049:
     niveau: fragile
     vision: continue <=> image réciproque d'un fermé est fermée ; F = phi^{-1}({0}) fermé si phi continue
@@ -1081,12 +1099,16 @@ notions:
       exercice: topo-uvsq-td1-ex15q1
       extrait: 'ex15q1 : image réciproque de {0} par f->f(0) donnée au palier 2 ; l''adhérence se déduit ensuite'
       verdict: partiel
-    - date: *id002
+    - date: 2026-12-08
       source: exercice
       exercice: topo-td2-ex11
       extrait: 'plan juste trouvé seul : application intégrale continue, image réciproque d''un ouvert (réussi, tranché par lui)'
       verdict: juste
-    maj: *id002
+    - date: 2026-12-12
+      source: cours
+      extrait: les trois caractérisations globales énoncées justes à froid ; ni démontrées ni utilisées
+      verdict: juste
+    maj: 2026-12-12
   topo-n-0090:
     niveau: recitee
     vision: dans R^2, compact = fermé borné ; la diagonale n'est pas bornée donc pas compacte
@@ -2271,6 +2293,137 @@ notions:
       extrait: 'ex. 9 : tout fait sauf la disjonction de cas sur la partie négligeable P_Z (léger)'
       exercice: mes-td5-ex09
     maj: '2026-12-11'
+  topo-n-0030:
+    niveau: fragile
+    vision: Montre qu'une partie est ouverte d'un sous-espace en trouvant l'ouvert O de l'espace entier.
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: '[0,1[ ouvert de [0,2[ avec O = ]-1,1[ : trouvé seul'
+      verdict: juste
+    maj: 2026-12-12
+  topo-n-0048:
+    niveau: fragile
+    vision: 'ε-α : α dépend de ε et du point, contrairement à l''uniforme.'
+    confusions:
+    - date: 2026-12-12
+      texte: met les suites dans l'espace d'arrivée dans la caractérisation séquentielle de la continuité
+      statut: ouverte
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: ε-α en un point juste à froid
+      verdict: juste
+    - date: 2026-12-12
+      source: cours
+      extrait: 'caractérisation séquentielle : met les suites dans l''espace d''arrivée ; corrigé'
+      verdict: faux
+    maj: 2026-12-12
+  topo-n-0050:
+    niveau: fragile
+    vision: 'Uniforme : le même α pour tous les points.'
+    confusions:
+    - date: 2026-12-12
+      texte: 'justifie l''injectivité d''une isométrie par « 1-lipschitzienne » (faux : application constante)'
+      statut: ouverte
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: définition de la continuité uniforme oubliée à froid (« un classique ») ; donnée
+      verdict: faux
+    - date: 2026-12-12
+      source: cours
+      extrait: 'isométrie surjective ⇒ homéomorphisme : idée apportée par lui, injectivité d''abord mal justifiée'
+      verdict: partiel
+    maj: 2026-12-12
+  topo-n-0051:
+    niveau: fragile
+    vision: Lipschitzienne ⇒ uniformément continue avec α = ε/C.
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: Lipschitz ⇒ uniformément continue prouvé seul (α = ε/C après un premier α = ε), juste après les définitions
+      verdict: juste
+    maj: 2026-12-12
+  topo-n-0053:
+    niveau: fragile
+    vision: « De Cauchy » ne dépend que des distances entre les termes.
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: définition d'une suite de Cauchy juste à froid
+      verdict: juste
+    - date: 2026-12-12
+      source: cours
+      extrait: 'Cauchy non convergente : 1/n dans R privé de 0, après un coup de pouce sur l''espace'
+      verdict: partiel
+    maj: 2026-12-12
+  topo-n-0056:
+    niveau: fragile
+    vision: Cauchy est bornée ; un fermé d'un complet est complet.
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: cite « Cauchy ⇒ bornée » et « fermé d'un complet complet », hésite sur l'hypothèse X complet
+      verdict: partiel
+    maj: 2026-12-12
+  topo-n-0060:
+    niveau: fragile
+    vision: 'Suite de Cauchy de F : converge dans X complet, limite dans F car F fermé.'
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: '« fermé d''un complet est complet » : bloqué au départ, juste après la première ligne donnée'
+      verdict: partiel
+    maj: 2026-12-12
+  topo-n-0063:
+    niveau: fragile
+    vision: La suite x^n montre que la convergence simple n'implique pas l'uniforme.
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: 'voit seul que x^n : convergence simple n''implique pas uniforme ; preuve de complétude seulement écoutée'
+      verdict: partiel
+    maj: 2026-12-12
+  topo-n-0065:
+    niveau: fragile
+    vision: Utilise d(f(a), f(b)) ≤ k d(a, b) une fois la définition donnée.
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: définition d'une application contractante non donnée à froid
+      verdict: faux
+    - date: 2026-12-12
+      source: cours
+      extrait: 'unicité : écrit d(a1,a2) ≤ k d(a1,a2) avec une indication, puis conclut'
+      verdict: partiel
+    maj: 2026-12-12
+  topo-n-0067:
+    niveau: fragile
+    vision: 'X complet, f contractante de X dans X : f a un point fixe.'
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: 'énoncé à froid : manquent « non vide » et « unique »'
+      verdict: partiel
+    maj: 2026-12-12
+  topo-n-0068:
+    niveau: fragile
+    vision: Suite itérée ; deux termes consécutifs qui se rapprochent ne suffisent pas pour Cauchy.
+    confusions:
+    - date: 2026-12-12
+      texte: 'croit d(u_p,u_q) ≤ k^n d(u1,u0) : manque la somme géométrique (facteur 1/(1−k))'
+      statut: ouverte
+    preuves:
+    - date: 2026-12-12
+      source: cours
+      extrait: trouve seul d(u_{n+1},u_n) ≤ k^n d(u1,u0) et voit que cela ne suffit pas pour Cauchy
+      verdict: juste
+    - date: 2026-12-12
+      source: cours
+      extrait: propose d(u_p,u_q) ≤ k^n d(u1,u0) ; somme géométrique et facteur 1−k non compris
+      verdict: faux
+    maj: 2026-12-12
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'

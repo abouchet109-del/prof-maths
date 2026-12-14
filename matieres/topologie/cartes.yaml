@@ -5092,3 +5092,15 @@
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
   tags: [exercice]
+- id: ex-topo-uvsq-cc1-2024-ex00q1
+  exercice: topo-uvsq-cc1-2024-ex00q1
+  notion: topo-n-0049
+  recto: |-
+    <b>Exo topo-uvsq-cc1-2024-ex00q1 : continuité et image réciproque des ouverts</b><br>\((X,d)\), \((Y,\delta)\) espaces métriques, \(f:X\to Y\). Énoncer et démontrer : \(f\) est continue si et seulement si l'image réciproque de tout ouvert de \(Y\) est un ouvert de \(X\) (le cas des fermés n'est pas demandé).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> la boule \(B(f(x),\varepsilon)\) est un ouvert : la continuité donne une boule autour de \(x\) envoyée dedans, et réciproquement.<br><br><b>Arguments à écrire absolument :</b> les deux sens ; \(f(x)\in U\) ouvert donne la boule de rayon \(\varepsilon\) ; \(B(f(x),\varepsilon)\) est ouverte et \(x\) appartient à son image réciproque.<br><br><b>Correction.</b> Énoncé : \(f\) continue \(\iff\) pour tout ouvert \(U\) de \(Y\), \(f^{-1}(U)\) est un ouvert de \(X\).<br><br><b>Sens direct</b> (\(f\) continue) :<br>1. Soient \(U\) un ouvert de \(Y\) et \(x\in f^{-1}(U)\) ; s'il n'y en a pas, \(f^{-1}(U)=\emptyset\) est ouvert (\(\emptyset\) est un ouvert).<br>2. \(f(x)\in U\), donc il existe \(\varepsilon>0\) avec \(B(f(x),\varepsilon)\subset U\) (\(U\) ouvert).<br>3. Il existe \(\alpha>0\) tel que \(d(x,x')<\alpha\Rightarrow\delta(f(x),f(x'))<\varepsilon\) (\(f\) continue en \(x\), Prop. 26 (ii)).<br>4. Donc \(B(x,\alpha)\subset f^{-1}(U)\) (étapes 2 et 3).<br>5. Donc \(f^{-1}(U)\) est ouvert (il contient une boule autour de chacun de ses points).<br><br><b>Réciproque</b> <i>(ajout : le poly passe par les fermés et l'adhérence)</i> :<br>1. Soient \(x\in X\) et \(\varepsilon>0\).<br>2. \(V=B(f(x),\varepsilon)\) est un ouvert de \(Y\) (une boule ouverte est un ouvert).<br>3. \(f^{-1}(V)\) est un ouvert de \(X\) (hypothèse) qui contient \(x\) (car \(f(x)\in V\)).<br>4. Il existe \(\alpha>0\) avec \(B(x,\alpha)\subset f^{-1}(V)\) (ouvert).<br>5. Donc \(d(x,x')<\alpha\Rightarrow\delta(f(x),f(x'))<\varepsilon\) : \(f\) est continue en \(x\) (Prop. 26 (ii)).<br>6. \(x\) est quelconque : \(f\) est continue (Déf. 19).<br><br><b>Piège :</b> ne pas citer Prop. 27, c'est ce qu'on démontre. C'est l'image <b>réciproque</b> : l'image directe d'un ouvert n'est pas forcément ouverte (\(x\mapsto x^2\), \(]-1,1[\)). \(\alpha\) dépend de \(x\) : pas d'uniformité.<br><b>Coquilles / points d'attention :</b> rédaction non vue ; pendant le cours, voisinage \(V\) placé autour de \(x\) au lieu de \(f(x)\).
+  source: 'Énoncé : uvsq/topologie/Topologie/CC1_2024_2025_corrige.pdf p.1 (Ex 0.1). Pas de corrigé officiel pour cet exercice : d''après le poly chap. 1 (Def. 19, Prop. 26 et 27, p.16-17 du PDF), vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
