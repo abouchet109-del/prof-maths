@@ -57,3 +57,6 @@
 '2026-12-12':
   matiere: topologie
   sous_chapitre: Chapitre 1 - Espace métrique > 1.8 Application entre deux espaces métriques
+'2026-12-14':
+  matiere: modelisation
+  sous_chapitre: Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank > 2.3.3 Convergence vers la mesure invariante
