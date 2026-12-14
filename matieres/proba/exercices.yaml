@@ -872,8 +872,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: proba/td/td4-corrige.pdf
+      page: 1
   qualite_extraction: ok
 - id: pro-td4-ex02
   titre: Minimum d'une uniforme et d'une constante
@@ -906,8 +908,10 @@
   temps_min: 25
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: proba/td/td4-corrige.pdf
+      page: 1
   qualite_extraction: ok
 - id: pro-td4-ex03
   titre: 'Loi mélange : atome et partie uniforme'
@@ -940,8 +944,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: proba/td/td4-corrige.pdf
+      page: 1
   qualite_extraction: ok
 - id: pro-td4-ex04
   titre: Espérance et fonction de répartition d'une v.a. entière
@@ -972,8 +978,10 @@
   temps_min: 25
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: proba/td/td4-corrige.pdf
+      page: 2
   qualite_extraction: ok
 - id: pro-td4-ex05
   titre: Espérance par la queue de distribution
@@ -1005,8 +1013,10 @@
   temps_min: 25
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: proba/td/td4-corrige.pdf
+      page: 2
   qualite_extraction: ok
 - id: pro-td4-ex06
   titre: Loi déterminée par ses moments E[X^n]=3^n/(n+1)
@@ -1038,8 +1048,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: proba/td/td4-corrige.pdf
+      page: 4
   qualite_extraction: ok
 - id: pro-td4-ex07
   titre: Moments factoriels (Poisson, géométrique)
@@ -1071,8 +1083,10 @@
   temps_min: 25
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: proba/td/td4-corrige.pdf
+      page: 4
   qualite_extraction: ok
 - id: pro-td4-ex08
   titre: Loi log-normale non caractérisée par ses moments
@@ -1102,8 +1116,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: proba/td/td4-corrige.pdf
+      page: 6
   qualite_extraction: ok
 - id: pro-par2425-ex01
   titre: 'Cours : loi de Poisson, moments et fonction caractéristique'

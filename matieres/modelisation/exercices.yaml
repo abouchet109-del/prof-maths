@@ -322,8 +322,10 @@
   temps_min: 5
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 1
   qualite_extraction: ok
 - id: mod-td2-ex02
   titre: Loi de X_n pour une chaîne à deux états
@@ -357,8 +359,10 @@
   temps_min: 15
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 1
   qualite_extraction: ok
 - id: mod-td2-ex03
   titre: Deux urnes, rouge et bleue
@@ -392,8 +396,10 @@
   temps_min: 35
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 2
   qualite_extraction: ok
 - id: mod-td2-ex04
   titre: 'Chaîne à 7 états : classes et calculs'
@@ -438,8 +444,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 3
   qualite_extraction: ok
 - id: mod-td2-ex05
   titre: Mesures invariantes d'une matrice 2x2
@@ -466,8 +474,10 @@
   temps_min: 15
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 4
   qualite_extraction: ok
 - id: mod-td2-ex06
   titre: 'Trois matrices : récurrence et mesures invariantes'
@@ -507,8 +517,10 @@
   temps_min: 45
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 4
   qualite_extraction: ok
 - id: mod-td2-ex07
   titre: Photocopieuse
@@ -542,8 +554,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 5
   qualite_extraction: ok
 - id: mod-td2-ex08
   titre: 'Chaîne irréductible : positivité de la mesure invariante'
@@ -573,8 +587,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 7
   qualite_extraction: ok
 - id: mod-td2-ex09
   titre: Mutation de l'ADN
@@ -613,8 +629,10 @@
   temps_min: 45
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 8
   qualite_extraction: ok
 - id: mod-td2-ex10
   titre: Propagation d'une information
@@ -644,8 +662,10 @@
   temps_min: 15
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 9
   qualite_extraction: ok
 - id: mod-td2-ex11
   titre: Processus de vie et de mort fini
@@ -678,8 +698,10 @@
   temps_min: 35
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 10
   qualite_extraction: ok
 - id: mod-td2-ex12
   titre: Trois produits concurrents
@@ -719,8 +741,10 @@
   temps_min: 60
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 11
   qualite_extraction: ok
 - id: mod-td2-ex13
   titre: Chaîne à 5 états avec matrice à compléter
@@ -770,8 +794,10 @@
   temps_min: 70
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: officiel
+    ref:
+      fichier: modelisation/td/td2-markov-corrige.pdf
+      page: 14
   qualite_extraction: ok
 - id: mod-par2324-ex01
   titre: Galton-Watson de Poisson, taille totale de la population
