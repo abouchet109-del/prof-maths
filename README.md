@@ -35,5 +35,5 @@ python -m venv .venv
 ```
 
 ```bash
-.venv/Scripts/python.exe -m pip install pyyaml genanki pypdf pymupdf openpyxl zstandard scikit-learn
+.venv/Scripts/python.exe -m pip install pyyaml genanki pypdf pymupdf openpyxl zstandard scikit-learn opencv-python cv2-enumerate-cameras
 ```

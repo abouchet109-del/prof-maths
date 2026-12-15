@@ -11,3 +11,6 @@ inventaire/anki/
 inventaire/trackers/
 inventaire/classement-*.md
 inventaire/enonces-*.md
+
+# Choix de caméra propre à ce PC (tools/regarde.py)
+.regarde.json

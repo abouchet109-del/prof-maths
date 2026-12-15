@@ -15,9 +15,10 @@ Système de révision du S5 de L3 à Paris Cité (topologie, mesure, modélisati
 - **Objectif de l'échéance** : chaque annale de Paris Cité, exercice vital et important vu une première fois avant le 03/01, sauf la topologie : 06/01, examen le 07/01, et la mesure : 10/01, examen la semaine du 11/01 (`fin_par_matiere`, temps calibré chaque jour). Proba : chapitres 1 à 3 seulement ; topologie : jusqu’aux EVN (ch. 5) inclus (`avancement_cours.yaml`). La section « Échéance » de `NOW.md` donne le rythme requis, le rythme observé et la date de fin projetée (`plan.rythme`) : la lire à l'utilisateur en début de séance.
 
 ## Pendant une séance d'exercices (aller vite)
-- L'utilisateur travaille **seul**, sans échange ni photo au fil de l'eau. Bloqué, il lit le corrigé lui-même. Claude ne répond qu'aux questions qu'il pose (aide graduée s'il la demande : 1) une question qui oriente ; 2) la méthode ; 3) l'étape clé ; 4) la solution ; dès le palier 1, c'est `aide`).
+- L'utilisateur travaille **seul**, sans échange ni photo au fil de l'eau (sauf « regarde », à sa demande). Bloqué, il lit le corrigé lui-même. Claude ne répond qu'aux questions qu'il pose (aide graduée s'il la demande : 1) une question qui oriente ; 2) la méthode ; 3) l'étape clé ; 4) la solution ; dès le palier 1, c'est `aide`).
 - **À la fin**, il envoie en une fois la rédaction des exercices **nouveaux** (première fois). Pour une reprise, il ne donne que le résultat.
 - **Correction rapide**, exercice par exercice : seulement l'endroit précis de chaque erreur, classée coquille / petite erreur / vraie faute, puis la catégorie proposée. Ne rien faire refaire, ne pas débattre. Ne jamais valider une erreur par gentillesse.
+- **« Regarde »** : l'utilisateur écrit sur papier, un téléphone (Iriun) filme sa feuille. Sur « regarde », lancer `python tools/regarde.py`, lire l'image avec Read, puis répondre en deux points : 1) ce qui ne va pas (ou « rien à redire jusqu'ici ») ; 2) un indice. Ne jamais donner la solution ni compléter une étape non écrite. Illisible ou mal cadré : le dire et demander de recadrer. Ne décrire que la feuille. Un indice compte comme une aide (palier 1).
 - **Bloqué ou pas compris** (`aide`, `non_fait`) : là seulement, on reprend avec Claude (au debrief, 5 min au plus) : l'étape du blocage, comment l'idée se trouvait.
 - **Deux sortes de reprises** (`plan.py`) : dernier résultat `aide`/`non_fait` → reprise avec Claude en fin de séance ; `reussi`/`presque` → « Reprises seul dans Anki », hors séance : l'utilisateur dit seulement ce qu'il a réussi ou raté, et on l'enregistre.
 - **Corrigés** : `officiel` d'abord (ouvrir le PDF à la page de `corrige.ref`). Sinon, une solution rédigée par Claude porte la mention « vérifiée par Claude, à confirmer », avec les étapes douteuses signalées. Un corrigé officiel peut être faux : le dire s'il l'est.
@@ -46,6 +47,7 @@ Système de révision du S5 de L3 à Paris Cité (topologie, mesure, modélisati
 - Fin de séance : `python tools/plan.py bilan [--date AAAA-MM-JJ]` → bilan réel à recopier dans le journal.
 - Simulation d'une date du calendrier (hors workflow) : `python tools/plan.py jour --date AAAA-MM-JJ` : affiche le plan, n'écrit rien (`--ecrire` pour écrire `NOW.md` et `state/`).
 - Résultat d'un exercice : `python tools/resultat.py ajouter …` (`--questions "Q1=reussi,Q2=presque"` : suivi par sous-question, la reprise ne redemande que ce qui manque) ; profil : `python tools/resultat.py profil`.
+- Voir la feuille : `python tools/regarde.py [--lister | --camera N]` (une image dans `D:\Temp\regarde`, gardée 7 jours).
 - Cohérence : `python tools/check.py` (avant chaque commit).
 - Cartes : `python tools/anki.py [--dry-run]`.
 - Anki en ligne (AnkiConnect) : `python tools/anki_connect.py importer|fusionner [--dry-run]|ranger [--dry-run]|annuler`. Chaque chapitre a ses sous-paquets `::Cours` et `::Exercices`.
