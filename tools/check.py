@@ -94,6 +94,39 @@ def verifier_comprehension(data, notions, exos, aujourdhui=None) -> list[str]:
     return erreurs
 
 
+def verifier_intuition(data, exos) -> list[str]:
+    """`state/intuition.yaml` : `{matiere: [{id, raison}]}` (écrit par la session qui choisit les exercices d'intuition)."""
+    if not data:
+        return []
+    if not isinstance(data, dict):
+        return ["intuition.yaml : dictionnaire {matiere: [{id, raison}]} attendu"]
+    erreurs, vus = [], set()
+    for m, liste in data.items():
+        if m not in E.MATIERES:
+            erreurs.append(f"intuition.yaml : matière inconnue ({m})")
+            continue
+        if not isinstance(liste, list):
+            erreurs.append(f"intuition.yaml : {m} : liste attendue")
+            continue
+        for x in liste:
+            i = x.get("id") if isinstance(x, dict) else None
+            if not i:
+                erreurs.append(f"intuition.yaml : {m} : entrée sans id ({x})")
+                continue
+            if i not in exos:
+                erreurs.append(f"intuition.yaml : exercice inconnu ({i})")
+            elif exos[i].get("matiere") != m:
+                erreurs.append(f"intuition.yaml : {i} est un exercice de {exos[i].get('matiere')}, pas de {m}")
+            elif not E.planifiable(exos[i]):
+                erreurs.append(f"intuition.yaml : {i} n'est pas planifiable (doublon ou indisponible)")
+            if i in vus:
+                erreurs.append(f"intuition.yaml : {i} en double")
+            vus.add(i)
+            if not str(x.get("raison") or "").strip():
+                erreurs.append(f"intuition.yaml : {i} sans raison")
+    return erreurs
+
+
 def verifier(racine=E.RACINE) -> list[str]:
     erreurs = []
     # 1. chargement de tous les YAML
@@ -112,6 +145,7 @@ def verifier(racine=E.RACINE) -> list[str]:
             for e in data or []:
                 if e.get("id") in exos:
                     erreurs.append(f"{nom(f)} : id en double {e['id']}")
+                e.setdefault("matiere", f.parent.name)
                 exos[e.get("id")] = e
                 for c in CHAMPS_EXERCICE:
                     if c not in e:
@@ -140,8 +174,14 @@ def verifier(racine=E.RACINE) -> list[str]:
             for c in ["minutes_reprises_max", "cartes_par_jour"]:
                 assert c not in dispo or (isinstance(dispo[c], int) and dispo[c] >= 0), f"{c} : entier positif attendu"
             for x in dispo.get("exceptions", []):
-                assert E.type_exception(x) in ("off", "quota"), f"type d'exception inconnu ({x['type']})"
+                assert E.type_exception(x) in ("off", "quota", "veille"), f"type d'exception inconnu ({x['type']})"
+                if E.type_exception(x) == "veille":        # 15/12/2026 : une date et des matières
+                    E.en_date(x["date"])
+                    inconnues = [m for m in x.get("matieres") or [] if m not in E.MATIERES]
+                    assert not inconnues, f"veille du {x['date']} : matière inconnue ({', '.join(map(str, inconnues))})"
+                    continue
                 assert E.en_date(x["du"]) <= E.en_date(x["au"]), f"période inversée ({x['du']}..{x['au']})"
+            assert isinstance(dispo.get("examens_blancs_dates", False), bool), "examens_blancs_dates : booléen attendu"
         except (AssertionError, KeyError, ValueError, TypeError) as ex:
             erreurs.append(f"state/dispo.yaml : {ex}")
 
@@ -322,6 +362,9 @@ def verifier(racine=E.RACINE) -> list[str]:
 
     # 5 quater. modèle de compréhension (le fichier absent ou `notions: {}` est valide)
     erreurs += verifier_comprehension(charges.get(racine / "state" / "comprehension.yaml"), notions, exos)
+
+    # 5 quinquies. exercices d'intuition (15/12/2026) : le fichier absent ou vide est valide
+    erreurs += verifier_intuition(charges.get(racine / "state" / "intuition.yaml"), exos)
 
     # 6. blocs.yaml et avancement_cours.yaml
     blocs = charges.get(racine / "state" / "blocs.yaml")

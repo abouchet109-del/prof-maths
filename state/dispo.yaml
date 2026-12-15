@@ -30,6 +30,12 @@ exceptions:
   - {type: "off", du: 2026-11-21, au: 2026-11-22}
   - {type: "off", du: 2026-12-19, au: 2026-12-22}   # 15/12/2026 : l'utilisateur ne peut pas travailler du 19 au 22 inclus
   - {type: quota, du: 2026-12-21, au: 2027-01-03, minutes_exercices_jour: 240}
+  # 15/12/2026 : veille d'examen = aucun exercice nouveau pour ces matières ; si toutes les matières encore actives
+  # ce jour-là y sont, capacité 0 (comme un jour off pour les exercices). Section « Veille d'examen » de NOW.md.
+  - {type: veille, date: 2027-01-06, matieres: [topologie]}          # topologie : examen le 07/01 ; mesure et proba continuent
+  - {type: veille, date: 2027-01-10, matieres: [mesure, proba]}      # examens la semaine du 11/01 (veille du lundi 11/01 supposé)
+examens_blancs_dates: true       # 15/12/2026 : un examen blanc chronométré par matière (dernière année d'annale, copie de
+                                 # l'examen final), entre J-4 et J-2 de son examen ; mesure : aucun (pas d'annale de Paris Cité)
 rotation_ponderee: true          # 09/12/2026 : la matière du bloc = celle qui a le plus de vital + important restant,
                                  # jamais celle de la veille (la topologie revient plus souvent)
 cartes_d_un_coup: [modelisation, proba]  # 14/12/2026 : au prochain bloc de modélisation, toutes ses cartes de cours restantes ; 15/12 : le bloc de l’une apporte aussi celles de l’autre (proba dans sa limite)

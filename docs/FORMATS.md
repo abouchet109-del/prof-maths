@@ -299,6 +299,13 @@ Ensembles : **à consolider** = niveau `inconnue`, `recitee` ou `fragile`, ou au
 - **Reste non détaillé** : si l'exercice n'avait qu'un résultat global, la première tentative détaillée ajoute la pseudo-question `reste` à cet ancien niveau (`etat.maj_questions`). Une reprise « Q3=reussi » ne rend donc pas l'exercice acquis. `complet: true` (`--complet`) dit que la liste couvre tout l'exercice et retire ce reste.
 - La première tentative détaillée liste toutes les questions. `check.py` refuse un `resultat` différent du moins bon de `questions`, une question au résultat invalide, `reussi` avec un palier d'aide, `aide` au palier 0, deux résultats du même exercice le même jour, et une carte d'exercice sans corrigé officiel dont la source ne dit pas « Pas de corrigé officiel ».
 
+## Calendrier de fin de semestre (`state/dispo.yaml`, règles du 15/12/2026)
+- Exception **`veille`** : `{type: veille, date: 2027-01-06, matieres: [topologie]}` (`matieres` absent : toutes). Une date, pas une période (pas de `du`/`au`). Aucun exercice nouveau pour ces matières ce jour-là ; si toutes les matières encore actives y sont, `minutes_exercices` et `minutes_cours` du jour valent 0 (`etat.jour_info` : `veille_jour: true`, le jour n'est pas `off`), sinon `info["veille"]` liste les matières. `check.py` refuse une date invalide ou une matière inconnue.
+- **`examens_blancs_dates: true`** : active les examens blancs datés (J-4 à J-2 de l'examen de la matière, `examens_par_matiere` puis `examens`). Une annale peut porter `annale.duree_min` (minutes) pour fixer la durée chronométrée du blanc ; sinon topologie 2 h, modélisation et proba 1 h 30, mesure 2 h.
+
+## Exercices d'intuition (`state/intuition.yaml`)
+Écrit par la session qui choisit ces exercices, jamais modifié par `plan.py` : `{matiere: [{id, raison}]}`, par exemple `mesure: [{id: mes-td3-ex07, raison: "…"}]`. `id` : un exercice planifiable de cette matière ; `raison` : une phrase (affichée dans `NOW.md`). Fichier absent ou vide : valide, sans effet. `check.py` refuse une matière inconnue, un exercice inconnu, d'une autre matière ou non planifiable, un doublon, une raison vide.
+
 ## Corrigés
 Un corrigé officiel peut contenir une erreur (constaté sur le corrigé de `mes-td1-ex05`, où lim sup et lim inf sont inversées) : en cas de désaccord au debrief, on vérifie plutôt que de trancher par autorité.
 

@@ -43,6 +43,11 @@ LOT_ANKI = 40               # cartes interrogées à la fois dans Anki
 TAGS_PRIORITAIRES = {"erreur", "exercice"}   # cartes d'erreurs et d'exercices : toujours en tête de leur liste « à apprendre »
 NOMS = {"topologie": "Topologie", "mesure": "Mesure", "proba": "Probabilités", "modelisation": "Modélisation"}
 PART_CAPACITE = 1.25 / len(E.MATIERES)   # part de la capacité restante au-delà de laquelle on alerte
+# 15/12/2026 : examen blanc daté. Pas avant J-BLANC_DEBUT de l'examen de la matière, et au plus tard à J-BLANC_FIN.
+BLANC_DEBUT = 4
+BLANC_FIN = 2
+DUREE_BLANC = {"topologie": 120, "modelisation": 90, "proba": 90, "mesure": 120}   # minutes d'examen (mesure : 2 h par défaut)
+BLANC_COMPLET = 0.5     # la copie de l'examen final, limitée au programme, doit couvrir au moins cette part de la durée
 
 
 def contexte(racine=E.RACINE) -> dict:
@@ -64,6 +69,7 @@ def contexte(racine=E.RACINE) -> dict:
         "seances": E.charger_yaml(racine / "state" / "seance.yaml", {}),
         "exportees": charger_exportees(racine),
         "comprehension": E.charger_yaml(racine / "state" / "comprehension.yaml", {}),
+        "intuition": E.charger_yaml(racine / "state" / "intuition.yaml", {}),     # 15/12/2026 (écrit par une autre session)
     }
 
 
@@ -121,6 +127,49 @@ def _derniere_annee(exos) -> dict:
         if e.get("annale_prioritaire") and e.get("annale"):
             res[e["matiere"]] = max(res.get(e["matiere"], ""), _annee(e))
     return res
+
+
+def intuition_ids(ctx) -> dict[str, dict]:
+    """Exercices d'intuition (règle du 15/12/2026, `state/intuition.yaml` : `{matiere: [{id, raison}]}`) :
+    id -> {matiere, raison}, dans l'ordre du fichier. Fichier absent ou vide : rien."""
+    res: dict[str, dict] = {}
+    donnees = ctx.get("intuition")
+    for m, liste in (donnees.items() if isinstance(donnees, dict) else []):
+        for x in liste or []:
+            if isinstance(x, dict) and x.get("id"):
+                res.setdefault(x["id"], {"matiere": m, "raison": str(x.get("raison") or "")})
+    return res
+
+
+def examens_blancs(ctx, exos, dates: bool) -> dict[str, list[dict]]:
+    """Examen blanc de chaque matière : les exercices de sa dernière année d'annale (`_derniere_annee`) dans le
+    périmètre du cours. Avec `dates` (dispo `examens_blancs_dates`, 15/12/2026), seulement la copie de l'examen
+    final (`nature: exam`) de cette année, si elle existe : un partiel de la même année reste une annale ordinaire
+    (sinon le blanc dépasserait de loin la durée de l'examen), sauf si cette copie, limitée au programme, couvre
+    moins de BLANC_COMPLET de la durée : on la complète alors par le partiel de la même année (proba : l'examen
+    2025-26 n'a qu'un exercice sur trois chapitres). La mesure n'a pas d'annale de Paris Cité : aucun."""
+    res = {}
+    for m, annee in _derniere_annee(exos).items():
+        es = [e for e in exos if e["matiere"] == m and e.get("annale_prioritaire") and e.get("annale")
+              and _annee(e) == annee and dans_perimetre(ctx, e)]
+        if dates:
+            exam = [e for e in es if (e["annale"] or {}).get("nature") == "exam"]
+            if exam and sum(e["temps_min"] for e in exam) >= BLANC_COMPLET * duree_blanc(m, es):
+                es = exam
+        if es:
+            res[m] = es
+    return res
+
+
+def duree_blanc(m, es) -> int:
+    """Durée chronométrée (minutes) : `annale.duree_min` si l'annale la donne, sinon DUREE_BLANC de la matière."""
+    d = next((e["annale"]["duree_min"] for e in es if (e.get("annale") or {}).get("duree_min")), None)
+    return int(d or DUREE_BLANC.get(m, 120))
+
+
+def heures(minutes: int) -> str:
+    h, mn = divmod(int(minutes), 60)
+    return f"{h} h" + (f" {mn:02d}" if mn else "") if h else f"{mn} min"
 
 
 # ------------------------------------------------------- modèle de compréhension (state/comprehension.yaml)
@@ -332,10 +381,13 @@ def bilan(ctx, d: dt.date, exos, etats, info=None) -> dict:
     c'est ce qu'on coupe en premier si la marge est négative (les annales, elles, ne sont jamais coupées).
     `info` : budget réel du jour `d` si on y travaille alors que le calendrier le dit off (séance)."""
     par = {m: {"annales": 0, "vital": 0, "important": 0} for m in E.MATIERES}
+    intu = intuition_ids(ctx)
     for e in exos:
         if etats[e["id"]]["etat"] == "maitrise" or not dans_perimetre(ctx, e):
             continue
-        if e.get("annale_prioritaire"):
+        if e["id"] in intu:           # 15/12/2026 : l'intuition entre dans l'objectif quelle que soit l'importance
+            par[e["matiere"]]["intuition"] = par[e["matiere"]].get("intuition", 0) + e["temps_min"]
+        elif e.get("annale_prioritaire"):
             par[e["matiere"]]["annales"] += e["temps_min"]
         elif E.categorie(e) in ("vital", "important"):
             par[e["matiere"]][E.categorie(e)] += e["temps_min"]
@@ -350,10 +402,15 @@ def bilan(ctx, d: dt.date, exos, etats, info=None) -> dict:
     actives = [m for m in E.MATIERES if fins[m] >= d]
     total = sum(sum(par[m].values()) for m in actives)
     groupes = []
+    jours_liste = list(E.jours(d, fin))
     for D in sorted({fins[m] for m in actives}):
         n = (D - d).days + 1
-        groupes.append({"fin": D, "charge": sum(sum(par[m].values()) for m in actives if fins[m] <= D),
-                        "minutes": minutes[:n], "jours": sum(1 for x in minutes[:n] if x > 0)})
+        ms = [m for m in actives if fins[m] <= D]
+        # 15/12/2026 : un jour où toutes les matières du groupe sont en veille d'examen ne compte pas pour lui
+        mins = [x if not (v := E.veille_matieres(dispo, j)) or any(m not in v for m in ms) else 0
+                for x, j in zip(minutes[:n], jours_liste[:n])]
+        groupes.append({"fin": D, "charge": sum(sum(par[m].values()) for m in ms),
+                        "minutes": mins, "jours": sum(1 for x in mins if x > 0)})
     # Calibrage (demande du 04/12/2026 : « je travaille plus s'il le faut ») : chaque jour de travail reçoit au moins
     # la charge restante divisée par le nombre de jours de travail restants, pour tout finir avant `fin` ; avec des
     # échéances par matière, le plus exigeant des groupes (charge jusqu'à D / jours jusqu'à D).
@@ -372,9 +429,15 @@ def bilan(ctx, d: dt.date, exos, etats, info=None) -> dict:
             "besoin_jour": besoin, "besoin_brut": besoin_brut}
 
 
-def jours_travail(dispo, d: dt.date, fin: dt.date) -> int:
-    """Jours de travail (minutes d'exercices > 0) de `d` à `fin` inclus."""
-    return sum(1 for j in E.jours(d, fin) if E.jour_info(dispo, j)["minutes_exercices"] > 0)
+def jours_travail(dispo, d: dt.date, fin: dt.date, matieres=None) -> int:
+    """Jours de travail (minutes d'exercices > 0) de `d` à `fin` inclus. `matieres` (15/12/2026) : un jour où
+    toutes ces matières sont en veille d'examen ne compte pas pour elles."""
+    def utile(j):
+        if E.jour_info(dispo, j)["minutes_exercices"] <= 0:
+            return False
+        v = E.veille_matieres(dispo, j) if matieres else None
+        return not (v and all(m in v for m in matieres))
+    return sum(1 for j in E.jours(d, fin) if utile(j))
 
 
 # ------------------------------------------------------------------ plan du jour
@@ -437,7 +500,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
             "matiere": None, "sous_chapitre": None, "vitaux": None, "courants": {},
             "bilan": bilan(ctx, d, exos, etats, info if seance else None), "seance": seance,
             "dernier_jour": max((E.en_date(r["date"]) for r in resultats if E.en_date(r["date"]) < d), default=None)}
-    if info["off"]:
+    if info["off"] or info.get("veille_jour"):    # 15/12/2026 : veille de toutes les matières actives : aucun exercice
         return plan
     if plan["bilan"]["besoin_jour"] > info["minutes_exercices"]:
         info = plan["info"] = {**info, "minutes_exercices": plan["bilan"]["besoin_jour"], "calibre": True}
@@ -454,6 +517,12 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         plan["minutes"] += e["temps_min"]
         return True
 
+    # 15/12/2026 : une matière en veille d'examen n'a aucun exercice ce jour-là ; l'intuition (state/intuition.yaml)
+    # a sa propre voie, après la base de la matière : la base (bloc, annales) ne la voit pas.
+    veille = set(info.get("veille") or [])
+    exos_tous = [e for e in exos if e["matiere"] not in veille]
+    intu = intuition_ids(ctx)
+    exos = [e for e in exos_tous if e["id"] not in intu]
     limites = ctx.get("avancement") or {}
     par_sc = {m: exercices_par_sc(exos, m) for m in E.MATIERES}
     courants = {m: sous_chapitre_courant(par_sc[m], etats, limites.get(m)) for m in E.MATIERES}
@@ -465,7 +534,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     # (a) reprises dues, toutes matières : à revoir d'abord, puis les plus en retard ; plafonnées.
     # La plus urgente passe même si elle dépasse seule le plafond (sinon elle ne serait jamais reprise).
     plafond = ctx["dispo"].get("minutes_reprises_max", REPRISES_MAX_DEFAUT)
-    dus = [e for e in exos if etats[e["id"]]["est_du"]]
+    dus = [e for e in exos_tous if etats[e["id"]]["est_du"]]
     dus.sort(key=lambda e: (etats[e["id"]]["etat"] != "a_revoir", e["id"] not in prio, etats[e["id"]]["du"], e["ordre"]))
     reprises = 0
     qmap, pmap = E.questions(resultats, d), E.points(resultats, d)
@@ -486,9 +555,14 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
 
     # (b) au plus une annale prioritaire jamais tentée, si son sous-chapitre est passé ;
     # la dernière année de chaque matière = examen blanc, réservé à la période quota.
-    derniere = _derniere_annee(exos)
+    derniere = _derniere_annee(plan["exos"])
+    dates = bool(ctx["dispo"].get("examens_blancs_dates"))
+    blancs = examens_blancs(ctx, plan["exos"], dates)
+    bl_ids = {e["id"] for es in blancs.values() for e in es}
 
     def blanc(e):
+        if dates:      # 15/12/2026 : le blanc est la copie de l'examen final de la dernière année (examens_blancs)
+            return e["id"] in bl_ids
         return bool(e.get("annale")) and _annee(e) == derniere.get(e["matiere"])
 
     marge = plan["bilan"]["marge"]
@@ -496,6 +570,45 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     fins = plan["bilan"]["fins"]
     exos_p = [e for e in exos if dans_perimetre(ctx, e)]      # 14/12/2026 : limite de cours (proba : ch. 1 à 3)
     plan["phase_annales"] = phase_annales(exos_p, etats, fins, E.fin_base(ctx["dispo"])) if fin_annales else None
+
+    # (b0) 15/12/2026 : examen blanc daté (dispo `examens_blancs_dates`). Jamais avant J-BLANC_DEBUT de l'examen de la
+    # matière ; à partir de là, il passe en tête chaque jour jusqu'à ce qu'il soit fait (visé : au plus tard J-BLANC_FIN).
+    # Un seul par jour, l'examen le plus proche d'abord ; entier, même s'il dépasse un peu le budget du jour.
+    if dates:
+        prets = []
+        for m, es in blancs.items():
+            examen = E.examen_matiere(ctx["dispo"], m)
+            reste_m = [e for e in es if etats[e["id"]]["etat"] == "jamais"]
+            if m in veille or fins.get(m, d) < d or not reste_m or not (examen - dt.timedelta(BLANC_DEBUT) <= d < examen):
+                continue
+            prets.append((d > examen - dt.timedelta(BLANC_FIN), examen, E.MATIERES.index(m), m, reste_m))
+        if prets:      # d'abord ceux dont la fenêtre J-4..J-2 est encore ouverte, l'examen le plus proche en premier
+            _, examen, _, m, reste_m = min(prets, key=lambda t: t[:3])
+            besoin = sum(e["temps_min"] for e in reste_m)
+            if besoin > restant:
+                info = plan["info"] = {**info, "minutes_exercices": info["minutes_exercices"] + besoin - restant}
+                restant = besoin
+            for e in reste_m:
+                ajouter(e, "blanc")
+            plan["blanc"] = {"matiere": m, "annee": derniere[m], "examen": examen, "duree": duree_blanc(m, blancs[m]),
+                             "complete": len({e["annale"].get("nature") for e in blancs[m]}) > 1}
+
+    # (b1) 15/12/2026 : exercices d'intuition (state/intuition.yaml) : une matière n'y passe qu'une fois tous ses vitaux,
+    # importants et annales (hors examen blanc) vus ; ils passent avant son examen blanc, quelle que soit leur importance.
+    for m in E.CYCLE:
+        if not any(v["matiere"] == m for v in intu.values()) or m in veille or fins.get(m, d) < d:
+            continue
+        base = [e for e in exos_p if e["matiere"] == m and e["id"] not in bl_ids
+                and (e.get("annale_prioritaire") or E.categorie(e) in ("vital", "important"))]
+        if all(etats[e["id"]]["etat"] in E.ACQUIS for e in base):
+            for e in exos_tous:
+                if e["id"] in intu and intu[e["id"]]["matiere"] == m and etats[e["id"]]["etat"] == "jamais" \
+                        and dans_perimetre(ctx, e):
+                    ajouter(e, "intuition")
+    if dates:
+        annales_filtre = lambda es: [e for e in es if e["id"] not in bl_ids]    # noqa: E731
+    else:
+        annales_filtre = lambda es: es                                          # noqa: E731
     if fin_annales:
         # Règle du 04/12/2026 : aucune annale tant qu'un exercice vital ou important (hors annales), toutes
         # matières, n'est pas réussi seul une fois ; ensuite, les annales remplissent la séance.
@@ -520,7 +633,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
             rang[e["id"]] = (vus_m[e["matiere"]] + 0.5) / nb[e["matiere"]]
             vus_m[e["matiere"]] += 1
         annales.sort(key=lambda e: (rang[e["id"]], E.MATIERES.index(e["matiere"]) if e["matiere"] in E.MATIERES else 9))
-    annales = [e for e in annales if fins.get(e["matiere"], d) >= d and dans_perimetre(ctx, e)]   # 12/12, 14/12/2026
+    annales = annales_filtre([e for e in annales if fins.get(e["matiere"], d) >= d and dans_perimetre(ctx, e)])   # 12/12, 14/12/2026
     for e in annales:
         if ajouter(e, "annale " + _annee(e)) and not info["quota"] and not fin_annales:
             break   # hors période quota : une annale par jour au plus
@@ -538,7 +651,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         # 12/12/2026 : rapportée aux jours de travail jusqu'à l'échéance de la matière (rythme requis), pour
         # qu'une matière examinée plus tard s'étale ; même échéance partout = même ordre qu'avant.
         par = plan["bilan"]["par"]
-        charge = {k: (v["vital"] + v["important"]) / max(1, jours_travail(ctx["dispo"], d, fins[k]))
+        charge = {k: (v["vital"] + v["important"]) / max(1, jours_travail(ctx["dispo"], d, fins[k], [k]))
                   for k, v in par.items()}
     m = matiere_du_jour(ctx.get("blocs"), resultats, d, rotation, charge,
                         ctx["dispo"].get("au_moins_une_fois_par_semaine"))
@@ -975,7 +1088,7 @@ def anki(ctx, plan, client=None) -> dict:
                 if str(k) < d and str(k) in faits for n in ns}
         libres = [c for c in ctx["cartes"] if c["id"] not in avant] + cartes_anciennes(ctx, deja)
     ordre = ordre_cartes(ctx, plan, libres)
-    off = plan["info"]["off"]
+    off = plan["info"]["off"] or bool(plan["info"].get("veille_jour"))     # 15/12/2026 : veille = pas de nouvelle carte
     # Règle du 23/11/2026 : on compte en NOTIONS (toutes leurs cartes), assez pour que toutes les notions de
     # cours encore à apprendre (toutes matières) le soient avant `fin_cartes`.
     cours = [c["id"] for c in libres if not est_carte_exercice(c)]
@@ -1104,10 +1217,12 @@ def enregistrer_bloc(racine, ctx, plan):
 
 
 # ------------------------------------------------------------------ échéance
-def dans_objectif(e) -> bool:
-    """Objectif de l'échéance (choix du 10/11/2026) : annales de Paris Cité, vital et important.
-    Secondaire et exotique passent après, s'il reste du temps."""
-    return bool(e.get("annale_prioritaire")) or E.categorie(e) in ("vital", "important")
+def dans_objectif(e, ctx=None) -> bool:
+    """Objectif de l'échéance (choix du 10/11/2026) : annales de Paris Cité, vital et important, plus les
+    exercices d'intuition (15/12/2026, quelle que soit leur importance). Secondaire et exotique passent
+    après, s'il reste du temps."""
+    return (bool(e.get("annale_prioritaire")) or E.categorie(e) in ("vital", "important")
+            or (ctx is not None and e["id"] in intuition_ids(ctx)))
 
 
 def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
@@ -1120,7 +1235,7 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
     - fin_projetee : date à ce rythme (None si aucun acquis sur 7 jours) ;
     - minutes_jour : minutes d'exercices par jour de travail pour tenir la charge."""
     resultats = ctx["resultats"] if resultats is None else resultats
-    objectif = [e for e in exos if dans_objectif(e) and dans_perimetre(ctx, e)]
+    objectif = [e for e in exos if dans_objectif(e, ctx) and dans_perimetre(ctx, e)]
     reste = [e for e in objectif if etats[e["id"]]["etat"] not in E.ACQUIS]
     qmap = E.questions(resultats, d)
     nb_reste = len(reste)
@@ -1134,7 +1249,7 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
     groupes = []
     for D in sorted({fins.get(e["matiere"], E.fin_base(dispo)) for e in reste} or {E.fin_base(dispo)}):
         rs = [e for e in reste if fins.get(e["matiere"], d) <= D]
-        groupes.append((D, rs, jours_travail(dispo, d, D)))
+        groupes.append((D, rs, jours_travail(dispo, d, D, {e["matiere"] for e in rs})))
     avant = _etats(objectif, resultats, d - dt.timedelta(8), premier_passage(ctx))
     hier = _etats(objectif, resultats, d - dt.timedelta(1), premier_passage(ctx))
     observe = sum(1 for e in objectif if hier[e["id"]]["etat"] in E.ACQUIS and avant[e["id"]]["etat"] not in E.ACQUIS)
@@ -1208,7 +1323,8 @@ def echeance(ctx, plan) -> list[str]:
     for m in E.MATIERES:
         v = b["par"][m]
         tot = sum(v.values())
-        ligne = f"- {m} : {tot} min (annales {v['annales']}, vital {v['vital']}, important {v['important']})"
+        ligne = (f"- {m} : {tot} min (annales {v['annales']}, vital {v['vital']}, important {v['important']}"
+                 + (f", intuition {v['intuition']}" if v.get("intuition") else "") + ")")
         if tot > part:
             ligne += f" — **dépasse sa part ({round(part)} min)**"
         lignes.append(ligne)
@@ -1223,6 +1339,13 @@ def echeance(ctx, plan) -> list[str]:
         par_m = ctx["dispo"].get("examens_par_matiere") or {}
         lignes.append("- Examens : " + "".join(f"{m} le {v} ; " for m, v in par_m.items())
                       + f"autres : semaine du {ctx['dispo']['examens']} (à confirmer).")
+    if ctx["dispo"].get("examens_blancs_dates"):     # 15/12/2026
+        bl = examens_blancs(ctx, plan["exos"], True)
+        lignes.append(f"- Examens blancs (de J-{BLANC_DEBUT} à J-{BLANC_FIN} de l'examen, un par jour au plus) : "
+                      + " ; ".join(f"{m} dès le {E.examen_matiere(ctx['dispo'], m) - dt.timedelta(BLANC_DEBUT)}"
+                                   for m in E.MATIERES if m in bl)
+                      + ("" if all(m in bl for m in E.MATIERES) else " ; aucun pour "
+                         + ", ".join(m for m in E.MATIERES if m not in bl) + " (pas d'annale de Paris Cité)") + ".")
     return lignes
 
 
@@ -1241,6 +1364,15 @@ def _ref(n) -> str:
     if s.get("fichier"):
         return f"{s['fichier']} p.{s['page']}" if s.get("page") else s["fichier"]
     return "prérequis L1-L2" if est_prerequis(n) else "sans source"
+
+
+PAQUETS_ANKI = {"topologie": "Topologie", "mesure": "Mesure et intégration", "modelisation": "Modélisation",
+                "proba": "Probabilités 5"}      # = anki.MATIERES (anki.py importe genanki : pas d'import ici)
+
+
+def paquet_anki(m) -> str:
+    """Paquet Anki d'une matière (`deck:` inclut ses sous-paquets `::Cours` et `::Exercices`)."""
+    return f"tg::Maths::L3 Paris Cité::{PAQUETS_ANKI[m]}"
 
 
 def _court(txt, n=60) -> str:
@@ -1265,6 +1397,11 @@ def a_consolider(ctx, plan) -> list[str]:
             choisies.append((i, n, c))
     choisies.sort(key=lambda t: (not _ouvertes(t[2]), NIVEAUX.index(t[2]["niveau"]) if t[2].get("niveau") in NIVEAUX else 9,
                                  E.cle_sc(_sc_notion(t[1])), t[0]))
+    return _lignes_consolider(choisies)
+
+
+def _lignes_consolider(choisies) -> list[str]:
+    """Mise en forme de la section « À consolider » : A_CONSOLIDER_MAX lignes puis « + k autres »."""
     lignes = []
     for i, n, c in choisies[:A_CONSOLIDER_MAX]:
         ouv = _ouvertes(c)
@@ -1275,6 +1412,40 @@ def a_consolider(ctx, plan) -> list[str]:
     if len(choisies) > A_CONSOLIDER_MAX:
         lignes.append(f"- + {len(choisies) - A_CONSOLIDER_MAX} autres")
     return lignes
+
+
+def a_consolider_matiere(ctx, m) -> list[str]:
+    """Veille d'examen (15/12/2026) : notions « À consolider » de la matière `m`, dans la limite du cours, les plus
+    faibles d'abord (même ordre que `a_consolider`)."""
+    lim = (ctx.get("avancement") or {}).get(m)
+    choisies = []
+    for i, c in _comp(ctx).items():
+        n = ctx["notions"].get(i)
+        if n and n.get("matiere") == m and est_a_consolider(c) \
+                and (not n.get("sous_chapitre") or _dans_limite(_sc_notion(n), lim)):
+            choisies.append((i, n, c))
+    choisies.sort(key=lambda t: (not _ouvertes(t[2]), NIVEAUX.index(t[2]["niveau"]) if t[2].get("niveau") in NIVEAUX else 9,
+                                 E.cle_sc(_sc_notion(t[1])), t[0]))
+    return _lignes_consolider(choisies)
+
+
+def lignes_veille(ctx, plan) -> list[str]:
+    """Section « Veille d'examen » de NOW.md (règle du 15/12/2026) : aucun exercice nouveau ; relire les erreurs et
+    les méthodes ; notions à consolider et recherche Anki (cours et exercices) des matières concernées."""
+    ms = [m for m in E.MATIERES if m in (plan["info"].get("veille") or [])]
+    if not ms:
+        return []
+    L = ["## Veille d'examen : " + " ; ".join(f"{NOMS[m]} (examen le {E.examen_matiere(ctx['dispo'], m)})" for m in ms),
+         "- Aucun exercice nouveau. Relis tes erreurs (cartes d'erreurs, coquilles et points d'attention de tes cartes "
+         "d'exercices) et les méthodes (" + ", ".join(f"`matieres/{m}/methodes.yaml`" for m in ms) + ")."]
+    for m in ms:
+        cons = a_consolider_matiere(ctx, m)
+        L += [f"- À consolider, {NOMS[m].lower()} :"] + [("  " + x) for x in cons] if cons else \
+            [f"- À consolider, {NOMS[m].lower()} : rien."]
+    for m in ms:
+        L.append(f"- Anki, {NOMS[m].lower()} (cours et exercices ; paquet filtré, « replanifier » décoché) : "
+                 f"`\"deck:{paquet_anki(m)}\" -is:suspended`")
+    return L
 
 
 def reprises_en_plus(ctx, plan) -> list[dict]:
@@ -1291,7 +1462,8 @@ def reprises_en_plus(ctx, plan) -> list[dict]:
 
 def rediger(ctx, plan, cartes) -> list[str]:
     d, info = plan["date"], plan["info"]
-    nature = info["raison"] if info["off"] else ("quota" if info["quota"] else "normal")
+    nature = info["raison"] if info["off"] else ("veille d'examen" if info.get("veille_jour")
+                                                 else "quota" if info["quota"] else "normal")
     if plan.get("seance"):
         nature = info["raison"] or nature
         L = [f"# NOW — séance {JOURS[d.weekday()]} {d}{' ' + plan['heure'] if plan.get('heure') else ''} ({nature})", ""]
@@ -1299,6 +1471,8 @@ def rediger(ctx, plan, cartes) -> list[str]:
         L = [f"# NOW — {JOURS[d.weekday()]} {d} ({nature})", ""]
     if info["off"]:
         L.append("Aucun exercice aujourd'hui.")
+    elif info.get("veille_jour"):          # 15/12/2026 : veille de toutes les matières encore actives
+        L += ["Aucun exercice nouveau aujourd'hui.", ""] + lignes_veille(ctx, plan)
     else:
         if plan["matiere"]:
             x, y = plan["vitaux"]
@@ -1315,13 +1489,23 @@ def rediger(ctx, plan, cartes) -> list[str]:
         # Le choix des exercices ne change pas : les reprises dues restent réservées en premier dans le temps.
         affiches = plan["items"] + [(e, "plus") for e in plan.get("en_plus") or []]
         comp = f"Complément : {NOMS.get(plan.get('complement'), plan.get('complement'))}, après le bloc"
-        for titre, genre in (("Annale", "annale"), ("Bloc", "bloc"), (comp, "complément"),
+        bl = plan.get("blanc")
+        titre_blanc = (f"Examen blanc {NOMS[bl['matiere']].lower()} {bl['annee']}"
+                       + (" (examen + partiel, dans le programme)" if bl.get("complete") else "")
+                       + f" : en conditions réelles, {heures(bl['duree'])} chronométrées, sans notes ni corrigé "
+                       f"(examen le {bl['examen']})") if bl else ""
+        for titre, genre in (("Intuition (après la base, avant l'examen blanc ; comprendre, pas s'entraîner)", "intuition"),
+                             ("Examen blanc", "blanc"), ("Annale", "annale"), ("Bloc", "bloc"), (comp, "complément"),
                              ("Reprises (en fin de séance)", "reprise"),
                              ("Reprises en plus : toutes les autres à revoir, hors budget, à la toute fin", "plus")):
             groupe = [(e, g) for e, g in affiches if g.split(" ")[0] == genre]
             if not groupe:
                 continue
-            L.append(f"### {titre} ({sum(e['temps_min'] for e, _ in groupe)} min)")
+            if genre == "blanc":
+                L += [f"### {titre_blanc} ({sum(e['temps_min'] for e, _ in groupe)} min estimées)",
+                      "Ensuite, la copie est corrigée en séance : « regarde » ou Opus high (docs/PLAN.md)."]
+            else:
+                L.append(f"### {titre} ({sum(e['temps_min'] for e, _ in groupe)} min)")
             for e, g in groupe:
                 etiquette = g if genre == "annale" else ""
                 ligne = f"- [ ] `{e['id']}` {etiquette + ' · ' if etiquette else ''}{_court(e['titre'])} · {e['temps_min']} min · {_source(e)}"
@@ -1335,6 +1519,8 @@ def rediger(ctx, plan, cartes) -> list[str]:
                         ligne += f" ({', '.join(justes)} déjà juste{'s' if len(justes) > 1 else ''})"
                 if e.get("enonce") is None:
                     ligne += " · **énoncé à extraire**"
+                if genre == "intuition":
+                    ligne += " · intuition : " + _court(intuition_ids(ctx).get(e["id"], {}).get("raison", ""), 110)
                 L.append(ligne)
         if not plan["items"]:
             L.append("- (rien à planifier)")
@@ -1352,6 +1538,8 @@ def rediger(ctx, plan, cartes) -> list[str]:
         if ce:
             L += [f"Paquet filtré « Exercices seul » ({len(ce)} cartes d'exercices réussis ou presque ; "
                   "“replanifier” **coché** : Anki décide quand les revoir) :", "```", f"({_requete(ce)}) (is:due or is:new)", "```"]
+        if info.get("veille"):                   # veille d'une matière seulement : les autres travaillent
+            L += [""] + lignes_veille(ctx, plan)
         consolider = a_consolider(ctx, plan)
         if consolider:
             L += ["", "## À consolider"] + consolider

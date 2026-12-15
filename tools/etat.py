@@ -248,6 +248,23 @@ def fin_matiere(dispo, m) -> dt.date:
     return en_date(propre) if propre else fin_base(dispo)
 
 
+def examen_matiere(dispo, m) -> dt.date:
+    """Jour de l'examen d'une matière : `examens_par_matiere[m]`, sinon `examens` (modélisation : non daté,
+    on suppose le 04/01 ; règle du 15/12/2026)."""
+    propre = (dispo.get("examens_par_matiere") or {}).get(m)
+    return en_date(propre) if propre else en_date(dispo["examens"])
+
+
+def veille_matieres(dispo, d: dt.date) -> set[str]:
+    """Matières dont `d` est la veille d'examen (exceptions `{type: veille, date, matieres}` ; sans `matieres` :
+    toutes ; règle du 15/12/2026)."""
+    res: set[str] = set()
+    for ex in dispo.get("exceptions") or []:
+        if type_exception(ex) == "veille" and en_date(ex["date"]) == d:
+            res |= set(ex.get("matieres") or MATIERES)
+    return res
+
+
 def fin_globale(dispo) -> dt.date:
     """Dernier jour planifiable : la plus tardive des échéances."""
     return max([fin_base(dispo)] + [en_date(v) for v in (dispo.get("fin_par_matiere") or {}).values()])
@@ -263,6 +280,8 @@ def jour_info(dispo, d: dt.date) -> dict:
     if d < debut or d > fin:
         info.update(off=True, raison="hors période")
     for ex in dispo.get("exceptions", []):
+        if type_exception(ex) == "veille":          # 15/12/2026 : traitée plus bas (une date, pas une période)
+            continue
         if en_date(ex["du"]) <= d <= en_date(ex["au"]):
             if type_exception(ex) == "off":
                 info.update(off=True, raison="jour off")
@@ -272,6 +291,16 @@ def jour_info(dispo, d: dt.date) -> dict:
                 info["minutes_cours"] = ex.get("minutes_cours_jour", info["minutes_cours"])
     if info["off"]:
         info.update(minutes_exercices=0, minutes_cours=0)
+        return info
+    # Veille d'examen (règle du 15/12/2026) : aucun exercice nouveau pour les matières concernées. Si toutes les
+    # matières encore actives ce jour-là sont en veille, la capacité d'exercices et de cours du jour vaut 0
+    # (comme un jour off pour les exercices, mais le jour reste planifié : section « Veille d'examen »).
+    veille = veille_matieres(dispo, d)
+    if veille:
+        info["veille"] = sorted(veille)
+        actives = {m for m in MATIERES if fin_matiere(dispo, m) >= d}
+        if actives and actives <= veille:
+            info.update(minutes_exercices=0, minutes_cours=0, veille_jour=True)
     return info
 
 
