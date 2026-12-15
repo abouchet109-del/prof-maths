@@ -3,8 +3,8 @@ debut: 2026-11-03
 fin: 2027-01-03                  # rien n'est planifié après cette date
 examens: 2027-01-04              # « semaine du 9 janvier » (un samedi) : on vise le lundi 04/01 par prudence
 examens_a_confirmer: true        # dates exactes à confirmer
-examens_par_matiere: {mesure: 2027-01-11}   # 12/12/2026 : examen final de mesure la semaine du 11/01 (annoncé par l'utilisateur)
-fin_par_matiere: {mesure: 2027-01-10}       # 12/12/2026 : révisions de mesure jusqu'au dimanche 10/01 ; les autres matières
+examens_par_matiere: {mesure: 2027-01-11, topologie: 2027-01-07}   # 12/12/2026 : examen final de mesure la semaine du 11/01 ; 15/12/2026 : topologie le 07/01 (annoncés par l’utilisateur)
+fin_par_matiere: {mesure: 2027-01-10, topologie: 2027-01-06}   # 12/12/2026 : mesure jusqu’au dimanche 10/01 ; 15/12/2026 : topologie jusqu’au 06/01 ; les autres matières
                                  # gardent `fin` ; le calibrage tient chaque échéance (etat.fin_matiere)
 minutes_exercices_jour: 150            # 2 h d'exercices nouveaux + 30 min de reprises (choix du 10/11/2026)
 minutes_cours_jour: 30

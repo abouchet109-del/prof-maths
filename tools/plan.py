@@ -1213,9 +1213,9 @@ def echeance(ctx, plan) -> list[str]:
         lignes.append("- Échéances : " + " ; ".join(f"{m} le {E.fin_matiere(ctx['dispo'], m)}" for m in propres)
                       + (f" ; {', '.join(autres)} le {E.fin_base(ctx['dispo'])}" if autres else "") + ".")
     if ctx["dispo"].get("examens_a_confirmer"):
-        lignes.append(f"- Examens : semaine du {ctx['dispo']['examens']} (dates à confirmer)."
-                      + "".join(f" {m} : semaine du {v}." for m, v in
-                                (ctx["dispo"].get("examens_par_matiere") or {}).items()))
+        par_m = ctx["dispo"].get("examens_par_matiere") or {}
+        lignes.append("- Examens : " + "".join(f"{m} le {v} ; " for m, v in par_m.items())
+                      + f"autres : semaine du {ctx['dispo']['examens']} (à confirmer).")
     return lignes
 
 
