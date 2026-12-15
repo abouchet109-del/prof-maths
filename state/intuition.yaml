@@ -1,0 +1,13 @@
+# Exercices d'intuition (15/12/2026) : après la base de la matière, avant son examen blanc.
+mesure:
+  - {id: mes-cc1-2324-ex05, raison: "Comparer les modes de convergence : 1_[n,n+1] converge simplement mais pas en mesure, et la mesure finie est ce qui rend la convergence p.p. suffisante."}
+  - {id: mes-uvsq-chap-2-td2-ex7, raison: "Construire une fonction continue intégrable sans limite en +∞ (pics de plus en plus fins) : intégrable ne veut pas dire « tend vers 0 »."}
+  - {id: mes-cc2-2425-ex04, raison: "Tonelli sur une série pour obtenir une intégrale finie, donc une série finie p.p., donc un terme général qui tend vers 0 p.p. : l'astuce intégrale vers presque partout."}
+  - {id: mes-tdrev-ex04, raison: "Une union croissante de tribus n'est pas une tribu dans le cas infini : le passage du fini au dénombrable change tout."}
+  - {id: mes-td3-ex07, raison: "Être mesurable par rapport à σ(g), c'est être constant là où g l'est : comprendre ce qu'une tribu engendrée « voit » d'une fonction."}
+proba:
+  - {id: pro-uvsq-chap-2-ex-7, raison: "Indépendance deux à deux sans indépendance mutuelle, et l'indépendance qui n'est pas transitive : la définition, pas l'intuition naïve."}
+  - {id: pro-uvsq-chap-3-ex-12, raison: "Même loi n'est pas égalité p.s. : g(X) garde la loi mais XZ non, et (X,X) n'a pas de densité sur R² alors que X en a une."}
+  - {id: pro-uvsq-chap-2-ex-15, raison: "Le sophisme du procureur : confondre P(caractéristiques | innocent) et P(innocent | caractéristiques), à corriger par Bayes."}
+  - {id: pro-td4-ex03, raison: "Une loi ni discrète ni à densité (un atome plus une partie uniforme), lue sur la fonction de répartition et réalisée comme mélange."}
+  - {id: pro-td4-ex08, raison: "Deux lois différentes avec les mêmes moments (log-normale perturbée par sin(2πX)) : les moments ne caractérisent pas toujours la loi."}
