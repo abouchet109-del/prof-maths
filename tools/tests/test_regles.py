@@ -1844,6 +1844,13 @@ def test_cartes_d_un_coup_toute_la_matiere_du_bloc():
     assert tout[:5] == ["eT", "eM", "rev", "cA1", "cA3"] and set(tout) == TOUTES and len(tout) == len(TOUTES)
     c["dispo"]["cartes_d_un_coup"] = ["proba"]                    # autre matière : rien ne change
     assert P.anki(c, p, FauxAnki(TOUTES))["nouvelles"] == ["eT", "eM", "rev", "cA1", "cA3"]
+    c["dispo"]["cartes_d_un_coup"] = ["proba", "topologie"]       # 15/12/2026 : le bloc de l'une apporte les deux
+    a = P.anki(c, p, FauxAnki(TOUTES))
+    assert set(a["nouvelles"] + (a.get("requises") or [])) == TOUTES
+    c["avancement"] = {"topologie": "Chapitre 1 - X > 1.2"}        # jamais au-delà de la limite de cours
+    a = P.anki(c, p, FauxAnki(TOUTES))
+    tout = set(a["nouvelles"] + (a.get("requises") or []))
+    assert {"cA2", "cB1", "cB2"} <= tout and "cD" not in tout      # n-d (1.4) au-delà de la limite
 
 
 def test_limite_de_cours_hors_charge_objectif_et_annales():

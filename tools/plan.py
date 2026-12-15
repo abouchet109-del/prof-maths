@@ -1020,11 +1020,18 @@ def anki(ctx, plan, client=None) -> dict:
     # 14/12/2026 (demande de l'utilisateur : finir le cours de modélisation à sa prochaine séance) : un jour dont le
     # bloc est d'une matière de `cartes_d_un_coup`, toutes ses cartes de cours encore à apprendre s'ajoutent, sans
     # plafond ; le quota des jours suivants se recalcule sur ce qui reste.
+    # 15/12/2026 (« prochaine séance proba ou modélisation, je finis les deux en même temps ») : le bloc d'une de ces
+    # matières apporte les cartes de TOUTES les matières de la liste, jamais au-delà de la limite de cours.
     m_coup = plan.get("matiere")
-    if not off and m_coup and m_coup in (ctx["dispo"].get("cartes_d_un_coup") or []):
+    liste = ctx["dispo"].get("cartes_d_un_coup") or []
+    if not off and m_coup and m_coup in liste:
         deja = set(nouvelles) | set(requises)
-        nouvelles += [i for i in ids if i in a_apprendre and i not in deja
-                      and (ctx["notions"].get(notion_de.get(i)) or {}).get("matiere") == m_coup]
+
+        def du_coup(i):
+            n = ctx["notions"].get(notion_de.get(i)) or {}
+            return n.get("matiere") in liste and (not n.get("sous_chapitre") or _dans_limite(
+                _sc_notion(n), lim.get(n.get("matiere"))))
+        nouvelles += [i for i in ids if i in a_apprendre and i not in deja and du_coup(i)]
     d_abord = [i for i in nouvelles + requises if i not in seules and notion_de.get(i) in requis]
     revues = [] if off else [i for i in ids_tous + [i for i in cours if i not in set(ids_tous)]
                              if i in hors and i in a_apprendre]
