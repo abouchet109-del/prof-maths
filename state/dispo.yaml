@@ -37,6 +37,14 @@ exceptions:
 examens_blancs_dates: true       # 15/12/2026 : un examen blanc chronométré par matière (dernière année d'annale, copie de
 limite_examen_blanc: {proba: "Chapitre 3 - Caractériser une loi > 3.5.5 Relations avec les moments"}   # 16/12/2026 : l'examen de proba ne porte que sur les ch. 1 à 3, même si la limite de cours va jusqu'au ch. 5 (pour la mesure)
                                  # l'examen final), entre J-4 et J-2 de son examen ; mesure : aucun (pas d'annale de Paris Cité)
+# 16/12/2026 : proba à partir du ch. 4, seuls les exercices `vital` (annales comprises) entrent dans l'objectif, la charge
+# et le planning (surtout des exercices d'application) ; rien n'est supprimé.
+seulement_vitaux_des: {proba: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Définition"}
+# 16/12/2026 : cours hors examen, hors du quota à finir au 24/12 (`fin_cartes`) ; un peu chaque jour de `debut` à `fin`
+# (les notions dont un exercice du jour a besoin arrivent quand même, comme d'habitude).
+cartes_apres_fin:
+  - {matiere: proba, des: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Définition", debut: 2026-12-25, fin: 2027-01-06}
+  - {matiere: topologie, des: "Chapitre 3 - Espace compact > 3.1 Définitions et propriétés", debut: 2026-12-25, fin: 2027-01-10}
 rotation_ponderee: true          # 09/12/2026 : la matière du bloc = celle qui a le plus de vital + important restant,
                                  # jamais celle de la veille (la topologie revient plus souvent)
 cartes_d_un_coup: [modelisation]  # 16/12/2026 : proba retirée (ses ch. 4-5 rouverts, 157 cartes : elles suivent le quota de notions) ; 14/12/2026 : au prochain bloc de modélisation, toutes ses cartes de cours restantes ; 15/12 : le bloc de l’une apporte aussi celles de l’autre (proba dans sa limite)

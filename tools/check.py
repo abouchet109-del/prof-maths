@@ -182,8 +182,13 @@ def verifier(racine=E.RACINE) -> list[str]:
                     continue
                 assert E.en_date(x["du"]) <= E.en_date(x["au"]), f"période inversée ({x['du']}..{x['au']})"
             assert isinstance(dispo.get("examens_blancs_dates", False), bool), "examens_blancs_dates : booléen attendu"
-            for m in dispo.get("limite_examen_blanc") or {}:      # 16/12/2026
-                assert m in E.MATIERES, f"limite_examen_blanc : matière inconnue ({m})"
+            for cle in ("limite_examen_blanc", "seulement_vitaux_des"):      # 16/12/2026
+                for m in dispo.get(cle) or {}:
+                    assert m in E.MATIERES, f"{cle} : matière inconnue ({m})"
+            for r in dispo.get("cartes_apres_fin") or []:
+                assert r.get("matiere") in E.MATIERES, f"cartes_apres_fin : matière inconnue ({r.get('matiere')})"
+                assert r.get("des"), f"cartes_apres_fin : `des` manquant ({r.get('matiere')})"
+                assert E.en_date(r["debut"]) <= E.en_date(r["fin"]), f"cartes_apres_fin : période inversée ({r['debut']}..{r['fin']})"
         except (AssertionError, KeyError, ValueError, TypeError) as ex:
             erreurs.append(f"state/dispo.yaml : {ex}")
 
@@ -367,6 +372,17 @@ def verifier(racine=E.RACINE) -> list[str]:
 
     # 5 quinquies. exercices d'intuition (15/12/2026) : le fichier absent ou vide est valide
     erreurs += verifier_intuition(charges.get(racine / "state" / "intuition.yaml"), exos)
+
+    # 5 sexies. 16/12/2026 : les sous-chapitres de départ de dispo.yaml existent (faute de frappe = règle sans effet)
+    connus = {(e.get("matiere"), e.get("sous_chapitre")) for e in exos.values()} | {
+        (n.get("matiere"), f"{n.get('chapitre')} > {n.get('sous_chapitre')}") for n in notions.values()}
+    if isinstance(dispo, dict):
+        departs = [("seulement_vitaux_des", m, sc) for m, sc in (dispo.get("seulement_vitaux_des") or {}).items()]
+        departs += [("cartes_apres_fin", r.get("matiere"), r.get("des")) for r in dispo.get("cartes_apres_fin") or []
+                    if isinstance(r, dict)]
+        for cle, m, sc in departs:
+            if m in E.MATIERES and sc and (m, sc) not in connus:
+                erreurs.append(f"state/dispo.yaml : {cle} : sous-chapitre inconnu pour {m} ({sc})")
 
     # 6. blocs.yaml et avancement_cours.yaml
     blocs = charges.get(racine / "state" / "blocs.yaml")

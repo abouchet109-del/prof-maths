@@ -304,7 +304,39 @@ def _dans_limite(sc, limite) -> bool:
 def dans_perimetre(ctx, e) -> bool:
     """14/12/2026 : un exercice au-delà de la limite de cours de sa matière (`avancement_cours.yaml` ; proba :
     l'examen ne porte que sur les chapitres 1 à 3) n'est ni planifié ni compté dans la charge ou l'objectif."""
-    return _dans_limite(e.get("sous_chapitre"), (ctx.get("avancement") or {}).get(e.get("matiere")))
+    return (_dans_limite(e.get("sous_chapitre"), (ctx.get("avancement") or {}).get(e.get("matiere")))
+            and not hors_vitaux(ctx, e))
+
+
+def hors_vitaux(ctx, e) -> bool:
+    """16/12/2026 (`dispo.seulement_vitaux_des` : {matiere: sous-chapitre}) : à partir de ce sous-chapitre, seuls les
+    exercices `vital` (annales comprises) entrent dans l'objectif, la charge et le planning. Rien n'est supprimé."""
+    des = ((ctx.get("dispo") or {}).get("seulement_vitaux_des") or {}).get(e.get("matiere"))
+    return bool(des) and E.categorie(e) != "vital" and E.cle_sc(e.get("sous_chapitre")) >= E.cle_sc(des)
+
+
+# ------------------------------------------------------- cours en avance (hors examen)
+def regle_en_avance(ctx, notion_id) -> int | None:
+    """16/12/2026 (`dispo.cartes_apres_fin` : [{matiere, des, debut, fin}]) : rang de la règle qui reporte après
+    `fin_cartes` les cartes de cette notion (sous-chapitre `des` ou après), sinon None."""
+    n = (ctx.get("notions") or {}).get(notion_id) or {}
+    if not n.get("chapitre") or not n.get("sous_chapitre"):
+        return None
+    for k, r in enumerate((ctx.get("dispo") or {}).get("cartes_apres_fin") or []):
+        if n.get("matiere") == r["matiere"] and E.cle_sc(_sc_notion(n)) >= E.cle_sc(r["des"]):
+            return k
+    return None
+
+
+def cartes_en_avance(ctx, k, libres) -> list[str]:
+    """Ids des cartes de cours de la règle `k`, dans l'ordre du poly (la limite de cours ne s'applique pas : c'est
+    justement ce qui n'est pas à l'examen)."""
+    notions = [n for i, n in ctx["notions"].items() if regle_en_avance(ctx, i) == k]
+    cours = [c for c in libres if not est_carte_exercice(c)]
+    res = []
+    for sc in sorted({_sc_notion(n) for n in notions}, key=E.cle_sc):
+        res += [c["id"] for c in cartes_poly_d_abord(ctx, cours, {n["id"] for n in notions if _sc_notion(n) == sc})]
+    return list(dict.fromkeys(res))
 
 
 def sous_chapitre_courant(par_sc, etats, limite=None):
@@ -546,7 +578,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     # 16/12/2026 : un jour d'examen, aucun exercice de la matière qui passe, et aucun examen blanc (d'aucune matière).
     en_examen = E.matieres_en_examen(ctx["dispo"], d)
     veille = set(info.get("veille") or []) | en_examen
-    exos_tous = [e for e in exos if e["matiere"] not in veille]
+    exos_tous = [e for e in exos if e["matiere"] not in veille and not hors_vitaux(ctx, e)]
     intu = intuition_ids(ctx)
     exos = [e for e in exos_tous if e["id"] not in intu]
     limites = ctx.get("avancement") or {}
@@ -856,11 +888,15 @@ def notions_requises(ctx, plan) -> set[str]:
             res |= set(prerequis_de(rattaches, s))
     # 04/12/2026 (relecture) : même sans bloc (jour d'annales), les notions citées par les exercices du jour comptent.
     # Tous les exercices du jour, reprises comprises (02/12/2026) : une reprise peut citer une notion jamais apprise.
+    return res | notions_citees(ctx, plan)
+
+
+def notions_citees(ctx, plan) -> set[str]:
+    """Notions citées par les exercices du jour, et les prérequis qui les servent (`requis_par`)."""
     items = list(plan["items"])
     cites = {n for e, _ in items for n in e.get("notions") or []}
     ids = {e["id"] for e, _ in items} | cites
-    res |= cites | {n["id"] for n in ctx["notions"].values() if est_prerequis(n) and ids & set(n.get("requis_par") or [])}
-    return res
+    return cites | {n["id"] for n in ctx["notions"].values() if est_prerequis(n) and ids & set(n.get("requis_par") or [])}
 
 
 def notions_sans_exercice(ctx, plan) -> list[dict]:
@@ -1129,7 +1165,9 @@ def anki(ctx, plan, client=None) -> dict:
     neuves = (neufs([i for i in a_apprendre if not i.startswith("nid:")]) |
               {i for i in a_apprendre if i.startswith("nid:")}) if neufs else a_apprendre
     lim = ctx.get("avancement") or {}
-    unites = {u for u in (notion_de[i] for i in neuves - hors)       # 14/12/2026 : au-delà de la limite de cours, rien
+    # 16/12/2026 : cours en avance (`cartes_apres_fin`) : hors du quota à finir avant `fin_cartes`.
+    differees = {i for i in cours if i not in hors and regle_en_avance(ctx, notion_de.get(i)) is not None}
+    unites = {u for u in (notion_de[i] for i in neuves - hors - differees)  # 14/12/2026 : au-delà de la limite de cours, rien
               if not (ctx["notions"].get(u) or {}).get("sous_chapitre")
               or _dans_limite(_sc_notion(ctx["notions"][u]), lim.get(ctx["notions"][u].get("matiere")))}
     par_m = collections.Counter((ctx["notions"].get(u) or {}).get("matiere") for u in unites)
@@ -1137,11 +1175,14 @@ def anki(ctx, plan, client=None) -> dict:
     limite = 0 if off else plafond["plafond"]
     limite_exos = 0 if off else ctx["dispo"].get("exercices_par_jour", EXERCICES_DEFAUT)
     ids_tous = [c["id"] for c in ordre if not est_carte_exercice(c)]
-    ids = [i for i in ids_tous if i not in hors]
     ids_exos = [c["id"] for c in ordre if est_carte_exercice(c)]
     requis = set() if off else notions_requises(ctx, plan)
+    # Une notion en avance n'est requise que si un exercice du jour la cite (pas parce qu'elle précède le bloc).
+    citees = notions_citees(ctx, plan)
+    requis = {u for u in requis if regle_en_avance(ctx, u) is None or u in citees}
     seules = {c["id"] for c in libres if TAGS_PRIORITAIRES & set(c.get("tags") or [])} | \
         {e["id"] for e in a_revoir_dus(ctx.get("a_revoir"), d, faits) if e.get("id")}
+    ids = [i for i in ids_tous if i not in hors and (i not in differees or i in seules)]
     nouvelles = premieres_notions(ids, a_apprendre, notion_de, limite, seules, neuves)
     # Notions dont les exercices du jour ont besoin et pas encore apprises : toutes, sans plafond (23/11/2026).
     deja = set(nouvelles)
@@ -1150,7 +1191,7 @@ def anki(ctx, plan, client=None) -> dict:
     # 02/12/2026 (annale pro-par2425-ex03 : 15 notions du poly de modélisation apprises, aucune de celles de
     # l'annale) : celles qui dépassent le quota y comptent quand même ; on retire autant de notions prises
     # seulement pour suivre l'ordre du poly (les dernières), jamais une notion requise ni une carte « seule ».
-    n_requises = len({notion_de.get(i) for i in requises if i in neuves})
+    n_requises = len({notion_de.get(i) for i in requises if i in neuves and i not in differees})
     if n_requises:
         libres_poly = [u for u in dict.fromkeys(notion_de.get(i) for i in nouvelles if i not in seules)
                        if u not in requis and not est_prerequis(ctx["notions"].get(u))]
@@ -1171,6 +1212,23 @@ def anki(ctx, plan, client=None) -> dict:
             return n.get("matiere") in liste and (not n.get("sous_chapitre") or _dans_limite(
                 _sc_notion(n), lim.get(n.get("matiere"))))
         nouvelles += [i for i in ids if i in a_apprendre and i not in deja and du_coup(i)]
+    # 16/12/2026 : cours en avance, de `debut` à `fin` : les notions restantes réparties sur les jours de travail
+    # (après `fin`, ce qui reste se répartit jusqu'au dernier jour planifiable).
+    avance, avance_infos = [], []
+    for k, r in enumerate(ctx["dispo"].get("cartes_apres_fin") or []):
+        debut, fin = E.en_date(r["debut"]), E.en_date(r["fin"])
+        if off or plan["date"] < debut:
+            continue
+        deja = set(nouvelles) | set(requises)
+        ids_r = [i for i in cartes_en_avance(ctx, k, libres) if i not in hors and i not in deja]
+        restantes = list(dict.fromkeys(notion_de[i] for i in ids_r if i in neuves))
+        jours = max(1, jours_travail(ctx["dispo"], plan["date"],
+                                     fin if plan["date"] <= fin else E.fin_globale(ctx["dispo"])))
+        choisies = set(restantes[:math.ceil(len(restantes) / jours)])
+        avance += [i for i in ids_r if notion_de[i] in choisies and i in a_apprendre]
+        if choisies:
+            avance_infos.append({"matiere": r["matiere"], "des": r["des"], "notions": len(choisies),
+                                 "restantes": len(restantes), "fin": fin})
     d_abord = [i for i in nouvelles + requises if i not in seules and notion_de.get(i) in requis]
     revues = [] if off else [i for i in ids_tous + [i for i in cours if i not in set(ids_tous)]
                              if i in hors and i in a_apprendre]
@@ -1196,6 +1254,9 @@ def anki(ctx, plan, client=None) -> dict:
         "d_abord": [i for i in d_abord if not i.startswith("nid:")],  # 02/12/2026 : à apprendre en premier
         "exercices": exercices,
         "anciennes": anciennes,       # anciennes notes choisies dans la même file, dans le plafond
+        "avance": [i for i in avance if not i.startswith("nid:")],               # 16/12/2026 : cours en avance
+        "avance_anciennes": [int(i[4:]) for i in avance if i.startswith("nid:")],
+        "avance_infos": avance_infos,
         "revoir": revoir,
         "plafond": plafond,           # en notions : {plafond, restantes, jours, fin, base, notions_jour, notions_requises}
         "source": "anki" if client else "estimee",
@@ -1207,6 +1268,15 @@ def _ecrire(chemin, donnees, entete=""):
     with open(chemin, "w", encoding="utf-8") as f:
         f.write(entete)
         yaml.safe_dump(donnees, f, allow_unicode=True, sort_keys=False, width=200)
+
+
+def cartes_proposees(cartes) -> list[str]:
+    """Toutes les cartes du système proposées par ce plan (journal `anki_plan.yaml` et `seance.yaml`)."""
+    return cartes["nouvelles"] + (cartes.get("requises") or []) + (cartes.get("avance") or []) + (cartes.get("exercices") or [])
+
+
+def anciennes_proposees(cartes) -> list[int]:
+    return cartes["anciennes"] + (cartes.get("avance_anciennes") or [])
 
 
 def enregistrer_anki(racine, ctx, d, ids):
@@ -1619,6 +1689,15 @@ def rediger(ctx, plan, cartes) -> list[str]:
         L.append("Paquet filtré “replanifier” **coché** : une ancienne carte déjà apprise ne compte réapprise "
                  "qu'une fois revue (journal d'Anki).")
     exos = cartes.get("exercices") or []
+    infos = cartes.get("avance_infos") or []
+    if infos:        # 16/12/2026 : cartes_apres_fin
+        ids_av, nids_av = cartes.get("avance") or [], cartes.get("avance_anciennes") or []
+        req_av = " or ".join(([f"(({_requete(ids_av)}) (is:new or (is:learn -is:review)))"] if ids_av else [])
+                             + ([f"nid:{','.join(map(str, nids_av))}"] if nids_av else []))
+        L += ["", f"## Cours en avance (hors examen) — {sum(x['notions'] for x in infos)} notions",
+              " ; ".join(f"{NOMS[x['matiere']]} dès le {x['des'].split(' - ')[0].lower()} : {x['notions']} notions sur "
+                         f"{x['restantes']} restantes, jusqu'au {x['fin']}" for x in infos) + ".",
+              "```", f"({req_av}) -is:suspended", "```"]
     L += ["", f"## Anki — exercices à revoir ({len(exos)} nouvelles)"]
     L += ["```", f"({_requete(exos)}) (is:new or (is:learn -is:review)) -is:suspended", "```",
           "Paquet filtré à part : cherche l'attaque avant de retourner la carte."] if exos else ["- (aucune)"]
@@ -1658,8 +1737,8 @@ def jour(date: dt.date, racine=E.RACINE, ecrire: bool = True) -> list[str]:
     lignes = rediger(ctx, plan, cartes)
     if not ecrire:
         return lignes
-    enregistrer_anki(racine, ctx, date, cartes["nouvelles"] + (cartes.get("requises") or []) + cartes["exercices"])
-    enregistrer_anciennes(racine, ctx, date, cartes["anciennes"])
+    enregistrer_anki(racine, ctx, date, cartes_proposees(cartes))
+    enregistrer_anciennes(racine, ctx, date, anciennes_proposees(cartes))
     enregistrer_bloc(racine, ctx, plan)
     (racine / "NOW.md").write_text("\n".join(lignes) + "\n", encoding="utf-8")
     return lignes
@@ -1689,8 +1768,8 @@ def enregistrer_seance(racine, ctx, plan, cartes, maintenant):
     donnees[d] = {
         "heure": avant.get("heure") or maintenant.strftime("%H:%M"),
         "exercices": union(avant.get("exercices"), [e["id"] for e, _ in plan["items"]]),
-        "cartes": union(avant.get("cartes"), cartes["nouvelles"] + (cartes.get("requises") or []) + (cartes.get("exercices") or [])),
-        "anciennes": union(avant.get("anciennes"), cartes["anciennes"]),
+        "cartes": union(avant.get("cartes"), cartes_proposees(cartes)),
+        "anciennes": union(avant.get("anciennes"), anciennes_proposees(cartes)),
         "anki": bool(cartes["source"] == "anki" or avant.get("anki")),
         "marge_debut": avant.get("marge_debut", b["marge"]),
         "restant_debut": avant.get("restant_debut", b["total"]),
@@ -1718,8 +1797,8 @@ def seance(racine=E.RACINE, maintenant=None, client=None, toutes_reprises=False)
         plan["en_plus"] = reprises_en_plus(ctx, plan)
     cartes = anki(ctx, plan, client)
     lignes = rediger(ctx, plan, cartes)
-    enregistrer_anki(racine, ctx, d, cartes["nouvelles"] + (cartes.get("requises") or []) + cartes["exercices"])
-    enregistrer_anciennes(racine, ctx, d, cartes["anciennes"])
+    enregistrer_anki(racine, ctx, d, cartes_proposees(cartes))
+    enregistrer_anciennes(racine, ctx, d, anciennes_proposees(cartes))
     enregistrer_bloc(racine, ctx, plan)
     enregistrer_seance(racine, ctx, plan, cartes, maintenant)
     (racine / "NOW.md").write_text("\n".join(lignes) + "\n", encoding="utf-8")
