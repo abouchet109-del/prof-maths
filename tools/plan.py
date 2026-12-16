@@ -303,9 +303,19 @@ def _dans_limite(sc, limite) -> bool:
 
 def dans_perimetre(ctx, e) -> bool:
     """14/12/2026 : un exercice au-delà de la limite de cours de sa matière (`avancement_cours.yaml` ; proba :
-    l'examen ne porte que sur les chapitres 1 à 3) n'est ni planifié ni compté dans la charge ou l'objectif."""
+    l'examen ne porte que sur les chapitres 1 à 3) n'est ni planifié ni compté dans la charge ou l'objectif.
+    16/12/2026 : sauf les exercices nommés par `exercices_en_plus` (charge et objectif ; planifiés à part)."""
+    if e.get("id") in ids_en_plus(ctx):
+        return True
     return (_dans_limite(e.get("sous_chapitre"), (ctx.get("avancement") or {}).get(e.get("matiere")))
             and not hors_vitaux(ctx, e))
+
+
+def ids_en_plus(ctx) -> set[str]:
+    """16/12/2026 (`dispo.exercices_en_plus` : [{matiere, des, ids}]) : exercices au-delà de la limite de cours gardés
+    quand même (topologie : les vitaux d'application, hors annales). Ils comptent dans l'objectif et la charge, ont
+    leur propre voie dans le plan à partir de `des`, et ne retardent ni les annales ni l'intuition."""
+    return {i for r in (ctx.get("dispo") or {}).get("exercices_en_plus") or [] for i in r["ids"]}
 
 
 def hors_vitaux(ctx, e) -> bool:
@@ -337,6 +347,13 @@ def cartes_en_avance(ctx, k, libres) -> list[str]:
     for sc in sorted({_sc_notion(n) for n in notions}, key=E.cle_sc):
         res += [c["id"] for c in cartes_poly_d_abord(ctx, cours, {n["id"] for n in notions if _sc_notion(n) == sc})]
     return list(dict.fromkeys(res))
+
+
+def jour_avant_examen(dispo, j, m) -> bool:
+    """`j` peut recevoir des cartes en avance ou des exercices en plus de la matière `m` : un jour de travail, ni
+    veille ni jour de son examen (16/12/2026 : tout est vu avant la veille)."""
+    return (E.jour_info(dispo, j)["minutes_exercices"] > 0 and m not in E.veille_matieres(dispo, j)
+            and m not in E.matieres_en_examen(dispo, j))
 
 
 def sous_chapitre_courant(par_sc, etats, limite=None):
@@ -580,7 +597,8 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     veille = set(info.get("veille") or []) | en_examen
     exos_tous = [e for e in exos if e["matiere"] not in veille and not hors_vitaux(ctx, e)]
     intu = intuition_ids(ctx)
-    exos = [e for e in exos_tous if e["id"] not in intu]
+    plus = ids_en_plus(ctx)
+    exos = [e for e in exos_tous if e["id"] not in intu and e["id"] not in plus]
     limites = ctx.get("avancement") or {}
     par_sc = {m: exercices_par_sc(exos, m) for m in E.MATIERES}
     courants = {m: sous_chapitre_courant(par_sc[m], etats, limites.get(m)) for m in E.MATIERES}
@@ -651,6 +669,26 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
             plan["blanc"] = {"matiere": m, "annee": derniere[m], "examen": examen, "duree": duree_blanc(m, blancs[m]),
                              "complete": len({e["annale"].get("nature") for e in blancs[m]}) > 1}
 
+    # (b0 bis) 16/12/2026 : exercices au-delà de la limite de cours (dispo `exercices_en_plus`), à partir de `des`
+    # (quand leurs cartes de cours arrivent), répartis en minutes sur les jours restants : finis avant la veille.
+    for r in ctx["dispo"].get("exercices_en_plus") or []:
+        m = r["matiere"]
+        if d < E.en_date(r["des"]) or m in veille or fins.get(m, d) < d:
+            continue
+        reste_m = sorted((e for e in exos_tous if e["id"] in r["ids"] and etats[e["id"]]["etat"] == "jamais"),
+                         key=lambda e: (E.cle_sc(e.get("sous_chapitre")), e["ordre"]))
+        jours = max(1, sum(jour_avant_examen(ctx["dispo"], j, m) for j in E.jours(d, fins[m])))
+        part, pris = sum(e["temps_min"] for e in reste_m) / jours, 0
+        for e in reste_m:
+            if pris >= part:
+                break
+            if e["temps_min"] > restant:      # le budget s'allonge : ces exercices ne doivent pas glisser après la veille
+                info = plan["info"] = {**info,
+                                       "minutes_exercices": info["minutes_exercices"] + e["temps_min"] - restant}
+                restant = e["temps_min"]
+            if ajouter(e, "application"):
+                pris += e["temps_min"]
+
     # (b1) 15/12/2026 : exercices d'intuition (state/intuition.yaml) : une matière n'y passe qu'une fois tous ses vitaux,
     # importants et annales (hors examen blanc) vus ; ils passent avant son examen blanc, quelle que soit leur importance.
     for m in E.CYCLE:
@@ -709,7 +747,11 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         # 12/12/2026 : rapportée aux jours de travail jusqu'à l'échéance de la matière (rythme requis), pour
         # qu'une matière examinée plus tard s'étale ; même échéance partout = même ordre qu'avant.
         par = plan["bilan"]["par"]
-        charge = {k: (v["vital"] + v["important"]) / max(1, jours_travail(ctx["dispo"], d, fins[k], [k]))
+        a_part = collections.Counter()      # 16/12/2026 : les exercices en plus ont leur voie, pas celle du bloc
+        for e in exos_tous:
+            if e["id"] in plus and etats[e["id"]]["etat"] != "maitrise" and E.categorie(e) in ("vital", "important"):
+                a_part[e["matiere"]] += e["temps_min"]
+        charge = {k: (v["vital"] + v["important"] - a_part[k]) / max(1, jours_travail(ctx["dispo"], d, fins[k], [k]))
                   for k, v in par.items()}
     m = matiere_du_jour(ctx.get("blocs"), resultats, d, rotation, charge,
                         ctx["dispo"].get("au_moins_une_fois_par_semaine"))
@@ -1217,13 +1259,13 @@ def anki(ctx, plan, client=None) -> dict:
     avance, avance_infos = [], []
     for k, r in enumerate(ctx["dispo"].get("cartes_apres_fin") or []):
         debut, fin = E.en_date(r["debut"]), E.en_date(r["fin"])
-        if off or plan["date"] < debut:
+        if off or plan["date"] < debut or not jour_avant_examen(ctx["dispo"], plan["date"], r["matiere"]):
             continue
         deja = set(nouvelles) | set(requises)
         ids_r = [i for i in cartes_en_avance(ctx, k, libres) if i not in hors and i not in deja]
         restantes = list(dict.fromkeys(notion_de[i] for i in ids_r if i in neuves))
-        jours = max(1, jours_travail(ctx["dispo"], plan["date"],
-                                     fin if plan["date"] <= fin else E.fin_globale(ctx["dispo"])))
+        jusqu = fin if plan["date"] <= fin else E.fin_globale(ctx["dispo"])
+        jours = max(1, sum(jour_avant_examen(ctx["dispo"], j, r["matiere"]) for j in E.jours(plan["date"], jusqu)))
         choisies = set(restantes[:math.ceil(len(restantes) / jours)])
         avance += [i for i in ids_r if notion_de[i] in choisies and i in a_apprendre]
         if choisies:
@@ -1591,7 +1633,8 @@ def rediger(ctx, plan, cartes) -> list[str]:
                        + f" : en conditions réelles, {heures(bl['duree'])} chronométrées, sans notes ni corrigé "
                        f"(examen le {bl['examen']})") if bl else ""
         for titre, genre in (("Intuition (après la base, avant l'examen blanc ; comprendre, pas s'entraîner)", "intuition"),
-                             ("Examen blanc", "blanc"), ("Annale", "annale"), ("Bloc", "bloc"), (comp, "complément"),
+                             ("Examen blanc", "blanc"), ("Application hors limite de cours (vitaux, hors annales)", "application"),
+                             ("Annale", "annale"), ("Bloc", "bloc"), (comp, "complément"),
                              ("Reprises (en fin de séance)", "reprise"),
                              ("Reprises en plus : toutes les autres à revoir, hors budget, à la toute fin", "plus")):
             groupe = [(e, g) for e, g in affiches if g.split(" ")[0] == genre]

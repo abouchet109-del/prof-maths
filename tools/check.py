@@ -383,6 +383,18 @@ def verifier(racine=E.RACINE) -> list[str]:
         for cle, m, sc in departs:
             if m in E.MATIERES and sc and (m, sc) not in connus:
                 erreurs.append(f"state/dispo.yaml : {cle} : sous-chapitre inconnu pour {m} ({sc})")
+        for r in dispo.get("exercices_en_plus") or []:
+            try:
+                m, liste = r["matiere"], r["ids"]
+                E.en_date(r["des"])
+                for i in liste:
+                    e = exos.get(i)
+                    if not e or e.get("matiere") != m:
+                        erreurs.append(f"state/dispo.yaml : exercices_en_plus : exercice inconnu pour {m} ({i})")
+                    elif e.get("annale_prioritaire"):
+                        erreurs.append(f"state/dispo.yaml : exercices_en_plus : annale interdite ({i})")
+            except (KeyError, TypeError, ValueError) as ex:
+                erreurs.append(f"state/dispo.yaml : exercices_en_plus : entrée invalide ({ex})")
 
     # 6. blocs.yaml et avancement_cours.yaml
     blocs = charges.get(racine / "state" / "blocs.yaml")

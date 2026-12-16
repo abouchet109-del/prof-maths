@@ -128,6 +128,71 @@ def test_cours_en_avance_requis_seulement_si_un_exercice_du_jour_le_cite():
     assert "c-p-ch3" in nouveaux(a)                       # le quota normal n'est pas amputé par la carte en avance
 
 
+def test_cours_en_avance_fini_avant_la_veille_et_rien_le_jour_de_l_examen():
+    notions, cartes = donnees(n4=30)
+    veilles = [{"type": "veille", "date": "2027-01-06", "matieres": ["topologie"]},
+               {"type": "veille", "date": "2027-01-10", "matieres": ["proba"]}]
+    regles = [{"matiere": "proba", "des": "Chapitre 4 - V > 4.1 B", "debut": "2026-12-25", "fin": "2027-01-10"},
+              {"matiere": "topologie", "des": "Chapitre 3 - Compact > 3.1 D", "debut": "2026-12-25", "fin": "2027-01-06"}]
+    c = ctx([], notions=notions, cartes=cartes, dispo=dispo_avance(
+        cartes_apres_fin=regles, exceptions=veilles, examens_par_matiere={"topologie": "2027-01-07"}))
+    matieres = lambda d: [x["matiere"] for x in cartes_du_jour(c, d)["avance_infos"]]  # noqa: E731
+    assert matieres(D(2027, 1, 5)) == ["proba", "topologie"]       # dernier jour de la topologie : tout ce qui reste
+    assert cartes_du_jour(c, D(2027, 1, 5))["avance_infos"][1]["notions"] == 1
+    assert matieres(D(2027, 1, 6)) == ["proba"] and matieres(D(2027, 1, 7)) == ["proba"]    # veille, puis examen
+    assert cartes_du_jour(c, D(2027, 1, 9))["avance_infos"][0]["notions"] == 30    # la veille du 10/01 ne compte pas
+    assert P.jour_avant_examen(c["dispo"], D(2027, 1, 9), "proba") and not P.jour_avant_examen(c["dispo"], D(2027, 1, 10), "proba")
+
+
+# =================================================================== exercices au-delà de la limite de cours
+CH2 = "Chapitre 2 - Complet > 2.5 Baire"
+
+
+def topo_en_plus(vus=()):
+    exos = [ex("base", "topologie", sc=CH2), ex("hors", "topologie", sc=CH3),
+            dict(annale("an", "2023-24"), sous_chapitre=CH2),
+            *[ex(f"app{k}", "topologie", sc=CH3 if k < 3 else CH5, t=20) for k in range(6)]]
+    dispo = {"annales_a_la_fin": True, "fin_par_matiere": {"topologie": "2027-01-06"},
+             "examens_par_matiere": {"topologie": "2027-01-07"},
+             "exceptions": [{"type": "veille", "date": "2027-01-06", "matieres": ["topologie"]}],
+             "exercices_en_plus": [{"matiere": "topologie", "des": "2026-12-25", "ids": [f"app{k}" for k in range(6)]}]}
+    return ctx(exos, [res("2026-12-16", i) for i in vus], dispo=dispo, avancement={"topologie": CH2})
+
+
+def test_exercices_en_plus_dans_la_charge_mais_pas_avant_leur_date():
+    c, d = topo_en_plus(), D(2026, 12, 17)
+    et = P._etats(c["exercices"], [], d)
+    assert [e["id"] for e in c["exercices"] if not P.dans_perimetre(c, e)] == ["hors"]
+    assert P.bilan(c, d, c["exercices"], et)["par"]["topologie"]["vital"] == 130       # base + 6 x 20
+    assert P.rythme(c, d, c["exercices"], et)["objectif"] == 8
+    for d in (D(2026, 12, 17), D(2026, 12, 24)):
+        assert ids(P.plan_jour(topo_en_plus(), d)) == ["base"], d
+    # ils ne retardent pas les annales : la base vue, l'annale s'ouvre
+    p = P.plan_jour(topo_en_plus(["base"]), D(2026, 12, 17))
+    assert p["phase_annales"] is True and ids(p) == ["an"]
+
+
+def test_exercices_en_plus_repartis_et_finis_avant_la_veille():
+    c, faits = topo_en_plus(["base", "an"]), []
+    for d in E.jours(D(2026, 12, 25), D(2027, 1, 7)):
+        p = P.plan_jour(c, d)
+        du_jour = [e["id"] for e, g in p["items"] if g == "application"]
+        assert len(du_jour) <= 1 or d == D(2027, 1, 5), d               # 120 min sur 12 jours : un par jour
+        if d >= D(2027, 1, 6):
+            assert du_jour == [], d
+        faits += du_jour
+        c["resultats"] += [res(str(d), i) for i in du_jour]
+    assert faits == [f"app{k}" for k in range(6)]
+    # pris en retard : tout ce qui reste passe le 05/01, quitte à allonger le budget
+    c = topo_en_plus(["base", "an"])
+    c["dispo"]["minutes_exercices_jour"] = 30
+    c["dispo"]["exceptions"] = c["dispo"]["exceptions"][:1]
+    p = P.plan_jour(c, D(2027, 1, 5))
+    assert ids(p) == [f"app{k}" for k in range(6)] and p["info"]["minutes_exercices"] >= 120
+    lignes = P.rediger(c, p, P.anki(c, p))
+    assert any(l.startswith("### Application hors limite de cours") for l in lignes)
+
+
 def test_cours_en_avance_dans_now_et_dans_le_journal():
     notions, cartes = donnees()
     c = ctx([], notions=notions, cartes=cartes, dispo=dispo_avance())
