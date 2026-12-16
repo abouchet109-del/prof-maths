@@ -208,7 +208,7 @@ def test_examen_blanc_mesure_annale_de_paris_cite_seule_en_3_h():
     bl = P.examens_blancs(c, c["exercices"], True)
     assert [e["id"] for e in bl["mesure"]] == ["mes-cours", "mes-ex1", "mes-ex2", "mes-ex3"]
     assert P.duree_blanc("mesure", bl["mesure"]) == 180
-    p = P.plan_jour(c, D(2027, 1, 7))                       # examen de mesure le 11/01 : J-4
+    p = P.plan_jour(c, D(2027, 1, 8))                       # examen de mesure le 11/01 ; J-4 = examen de topologie
     assert p["blanc"]["matiere"] == "mesure" and p["blanc"]["duree"] == 180
     assert genres(p, "blanc") == ["mes-cours", "mes-ex1", "mes-ex2", "mes-ex3"]
     assert "mes-uvsq" not in genres(p, "blanc")
@@ -237,6 +237,30 @@ def test_examen_blanc_un_par_jour_le_plus_proche_d_abord_et_toujours_entier():
     petit = ctx(exos, [], dispo=dispo_blanc(minutes_exercices_jour=30))
     p = P.plan_jour(petit, D(2027, 1, 3))
     assert genres(p, "blanc") == ["t-exam"] and p["info"]["minutes_exercices"] >= 75
+
+
+def test_aucun_examen_blanc_un_jour_d_examen_ni_exercice_de_la_matiere_qui_passe():
+    # 16/12/2026 : topologie le 07/01, J-4 des examens du 11/01 : le blanc attend le 08/01
+    exos = [ex("t1", "topologie", sc="A"), ex("p1", "proba", sc="A"),
+            an("mes-exam", "2025-26", "exam", "mesure", 180), an("p-exam", "2025-26", "exam", "proba", 90)]
+    d = dispo_blanc(fin="2027-01-10")                      # topologie sans `fin_par_matiere` : encore active le 07/01
+    c = ctx(exos, [], dispo=d)
+    p = P.plan_jour(c, D(2027, 1, 7))
+    assert genres(p, "blanc") == [] and not p.get("blanc")
+    assert "topologie" not in {e["matiere"] for e, _ in p["items"]}          # elle passe son examen
+    assert "p1" in ids(p)                                                     # les autres travaillent
+    assert not {"mes-exam", "p-exam"} & set(ids(p))                           # ni par les annales ordinaires
+    p = P.plan_jour(c, D(2027, 1, 8))
+    assert p["blanc"]["matiere"] == "mesure"
+    c2 = ctx(exos, [res("2027-01-08", "mes-exam")], dispo=d)
+    assert P.plan_jour(c2, D(2027, 1, 9))["blanc"]["matiere"] == "proba"
+    assert P.premier_jour_blanc(c["dispo"], "mesure") == D(2027, 1, 8)
+    assert P.premier_jour_blanc(c["dispo"], "proba") == D(2027, 1, 8)
+    assert P.premier_jour_blanc(c["dispo"], "topologie") == D(2027, 1, 3)
+    assert "mesure dès le 2027-01-08" in texte(c, P.plan_jour(c, D(2027, 1, 7)))
+    # la date supposée `examens` (04/01, modélisation) ne compte pas : seulement `examens_par_matiere`
+    assert E.matieres_en_examen(c["dispo"], D(2027, 1, 4)) == set()
+    assert E.matieres_en_examen(c["dispo"], D(2027, 1, 11)) == {"proba", "mesure"}
 
 
 def test_examen_blanc_modelisation_examen_suppose_le_04_01():

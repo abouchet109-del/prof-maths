@@ -255,6 +255,12 @@ def examen_matiere(dispo, m) -> dt.date:
     return en_date(propre) if propre else en_date(dispo["examens"])
 
 
+def matieres_en_examen(dispo, d: dt.date) -> set[str]:
+    """Matières dont `d` est le jour d'examen annoncé (`examens_par_matiere` ; la date supposée `examens` ne
+    compte pas ; règle du 16/12/2026)."""
+    return {m for m, v in (dispo.get("examens_par_matiere") or {}).items() if en_date(v) == d}
+
+
 def veille_matieres(dispo, d: dt.date) -> set[str]:
     """Matières dont `d` est la veille d'examen (exceptions `{type: veille, date, matieres}` ; sans `matieres` :
     toutes ; règle du 15/12/2026)."""

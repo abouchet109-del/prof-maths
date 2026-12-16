@@ -176,6 +176,14 @@ def duree_blanc(m, es) -> int:
     return int(d or DUREE_BLANC.get(m, 120))
 
 
+def premier_jour_blanc(dispo, m) -> dt.date:
+    """Premier jour où l'examen blanc de `m` peut tomber : J-BLANC_DEBUT, repoussé après les jours d'examen."""
+    d = E.examen_matiere(dispo, m) - dt.timedelta(BLANC_DEBUT)
+    while E.matieres_en_examen(dispo, d):
+        d += dt.timedelta(1)
+    return d
+
+
 def heures(minutes: int) -> str:
     h, mn = divmod(int(minutes), 60)
     return f"{h} h" + (f" {mn:02d}" if mn else "") if h else f"{mn} min"
@@ -528,7 +536,9 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
 
     # 15/12/2026 : une matière en veille d'examen n'a aucun exercice ce jour-là ; l'intuition (state/intuition.yaml)
     # a sa propre voie, après la base de la matière : la base (bloc, annales) ne la voit pas.
-    veille = set(info.get("veille") or [])
+    # 16/12/2026 : un jour d'examen, aucun exercice de la matière qui passe, et aucun examen blanc (d'aucune matière).
+    en_examen = E.matieres_en_examen(ctx["dispo"], d)
+    veille = set(info.get("veille") or []) | en_examen
     exos_tous = [e for e in exos if e["matiere"] not in veille]
     intu = intuition_ids(ctx)
     exos = [e for e in exos_tous if e["id"] not in intu]
@@ -583,7 +593,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     # (b0) 15/12/2026 : examen blanc daté (dispo `examens_blancs_dates`). Jamais avant J-BLANC_DEBUT de l'examen de la
     # matière ; à partir de là, il passe en tête chaque jour jusqu'à ce qu'il soit fait (visé : au plus tard J-BLANC_FIN).
     # Un seul par jour, l'examen le plus proche d'abord ; entier, même s'il dépasse un peu le budget du jour.
-    if dates:
+    if dates and not en_examen:
         prets = []
         for m, es in blancs.items():
             examen = E.examen_matiere(ctx["dispo"], m)
@@ -1351,7 +1361,7 @@ def echeance(ctx, plan) -> list[str]:
     if ctx["dispo"].get("examens_blancs_dates"):     # 15/12/2026
         bl = examens_blancs(ctx, plan["exos"], True)
         lignes.append(f"- Examens blancs (de J-{BLANC_DEBUT} à J-{BLANC_FIN} de l'examen, un par jour au plus) : "
-                      + " ; ".join(f"{m} dès le {E.examen_matiere(ctx['dispo'], m) - dt.timedelta(BLANC_DEBUT)}"
+                      + " ; ".join(f"{m} dès le {premier_jour_blanc(ctx['dispo'], m)}"
                                    for m in E.MATIERES if m in bl)
                       + ("" if all(m in bl for m in E.MATIERES) else " ; aucun pour "
                          + ", ".join(m for m in E.MATIERES if m not in bl) + " (pas d'annale de Paris Cité)") + ".")
