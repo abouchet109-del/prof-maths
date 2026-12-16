@@ -4,5 +4,5 @@
 # null = pas de limite.
 topologie: "Chapitre 2 - Espace complet > 2.5 Théorème de Baire"   # 16/12/2026 : examen final jusqu’aux espaces métriques et complets (annoncé par l’utilisateur) ; avant : 5.7 (EVN, 15/12)
 mesure: null
-proba: "Chapitre 3 - Caractériser une loi > 3.5.5 Relations avec les moments"   # 14/12/2026 : l'examen ne porte que sur les chapitres 1 à 3 (annoncé par l'utilisateur)
+proba: "Chapitre 5 - Convergences > 5.3.3 Le théorème central limite"   # 16/12/2026 : ch. 4 et 5 rétablis, ils tombent au contrôle final de mesure (vecteurs gaussiens, Borel-Cantelli, convergences, LGN, TCL) ; l'examen de proba reste limité aux ch. 1 à 3 (`limite_examen_blanc` de dispo.yaml) ; avant, 14/12 : 3.5.5
 modelisation: null

@@ -160,7 +160,7 @@ def examens_blancs(ctx, exos, dates: bool) -> dict[str, list[dict]]:
     res = {}
     for m, annee in _derniere_annee(exos).items():
         es = [e for e in exos if e["matiere"] == m and _annale_pc(e)
-              and _annee(e) == annee and dans_perimetre(ctx, e)]
+              and _annee(e) == annee and dans_perimetre(ctx, e) and dans_limite_blanc(ctx, e)]
         if dates:
             exam = [e for e in es if (e["annale"] or {}).get("nature") == "exam"]
             if exam and sum(e["temps_min"] for e in exam) >= BLANC_COMPLET * duree_blanc(m, es):
@@ -168,6 +168,13 @@ def examens_blancs(ctx, exos, dates: bool) -> dict[str, list[dict]]:
         if es:
             res[m] = es
     return res
+
+
+def dans_limite_blanc(ctx, e) -> bool:
+    """16/12/2026 : `dispo.limite_examen_blanc` ({matiere: sous-chapitre}) borne le programme de l'examen d'une
+    matière quand sa limite de cours va plus loin. Proba : les ch. 4 et 5 sont travaillés (ils tombent à l'examen
+    de mesure), mais l'examen de proba, donc son blanc, ne porte que sur les ch. 1 à 3."""
+    return _dans_limite(e.get("sous_chapitre"), (ctx["dispo"].get("limite_examen_blanc") or {}).get(e["matiere"]))
 
 
 def duree_blanc(m, es) -> int:

@@ -182,6 +182,8 @@ def verifier(racine=E.RACINE) -> list[str]:
                     continue
                 assert E.en_date(x["du"]) <= E.en_date(x["au"]), f"période inversée ({x['du']}..{x['au']})"
             assert isinstance(dispo.get("examens_blancs_dates", False), bool), "examens_blancs_dates : booléen attendu"
+            for m in dispo.get("limite_examen_blanc") or {}:      # 16/12/2026
+                assert m in E.MATIERES, f"limite_examen_blanc : matière inconnue ({m})"
         except (AssertionError, KeyError, ValueError, TypeError) as ex:
             erreurs.append(f"state/dispo.yaml : {ex}")
 
