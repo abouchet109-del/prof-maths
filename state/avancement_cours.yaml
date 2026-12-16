@@ -2,7 +2,7 @@
 # Écrire le sous-chapitre tel qu'il figure dans exercices.yaml, par exemple
 #   topologie: "Chapitre 1 - Espace métrique > 1.4 Intérieur, adhérence et frontière"
 # null = pas de limite.
-topologie: "Chapitre 5 - Espace vectoriel normé > 5.7 Application linéaire continue entre deux espaces de Banach"   # 15/12/2026 : examen final réduit (blocus), jusqu’aux EVN inclus au plus (peut-être seulement jusqu’aux connexes)
+topologie: "Chapitre 2 - Espace complet > 2.5 Théorème de Baire"   # 16/12/2026 : examen final jusqu’aux espaces métriques et complets (annoncé par l’utilisateur) ; avant : 5.7 (EVN, 15/12)
 mesure: null
 proba: "Chapitre 3 - Caractériser une loi > 3.5.5 Relations avec les moments"   # 14/12/2026 : l'examen ne porte que sur les chapitres 1 à 3 (annoncé par l'utilisateur)
 modelisation: null
