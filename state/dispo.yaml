@@ -39,6 +39,6 @@ limite_examen_blanc: {proba: "Chapitre 3 - Caractériser une loi > 3.5.5 Relatio
                                  # l'examen final), entre J-4 et J-2 de son examen ; mesure : aucun (pas d'annale de Paris Cité)
 rotation_ponderee: true          # 09/12/2026 : la matière du bloc = celle qui a le plus de vital + important restant,
                                  # jamais celle de la veille (la topologie revient plus souvent)
-cartes_d_un_coup: [modelisation, proba]  # 14/12/2026 : au prochain bloc de modélisation, toutes ses cartes de cours restantes ; 15/12 : le bloc de l’une apporte aussi celles de l’autre (proba dans sa limite)
+cartes_d_un_coup: [modelisation]  # 16/12/2026 : proba retirée (ses ch. 4-5 rouverts, 157 cartes : elles suivent le quota de notions) ; 14/12/2026 : au prochain bloc de modélisation, toutes ses cartes de cours restantes ; 15/12 : le bloc de l’une apporte aussi celles de l’autre (proba dans sa limite)
                                  # d'un coup (demande de l'utilisateur : finir ce cours-là) ; retirer une fois fait
 au_moins_une_fois_par_semaine: [modelisation]   # 09/12/2026 : au moins un bloc par semaine tant qu'il en reste
