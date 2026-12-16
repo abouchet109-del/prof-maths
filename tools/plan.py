@@ -46,7 +46,7 @@ PART_CAPACITE = 1.25 / len(E.MATIERES)   # part de la capacité restante au-del�
 # 15/12/2026 : examen blanc daté. Pas avant J-BLANC_DEBUT de l'examen de la matière, et au plus tard à J-BLANC_FIN.
 BLANC_DEBUT = 4
 BLANC_FIN = 2
-DUREE_BLANC = {"topologie": 120, "modelisation": 90, "proba": 90, "mesure": 120}   # minutes d'examen (mesure : 2 h par défaut)
+DUREE_BLANC = {"topologie": 120, "modelisation": 90, "proba": 90, "mesure": 180}   # minutes d'examen (mesure : 3 h, contrôle final du 05/01/2026)
 BLANC_COMPLET = 0.5     # la copie de l'examen final, limitée au programme, doit couvrir au moins cette part de la durée
 
 
@@ -120,11 +120,18 @@ def _annee(e) -> str:
     return str(e["annale"]["annee"]) if e.get("annale") else ""
 
 
+def _annale_pc(e) -> bool:
+    """Annale prioritaire de Paris Cité. 16/12/2026 : des annales UVSQ du même ressort peuvent aussi être
+    prioritaires (mesure, entraînement avant le blanc) ; seules celles de Paris Cité font l'examen blanc."""
+    return bool(e.get("annale_prioritaire") and e.get("annale")
+                and any(s.get("etab") == "paris-cite" for s in e.get("sources") or []))
+
+
 def _derniere_annee(exos) -> dict:
-    """Année d'annale la plus récente de chaque matière (annales prioritaires) : examens blancs."""
+    """Année d'annale de Paris Cité la plus récente de chaque matière (annales prioritaires) : examens blancs."""
     res = {}
     for e in exos:
-        if e.get("annale_prioritaire") and e.get("annale"):
+        if _annale_pc(e):
             res[e["matiere"]] = max(res.get(e["matiere"], ""), _annee(e))
     return res
 
@@ -147,10 +154,12 @@ def examens_blancs(ctx, exos, dates: bool) -> dict[str, list[dict]]:
     final (`nature: exam`) de cette année, si elle existe : un partiel de la même année reste une annale ordinaire
     (sinon le blanc dépasserait de loin la durée de l'examen), sauf si cette copie, limitée au programme, couvre
     moins de BLANC_COMPLET de la durée : on la complète alors par le partiel de la même année (proba : l'examen
-    2025-26 n'a qu'un exercice sur trois chapitres). La mesure n'a pas d'annale de Paris Cité : aucun."""
+    2025-26 n'a qu'un exercice sur trois chapitres). Seules les annales de Paris Cité comptent (`_annale_pc`) :
+    une annale UVSQ prioritaire de la même année reste une annale ordinaire. Mesure : le contrôle final du
+    05/01/2026 (3 h), reçu le 16/12/2026."""
     res = {}
     for m, annee in _derniere_annee(exos).items():
-        es = [e for e in exos if e["matiere"] == m and e.get("annale_prioritaire") and e.get("annale")
+        es = [e for e in exos if e["matiere"] == m and _annale_pc(e)
               and _annee(e) == annee and dans_perimetre(ctx, e)]
         if dates:
             exam = [e for e in es if (e["annale"] or {}).get("nature") == "exam"]
@@ -563,7 +572,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     def blanc(e):
         if dates:      # 15/12/2026 : le blanc est la copie de l'examen final de la dernière année (examens_blancs)
             return e["id"] in bl_ids
-        return bool(e.get("annale")) and _annee(e) == derniere.get(e["matiere"])
+        return _annale_pc(e) and _annee(e) == derniere.get(e["matiere"])
 
     marge = plan["bilan"]["marge"]
     fin_annales = ctx["dispo"].get("annales_a_la_fin")

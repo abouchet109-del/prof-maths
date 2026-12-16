@@ -192,8 +192,34 @@ def test_examen_blanc_mesure_sans_annale_de_paris_cite_aucun():
     assert genres(P.plan_jour(c, D(2027, 1, 8)), "blanc") == []
 
 
+def test_examen_blanc_mesure_annale_de_paris_cite_seule_en_3_h():
+    # 16/12/2026 : contrôle final de Paris Cité du 05/01/2026 (3 h, `annale.duree_min`) ; une annale UVSQ marquée
+    # prioritaire de la même année (entraînement) reste une annale ordinaire, jamais dans le blanc.
+    def pc(id, t):
+        return dict(an(id, "2025-26", "exam", "mesure", t),
+                    annale={"nature": "exam", "annee": "2025-26", "duree_min": 180})
+    uvsq = dict(an("mes-uvsq", "2025-26", "exam", "mesure", 40),
+                sources=[{"etab": "uvsq", "fichier": "uvsq/examen.pdf", "page": 1, "numero": "Ex 2"}])
+    vieille = dict(an("mes-uvsq-vieux", "2024-25", "exam", "mesure", 30),
+                   sources=[{"etab": "uvsq", "fichier": "uvsq/examen.pdf", "page": 1, "numero": "Ex 1"}])
+    exos = [pc("mes-cours", 50), pc("mes-ex1", 40), pc("mes-ex2", 45), pc("mes-ex3", 45), uvsq, vieille]
+    c = ctx(exos, [], dispo=dispo_blanc())
+    assert P._derniere_annee(exos) == {"mesure": "2025-26"}
+    bl = P.examens_blancs(c, c["exercices"], True)
+    assert [e["id"] for e in bl["mesure"]] == ["mes-cours", "mes-ex1", "mes-ex2", "mes-ex3"]
+    assert P.duree_blanc("mesure", bl["mesure"]) == 180
+    p = P.plan_jour(c, D(2027, 1, 7))                       # examen de mesure le 11/01 : J-4
+    assert p["blanc"]["matiere"] == "mesure" and p["blanc"]["duree"] == 180
+    assert genres(p, "blanc") == ["mes-cours", "mes-ex1", "mes-ex2", "mes-ex3"]
+    assert "mes-uvsq" not in genres(p, "blanc")
+    # avant J-4, les annales UVSQ prioritaires passent comme annales ordinaires, jamais le blanc
+    p = P.plan_jour(c, D(2026, 12, 20))
+    assert genres(p, "blanc") == [] and {"mes-uvsq", "mes-uvsq-vieux"} <= set(genres(p, "annale"))
+    assert not {"mes-cours", "mes-ex1"} & set(genres(p, "annale"))
+
+
 def test_examen_blanc_durees():
-    assert [P.duree_blanc(m, []) for m in ("topologie", "modelisation", "proba", "mesure")] == [120, 90, 90, 120]
+    assert [P.duree_blanc(m, []) for m in ("topologie", "modelisation", "proba", "mesure")] == [120, 90, 90, 180]
     es = [dict(an("x", "2025-26", "exam", "mesure"), annale={"nature": "exam", "annee": "2025-26", "duree_min": 150})]
     assert P.duree_blanc("mesure", es) == 150
     assert [P.heures(x) for x in (120, 90, 150, 45)] == ["2 h", "1 h 30", "2 h 30", "45 min"]

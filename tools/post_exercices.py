@@ -52,7 +52,8 @@ def normaliser(matiere: str) -> int:
                 continue
             nouveau[cle] = val
             if cle == "sources":
-                nouveau["annale_prioritaire"] = est_annale_pc(ex)
+                # 16/12/2026 : une annale UVSQ du même ressort marquée à la main reste prioritaire
+                nouveau["annale_prioritaire"] = est_annale_pc(ex) or bool(ex.get("annale_prioritaire"))
         if nouveau.get("indice_tableur"):
             nouveau["indice_tableur"] = {k: v for k, v in nouveau["indice_tableur"].items()
                                          if k in ("importance", "difficulte")}

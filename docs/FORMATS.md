@@ -36,7 +36,7 @@ Contrat commun aux agents et aux scripts. Tout est en UTF-8. Les chaînes conten
   qualite_extraction: ok           # ok|a_verifier : formule illisible ou énoncé douteux
 ```
 
-`indice_tableur` vient du tableur d'un ami. Il ne garde que l'importance et la difficulté : ses statuts et remarques ne décrivent pas l'utilisateur et sont retirés par `tools/post_exercices.py`. Ce script calcule aussi `annale_prioritaire` : ne pas le remplir à la main.
+`indice_tableur` vient du tableur d'un ami. Il ne garde que l'importance et la difficulté : ses statuts et remarques ne décrivent pas l'utilisateur et sont retirés par `tools/post_exercices.py`. Ce script calcule aussi `annale_prioritaire` : ne pas le remplir à la main, sauf pour une annale UVSQ jugée du même ressort qu'une annale de Paris Cité (mesure, 16/12/2026), que le script laisse à `true`.
 
 Compléments issus du pilote :
 - `annale.nature` : un contrôle continu vaut `partiel`.
@@ -301,7 +301,7 @@ Ensembles : **à consolider** = niveau `inconnue`, `recitee` ou `fragile`, ou au
 
 ## Calendrier de fin de semestre (`state/dispo.yaml`, règles du 15/12/2026)
 - Exception **`veille`** : `{type: veille, date: 2027-01-06, matieres: [topologie]}` (`matieres` absent : toutes). Une date, pas une période (pas de `du`/`au`). Aucun exercice nouveau pour ces matières ce jour-là ; si toutes les matières encore actives y sont, `minutes_exercices` et `minutes_cours` du jour valent 0 (`etat.jour_info` : `veille_jour: true`, le jour n'est pas `off`), sinon `info["veille"]` liste les matières. `check.py` refuse une date invalide ou une matière inconnue.
-- **`examens_blancs_dates: true`** : active les examens blancs datés (J-4 à J-2 de l'examen de la matière, `examens_par_matiere` puis `examens`). Une annale peut porter `annale.duree_min` (minutes) pour fixer la durée chronométrée du blanc ; sinon topologie 2 h, modélisation et proba 1 h 30, mesure 2 h.
+- **`examens_blancs_dates: true`** : active les examens blancs datés (J-4 à J-2 de l'examen de la matière, `examens_par_matiere` puis `examens`). Une annale peut porter `annale.duree_min` (minutes) pour fixer la durée chronométrée du blanc ; sinon topologie 2 h, modélisation et proba 1 h 30, mesure 3 h. Le blanc ne prend que des annales de Paris Cité (une source `etab: paris-cite`).
 
 ## Exercices d'intuition (`state/intuition.yaml`)
 Écrit par la session qui choisit ces exercices, jamais modifié par `plan.py` : `{matiere: [{id, raison}]}`, par exemple `mesure: [{id: mes-td3-ex07, raison: "…"}]`. `id` : un exercice planifiable de cette matière ; `raison` : une phrase (affichée dans `NOW.md`). Fichier absent ou vide : valide, sans effet. `check.py` refuse une matière inconnue, un exercice inconnu, d'une autre matière ou non planifiable, un doublon, une raison vide.

@@ -1,6 +1,7 @@
 # Méthodes types de mesure et intégration.
 # Champ annales : nombre d'exercices d'annales UVSQ (CC1, CC2, examens 2023-2026, doublons comptés une fois)
-# qui utilisent la méthode. Paris Cité n'a fourni aucune annale de mesure.
+# qui utilisent la méthode. Paris Cité : une seule annale de mesure, le contrôle final 2025-26 (reçu le 16/12/2026),
+# non comptée ici ; elle teste mes-m-08, 09, 11, 14, 17, 21, 22, 23 et 25.
 - id: mes-m-01
   titre: 'Manipuler images réciproques, indicatrices et opérations ensemblistes'
   notions: [mesure-n-0002, mesure-n-0003, mesure-n-0007]

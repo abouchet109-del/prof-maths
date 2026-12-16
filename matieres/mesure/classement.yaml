@@ -504,8 +504,8 @@ mes-td7-ex06:
   sous_chapitre: 'Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser'
   methodes: [mes-m-21, mes-m-22, mes-m-20]
   notions: [mesure-n-0060, mesure-n-0062, mesure-n-0058]
-  importance: secondaire
-  justification: 'fonctions Gamma et Beta, synthèse longue des chapitres 3 et 4'
+  importance: vital
+  justification: 'Γ et B finies, puis B(a,b) = Γ(a)Γ(b)/Γ(a+b) par Fubini et changement de variables : c''est l''ex. 1 du contrôle final de Paris Cité 2025-26 ; promu de secondaire (16/12/2026)'
   difficulte: 3
   temps_min: 60
   doublon_de: null
@@ -542,8 +542,8 @@ mes-dm-s3:
   sous_chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Compléments (CM du 20/10)'
   methodes: [mes-m-25]
   notions: [mesure-n-0026, mesure-n-0029]
-  importance: secondaire
-  justification: 'unicité des mesures, résultat utile mais démonstration rarement demandée'
+  importance: important
+  justification: 'théorème d''unicité d''une mesure (π-système, mesures finies ou σ-finies sur le générateur) : son énoncé est la question de cours 4 du contrôle final de Paris Cité 2025-26 ; promu de secondaire (16/12/2026)'
   difficulte: 3
   temps_min: 40
   doublon_de: null
@@ -771,8 +771,8 @@ mes-cc2-2425-ex02:
   sous_chapitre: 'Chapitre 3 - Théorèmes de convergence (UVSQ) > Intégrales à paramètre'
   methodes: [mes-m-19, mes-m-20]
   notions: [mesure-n-0057, mesure-n-0058]
-  importance: important
-  justification: 'intégrale à paramètre dérivée deux fois, version longue de la méthode vitale'
+  importance: secondaire
+  justification: 'intégrale à paramètre dérivée deux fois, 50 min : rien de tel au contrôle final de Paris Cité 2025-26, et la méthode reste couverte par mes-td6-ex05 et mes-cc2-2324-ex04 (vitaux) ; rétrogradé d''important (16/12/2026)'
   difficulte: 3
   temps_min: 50
   doublon_de: null
@@ -944,8 +944,8 @@ mes-ex-2324-ex03:
   sous_chapitre: 'Chapitre 4 - Intégrales multiples et changement de variables (UVSQ) > Notions à maîtriser'
   methodes: [mes-m-21, mes-m-15]
   notions: [mesure-n-0061, mesure-n-0060]
-  importance: secondaire
-  justification: 'intégrale de Dirichlet par Fubini, guidé mais long ; tableur : exotique'
+  importance: important
+  justification: 'Fubini sur [0,n] × R+ avec vérification de l''intégrabilité, puis passage à la limite : méthode de l''ex. 1 du contrôle final de Paris Cité 2025-26 (Fubini, écrire une intégrale simple comme intégrale double) ; annale UVSQ prioritaire, promue de secondaire (16/12/2026)'
   difficulte: 3
   temps_min: 40
   doublon_de: null
