@@ -185,6 +185,9 @@ def verifier(racine=E.RACINE) -> list[str]:
             for cle in ("limite_examen_blanc", "seulement_vitaux_des"):      # 16/12/2026
                 for m in dispo.get(cle) or {}:
                     assert m in E.MATIERES, f"{cle} : matière inconnue ({m})"
+            for k, ms in (dispo.get("matieres_du_jour") or {}).items():      # 17/12/2026
+                E.en_date(k)
+                assert ms and all(m in E.MATIERES for m in ms), f"matieres_du_jour {k} : matière inconnue ({ms})"
             for r in dispo.get("cartes_apres_fin") or []:
                 assert r.get("matiere") in E.MATIERES, f"cartes_apres_fin : matière inconnue ({r.get('matiere')})"
                 assert r.get("des"), f"cartes_apres_fin : `des` manquant ({r.get('matiere')})"

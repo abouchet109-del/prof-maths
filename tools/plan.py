@@ -738,6 +738,11 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     objectif = {k: v for k, v in cands.items() if courants.get(k) is not None}
     rotation = objectif if (fin_annales or ctx["dispo"].get("calibrer_exercices")) and objectif else cands
     rotation = {k: v for k, v in rotation.items() if fins.get(k, d) >= d}   # 12/12/2026 : échéance passée
+    # 17/12/2026 (demande de l'utilisateur) : `matieres_du_jour` {date: [matières]} restreint le bloc et son
+    # complément de ce jour-là à ces matières (le plan choisit parmi elles comme d'habitude).
+    impose = next((v for k, v in (ctx["dispo"].get("matieres_du_jour") or {}).items() if E.en_date(k) == d), None)
+    if impose:
+        rotation = {k: v for k, v in rotation.items() if k in impose}
     if fin_annales and plan["phase_annales"] and restant < min((e["temps_min"] for e in exos), default=0):
         rotation = {}
     charge = None

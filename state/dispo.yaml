@@ -58,3 +58,5 @@ rotation_ponderee: true          # 09/12/2026 : la matière du bloc = celle qui 
 cartes_d_un_coup: [modelisation]  # 16/12/2026 : proba retirée (ses ch. 4-5 rouverts, 157 cartes : elles suivent le quota de notions) ; 14/12/2026 : au prochain bloc de modélisation, toutes ses cartes de cours restantes ; 15/12 : le bloc de l’une apporte aussi celles de l’autre (proba dans sa limite)
                                  # d'un coup (demande de l'utilisateur : finir ce cours-là) ; retirer une fois fait
 au_moins_une_fois_par_semaine: [modelisation]   # 09/12/2026 : au moins un bloc par semaine tant qu'il en reste
+matieres_du_jour:                # 17/12/2026 : ce jour-là, le bloc (et son complément) ne prend que ces matières
+  2026-12-17: [topologie, mesure]   # demande de l'utilisateur : pas de modélisation aujourd'hui

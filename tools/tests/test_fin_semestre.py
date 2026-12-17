@@ -420,3 +420,14 @@ def test_paquets_anki_suivent_anki_py():
     import pytest
     A = pytest.importorskip("anki")             # genanki absent : test sauté
     assert P.PAQUETS_ANKI == A.MATIERES
+
+
+def test_matieres_du_jour_restreint_le_bloc_ce_jour_la_seulement():
+    # 17/12/2026 : l'utilisateur ne veut pas de modélisation ce jour-là ; le plan choisit parmi les matières permises
+    exos = [ex("mo1", "modelisation", sc="A", t=60), ex("mo2", "modelisation", sc="A", t=60),
+            ex("mo3", "modelisation", sc="A", t=60), ex("t1", "topologie", sc="A"), ex("m1", "mesure", sc="A")]
+    dispo = {"calibrer_exercices": True, "rotation_ponderee": True,
+             "matieres_du_jour": {"2026-12-17": ["topologie", "mesure"]}}
+    c = ctx(exos, [], dispo=dispo)
+    assert {e["matiere"] for e, _ in P.plan_jour(c, D(2026, 12, 17))["items"]} <= {"topologie", "mesure"}
+    assert "modelisation" in {e["matiere"] for e, _ in P.plan_jour(c, D(2026, 12, 16))["items"]}
