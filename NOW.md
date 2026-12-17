@@ -1,9 +1,9 @@
-# NOW — séance lun. 2026-12-14 18:16 (normal)
+# NOW — séance jeu. 2026-12-17 10:57 (normal)
 
 Bloc du jour : Modélisation — Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank > 2.3.3 Convergence vers la mesure invariante (vitaux vus 0/1)
 Dernier jour travaillé : 2026-12-12 (sam.)
 
-## Exercices (185/180 min)
+## Exercices (185/194 min)
 ### Bloc (185 min)
 - [ ] `mod-td2-ex03` Deux urnes, rouge et bleue · 35 min · modelisation/td/td2-markov.pdf p.1 (Ex 3)
 - [ ] `mod-td2-ex07` Photocopieuse · 20 min · modelisation/td/td2-markov.pdf p.2 (Ex 7)
@@ -35,16 +35,17 @@ Paquet filtré « Exercices seul » (63 cartes d'exercices réussis ou presque ;
 ```
 Outils → Créer un paquet filtré, coller, décocher “replanifier les cartes selon mes réponses” pour réviser sans perturber le planning Anki.
 
-## Anki — d'abord : le cours des exercices du jour (33 nouvelles)
+## Anki — d'abord : le cours des exercices du jour (27 nouvelles)
 ```
-(("Id:mod-a-048-1" or "Id:mod-a-048-2" or "Id:mod-a-050-1" or "Id:mod-a-051-1" or "Id:mod-a-051-2" or "Id:mod-a-052-1" or "Id:mod-a-053-1" or "Id:mod-a-054-1" or "Id:mod-a-054-2" or "Id:mod-a-055-1" or "Id:mod-a-055-2" or "Id:mod-a-006-3" or "Id:mod-a-014-3" or "Id:mod-a-014-4" or "Id:mod-a-016-1" or "Id:mod-a-016-2" or "Id:mod-a-016-3" or "Id:mod-a-016-4" or "Id:mod-a-016-5" or "Id:mod-a-077-1" or "Id:mod-a-077-2" or "Id:mod-a-017-2" or "Id:mod-a-017-3" or "Id:mod-a-019-3" or "Id:mod-a-026-2" or "Id:mod-a-028-3" or "Id:mod-a-036-2" or "Id:mod-a-038-2" or "Id:mod-a-042-1" or "Id:mod-a-043-2" or "Id:mod-a-044-1" or "Id:mod-a-044-2" or "Id:mod-a-047-2") (is:new or (is:learn -is:review))) -is:suspended
+(("Id:mod-a-006-3" or "Id:mod-a-014-3" or "Id:mod-a-014-4" or "Id:mod-a-016-1" or "Id:mod-a-016-2" or "Id:mod-a-016-3" or "Id:mod-a-016-4" or "Id:mod-a-016-5" or "Id:mod-a-077-1" or "Id:mod-a-077-2" or "Id:mod-a-017-2" or "Id:mod-a-017-3" or "Id:mod-a-019-3" or "Id:mod-a-026-2" or "Id:mod-a-028-3" or "Id:mod-a-036-2" or "Id:mod-a-038-2" or "Id:mod-a-042-1" or "Id:mod-a-043-2" or "Id:mod-a-044-1" or "Id:mod-a-044-2" or "Id:mod-a-047-2" or "Id:mod-a-050-1" or "Id:mod-a-051-1" or "Id:mod-a-051-2" or "Id:mod-a-055-1" or "Id:mod-a-055-2") (is:new or (is:learn -is:review))) -is:suspended
 ```
 
-## Anki — cours, à apprendre ensuite (29 nouvelles)
-Notions du jour : 21 pour les exercices du jour d'abord, puis 16 dans l'ordre du poly, sur un quota de 23 (chaque notion avec toutes ses cartes). Il reste 298 notions de cours à apprendre (toutes matières) d'ici le 2026-12-24, sur 11 jours de travail.
+## Anki — cours, à apprendre ensuite (36 nouvelles + 7 anciennes)
+Notions du jour : 17 pour les exercices du jour d'abord, puis 23 dans l'ordre du poly, sur un quota de 13 (chaque notion avec toutes ses cartes). Il reste 50 notions de cours à apprendre (toutes matières) d'ici le 2026-12-24, sur 4 jours de travail.
 ```
-((("Id:mod-a-056-1" or "Id:mod-a-056-2" or "Id:mod-a-057-1" or "Id:mod-a-057-2" or "Id:mod-a-058-1" or "Id:mod-a-059-1" or "Id:mod-a-059-2" or "Id:mod-a-060-1" or "Id:mod-a-060-2" or "Id:mod-a-061-1" or "Id:mod-a-061-2" or "Id:mod-a-061-3" or "Id:mod-a-062-1" or "Id:mod-a-063-1" or "Id:mod-a-063-2" or "Id:mod-a-076-1" or "Id:mod-a-064-1" or "Id:mod-a-064-2" or "Id:mod-a-065-1" or "Id:mod-a-065-2" or "Id:mod-a-066-1" or "Id:mod-a-066-2" or "Id:mod-a-066-3" or "Id:mod-a-067-1" or "Id:mod-a-067-2" or "Id:mod-a-068-1" or "Id:mod-a-068-2" or "Id:mod-a-069-1" or "Id:mod-a-070-1") (is:new or (is:learn -is:review)))) -is:suspended
+((("Id:mesure-a-106-1" or "Id:mesure-a-106-2" or "Id:mesure-a-106-3" or "Id:mesure-a-107-1" or "Id:mesure-a-107-2" or "Id:mesure-a-107-3" or "Id:mesure-a-108-1" or "Id:mesure-a-108-2" or "Id:mesure-a-109-1" or "Id:mesure-a-109-2" or "Id:mesure-a-109-3" or "Id:mesure-a-110-1" or "Id:mesure-a-110-2" or "Id:mesure-a-110-3" or "Id:mesure-a-111-1" or "Id:mesure-a-111-2" or "Id:mesure-a-112-1" or "Id:mesure-a-113-1" or "Id:mesure-a-113-2" or "Id:mesure-a-114-1" or "Id:mesure-a-114-2" or "Id:mod-a-057-2" or "Id:mod-a-059-1" or "Id:mod-a-059-2" or "Id:mod-a-060-1" or "Id:mod-a-060-2" or "Id:mod-a-063-2" or "Id:mod-a-076-1" or "Id:mod-a-066-1" or "Id:mod-a-066-2" or "Id:mod-a-066-3" or "Id:mod-a-067-2" or "Id:mod-a-069-1" or "Id:mod-a-073-2" or "Id:mod-a-074-1" or "Id:mod-a-074-2") (is:new or (is:learn -is:review))) or nid:1786961407258,1786961452975,1772698310603,1786961507622,1772698355868,1772999072504,1786961527157) -is:suspended
 ```
+Paquet filtré “replanifier” **coché** : une ancienne carte déjà apprise ne compte réapprise qu'une fois revue (journal d'Anki).
 
 ## Anki — exercices à revoir (10 nouvelles)
 ```
@@ -54,7 +55,7 @@ Paquet filtré à part : cherche l'attaque avant de retourner la carte.
 
 ## Anki — à réviser
 - Toutes les cartes dues : `is:due`
-- Déjà données, liées aux exercices du jour (14) : `"Id:mod-a-023-1" or "Id:mod-a-024-1" or "Id:mod-a-024-2" or "Id:mod-a-028-1" or "Id:mod-a-028-2" or "Id:mod-a-033-1" or "Id:mod-a-033-2" or "Id:mod-a-035-1" or "Id:mod-a-035-2" or "Id:mod-a-035-3" or "Id:mod-a-039-1" or "Id:mod-a-040-1" or "Id:mod-a-047-1" or "Id:mod-a-049-1"`
+- Déjà données, liées aux exercices du jour (19) : `"Id:mod-a-023-1" or "Id:mod-a-024-1" or "Id:mod-a-024-2" or "Id:mod-a-028-1" or "Id:mod-a-028-2" or "Id:mod-a-033-1" or "Id:mod-a-033-2" or "Id:mod-a-035-1" or "Id:mod-a-035-2" or "Id:mod-a-035-3" or "Id:mod-a-039-1" or "Id:mod-a-040-1" or "Id:mod-a-047-1" or "Id:mod-a-048-1" or "Id:mod-a-048-2" or "Id:mod-a-049-1" or "Id:mod-a-052-1" or "Id:mod-a-054-1" or "Id:mod-a-054-2"`
 - Cartes existantes à revoir, signalées au debrief (paquet filtré, “replanifier” **coché**) :
 ```
 (nid:1737815063067,1770141760483,1770141878445,1786442418924,1786466200180,1786466212983,1786466270955,1786525277287,1786526323201,1786526368323,1786542615757,1786629438012,1786959988742,1786960459470,1787136964616 or "Id:ex-topo-uvsq-td1-ex09q2" or "Id:topo-a-069-1" or "Id:topo-a-069-2" or "Id:topo-a-069-3" or "Id:topo-a-069-4" or "Id:ex-topo-td2-ex05" or "Id:ex-topo-uvsq-cc1-2025-ex00q1" or "Id:topo-a-071-1" or "Id:topo-a-071-2" or "Id:topo-a-073-1" or "Id:topo-a-073-2" or "Id:topo-a-073-3" or "Id:topo-a-073-4" or "Id:ex-topo-td2-ex11" or "Id:ex-topo-uvsq-td2-ex10q1" or "Id:ex-topo-uvsq-cc1-2024-ex00q1" or "Id:topo-a-060-1" or "Id:topo-a-060-2" or "Id:topo-a-060-3" or "Id:ex-topo-uvsq-cc1-2025-ex02q1" or "Id:topo-a-072-1" or "Id:topo-a-072-2" or "Id:topo-a-072-3" or "Id:topo-a-013-1" or "Id:topo-a-014-1" or "Id:topo-a-014-2" or "Id:topo-a-074-1" or "Id:topo-a-077-1" or "Id:topo-a-080-1" or "Id:topo-a-080-2" or "Id:topo-a-080-3" or "Id:topo-a-080-4" or "Id:topo-a-081-1" or "Id:topo-a-081-2" or "Id:topo-a-081-3" or "Id:topo-a-081-4" or "Id:topo-a-081-5" or "Id:topo-a-082-1" or "Id:topo-a-082-2" or "Id:topo-a-020-1" or "Id:topo-a-020-2" or "Id:topo-a-020-3" or "Id:topo-a-020-4")
@@ -65,15 +66,16 @@ Paquet filtré à part : cherche l'attaque avant de retourner la carte.
 ```
 
 ## Échéance
-- Objectif (annales, vital, important vus une première fois) : 99/256 exercices ; au moins 4715 min pour 5880 min de capacité.
-- Rythme : il faut 43 exercices vus pour la première fois par semaine (21 jours de travail restants) ; 7 derniers jours : 36, pour 42 tentatives dont 16 réussies seul.
-- Projection : **fin le 2027-01-09, après le 2027-01-03**.
-- Premier passage restant (exercices jamais vus ; les reprises sont gérées par l'utilisateur) : 4715 min ; capacité jusqu'au 2027-01-10 : 5880 min ; marge : 845 min.
-- Temps d'exercices calibré : au moins 180 min par jour de travail (charge restante / jours restants), recalculé à chaque séance : un jour faible relève les suivants.
+- Objectif (annales, vital, important vus une première fois) : 97/218 exercices ; au moins 3870 min pour 4432 min de capacité.
+- Rythme : il faut 43 exercices vus pour la première fois par semaine (20 jours de travail restants) ; 7 derniers jours : 19, pour 19 tentatives dont 8 réussies seul.
+- Projection : **fin le 2027-01-31, après le 2027-01-10**.
+- Premier passage restant (exercices jamais vus ; les reprises sont gérées par l'utilisateur) : 3870 min ; capacité jusqu'au 2027-01-10 : 4432 min ; marge : 562 min.
+- Temps d'exercices calibré : au moins 194 min par jour de travail (charge restante / jours restants), recalculé à chaque séance : un jour faible relève les suivants.
 - Annales : après tous les vitaux et importants vus une fois (matières d'échéance au plus tard le 2027-01-03).
-- topologie : 1900 min (annales 965, vital 495, important 440) — **dépasse sa part (1838 min)**
-- mesure : 940 min (annales 0, vital 605, important 335)
+- topologie : 910 min (annales 405, vital 415, important 90)
+- mesure : 1350 min (annales 465, vital 535, important 210, intuition 140)
 - modelisation : 675 min (annales 490, vital 165, important 20)
-- proba : 1200 min (annales 400, vital 420, important 380)
-- Échéances : mesure le 2027-01-10 ; topologie, modelisation, proba le 2027-01-03.
-- Examens : semaine du 2027-01-04 (dates à confirmer). mesure : semaine du 2027-01-11.
+- proba : 935 min (annales 400, vital 420, important 0, intuition 115)
+- Échéances : mesure le 2027-01-10 ; topologie le 2027-01-06 ; proba le 2027-01-10 ; modelisation le 2027-01-03.
+- Examens : mesure le 2027-01-11 ; topologie le 2027-01-07 ; proba le 2027-01-11 ; autres : semaine du 2027-01-04 (à confirmer).
+- Examens blancs (de J-4 à J-2 de l'examen, un par jour au plus) : topologie dès le 2027-01-03 ; mesure dès le 2027-01-08 ; modelisation dès le 2026-12-31 ; proba dès le 2027-01-08.
