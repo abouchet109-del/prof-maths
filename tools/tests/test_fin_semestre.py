@@ -239,17 +239,23 @@ def test_examen_blanc_un_par_jour_le_plus_proche_d_abord_et_toujours_entier():
     assert genres(p, "blanc") == ["t-exam"] and p["info"]["minutes_exercices"] >= 75
 
 
-def test_aucun_examen_blanc_un_jour_d_examen_ni_exercice_de_la_matiere_qui_passe():
+def test_jour_d_examen_rien_de_nouveau_quelle_que_soit_la_matiere():
     # 16/12/2026 : topologie le 07/01, J-4 des examens du 11/01 : le blanc attend le 08/01
     exos = [ex("t1", "topologie", sc="A"), ex("p1", "proba", sc="A"),
             an("mes-exam", "2025-26", "exam", "mesure", 180), an("p-exam", "2025-26", "exam", "proba", 90)]
     d = dispo_blanc(fin="2027-01-10")                      # topologie sans `fin_par_matiere` : encore active le 07/01
     c = ctx(exos, [], dispo=d)
     p = P.plan_jour(c, D(2027, 1, 7))
-    assert genres(p, "blanc") == [] and not p.get("blanc")
-    assert "topologie" not in {e["matiere"] for e, _ in p["items"]}          # elle passe son examen
-    assert "p1" in ids(p)                                                     # les autres travaillent
-    assert not {"mes-exam", "p-exam"} & set(ids(p))                           # ni par les annales ordinaires
+    # 17/12/2026 : ni la topologie qui passe, ni les autres matières, ni aucun blanc
+    assert p["items"] == [] and not p.get("blanc") and p["info"]["minutes_exercices"] == 0
+    assert p["info"]["examen_jour"] == ["topologie"] and not p["info"]["off"]
+    a = P.anki(c, p)
+    assert not (a["nouvelles"] + a["requises"] + a["avance"] + a["exercices"] + a["anciennes"])
+    t = texte(c, p)
+    assert "Jour d'examen : rien de nouveau." in t and "`is:due`" in t and "## Exercices" not in t
+    # une séance lancée ce jour-là, même hors calendrier (11/01, après la dernière échéance), reste vide
+    for j in (D(2027, 1, 7), D(2027, 1, 11)):
+        assert P.plan_jour(c, j, seance=True)["items"] == [], j
     p = P.plan_jour(c, D(2027, 1, 8))
     assert p["blanc"]["matiere"] == "mesure"
     c2 = ctx(exos, [res("2027-01-08", "mes-exam")], dispo=d)
@@ -257,7 +263,7 @@ def test_aucun_examen_blanc_un_jour_d_examen_ni_exercice_de_la_matiere_qui_passe
     assert P.premier_jour_blanc(c["dispo"], "mesure") == D(2027, 1, 8)
     assert P.premier_jour_blanc(c["dispo"], "proba") == D(2027, 1, 8)
     assert P.premier_jour_blanc(c["dispo"], "topologie") == D(2027, 1, 3)
-    assert "mesure dès le 2027-01-08" in texte(c, P.plan_jour(c, D(2027, 1, 7)))
+    assert "mesure dès le 2027-01-08" in texte(c, P.plan_jour(c, D(2027, 1, 8)))
     # la date supposée `examens` (04/01, modélisation) ne compte pas : seulement `examens_par_matiere`
     assert E.matieres_en_examen(c["dispo"], D(2027, 1, 4)) == set()
     assert E.matieres_en_examen(c["dispo"], D(2027, 1, 11)) == {"proba", "mesure"}
@@ -316,8 +322,9 @@ def test_veille_totale_aucun_exercice_et_capacite_nulle_pour_le_calibrage():
     assert cap0 - cap == 120                  # le 10/01 seul : le 06/01 reste un jour de travail pour la mesure et la proba
     # le calibrage ne rend pas ses minutes à une veille totale
     assert P.bilan(c, D(2027, 1, 10), exos, P._etats(exos, [], D(2027, 1, 10)))["capacite"] == 0
-    assert P.jours_travail(c["dispo"], D(2027, 1, 5), D(2027, 1, 10)) == 5           # du 05 au 09 ; le 10 ne compte pas
-    assert P.jours_travail(c["dispo"], D(2027, 1, 5), D(2027, 1, 10), ["topologie"]) == 4   # la veille de topologie (06/01) non plus
+    # du 05 au 09 sauf le 07 (examen de topologie) ; le 10 (veille totale) ne compte pas
+    assert P.jours_travail(c["dispo"], D(2027, 1, 5), D(2027, 1, 10)) == 4
+    assert P.jours_travail(c["dispo"], D(2027, 1, 5), D(2027, 1, 10), ["topologie"]) == 3   # la veille de topologie (06/01) non plus
 
 
 def test_veille_partielle_la_matiere_n_a_aucun_exercice_les_autres_continuent():

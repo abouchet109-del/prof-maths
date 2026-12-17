@@ -139,7 +139,7 @@ def test_cours_en_avance_fini_avant_la_veille_et_rien_le_jour_de_l_examen():
     matieres = lambda d: [x["matiere"] for x in cartes_du_jour(c, d)["avance_infos"]]  # noqa: E731
     assert matieres(D(2027, 1, 5)) == ["proba", "topologie"]       # dernier jour de la topologie : tout ce qui reste
     assert cartes_du_jour(c, D(2027, 1, 5))["avance_infos"][1]["notions"] == 1
-    assert matieres(D(2027, 1, 6)) == ["proba"] and matieres(D(2027, 1, 7)) == ["proba"]    # veille, puis examen
+    assert matieres(D(2027, 1, 6)) == ["proba"] and matieres(D(2027, 1, 7)) == []    # veille, puis jour d'examen
     assert cartes_du_jour(c, D(2027, 1, 9))["avance_infos"][0]["notions"] == 30    # la veille du 10/01 ne compte pas
     assert P.jour_avant_examen(c["dispo"], D(2027, 1, 9), "proba") and not P.jour_avant_examen(c["dispo"], D(2027, 1, 10), "proba")
 

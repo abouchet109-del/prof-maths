@@ -350,10 +350,9 @@ def cartes_en_avance(ctx, k, libres) -> list[str]:
 
 
 def jour_avant_examen(dispo, j, m) -> bool:
-    """`j` peut recevoir des cartes en avance ou des exercices en plus de la matière `m` : un jour de travail, ni
-    veille ni jour de son examen (16/12/2026 : tout est vu avant la veille)."""
-    return (E.jour_info(dispo, j)["minutes_exercices"] > 0 and m not in E.veille_matieres(dispo, j)
-            and m not in E.matieres_en_examen(dispo, j))
+    """`j` peut recevoir des cartes en avance ou des exercices en plus de la matière `m` : un jour de travail (un jour
+    d'examen n'en est pas un) qui n'est pas sa veille (16/12/2026 : tout est vu avant la veille)."""
+    return E.jour_info(dispo, j)["minutes_exercices"] > 0 and m not in E.veille_matieres(dispo, j)
 
 
 def sous_chapitre_courant(par_sc, etats, limite=None):
@@ -573,7 +572,8 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
             "matiere": None, "sous_chapitre": None, "vitaux": None, "courants": {},
             "bilan": bilan(ctx, d, exos, etats, info if seance else None), "seance": seance,
             "dernier_jour": max((E.en_date(r["date"]) for r in resultats if E.en_date(r["date"]) < d), default=None)}
-    if info["off"] or info.get("veille_jour"):    # 15/12/2026 : veille de toutes les matières actives : aucun exercice
+    # 15/12/2026 : veille de toutes les matières actives ; 17/12/2026 : jour d'examen : aucun exercice.
+    if info["off"] or info.get("veille_jour"):
         return plan
     if plan["bilan"]["besoin_jour"] > info["minutes_exercices"]:
         info = plan["info"] = {**info, "minutes_exercices": plan["bilan"]["besoin_jour"], "calibre": True}
@@ -592,9 +592,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
 
     # 15/12/2026 : une matière en veille d'examen n'a aucun exercice ce jour-là ; l'intuition (state/intuition.yaml)
     # a sa propre voie, après la base de la matière : la base (bloc, annales) ne la voit pas.
-    # 16/12/2026 : un jour d'examen, aucun exercice de la matière qui passe, et aucun examen blanc (d'aucune matière).
-    en_examen = E.matieres_en_examen(ctx["dispo"], d)
-    veille = set(info.get("veille") or []) | en_examen
+    veille = set(info.get("veille") or [])
     exos_tous = [e for e in exos if e["matiere"] not in veille and not hors_vitaux(ctx, e)]
     intu = intuition_ids(ctx)
     plus = ids_en_plus(ctx)
@@ -650,7 +648,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     # (b0) 15/12/2026 : examen blanc daté (dispo `examens_blancs_dates`). Jamais avant J-BLANC_DEBUT de l'examen de la
     # matière ; à partir de là, il passe en tête chaque jour jusqu'à ce qu'il soit fait (visé : au plus tard J-BLANC_FIN).
     # Un seul par jour, l'examen le plus proche d'abord ; entier, même s'il dépasse un peu le budget du jour.
-    if dates and not en_examen:
+    if dates:
         prets = []
         for m, es in blancs.items():
             examen = E.examen_matiere(ctx["dispo"], m)
@@ -1600,6 +1598,10 @@ def reprises_en_plus(ctx, plan) -> list[dict]:
 
 def rediger(ctx, plan, cartes) -> list[str]:
     d, info = plan["date"], plan["info"]
+    if info.get("examen_jour"):          # 17/12/2026 : rien de nouveau, seulement les cartes dues
+        noms = " ; ".join(NOMS[m].lower() for m in info["examen_jour"])
+        return [f"# NOW — {JOURS[d.weekday()]} {d} (jour d'examen : {noms})", "", "Jour d'examen : rien de nouveau.",
+                "", "## Anki — à réviser", "- Toutes les cartes dues : `is:due`"]
     nature = info["raison"] if info["off"] else ("veille d'examen" if info.get("veille_jour")
                                                  else "quota" if info["quota"] else "normal")
     if plan.get("seance"):

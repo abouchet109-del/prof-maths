@@ -283,6 +283,14 @@ def jour_info(dispo, d: dt.date) -> dict:
     info = {"off": False, "quota": False, "raison": "",
             "minutes_exercices": dispo["minutes_exercices_jour"],
             "minutes_cours": dispo["minutes_cours_jour"]}
+    # Jour d'examen (règle du 17/12/2026) : un jour de `examens_par_matiere` ne reçoit rien de nouveau, quelle que
+    # soit la matière (cartes dues seulement) ; capacité 0, comme une veille de toutes les matières. Il passe avant le
+    # calendrier : même hors période ou off, une séance lancée ce jour-là reste vide.
+    examen = matieres_en_examen(dispo, d)
+    if examen:
+        info.update(raison="jour d'examen", minutes_exercices=0, minutes_cours=0, veille_jour=True,
+                    examen_jour=sorted(examen))
+        return info
     if d < debut or d > fin:
         info.update(off=True, raison="hors période")
     for ex in dispo.get("exceptions", []):

@@ -58,3 +58,4 @@
 | 16/12/2026 | Cartes de cours de topologie au-delà de 2.5 (ch. 3 à 7, hors examen) : données chaque jour du 25/12 au 10/01, pour avoir du recul ; aucun exercice au-delà de 2.5 | PLAN « Proba ch. 4-5 », dispo.yaml `cartes_apres_fin`, plan.py |
 | 16/12/2026 | Cours hors examen, dates corrigées : topologie du 25/12 au 06/01, proba du 25/12 au 10/01 ; aucune de ces cartes la veille ni le jour de l’examen de la matière (dernières le 05/01 et le 09/01) | PLAN « Proba ch. 4-5 », dispo.yaml, plan.py |
 | 16/12/2026 | Topologie au-delà de 2.5 : 11 exercices vitaux d’application (hors annales, 260 min) ajoutés à l’objectif, du 25/12 au 05/01 ; le reste au-delà de 2.5 reste hors du plan | dispo.yaml `exercices_en_plus`, plan.py, check.py |
+| 17/12/2026 | Jour d’examen (`examens_par_matiere`) : rien de nouveau pour aucune matière, cartes dues seulement, capacité 0 ; les exercices se répartissent sur les autres jours | PLAN « Jour d’examen », etat.py, plan.py |
