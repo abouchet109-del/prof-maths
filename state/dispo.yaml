@@ -45,14 +45,11 @@ seulement_vitaux_des: {proba: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Défini
 # matière ; rien la veille ni le jour de cet examen : la répartition finit donc le 05/01 (topologie) et le 09/01 (proba).
 cartes_apres_fin:
   - {matiere: proba, des: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Définition", debut: 2026-12-25, fin: 2027-01-10}
-  - {matiere: topologie, des: "Chapitre 3 - Espace compact > 3.1 Définitions et propriétés", debut: 2026-12-25, fin: 2027-01-06}
+  # 21/12/2026 : topologie retirée (l'utilisateur ne fait pas les chapitres au-delà du 2.5, compacts compris)
 # 16/12/2026 : au-delà de la limite de cours, seuls ces exercices vitaux d'application de topologie (hors annales,
 # 260 min) entrent dans l'objectif ; pas avant `des` (leurs cartes arrivent ci-dessus), répartis jusqu'au 05/01.
-exercices_en_plus:
-  - matiere: topologie
-    des: 2026-12-25
-    ids: [topo-td4-ex01, topo-td4-ex02, topo-td4-ex04, topo-td4-ex07, topo-td4-ex09, topo-td4-ex10,
-          topo-dm2023-24-ex02, topo-uvsq-td1-ex04, topo-uvsq-td2-ex04q1, topo-uvsq-td3-ex05q1, topo-uvsq-td3-ex05q2]
+# 21/12/2026 : les 11 exercices de topologie au-delà du 2.5 (compacts, EVN) retirés : l'utilisateur ne fait pas ces chapitres.
+exercices_en_plus: []
 rotation_ponderee: true          # 09/12/2026 : la matière du bloc = celle qui a le plus de vital + important restant,
                                  # jamais celle de la veille (la topologie revient plus souvent)
 cartes_d_un_coup: [modelisation]  # 16/12/2026 : proba retirée (ses ch. 4-5 rouverts, 157 cartes : elles suivent le quota de notions) ; 14/12/2026 : au prochain bloc de modélisation, toutes ses cartes de cours restantes ; 15/12 : le bloc de l’une apporte aussi celles de l’autre (proba dans sa limite)

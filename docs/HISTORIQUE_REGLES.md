@@ -60,3 +60,4 @@
 | 16/12/2026 | Topologie au-delà de 2.5 : 11 exercices vitaux d’application (hors annales, 260 min) ajoutés à l’objectif, du 25/12 au 05/01 ; le reste au-delà de 2.5 reste hors du plan | dispo.yaml `exercices_en_plus`, plan.py, check.py |
 | 17/12/2026 | Jour d’examen (`examens_par_matiere`) : rien de nouveau pour aucune matière, cartes dues seulement, capacité 0 ; les exercices se répartissent sur les autres jours | PLAN « Jour d’examen », etat.py, plan.py |
 | 17/12/2026 | `matieres_du_jour` {date: [matières]} : ce jour-là, le bloc et son complément ne prennent que ces matières ; 17/12 : topologie ou mesure, pas de modélisation (demande de l’utilisateur) | dispo.yaml, plan.py, check.py |
+| 21/12/2026 | Topologie : plus rien au-delà de 2.5 (ni cartes des ch. 3 à 7 après le 24/12, ni les 11 exercices du 16/12, compacts compris) ; proba ch. 4-5 gardés (contrôle final de mesure) | dispo.yaml `cartes_apres_fin`, `exercices_en_plus` |
