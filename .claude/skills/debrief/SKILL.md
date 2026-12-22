@@ -1,12 +1,13 @@
 ---
 name: debrief
-description: "Debrief de fin de journée de maths (L3). On enregistre le résultat de chaque exercice du plan (reussi, aide, presque, non_fait), on évalue la compréhension de chaque notion travaillée d'après ce que l'utilisateur a dit pendant la séance et on met à jour son modèle de compréhension (`state/comprehension.yaml` : niveau sur preuve, vision, liens, confusions), avec au plus 3 questions là où la preuve manque. On crée une carte pour chaque exercice nouveau (réussi compris) et les prérequis L1-L2 révélés, jamais de carte à partir de ses questions. Puis on écrit le bilan réel de la séance dans le journal (calculé par `plan.py bilan`) et on fait un seul commit. Le debrief ne prépare pas la suite : le prochain plan se calcule au début de la prochaine séance. À utiliser quand l'utilisateur dit « debrief », « on débriefe », « fin de séance », « j'ai fini », ou colle ses résultats d'exercices. Variante sans questions : « log rapide : … »."
+description: "Fin de séance de maths (L3) : enregistre le résultat de chaque exercice, met à jour sur preuve la compréhension des notions travaillées, crée les cartes d'exercices et de prérequis, puis écrit le bilan réel dans le journal et fait le commit. Ne prépare pas la séance suivante. À utiliser quand l'utilisateur dit « debrief », « on débriefe », « fin de séance », « j'ai fini », ou colle ses résultats d'exercices. Variante sans questions : « log rapide : … »."
 ---
 
 # Debrief de fin de journée
 
-- **Durée** : 15-20 min, **hors des 2 h 30** du jour.
-- **Modèle conseillé** : Sonnet 5.5, effort high (Opus si la séance a révélé une confusion de fond à démêler). Le signaler si la session tourne sur un autre modèle.
+- **Durée** : 15-20 min, en plus du temps d'exercices et de cours du jour.
+- **Modèle** : celui de la séance, sans en changer (`CLAUDE.md`, « Modèles »). Une confusion de fond qui résiste : la noter dans `confusions` et proposer d'ouvrir la prochaine séance en Opus.
+- **Python** : `.venv/Scripts/python.exe`, depuis la racine.
 - **Principe** : le code calcule (états, reprises, déverrouillage des catégories), Claude juge ; entre `reussi` et `presque`, l'utilisateur tranche. `reussi` = fait **seul, sans corrigé**, jusqu'au bout. De même, un niveau de compréhension ne monte que sur preuve.
 - **Formats** : `docs/FORMATS.md`, à n'ouvrir qu'en cas de doute (« Modèle de compréhension » pour `comprehension.yaml`).
 
@@ -33,12 +34,12 @@ Demander, en un seul message, pour chaque exercice du plan : le niveau, le temps
 
 **Un exercice du plan pas commencé n'est pas enregistré** (règle du 09/11/2026) : le bilan le marque « non fait, reporté automatiquement » et il revient au prochain plan. L'enregistrer en `non_fait` baisserait son niveau et le compterait comme fait.
 
-- **Règle du 12/11/2026** : la correction rapide de sa rédaction a eu lieu en séance (skill `seance`). Claude propose la catégorie ; **entre `reussi` et `presque`, l'utilisateur tranche** et son verdict est enregistré, avec `--note "tranché par l'utilisateur (Claude : presque) ; <coquille>"` s'il diffère. `aide` et `non_fait` restent le jugement de Claude.
-- **Reprises seul dans Anki** : il déclare seulement « réussi » ou « raté ». Réussi : `reussi` ; raté : `aide --aide 4` (la reprise revient avec Claude). Sans rédaction, pas de vérification.
+- **Qui tranche** : la correction rapide de sa rédaction a eu lieu en séance (skill `seance`). Claude propose la catégorie ; **entre `reussi` et `presque`, l'utilisateur tranche** et son verdict est enregistré, avec `--note "tranché par l'utilisateur (Claude : presque) ; <coquille>"` s'il diffère. `aide` et `non_fait` restent le jugement de Claude.
+- **Reprises faites de son côté** (le plan n'en donne plus) : il déclare seulement « réussi » ou « raté ». Réussi : `reussi` ; raté : `aide --aide 4`. Sans rédaction, pas de vérification.
 - **Corrigés** : ne jamais présenter une solution comme sûre si `corrige.statut` vaut `absent` ou si on l'a reconstituée. La donner avec la mention « vérifiée par Claude, à confirmer », et toute étape douteuse signalée comme telle. Un corrigé officiel peut être faux : en cas de désaccord, le dire.
-- **Enregistrer** chaque résultat, une commande par exercice : `python tools/resultat.py ajouter <id> <reussi|aide|presque|non_fait> --aide <0-4> [--note "<ce qui a bloqué>"] [--date AAAA-MM-JJ]`. Le palier `--aide` suit `CLAUDE.md` (0 = seul ; 1 question qui oriente ; 2 méthode ; 3 étape clé ; 4 solution). Le script refuse un doublon et donne l'id d'origine.
+- **Enregistrer** chaque résultat, une commande par exercice : `.venv/Scripts/python.exe tools/resultat.py ajouter <id> <reussi|aide|presque|non_fait> --aide <0-4> [--note "<ce qui a bloqué>"] [--date AAAA-MM-JJ]`. Le palier `--aide` suit `CLAUDE.md` (0 = seul ; 1 question qui oriente ; 2 méthode ; 3 étape clé ; 4 solution). Le script refuse un doublon et donne l'id d'origine.
   - **Exercice à plusieurs questions** : ajouter `--questions "Q1=reussi,Q2=presque,Q3=non_fait"`. Le résultat global reste le jugement d'ensemble (s'il est omis : le moins bon des questions) ; `reussi` seulement si toutes les questions le sont.
-  - **Point de blocage, obligatoire pour chaque question non réussie** : `--point "Q2=<ce qui a bloqué ou ce qu'il reste à écrire, 12 mots au plus>"`, répétable. Même pour un accroc léger (notation, justification oubliée) : le dire avec « léger : ». La reprise l'affiche, pour qu'il ne refasse que cela. Le niveau de chaque question suit les mêmes règles que celui d'un exercice. La reprise ne redemandera que les questions non `reussi`.
+  - **Point de blocage, obligatoire pour chaque question non réussie** : `--point "Q2=<ce qui a bloqué ou ce qu'il reste à écrire, 12 mots au plus>"`, répétable. Même pour un accroc léger (notation, justification oubliée) : le dire avec « léger : ». C'est ce qu'il relira avant l'examen. Le niveau de chaque question suit les mêmes règles que celui d'un exercice.
   - La **première** tentative détaillée liste **toutes** les questions de l'exercice, réussies comprises. Une reprise partielle ne liste que les questions refaites ; les autres gardent leur niveau.
   - **Exercice déjà enregistré sans détail** (résultat global) : le code garde un `reste` à l'ancien niveau tant que tout n'est pas détaillé. Si la liste donnée couvre tout l'exercice, chaque question vérifiée sur une rédaction, ajouter `--complet` : le `reste` disparaît. Jamais `--complet` pour une question non vérifiée.
   - Le script refuse `reussi` avec un palier d'aide, `aide` sans palier, et un deuxième résultat du même exercice le même jour.
@@ -60,7 +61,7 @@ Demander, en un seul message, pour chaque exercice du plan : le niveau, le temps
 2. **Cartes d'exercices** (une par exercice **nouveau, réussi ou pas** : règle du 12/11/2026). Format et exemple : `docs/FORMATS.md`, « Cartes d'exercices ».
    - **Lesquels :** tout exercice fait pour la première fois aujourd'hui, `reussi` compris ; `non_fait` seulement s'il a été travaillé et le corrigé vu. Une reprise ratée sans carte : la créer.
    - **Doublon :** chercher dans `matieres/<m>/cartes.yaml` une carte avec `exercice: <id>`. Une seule carte par exercice.
-     - Elle existe : si l'erreur du jour est nouvelle, compléter son verso (ligne « Piège », ou la correction si elle était incomplète), puis `python -I tools/anki.py --reexporter <id>` (§5). Dans tous les cas, ajouter `{pour: <date du prochain NOW>, id: <id de la carte>, raison: "<erreur du jour>"}` à `state/a_revoir.yaml`, et le noter dans `## Mises à jour`.
+     - Elle existe : si l'erreur du jour est nouvelle, compléter son verso (ligne « Piège », ou la correction si elle était incomplète), puis `.venv/Scripts/python.exe -I tools/anki.py --reexporter <id>` (§5). Dans tous les cas, ajouter `{pour: <date du prochain NOW>, id: <id de la carte>, raison: "<erreur du jour>"}` à `state/a_revoir.yaml`, et le noter dans `## Mises à jour`.
      - Elle n'existe pas : la créer en fin de `cartes.yaml` avec `id: ex-<id exercice>`, `exercice`, `notion` (notion principale de l'exercice), `chapitre` (exactement celui des cartes de cours : l'export la range dans le sous-paquet `<chapitre>::Exercices`), `priorite: 1`, `tags: [exercice]`.
    - **Recto :** `Exo <id> : <titre>`, l'énoncé (condensé s'il est long, mais avec toutes les hypothèses et tous les symboles introduits), puis « Méthode ? Étape clé ? ».
    - **Verso :** l'idée clé en une ligne (comparée à ce qu'il a dit retenir en séance : si sa formulation est juste et plus parlante, la reprendre ; la justesse vient du corrigé, jamais de sa formulation) ; la **correction complète** (toutes les étapes rédigées, fidèle au corrigé officiel) ; le piège de l'exercice ; **Coquilles / points d'attention** : celles relevées à la correction rapide de sa rédaction (coquilles, justifications oubliées, notations risquées), « aucune » si elle était propre ; la référence du corrigé (fichier, page) dans `source`.
@@ -70,7 +71,7 @@ Demander, en un seul message, pour chaque exercice du plan : le niveau, le temps
      - Chaque étape finit par sa raison entre parenthèses : définition, proposition ou théorème du poly, nommé comme sur la carte de cours et avec son numéro s'il en a un, ou l'hypothèse de l'énoncé utilisée.
      - Pour un théorème appliqué, lister ses hypothèses et vérifier chacune (✓). Aucun « donc » sans raison, aucun « clairement ».
      - Avant l'export, relire le verso étape par étape : une étape sans raison est à compléter.
-   - La carte ne remplace pas la reprise sur papier : le planificateur la programme déjà (J+1 à J+3).
+   - La carte ne remplace pas la reprise sur papier : elle est à sa charge, le plan ne la programme pas.
 3. Maths en `\( … \)`, texte YAML entre apostrophes ou en bloc `|`. **Ne jamais** réorganiser le planning à la main : c'est le rôle de `plan.py`.
 
 **Journal** (`journal/<date>.md`, points attendus écrits avant toute question) :
@@ -92,12 +93,12 @@ Demander, en un seul message, pour chaque exercice du plan : le niveau, le temps
 
 Le debrief ne régénère aucun plan. Il écrit ce qui s'est réellement passé.
 
-1. Cartes nouvelles (prérequis et cartes d'exercices, s'il y en a) : `python tools/anki.py` (pour une carte déjà exportée et corrigée : `python -I tools/anki.py --reexporter <ids>`), puis ouvrir le paquet indiqué par la sortie (`Start-Process "anki\paquets\<fichier>.apkg"`). Demander à l'utilisateur de synchroniser Anki (pour que le bilan lise les cartes apprises).
-2. Bilan réel : `python tools/plan.py bilan`. **Recopier la sortie telle quelle** dans `journal/<date>.md`, sous `## Bilan réel` (ne rien recalculer de tête). Elle donne :
+1. Cartes nouvelles (prérequis et cartes d'exercices, s'il y en a) : `.venv/Scripts/python.exe tools/anki.py` (pour une carte déjà exportée et corrigée : `.venv/Scripts/python.exe -I tools/anki.py --reexporter <ids>`), puis ouvrir le paquet indiqué par la sortie (`Start-Process "anki\paquets\<fichier>.apkg"`). Demander à l'utilisateur de synchroniser Anki (pour que le bilan lise les cartes apprises).
+2. Bilan réel : `.venv/Scripts/python.exe tools/plan.py bilan`. **Recopier la sortie telle quelle** dans `journal/<date>.md`, sous `## Bilan réel` (ne rien recalculer de tête). Elle donne :
    - les exercices prévus contre faits (les non faits sont reportés automatiquement : ils reviennent au prochain plan) ;
    - les cartes apprises dans la séance, lues dans Anki (ou « Anki fermé » : non relevées) ;
    - la marge recalculée.
-3. `python tools/check.py`. **Pas de commit tant qu'il échoue.**
+3. `.venv/Scripts/python.exe tools/check.py`. **Pas de commit tant qu'il échoue.**
 4. `git add` avec des chemins explicites : `journal/<date>.md`, `state/comprehension.yaml`, `state/` (dont `a_revoir.yaml`, `seance.yaml`), `matieres/*/cartes.yaml` et `notions.yaml` touchés, `anki/registre.csv`, `NOW.md`.
 5. `git commit -m "debrief: <date>"`, un seul commit, puis `git push`.
 

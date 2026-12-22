@@ -1,6 +1,6 @@
 """Capture « regarde » : une image de la caméra du téléphone (Iriun, DroidCam…) vue comme webcam.
 
-    python tools/regarde.py              capture, enregistre D:\\Temp\\regarde\\AAAAMMJJ-HHMMSS.jpg, affiche le chemin
+    python tools/regarde.py              capture, l'enregistre (D:\\Temp\\regarde, sinon dossier temporaire), affiche le chemin
     python tools/regarde.py --lister     liste les caméras (indice, nom)
     python tools/regarde.py --camera N   choisit la caméra N et la mémorise (.regarde.json, propre à ce PC)
 
@@ -12,12 +12,14 @@ import argparse
 import datetime as dt
 import json
 import sys
+import tempfile
 import time
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 CONFIG = RACINE / ".regarde.json"
-DOSSIER = Path(r"D:\Temp\regarde")
+# D: n'existe que sur le PC principal ; ailleurs, le dossier temporaire de Windows (22/12/2026)
+DOSSIER = (Path("D:/Temp") if Path("D:/").exists() else Path(tempfile.gettempdir())) / "regarde"
 JOURS_GARDES = 7
 WEBCAM_INTEGREE = "hd webcam"
 IMAGES_CHAUFFE = 15
@@ -128,8 +130,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         import cv2
     except ImportError:
-        print("OpenCV manque : .venv/Scripts/python.exe -m pip install opencv-python cv2-enumerate-cameras "
-              "(PIP_CACHE_DIR=D:\\Tools\\pip-cache)", file=sys.stderr)
+        print("OpenCV manque : .venv/Scripts/python.exe -m pip install opencv-python cv2-enumerate-cameras",
+              file=sys.stderr)
         return 2
 
     cameras = lister_cameras()

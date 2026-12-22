@@ -5,7 +5,7 @@
     plan.py jour --date AAAA-MM-JJ    simulation pour une date du calendrier (hors workflow)
 
 Le plan est organisé en blocs de sous-chapitre : une matière par séance (rotation), les reprises dues
-toutes matières confondues (plafonnées), au plus une annale prioritaire, puis le bloc. NOW.md fait 60
+toutes matières confondues (plafonnées), au plus une annale prioritaire, puis le bloc. NOW.md fait 90
 lignes au plus. `seance` ignore les jours `off` de dispo.yaml (ils ne servent qu'au calcul de la capacité).
 
 Cartes : si AnkiConnect répond, une carte du système est « vue » si et seulement si elle n'est plus
@@ -26,7 +26,7 @@ import yaml
 import etat as E
 
 JOURS = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
-MAX_LIGNES = 60
+MAX_LIGNES = 90                # 22/12/2026 : 60 datait d'avant les sections Échéance par matière, examens et cours en avance
 DEPASSEMENT_MAX = 15        # 14/12/2026 : minutes de dépassement acceptées pour placer l'exercice suivant du bloc
 COMPLEMENT_MIN = 20         # 14/12/2026 : temps resté libre après le bloc à partir duquel on complète par une autre matière
 MIN_PAR_NOTION = 10         # durée estimée d'une notion de cours
@@ -718,8 +718,10 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         if not info["quota"]:
             annales = [e for e in annales if not blanc(e)]
     # examens blancs en dernier, puis les années les plus récentes d'abord
-    annales.sort(key=lambda e: (blanc(e), -int(_annee(e)[:4] or 0), e["ordre"]))
-    if fin_annales:
+    def ordonner_annales(annales):
+        annales = sorted(annales, key=lambda e: (blanc(e), -int(_annee(e)[:4] or 0), e["ordre"]))
+        if not fin_annales:
+            return annales
         # Règle du 08/12/2026 : en phase d'annales, chaque séance mélange les matières en proportion de ce qui
         # reste (rang dans sa matière / nombre restant), pour qu'aucune matière ne remplisse seule deux jours de
         # suite et que toutes finissent ensemble ; dans une matière, l'ordre ci-dessus (examen blanc en dernier).
@@ -728,7 +730,8 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         for e in annales:
             rang[e["id"]] = (vus_m[e["matiere"]] + 0.5) / nb[e["matiere"]]
             vus_m[e["matiere"]] += 1
-        annales.sort(key=lambda e: (rang[e["id"]], E.MATIERES.index(e["matiere"]) if e["matiere"] in E.MATIERES else 9))
+        return sorted(annales, key=lambda e: (rang[e["id"]], E.MATIERES.index(e["matiere"]) if e["matiere"] in E.MATIERES else 9))
+    annales = ordonner_annales(annales)
     annales = annales_filtre([e for e in annales if fins.get(e["matiere"], d) >= d and dans_perimetre(ctx, e)])   # 12/12, 14/12/2026
     for e in annales:
         if ajouter(e, "annale " + _annee(e)) and not info["quota"] and not fin_annales:
@@ -792,6 +795,15 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         if bloc or sc:      # relecture du 04/12/2026 : pas de matière du jour si rien n'a été placé au bloc
             plan["matiere"], plan["sous_chapitre"] = m, sc
             plan["vitaux"] = vitaux_acquis(par_sc[m].get(sc, []), etats)
+    # 22/12/2026 : le jour où la séance voit les derniers vitaux et importants d'une matière, ses annales remplissent
+    # le temps qui reste, après le bloc (avant, ce jour restait presque vide : 60 min sur 240 en simulation).
+    if fin_annales and premier_passage(ctx) and restant >= COMPLEMENT_MIN and plan["items"]:
+        faits = {**etats, **{i: {**etats[i], "etat": "maitrise"} for i in ids}}
+        suite = {k for k in E.MATIERES if fins.get(k, d) >= d and not ouvertes.get(k) and (not impose or k in impose)
+                 and phase_annales(exos_p, faits, fins, fins[k])}
+        for e in ordonner_annales([e for e in exos_p if e.get("annale_prioritaire") and e["matiere"] in suite
+                                   and etats[e["id"]]["etat"] == "jamais" and e["id"] not in bl_ids]):
+            ajouter(e, "suite " + _annee(e))
     return plan
 
 
@@ -1651,6 +1663,7 @@ def rediger(ctx, plan, cartes) -> list[str]:
         for titre, genre in (("Intuition (après la base, avant l'examen blanc ; comprendre, pas s'entraîner)", "intuition"),
                              ("Examen blanc", "blanc"), ("Application hors limite de cours (vitaux, hors annales)", "application"),
                              ("Annale", "annale"), ("Bloc", "bloc"), (comp, "complément"),
+                             ("Annales, après le bloc (il termine les vitaux et importants)", "suite"),
                              ("Reprises (en fin de séance)", "reprise"),
                              ("Reprises en plus : toutes les autres à revoir, hors budget, à la toute fin", "plus")):
             groupe = [(e, g) for e, g in affiches if g.split(" ")[0] == genre]
@@ -1662,7 +1675,7 @@ def rediger(ctx, plan, cartes) -> list[str]:
             else:
                 L.append(f"### {titre} ({sum(e['temps_min'] for e, _ in groupe)} min)")
             for e, g in groupe:
-                etiquette = g if genre == "annale" else ""
+                etiquette = g.replace("suite", "annale") if genre in ("annale", "suite") else ""
                 ligne = f"- [ ] `{e['id']}` {etiquette + ' · ' if etiquette else ''}{_court(e['titre'])} · {e['temps_min']} min · {_source(e)}"
                 if e.get("a_refaire"):
                     pts = e.get("points") or {}

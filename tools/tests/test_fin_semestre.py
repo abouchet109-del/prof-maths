@@ -279,7 +279,7 @@ def test_jour_d_examen_trois_heures_de_travail():
                     exceptions=[{"type": "veille", "date": "2027-01-11", "matieres": ["mesure"]},
                                 {"type": "veille", "date": "2027-01-12", "matieres": ["proba"]}])
     exos = [ex("t1", "topologie", sc="A"), an("m-exam", "2025-26", "exam", "modelisation", 90)] + \
-        [ex(f"p{k}", "proba", sc="A", temps=60) for k in range(60)]
+        [ex(f"p{k}", "proba", sc="A", t=60) for k in range(40)]
     c = ctx(exos, [], dispo=d)
     p = P.plan_jour(c, D(2027, 1, 7))
     # 150 min d'exercices et 30 de cours, jamais relevés par le calibrage ; ni la matière qui passe, ni un blanc
@@ -292,6 +292,23 @@ def test_jour_d_examen_trois_heures_de_travail():
     assert p["items"] == [] and "3 h de révision" in t and "Veille d'examen : Mesure" in t and "Probabilités" not in t
     # le 13, dernier examen : rien
     assert P.plan_jour(c, D(2027, 1, 13))["items"] == [] and "révision" not in texte(c, P.plan_jour(c, D(2027, 1, 13)))
+
+
+def test_annales_apres_le_bloc_qui_termine_les_vitaux():
+    """22/12/2026 : le jour des derniers vitaux, les annales remplissent le temps qui reste, après le bloc."""
+    exos = [ex("v1", "proba", sc="A", t=60), an("a-24", "2023-24", "exam", t=40), an("a-23", "2022-23", "exam", t=40),
+            an("a-blanc", "2025-26", "exam", t=40),      # dernière année : gardée pour l'examen blanc
+            ex("t1", "topologie", sc="A", t=60)]
+    d = {"annales_a_la_fin": True, "premier_passage": True, "minutes_exercices_jour": 150,
+         "fin_par_matiere": {"proba": "2026-12-20", "topologie": "2026-12-30"}}
+    vu = [res("2026-12-01", "t1")]
+    p = P.plan_jour(ctx(exos, vu, dispo=d), D(2026, 12, 10))
+    assert [e["id"] for e, _ in p["items"]] == ["v1", "a-24", "a-23"] and len(genres(p, "suite")) == 2
+    t = texte(ctx(exos, vu, dispo=d), p)
+    assert "### Annales, après le bloc" in t and "`a-24` annale 2023-24" in t and t.index("`v1`") < t.index("`a-24`")
+    # un vital de la même matière ne tient pas dans la séance : les annales attendent
+    reste = exos + [ex("v2", "proba", sc="B", t=140)]
+    assert genres(P.plan_jour(ctx(reste, vu, dispo=d), D(2026, 12, 10)), "suite") == []
 
 
 def test_examen_blanc_modelisation_examen_suppose_le_04_01():
