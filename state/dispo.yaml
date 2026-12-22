@@ -45,7 +45,7 @@ limite_examen_blanc: {proba: "Chapitre 3 - Caractériser une loi > 3.5.5 Relatio
 seulement_vitaux_des: {proba: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Définition"}
 # 16/12/2026 : cours hors examen, hors du quota à finir au 24/12 (`fin_cartes`) ; un peu chaque jour de `debut` à `fin`
 # (les notions dont un exercice du jour a besoin arrivent quand même, comme d'habitude). Tout est vu avant l'examen de la
-# matière ; rien la veille ni le jour de cet examen : la répartition finit donc le 05/01 (topologie) et le 09/01 (proba).
+# matière ; rien la veille ni le jour de cet examen : la répartition finit donc le 10/01 (proba ; examen de mesure le 12/01).
 cartes_apres_fin:
   - {matiere: proba, des: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Définition", debut: 2026-12-25, fin: 2027-01-10}
   # 21/12/2026 : topologie retirée (l'utilisateur ne fait pas les chapitres au-delà du 2.5, compacts compris)

@@ -170,6 +170,7 @@ Règles de rédaction (format demandé par l'utilisateur le 07/11/2026, celui de
   - recto = type et nom de l'énoncé : `Déf : <nom>`, `Prop. <n°> : <nom>`, `Thm <n°> : <nom>`, `Lemme`, `Cor.`, `Exemple : <nom>` ou `Preuve : <nom>`, avec le numéro et le nom du poly quand il y en a ;
   - recto d'une carte `Preuve :` (règle du 02/12/2026) : il dit aussi ce qui est démontré, car l'utilisateur retient l'énoncé, pas son numéro : `Preuve : Cor. 1.1 (<nom>)<br>Montrer que : <énoncé court, avec ses hypothèses>`. L'énoncé est celui du poly (ou de la carte Déf/Prop/Thm de la même notion), restreint à la partie que la carte démontre, sans reformulation ;
   - verso = l'énoncé du poly recopié fidèlement, avec son cadre et toutes ses hypothèses ;
+  - chaque objet est présenté (règle du 22/12/2026) : quand l'énoncé du poly utilise un symbole sans le dire, le verso commence par une ligne `<b>Cadre :</b> …<br>` qui dit ce qu'est chaque objet (ensemble, tribu, mesure, fonction avec départ et arrivée, notation), même s'il est défini sur une autre carte ; l'énoncé recopié suit, inchangé ;
   - si l'énoncé a plusieurs points, une carte par point, chacune recopiée fidèlement avec son cadre ;
   - une carte `Preuve :` (format du 02/12/2026) doit se comprendre seule, sans prof : l'utilisateur la lit aussi pour découvrir une notion. Verso en deux parties :
     - `<b>Idée :</b>` en 3 à 5 lignes, ce qu'il faut retrouver de tête en révision ;

@@ -341,7 +341,7 @@
 - id: mesure-a-022-1
   notion: mesure-n-0063
   recto: 'Changement de variables en coordonnées polaires : quelle formule pour \(\int_{\mathbb R^2}f(x,y)\,dx\,dy\) (\(f\) mesurable, positive ou intégrable) ?'
-  verso: 'Avec \(\varphi(\rho,\theta)=(\rho\cos\theta,\rho\sin\theta)\) sur \(]0,+\infty[\times]0,2\pi[\) : \(\int_{\mathbb R^2}f(x,y)\,dx\,dy=\int_{]0,+\infty[\times]0,2\pi[}f(\rho\cos\theta,\rho\sin\theta)\,\rho\,d\rho\,d\theta\) (jacobien \(\rho\)).'
+  verso: '<b>Cadre :</b> \(f:\mathbb R^2\to\mathbb R\) ou \(\mathbb C\) ; \(\rho>0\) est la distance à l''origine et \(\theta\) l''angle polaire du point \((x,y)\) ; \(dx\,dy\) est la mesure de Lebesgue sur \(\mathbb R^2\).<br>Avec \(\varphi(\rho,\theta)=(\rho\cos\theta,\rho\sin\theta)\) sur \(]0,+\infty[\times]0,2\pi[\) : \(\int_{\mathbb R^2}f(x,y)\,dx\,dy=\int_{]0,+\infty[\times]0,2\pi[}f(\rho\cos\theta,\rho\sin\theta)\,\rho\,d\rho\,d\theta\) (jacobien \(\rho\)).'
   source: 'UVSQ, Théorie de la mesure, séance 9, diapo 12'
   chapitre: Chapitre 5 - Mesure image. Théorème de changement de variables
   priorite: 1
@@ -349,7 +349,7 @@
 - id: mesure-a-022-2
   notion: mesure-n-0063
   recto: 'Changement de variables en coordonnées sphériques : quelle formule pour \(\int_{\mathbb R^3}f(x,y,z)\,dx\,dy\,dz\) (\(f\) mesurable, positive ou intégrable) ?'
-  verso: 'Avec \(\psi(\rho,\theta,\delta)=(\rho\cos\theta\cos\delta,\ \rho\sin\theta\cos\delta,\ \rho\sin\delta)\) sur \(G=]0,+\infty[\times]-\pi,\pi[\times]-\frac\pi2,\frac\pi2[\) : \(\int_{\mathbb R^3}f\,dx\,dy\,dz=\int_G f\circ\psi(\rho,\theta,\delta)\,\rho^2\cos\delta\,d\rho\,d\theta\,d\delta\) (jacobien \(\rho^2\cos\delta\)).'
+  verso: '<b>Cadre :</b> \(f:\mathbb R^3\to\mathbb R\) ou \(\mathbb C\) ; \(\rho>0\) est la distance à l''origine, \(\theta\) la longitude et \(\delta\) la latitude du point \((x,y,z)\) ; \(dx\,dy\,dz\) est la mesure de Lebesgue sur \(\mathbb R^3\).<br>Avec \(\psi(\rho,\theta,\delta)=(\rho\cos\theta\cos\delta,\ \rho\sin\theta\cos\delta,\ \rho\sin\delta)\) sur \(G=]0,+\infty[\times]-\pi,\pi[\times]-\frac\pi2,\frac\pi2[\) : \(\int_{\mathbb R^3}f\,dx\,dy\,dz=\int_G f\circ\psi(\rho,\theta,\delta)\,\rho^2\cos\delta\,d\rho\,d\theta\,d\delta\) (jacobien \(\rho^2\cos\delta\)).'
   source: 'UVSQ, Théorie de la mesure, séance 10, diapos 1-2'
   chapitre: Chapitre 5 - Mesure image. Théorème de changement de variables
   priorite: 1
@@ -358,7 +358,7 @@
 - id: mesure-a-024-1
   notion: mesure-n-0069
   recto: 'Sur un espace mesuré de mesure finie (\(\mu(X) < +\infty\)), quelle inclusion entre \(\mathcal L^p(X)\) et \(\mathcal L^q(X)\) pour \(p,q\in[1,+\infty]\) ?'
-  verso: 'Si \(p\ge q\), alors \(\mathcal L^p(X)\subset\mathcal L^q(X)\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; pour \(p\in[1,+\infty[\), \(\mathcal L^p(X)\) est l''ensemble des fonctions mesurables \(f:X\to\mathbb R\) ou \(\mathbb C\) telles que \(\int_X|f|^p\,d\mu<+\infty\) ; \(\mathcal L^\infty(X)\) est l''ensemble des fonctions mesurables \(f\) pour lesquelles il existe \(C>0\) avec \(\mu(\{|f|>C\})=0\).<br>Si \(p\ge q\), alors \(\mathcal L^p(X)\subset\mathcal L^q(X)\).'
   source: 'UVSQ, Théorie de la mesure, séance 10, diapo 6'
   chapitre: 'Chapitre 5 - Espaces Lp (UVSQ)'
   priorite: 3
@@ -366,7 +366,7 @@
 - id: mesure-a-024-2
   notion: mesure-n-0069
   recto: 'Mesure finie : comment retenir l''inclusion \(\mathcal L^\infty(X)\subset\mathcal L^1(X)\) ?'
-  verso: 'Si \(f\in\mathcal L^\infty(X)\), il existe \(C\) avec \(\mu(\{|f| > C\})=0\), et alors \(\int_X|f|\,d\mu\le C\,\mu(X) < +\infty\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)), avec \(\mu(X)<+\infty\) ; \(\mathcal L^\infty(X)\) est l''ensemble des fonctions mesurables \(f:X\to\mathbb R\) ou \(\mathbb C\) bornées par une constante \(C\) presque partout, \(\mathcal L^1(X)\) celui des fonctions mesurables avec \(\int_X|f|\,d\mu<+\infty\).<br>Si \(f\in\mathcal L^\infty(X)\), il existe \(C\) avec \(\mu(\{|f| > C\})=0\), et alors \(\int_X|f|\,d\mu\le C\,\mu(X) < +\infty\).'
   source: 'UVSQ, Théorie de la mesure, séance 10, diapo 6'
   chapitre: 'Chapitre 5 - Espaces Lp (UVSQ)'
   priorite: 3
@@ -374,7 +374,7 @@
 - id: mesure-a-024-3
   notion: mesure-n-0069
   recto: 'Sur \(\mathbb R\) muni de la mesure de Lebesgue (mesure infinie), les espaces \(\mathcal L^p\) sont-ils comparables ? Contre-exemples pour \(\mathcal L^\infty\) et \(\mathcal L^1\).'
-  verso: 'Non : \(\mathcal L^\infty(\mathbb R)\not\subset\mathcal L^1(\mathbb R)\) (exemple \(f=1\)) et \(\mathcal L^1(\mathbb R)\not\subset\mathcal L^\infty(\mathbb R)\) (exemple \(f(x)=\frac1{\sqrt{|x|}}\) sur \([-1,1]\), \(0\) ailleurs).'
+  verso: '<b>Cadre :</b> \(\mathcal L^1(\mathbb R)\) est l''ensemble des fonctions boréliennes \(f\) sur \(\mathbb R\) avec \(\int_{\mathbb R}|f|\,d\lambda<+\infty\) (\(\lambda\) : mesure de Lebesgue), \(\mathcal L^\infty(\mathbb R)\) celui des fonctions boréliennes bornées par une constante \(\lambda\)-presque partout.<br>Non : \(\mathcal L^\infty(\mathbb R)\not\subset\mathcal L^1(\mathbb R)\) (exemple \(f=1\)) et \(\mathcal L^1(\mathbb R)\not\subset\mathcal L^\infty(\mathbb R)\) (exemple \(f(x)=\frac1{\sqrt{|x|}}\) sur \([-1,1]\), \(0\) ailleurs).'
   source: 'UVSQ, Théorie de la mesure, séance 10, diapo 7'
   chapitre: 'Chapitre 5 - Espaces Lp (UVSQ)'
   priorite: 3
@@ -666,7 +666,7 @@
 - id: mesure-a-023-1
   notion: mesure-n-0064
   recto: 'Exemple : intégrale de Gauss'
-  verso: 'Application phare : intégrale de Gauss \(\int_{\mathbb R}e^{-x^2}\,dx=\sqrt\pi\) (par Fubini et coordonnées polaires).'
+  verso: '<b>Cadre :</b> La fonction intégrée est \(x\in\mathbb R\mapsto e^{-x^2}\), et \(dx\) est la mesure de Lebesgue sur \(\mathbb R\).<br>Application phare : intégrale de Gauss \(\int_{\mathbb R}e^{-x^2}\,dx=\sqrt\pi\) (par Fubini et coordonnées polaires).'
   source: 'UVSQ, Théorie de la mesure, cours complet MA523, p. 1'
   chapitre: Chapitre 5 - Mesure image. Théorème de changement de variables
   priorite: 1
@@ -674,7 +674,7 @@
 - id: mesure-a-023-2
   notion: mesure-n-0064
   recto: 'Intégrale de Gauss : quelle méthode de calcul, et quelle précaution avant Fubini ?'
-  verso: 'Fubini puis passage en polaires : \(dx\,dy=r\,dr\,d\theta\) (jacobien \(r\)).<br>Précaution : toujours Tonelli sur \(|f|\) avant Fubini (Fubini : \(f\) intégrable, vérifié via \(\iint|f| < \infty\), alors interversion licite).<br>(le cours complet UVSQ ne détaille pas les étapes du calcul)'
+  verso: '<b>Cadre :</b> On intègre \(f(x,y)=e^{-x^2-y^2}\) sur \(\mathbb R^2\) pour la mesure de Lebesgue \(dx\,dy\) ; \(r>0\) et \(\theta\in]0,2\pi[\) sont les coordonnées polaires de \((x,y)\).<br>Fubini puis passage en polaires : \(dx\,dy=r\,dr\,d\theta\) (jacobien \(r\)).<br>Précaution : toujours Tonelli sur \(|f|\) avant Fubini (Fubini : \(f\) intégrable, vérifié via \(\iint|f| < \infty\), alors interversion licite).<br>(le cours complet UVSQ ne détaille pas les étapes du calcul)'
   source: 'UVSQ, Théorie de la mesure, cours complet MA523, p. 1'
   chapitre: Chapitre 5 - Mesure image. Théorème de changement de variables
   priorite: 1
@@ -1418,7 +1418,7 @@
 - id: mesure-a-065-1
   notion: mesure-n-0055
   recto: Lemme de Fatou
-  verso: 'Soit \((f_n)\) une suite de fonctions mesurables de \((X,\mathcal T)\) à valeurs dans \(\overline{\mathbb R}^+\). Alors<br>\[\int_X\liminf_{n\to+\infty}f_n\,d\mu\le\liminf_{n\to+\infty}\int_Xf_n\,d\mu\]<br>Comme \((f_n)\) est une suite de fonctions mesurables, \(\liminf f_n\) est mesurable (vu en TD).<br>Rappel : \(\liminf u_n=\lim_{n\to+\infty}\inf_{k\ge n}u_k=\sup_{n\in\mathbb N}\inf_{k\ge n}u_k\in\overline{\mathbb R}\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)).<br>Soit \((f_n)\) une suite de fonctions mesurables de \((X,\mathcal T)\) à valeurs dans \(\overline{\mathbb R}^+\). Alors<br>\[\int_X\liminf_{n\to+\infty}f_n\,d\mu\le\liminf_{n\to+\infty}\int_Xf_n\,d\mu\]<br>Comme \((f_n)\) est une suite de fonctions mesurables, \(\liminf f_n\) est mesurable (vu en TD).<br>Rappel : \(\liminf u_n=\lim_{n\to+\infty}\inf_{k\ge n}u_k=\sup_{n\in\mathbb N}\inf_{k\ge n}u_k\in\overline{\mathbb R}\).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 6, diapo 11-12
   chapitre: Chapitre 3 - Théorèmes de convergence et applications
   priorite: 2
@@ -1427,7 +1427,7 @@
 - id: mesure-a-065-2
   notion: mesure-n-0055
   recto: 'Exemple : cas d''inégalité stricte dans le lemme de Fatou'
-  verso: 'Sur \((\mathbb R,\mathcal B(\mathbb R),\lambda)\), on considère la suite définie par : pour tout \(n\in\mathbb N\), \(f_{2n}=\mathbf 1_{[0,1/2]}\) et \(f_{2n+1}=\mathbf 1_{[1/2,1]}\).<br>Complément (calcul vérifié par Claude) : \(\liminf f_n=\mathbf 1_{\{1/2\}}\), donc \(\int\liminf f_n\,d\lambda=0\), alors que \(\int f_n\,d\lambda=\frac12\) pour tout \(n\) : \(0<\frac12\).'
+  verso: '<b>Cadre :</b> \(\lambda\) est la mesure de Lebesgue sur \((\mathbb R,\mathcal B(\mathbb R))\), où \(\mathcal B(\mathbb R)\) est la tribu borélienne ; les \(f_n:\mathbb R\to\mathbb R_+\) sont des indicatrices d''intervalles.<br>Sur \((\mathbb R,\mathcal B(\mathbb R),\lambda)\), on considère la suite définie par : pour tout \(n\in\mathbb N\), \(f_{2n}=\mathbf 1_{[0,1/2]}\) et \(f_{2n+1}=\mathbf 1_{[1/2,1]}\).<br>Complément (calcul vérifié par Claude) : \(\liminf f_n=\mathbf 1_{\{1/2\}}\), donc \(\int\liminf f_n\,d\lambda=0\), alors que \(\int f_n\,d\lambda=\frac12\) pour tout \(n\) : \(0<\frac12\).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 6, diapo 12
   chapitre: Chapitre 3 - Théorèmes de convergence et applications
   priorite: 2
@@ -1436,7 +1436,7 @@
 - id: mesure-a-066-1
   notion: mesure-n-0056
   recto: 'Thm : convergence dominée de Lebesgue'
-  verso: 'Soit \((f_n)\) une suite de fonctions mesurables de \((X,\mathcal T)\) à valeurs dans \(\mathbb R\) ou \(\mathbb C\). On suppose que<br>• \((f_n)\) converge p.p. vers une fonction mesurable \(f\) ;<br>• il existe \(g\in\mathcal L^1(X)\) telle que \(\forall n\in\mathbb N\), \(|f_n|\le g\) p.p.<br>Alors \(f\in\mathcal L^1(X)\) et<br>\[\int_Xf\,d\mu=\lim_{n\to+\infty}\int_Xf_n\,d\mu\]<br>Remarque : on en déduit aussi que \(\lim_{n\to+\infty}\int_X|f_n-f|\,d\mu=0\), en appliquant le théorème à \(|f_n-f|\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; \(\mathcal L^1(X)\) est l''ensemble des fonctions mesurables et intégrables pour \(\mu\).<br>Soit \((f_n)\) une suite de fonctions mesurables de \((X,\mathcal T)\) à valeurs dans \(\mathbb R\) ou \(\mathbb C\). On suppose que<br>• \((f_n)\) converge p.p. vers une fonction mesurable \(f\) ;<br>• il existe \(g\in\mathcal L^1(X)\) telle que \(\forall n\in\mathbb N\), \(|f_n|\le g\) p.p.<br>Alors \(f\in\mathcal L^1(X)\) et<br>\[\int_Xf\,d\mu=\lim_{n\to+\infty}\int_Xf_n\,d\mu\]<br>Remarque : on en déduit aussi que \(\lim_{n\to+\infty}\int_X|f_n-f|\,d\mu=0\), en appliquant le théorème à \(|f_n-f|\).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 6, diapo 13
   chapitre: Chapitre 3 - Théorèmes de convergence et applications
   priorite: 2
@@ -1445,7 +1445,7 @@
 - id: mesure-a-066-2
   notion: mesure-n-0056
   recto: 'Exemples : cas où la convergence dominée ne s''applique pas'
-  verso: 'Sur \((\mathbb R,\mathcal B(\mathbb R),\lambda)\) :<br>• \(f_n=\mathbf 1_{[n,n+1]}\) ;<br>• \(f_n=\frac1n\mathbf 1_{[0,n]}\).<br>Complément (vérifié par Claude) : dans les deux cas \(f_n\to0\) simplement mais \(\int f_n\,d\lambda=1\) pour tout \(n\) : aucune fonction intégrable ne domine la suite.'
+  verso: '<b>Cadre :</b> \(\lambda\) est la mesure de Lebesgue sur \((\mathbb R,\mathcal B(\mathbb R))\), où \(\mathcal B(\mathbb R)\) est la tribu borélienne ; pour \(n\ge1\), \(f_n:\mathbb R\to\mathbb R_+\) est borélienne.<br>Sur \((\mathbb R,\mathcal B(\mathbb R),\lambda)\) :<br>• \(f_n=\mathbf 1_{[n,n+1]}\) ;<br>• \(f_n=\frac1n\mathbf 1_{[0,n]}\).<br>Complément (vérifié par Claude) : dans les deux cas \(f_n\to0\) simplement mais \(\int f_n\,d\lambda=1\) pour tout \(n\) : aucune fonction intégrable ne domine la suite.'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 7, diapo 1
   chapitre: Chapitre 3 - Théorèmes de convergence et applications
   priorite: 2
@@ -1463,7 +1463,7 @@
 - id: mesure-a-068-1
   notion: mesure-n-0058
   recto: 'Thm : dérivation d''une intégrale dépendant d''un paramètre'
-  verso: Même cadre que pour la continuité (\(F(t)=\int_Xf(x,t)\,d\mu(x)\), \(x\mapsto f(x,t)\) intégrable pour tout \(t\)), avec \(E=I\) un intervalle ouvert de \(\mathbb R\). On suppose que<br>1. \(t\in I\mapsto f(x,t)\) est dérivable sur \(I\), pour presque tout \(x\in X\) ; on note \(\frac{\partial f}{\partial t}\) la dérivée ;<br>2. il existe \(g\in\mathcal L^1(X)\) telle que, pour presque tout \(x\in X\), \(\Big|\frac{\partial f}{\partial t}(x,t)\Big|\le g(x)\), pour tout \(t\in I\).<br>Alors l'application \(\frac{\partial f}{\partial t}(\cdot,t)\) est intégrable sur \(X\), pour tout \(t\in I\), et<br>\[F'(t)=\int_X\frac{\partial f}{\partial t}(\cdot,t)\,d\mu\]
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; \(f:X\times I\to\mathbb R\) est une fonction de \(x\in X\) (variable d''intégration) et de \(t\in I\) (paramètre).<br>Même cadre que pour la continuité (\(F(t)=\int_Xf(x,t)\,d\mu(x)\), \(x\mapsto f(x,t)\) intégrable pour tout \(t\)), avec \(E=I\) un intervalle ouvert de \(\mathbb R\). On suppose que<br>1. \(t\in I\mapsto f(x,t)\) est dérivable sur \(I\), pour presque tout \(x\in X\) ; on note \(\frac{\partial f}{\partial t}\) la dérivée ;<br>2. il existe \(g\in\mathcal L^1(X)\) telle que, pour presque tout \(x\in X\), \(\Big|\frac{\partial f}{\partial t}(x,t)\Big|\le g(x)\), pour tout \(t\in I\).<br>Alors l''application \(\frac{\partial f}{\partial t}(\cdot,t)\) est intégrable sur \(X\), pour tout \(t\in I\), et<br>\[F''(t)=\int_X\frac{\partial f}{\partial t}(\cdot,t)\,d\mu\]'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 7, diapo 5
   chapitre: Chapitre 3 - Théorèmes de convergence et applications
   priorite: 2
@@ -1517,7 +1517,7 @@
 - id: mesure-a-071-4
   notion: mesure-n-0059
   recto: 'Thm et Déf : mesure produit'
-  verso: 'Soient \((X,\mathcal T_1,\mu)\) et \((Y,\mathcal T_2,\nu)\) deux espaces mesurés. Il existe une unique mesure \(\omega\) définie sur \(\mathcal T_1\otimes\mathcal T_2\) telle que<br>\[\omega(A\times B)=\mu(A)\nu(B),\quad\forall A\in\mathcal T_1,\ \forall B\in\mathcal T_2.\]<br>On la note \(\omega=\mu\otimes\nu\). De plus, si \(E\in\mathcal T_1\otimes\mathcal T_2\), alors \(x\mapsto\nu(E_x)\) est mesurable sur \((X,\mathcal T_1)\), \(y\mapsto\mu(E_y)\) est mesurable sur \((Y,\mathcal T_2)\) et<br>\[\mu\otimes\nu(E)=\int_X\nu(E_x)\,d\mu(x)=\int_Y\mu(E_y)\,d\nu(y)\]<br>Remarque : il faut ajouter dans l''énoncé (et dans les théorèmes de Fubini) une hypothèse sur \(\mu\) et \(\nu\) (mesures \(\sigma\)-finies).'
+  verso: '<b>Cadre :</b> \(\mathcal T_1\otimes\mathcal T_2\) est la tribu produit sur \(X\times Y\) ; pour \(E\subset X\times Y\), \(E_x=\{y\in Y\,/\,(x,y)\in E\}\) et \(E_y=\{x\in X\,/\,(x,y)\in E\}\) sont ses sections.<br>Soient \((X,\mathcal T_1,\mu)\) et \((Y,\mathcal T_2,\nu)\) deux espaces mesurés. Il existe une unique mesure \(\omega\) définie sur \(\mathcal T_1\otimes\mathcal T_2\) telle que<br>\[\omega(A\times B)=\mu(A)\nu(B),\quad\forall A\in\mathcal T_1,\ \forall B\in\mathcal T_2.\]<br>On la note \(\omega=\mu\otimes\nu\). De plus, si \(E\in\mathcal T_1\otimes\mathcal T_2\), alors \(x\mapsto\nu(E_x)\) est mesurable sur \((X,\mathcal T_1)\), \(y\mapsto\mu(E_y)\) est mesurable sur \((Y,\mathcal T_2)\) et<br>\[\mu\otimes\nu(E)=\int_X\nu(E_x)\,d\mu(x)=\int_Y\mu(E_y)\,d\nu(y)\]<br>Remarque : il faut ajouter dans l''énoncé (et dans les théorèmes de Fubini) une hypothèse sur \(\mu\) et \(\nu\) (mesures \(\sigma\)-finies).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 8, diapo 8
   chapitre: Chapitre 4 - Mesures produit et théorèmes de Fubini
   priorite: 2
@@ -1553,7 +1553,7 @@
 - id: mesure-a-074-2
   notion: mesure-n-0061
   recto: 'Remarques : vérifier les hypothèses de Fubini, intégrer sur une partie \(\Omega\subset X\times Y\)'
-  verso: • En pratique, pour vérifier les hypothèses du théorème de Fubini, on montre l'intégrabilité d'une fonction \(f\) en appliquant le théorème de Fubini-Tonelli à \(|f|\).<br>• Si on souhaite calculer \(\int_\Omega f\,d(\mu\otimes\nu)\) pour \(\Omega\subset X\times Y\), on écrit que<br>\[\int_\Omega f\,d(\mu\otimes\nu)=\int_{X\times Y}\mathbf 1_\Omega f\,d(\mu\otimes\nu)\]
+  verso: '<b>Cadre :</b> \((X,\mathcal T_1,\mu)\) et \((Y,\mathcal T_2,\nu)\) sont deux espaces mesurés, \(\mu\) et \(\nu\) \(\sigma\)-finies ; \(\mu\otimes\nu\) est la mesure produit sur \((X\times Y,\mathcal T_1\otimes\mathcal T_2)\) ; \(f:X\times Y\to\mathbb R\) ou \(\mathbb C\) est mesurable et \(\Omega\in\mathcal T_1\otimes\mathcal T_2\).<br>• En pratique, pour vérifier les hypothèses du théorème de Fubini, on montre l''intégrabilité d''une fonction \(f\) en appliquant le théorème de Fubini-Tonelli à \(|f|\).<br>• Si on souhaite calculer \(\int_\Omega f\,d(\mu\otimes\nu)\) pour \(\Omega\subset X\times Y\), on écrit que<br>\[\int_\Omega f\,d(\mu\otimes\nu)=\int_{X\times Y}\mathbf 1_\Omega f\,d(\mu\otimes\nu)\]'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 9, diapo 4
   chapitre: Chapitre 4 - Mesures produit et théorèmes de Fubini
   priorite: 2
@@ -1571,7 +1571,7 @@
 - id: mesure-a-075-2
   notion: mesure-n-0080
   recto: 'Thm : intégrale par rapport à une mesure image (transfert)'
-  verso: Soit \(\theta:(X,\mathcal T_1,\mu)\to(Y,\mathcal T_2)\) mesurable et \(f:(Y,\mathcal T_2)\to\mathbb R\) une fonction mesurable.<br>• Si \(f\) est positive, alors<br>\[\int_Yf\,d(\theta_*\mu)=\int_Xf\circ\theta\,d\mu\]<br>• \(f\) est \(\theta_*\mu\)-intégrable \(\iff f\circ\theta\) est \(\mu\)-intégrable, et dans ce cas, on a l'égalité ci-dessus.
+  verso: '<b>Cadre :</b> \((X,\mathcal T_1,\mu)\) est un espace mesuré, \((Y,\mathcal T_2)\) un espace mesurable et \(\theta_*\mu\) est la mesure image, sur \((Y,\mathcal T_2)\) : \(\theta_*\mu(B)=\mu(\theta^{-1}(B))\) pour \(B\in\mathcal T_2\).<br>Soit \(\theta:(X,\mathcal T_1,\mu)\to(Y,\mathcal T_2)\) mesurable et \(f:(Y,\mathcal T_2)\to\mathbb R\) une fonction mesurable.<br>• Si \(f\) est positive, alors<br>\[\int_Yf\,d(\theta_*\mu)=\int_Xf\circ\theta\,d\mu\]<br>• \(f\) est \(\theta_*\mu\)-intégrable \(\iff f\circ\theta\) est \(\mu\)-intégrable, et dans ce cas, on a l''égalité ci-dessus.'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 9, diapo 7
   chapitre: Chapitre 5 - Mesure image. Théorème de changement de variables
   priorite: 2
@@ -1580,7 +1580,7 @@
 - id: mesure-a-076-1
   notion: mesure-n-0081
   recto: 'Déf : matrice jacobienne et jacobien'
-  verso: Soient \(U\) et \(V\) deux ouverts de \(\mathbb R^n\) et \(\varphi:U\to V\) une fonction de classe \(C^1\). Pour tout \(x\in U\), on définit la matrice jacobienne dans \(\mathcal M_n(\mathbb R)\) par<br>\[J_\varphi(x)=\Big(\frac{\partial\varphi_i}{\partial x_j}(x)\Big)_{1\le i,j\le n}\]<br>et le jacobien de \(\varphi\) par \(\det(J_\varphi(x))\).
+  verso: '<b>Cadre :</b> \(\varphi=(\varphi_1,\dots,\varphi_n)\), où \(\varphi_i:U\to\mathbb R\) est la \(i\)-ième composante de \(\varphi\).<br>Soient \(U\) et \(V\) deux ouverts de \(\mathbb R^n\) et \(\varphi:U\to V\) une fonction de classe \(C^1\). Pour tout \(x\in U\), on définit la matrice jacobienne dans \(\mathcal M_n(\mathbb R)\) par<br>\[J_\varphi(x)=\Big(\frac{\partial\varphi_i}{\partial x_j}(x)\Big)_{1\le i,j\le n}\]<br>et le jacobien de \(\varphi\) par \(\det(J_\varphi(x))\).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 9, diapo 9
   chapitre: Chapitre 5 - Mesure image. Théorème de changement de variables
   priorite: 2
@@ -1589,7 +1589,7 @@
 - id: mesure-a-076-2
   notion: mesure-n-0081
   recto: 'Déf et Prop. : \(C^1\)-difféomorphisme'
-  verso: 'On dit que \(\varphi\) est un \(C^1\)-difféomorphisme de \(U\) dans \(V\) si :<br>• \(\varphi\) est une bijection de \(U\) sur \(V\) ;<br>• \(\varphi\) est de classe \(C^1\) sur \(U\) ;<br>• \(\varphi^{-1}\) est de classe \(C^1\) sur \(V\).<br>Prop. : pour que \(\varphi\) soit un \(C^1\)-difféomorphisme de \(U\) dans \(V\), il suffit d''avoir : \(\varphi\) est une bijection de \(U\) sur \(V\) ; \(\varphi\) est de classe \(C^1\) sur \(U\) ; pour tout \(x\in U\), la matrice jacobienne \(J_\varphi(x)\) est inversible.'
+  verso: '<b>Cadre :</b> \(U\) et \(V\) sont deux ouverts de \(\mathbb R^n\) et \(\varphi:U\to V\) ; \(J_\varphi(x)=\big(\frac{\partial\varphi_i}{\partial x_j}(x)\big)_{i,j}\) est sa matrice jacobienne au point \(x\).<br>On dit que \(\varphi\) est un \(C^1\)-difféomorphisme de \(U\) dans \(V\) si :<br>• \(\varphi\) est une bijection de \(U\) sur \(V\) ;<br>• \(\varphi\) est de classe \(C^1\) sur \(U\) ;<br>• \(\varphi^{-1}\) est de classe \(C^1\) sur \(V\).<br>Prop. : pour que \(\varphi\) soit un \(C^1\)-difféomorphisme de \(U\) dans \(V\), il suffit d''avoir : \(\varphi\) est une bijection de \(U\) sur \(V\) ; \(\varphi\) est de classe \(C^1\) sur \(U\) ; pour tout \(x\in U\), la matrice jacobienne \(J_\varphi(x)\) est inversible.'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 9, diapo 10
   chapitre: Chapitre 5 - Mesure image. Théorème de changement de variables
   priorite: 2
@@ -1598,7 +1598,7 @@
 - id: mesure-a-077-1
   notion: mesure-n-0062
   recto: 'Thm : formule de changement de variables'
-  verso: 'On note \(\lambda\) la mesure de Lebesgue sur \(\mathbb R^n\). Soient \(\varphi\) un \(C^1\)-difféomorphisme de \(U\) dans \(V\) (ouverts de \(\mathbb R^n\)) et \(f\) une fonction mesurable sur \(V\). Si \(f\) est positive ou intégrable, alors<br>\[\int_Vf\,d\lambda=\int_Uf\circ\varphi\,|\det(J_\varphi)|\,d\lambda\]<br>Remarque : cette formule généralise la formule de changement de variables en dimension 1 : soit \(\varphi:\mathbb R\to\mathbb R\) un \(C^1\)-difféomorphisme. Alors \(\int_{\varphi(a)}^{\varphi(b)}f(y)\,dy=\int_a^bf(\varphi(x))\varphi''(x)\,dx\).'
+  verso: '<b>Cadre :</b> \(f\) est définie sur \(V\), à valeurs dans \(\mathbb R\) ou \(\mathbb C\) ; \(J_\varphi(x)=\big(\frac{\partial\varphi_i}{\partial x_j}(x)\big)_{i,j}\) est la matrice jacobienne de \(\varphi\) au point \(x\in U\).<br>On note \(\lambda\) la mesure de Lebesgue sur \(\mathbb R^n\). Soient \(\varphi\) un \(C^1\)-difféomorphisme de \(U\) dans \(V\) (ouverts de \(\mathbb R^n\)) et \(f\) une fonction mesurable sur \(V\). Si \(f\) est positive ou intégrable, alors<br>\[\int_Vf\,d\lambda=\int_Uf\circ\varphi\,|\det(J_\varphi)|\,d\lambda\]<br>Remarque : cette formule généralise la formule de changement de variables en dimension 1 : soit \(\varphi:\mathbb R\to\mathbb R\) un \(C^1\)-difféomorphisme. Alors \(\int_{\varphi(a)}^{\varphi(b)}f(y)\,dy=\int_a^bf(\varphi(x))\varphi''(x)\,dx\).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 9, diapo 11
   chapitre: Chapitre 5 - Mesure image. Théorème de changement de variables
   priorite: 2
@@ -1607,7 +1607,7 @@
 - id: mesure-a-078-1
   notion: mesure-n-0065
   recto: 'Déf : les espaces \(\mathcal L^p(X)\) et \(\mathcal L^\infty(X)\)'
-  verso: 'Soit \((X,\mathcal T,\mu)\) un espace mesuré. Soit \(p\in[1,+\infty[\). On définit<br>\[\mathcal L^p(X)=\Big\{f:(X,\mathcal T)\to\mathbb R\text{ ou }\mathbb C\text{ mesurable telle que }\int_X|f|^p\,d\mu<+\infty\Big\}\]<br>Pour \(p=+\infty\), on définit<br>\[\mathcal L^\infty(X)=\big\{f:(X,\mathcal T)\to\mathbb R\text{ ou }\mathbb C\text{ mesurable telle que }\exists C>0\ /\ \mu(\{|f|>C\})=0\big\}\]<br>Prop. : pour tout \(p\in[1,+\infty]\), \(\mathcal L^p(X)\) est un espace vectoriel.'
+  verso: '<b>Cadre :</b> \(X\) est un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\) ; \(\{|f|>C\}=\{x\in X : |f(x)|>C\}\).<br>Soit \((X,\mathcal T,\mu)\) un espace mesuré. Soit \(p\in[1,+\infty[\). On définit<br>\[\mathcal L^p(X)=\Big\{f:(X,\mathcal T)\to\mathbb R\text{ ou }\mathbb C\text{ mesurable telle que }\int_X|f|^p\,d\mu<+\infty\Big\}\]<br>Pour \(p=+\infty\), on définit<br>\[\mathcal L^\infty(X)=\big\{f:(X,\mathcal T)\to\mathbb R\text{ ou }\mathbb C\text{ mesurable telle que }\exists C>0\ /\ \mu(\{|f|>C\})=0\big\}\]<br>Prop. : pour tout \(p\in[1,+\infty]\), \(\mathcal L^p(X)\) est un espace vectoriel.'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 10, diapo 5-6
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -1616,7 +1616,7 @@
 - id: mesure-a-078-2
   notion: mesure-n-0065
   recto: 'Notation : \(\|f\|_p\) ; pourquoi ce n''est pas une norme sur \(\mathcal L^p(X)\)'
-  verso: 'Pour une fonction \(f:X\to\mathbb R\) ou \(\mathbb C\) mesurable, pour \(p\in[1,+\infty[\), on pose<br>\[\|f\|_p=\Big(\int_X|f|^p\,d\mu\Big)^{1/p}\]<br>Questions : 1. A-t-on \(\|f+g\|_p\le\|f\|_p+\|g\|_p\) ? (complément : oui, c''est l''inégalité de Minkowski) 2. Problème pour avoir une norme : il faut que \(\|f\|_p=0\Rightarrow f=0\). Or \(\|f\|_p=0\) implique uniquement \(f=0\) p.p.'
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; \(\mathcal L^p(X)\) est l''ensemble des fonctions mesurables \(f\) telles que \(\int_X|f|^p\,d\mu<+\infty\) ; \(g:X\to\mathbb R\) ou \(\mathbb C\) est aussi mesurable.<br>Pour une fonction \(f:X\to\mathbb R\) ou \(\mathbb C\) mesurable, pour \(p\in[1,+\infty[\), on pose<br>\[\|f\|_p=\Big(\int_X|f|^p\,d\mu\Big)^{1/p}\]<br>Questions : 1. A-t-on \(\|f+g\|_p\le\|f\|_p+\|g\|_p\) ? (complément : oui, c''est l''inégalité de Minkowski) 2. Problème pour avoir une norme : il faut que \(\|f\|_p=0\Rightarrow f=0\). Or \(\|f\|_p=0\) implique uniquement \(f=0\) p.p.'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 10, diapo 10
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -1625,7 +1625,7 @@
 - id: mesure-a-079-1
   notion: mesure-n-0082
   recto: 'Déf et Prop. : le sup essentiel \(\|f\|_\infty\)'
-  verso: 'Pour une fonction \(f\) mesurable,<br>• si \(f\in\mathcal L^\infty(X)\), on pose \(\|f\|_\infty=\inf\{C\ge0,\ \mu\{|f|>C\}=0\}\) ;<br>• sinon, on pose \(\|f\|_\infty=+\infty\).<br>Prop. : 1. Si \(f\) est mesurable, alors \(|f(x)|\le\|f\|_\infty\), pour presque tout \(x\in X\).<br>2. Si \((X,\mathcal T,\mu)=(I,\mathcal B(I),\lambda)\) où \(I\) est un intervalle de \(\mathbb R\) et si \(f\in C^0(I)\), alors \(\|f\|_\infty=\sup_{x\in I}|f(x)|\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; \(f:X\to\mathbb R\) ou \(\mathbb C\) ; \(\mathcal L^\infty(X)\) est l''ensemble des fonctions mesurables \(f\) pour lesquelles il existe \(C>0\) avec \(\mu(\{|f|>C\})=0\) ; au point 2, \(\lambda\) est la mesure de Lebesgue.<br>Pour une fonction \(f\) mesurable,<br>• si \(f\in\mathcal L^\infty(X)\), on pose \(\|f\|_\infty=\inf\{C\ge0,\ \mu\{|f|>C\}=0\}\) ;<br>• sinon, on pose \(\|f\|_\infty=+\infty\).<br>Prop. : 1. Si \(f\) est mesurable, alors \(|f(x)|\le\|f\|_\infty\), pour presque tout \(x\in X\).<br>2. Si \((X,\mathcal T,\mu)=(I,\mathcal B(I),\lambda)\) où \(I\) est un intervalle de \(\mathbb R\) et si \(f\in C^0(I)\), alors \(\|f\|_\infty=\sup_{x\in I}|f(x)|\).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 10, diapo 8
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -1634,7 +1634,7 @@
 - id: mesure-a-080-1
   notion: mesure-n-0066
   recto: 'Thm : inégalité de Hölder'
-  verso: Soit \(p\in[1,+\infty]\). On définit \(q\in[1,+\infty]\) tel que \(\frac1p+\frac1q=1\). Alors pour toutes fonctions \(f,g:X\to\mathbb R\) ou \(\mathbb C\) mesurables, on a<br>\[\|fg\|_1\le\|f\|_p\|g\|_q\]<br>En particulier si \(f\in\mathcal L^p(X)\), \(g\in\mathcal L^q(X)\), alors \(fg\in\mathcal L^1(X)\).
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; \(\|f\|_p=\big(\int_X|f|^p\,d\mu\big)^{1/p}\) si \(p<+\infty\), et \(\|f\|_\infty\) est le sup essentiel de \(|f|\) ; convention \(\frac1{+\infty}=0\) : si \(p=1\), \(q=+\infty\), et inversement.<br>Soit \(p\in[1,+\infty]\). On définit \(q\in[1,+\infty]\) tel que \(\frac1p+\frac1q=1\). Alors pour toutes fonctions \(f,g:X\to\mathbb R\) ou \(\mathbb C\) mesurables, on a<br>\[\|fg\|_1\le\|f\|_p\|g\|_q\]<br>En particulier si \(f\in\mathcal L^p(X)\), \(g\in\mathcal L^q(X)\), alors \(fg\in\mathcal L^1(X)\).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 10, diapo 11
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -1643,7 +1643,7 @@
 - id: mesure-a-081-1
   notion: mesure-n-0067
   recto: 'Thm : inégalité de Minkowski (et lemme : semi-norme)'
-  verso: 'Soit \(p\in[1,+\infty]\). Pour tout \(f\in\mathcal L^p(X)\), \(g\in\mathcal L^p(X)\), alors \(f+g\in\mathcal L^p(X)\) et<br>\[\|f+g\|_p\le\|f\|_p+\|g\|_p\]<br>Lemme : sur \(\mathcal L^p(X)\), \(\|\cdot\|_p\) est une semi-norme.'
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; \(\mathcal L^p(X)\) est l''ensemble des fonctions mesurables \(f:X\to\mathbb R\) ou \(\mathbb C\) telles que \(\|f\|_p<+\infty\), où \(\|f\|_p=\big(\int_X|f|^p\,d\mu\big)^{1/p}\) si \(p<+\infty\), et \(\|f\|_\infty\) est le sup essentiel de \(|f|\).<br>Soit \(p\in[1,+\infty]\). Pour tout \(f\in\mathcal L^p(X)\), \(g\in\mathcal L^p(X)\), alors \(f+g\in\mathcal L^p(X)\) et<br>\[\|f+g\|_p\le\|f\|_p+\|g\|_p\]<br>Lemme : sur \(\mathcal L^p(X)\), \(\|\cdot\|_p\) est une semi-norme.'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 11, diapo 1
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -1652,7 +1652,7 @@
 - id: mesure-a-082-1
   notion: mesure-n-0083
   recto: 'Déf : relation d''équivalence \(f\sim g\) et espace \(L^p(X)=\mathcal L^p(X)/\mathcal N\)'
-  verso: 'Pour définir une norme, on identifie les fonctions égales presque partout. Pour tout \(p\in[1,+\infty]\), on considère sur \(\mathcal L^p(X)\) la relation<br>\[f\sim g\iff f=g\text{ p.p.}\iff f-g\in\mathcal N\]<br>où \(\mathcal N\) est le sous-espace vectoriel des fonctions nulles p.p. Prop. : \(\sim\) est une relation d''équivalence dans \(\mathcal L^p(X)\).<br>À tout \(f\in\mathcal L^p(X)\), on associe sa classe \([f]=\{g\in\mathcal L^p(X)\,/\,g\sim f\}\) et on note \(L^p(X)=\mathcal L^p(X)/\mathcal N\) l''ensemble des classes. On munit \(L^p(X)\) d''une structure d''espace vectoriel : \([f]+[g]:=[f+g]\), \(a[f]:=[af]\), et on définit \(\|[f]\|_p=\|\tilde f\|_p\) pour un élément \(\tilde f\) de \([f]\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; \(\mathcal L^p(X)\) est l''ensemble des fonctions mesurables \(f:X\to\mathbb R\) ou \(\mathbb C\) telles que \(\|f\|_p<+\infty\), où \(\|f\|_p=\big(\int_X|f|^p\,d\mu\big)^{1/p}\) si \(p<+\infty\), et \(\|f\|_\infty\) est le sup essentiel de \(|f|\) ; \(a\) est un scalaire.<br>Pour définir une norme, on identifie les fonctions égales presque partout. Pour tout \(p\in[1,+\infty]\), on considère sur \(\mathcal L^p(X)\) la relation<br>\[f\sim g\iff f=g\text{ p.p.}\iff f-g\in\mathcal N\]<br>où \(\mathcal N\) est le sous-espace vectoriel des fonctions nulles p.p. Prop. : \(\sim\) est une relation d''équivalence dans \(\mathcal L^p(X)\).<br>À tout \(f\in\mathcal L^p(X)\), on associe sa classe \([f]=\{g\in\mathcal L^p(X)\,/\,g\sim f\}\) et on note \(L^p(X)=\mathcal L^p(X)/\mathcal N\) l''ensemble des classes. On munit \(L^p(X)\) d''une structure d''espace vectoriel : \([f]+[g]:=[f+g]\), \(a[f]:=[af]\), et on définit \(\|[f]\|_p=\|\tilde f\|_p\) pour un élément \(\tilde f\) de \([f]\).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 11, diapo 3-4
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -1661,7 +1661,7 @@
 - id: mesure-a-082-2
   notion: mesure-n-0083
   recto: 'Prop. : \((L^p(X),\|\cdot\|_p)\) espace vectoriel normé ; \(L^2\) espace de Hilbert'
-  verso: • Pour tout \(p\in[1,+\infty]\), l'espace \((L^p(X),\|\cdot\|_p)\) est un espace vectoriel normé.<br>• \(L^2(X;\mathbb R)\) muni du produit scalaire \((f,g)_2=\int_Xfg\,d\mu\) est un espace de Hilbert.
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; \(L^p(X)\) est l''espace des classes de fonctions de \(\mathcal L^p(X)\) pour l''égalité presque partout (\(\mathcal L^p(X)\) : fonctions mesurables \(f:X\to\mathbb R\) ou \(\mathbb C\) avec \(\|f\|_p<+\infty\)), où \(\|f\|_p=\big(\int_X|f|^p\,d\mu\big)^{1/p}\) si \(p<+\infty\), et \(\|f\|_\infty\) est le sup essentiel de \(|f|\) ; \(L^2(X;\mathbb R)\) : classes de fonctions à valeurs réelles.<br>• Pour tout \(p\in[1,+\infty]\), l''espace \((L^p(X),\|\cdot\|_p)\) est un espace vectoriel normé.<br>• \(L^2(X;\mathbb R)\) muni du produit scalaire \((f,g)_2=\int_Xfg\,d\mu\) est un espace de Hilbert.'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 11, diapo 5
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -1670,7 +1670,7 @@
 - id: mesure-a-082-3
   notion: mesure-n-0083
   recto: 'Remarques : opérations qui ont un sens, ou non, dans \(L^p\)'
-  verso: • Dire que \(f=g\) dans \(L^p(X)\) signifie que \(f(x)=g(x)\), pour presque tout \(x\in X\).<br>• Attention, certaines opérations n'ont pas de sens dans \(L^p\) ! \(f\mapsto f(x_0)\) n'a pas de sens ; \(f\mapsto\sup_{x\in X}|f(x)|\) n'a pas de sens ; \(f\in L^1(\mathbb R)\mapsto\int_{\mathbb R}|f(x)|e^{-x^2}\,dx\) est bien défini dans \(L^1(\mathbb R)\).
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; \(L^p(X)\) est l''espace des classes de fonctions de \(\mathcal L^p(X)\) pour l''égalité presque partout (\(\mathcal L^p(X)\) : fonctions mesurables \(f:X\to\mathbb R\) ou \(\mathbb C\) avec \(\|f\|_p<+\infty\)) ; \(x_0\in X\) est un point fixé.<br>• Dire que \(f=g\) dans \(L^p(X)\) signifie que \(f(x)=g(x)\), pour presque tout \(x\in X\).<br>• Attention, certaines opérations n''ont pas de sens dans \(L^p\) ! \(f\mapsto f(x_0)\) n''a pas de sens ; \(f\mapsto\sup_{x\in X}|f(x)|\) n''a pas de sens ; \(f\in L^1(\mathbb R)\mapsto\int_{\mathbb R}|f(x)|e^{-x^2}\,dx\) est bien défini dans \(L^1(\mathbb R)\).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 11, diapo 6
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -1679,7 +1679,7 @@
 - id: mesure-a-083-1
   notion: mesure-n-0068
   recto: 'Prop. : \((L^p(X),\|\cdot\|_p)\) est complet'
-  verso: Pour tout \(p\in[1,+\infty]\), l'espace \((L^p(X),\|\cdot\|_p)\) est complet (c'est un espace de Banach).
+  verso: '<b>Cadre :</b> \((X,\mathcal T,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal T\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal T\)) ; \(L^p(X)\) est l''espace des classes de fonctions de \(\mathcal L^p(X)\) pour l''égalité presque partout (\(\mathcal L^p(X)\) : fonctions mesurables \(f:X\to\mathbb R\) ou \(\mathbb C\) avec \(\|f\|_p<+\infty\)), où \(\|f\|_p=\big(\int_X|f|^p\,d\mu\big)^{1/p}\) si \(p<+\infty\), et \(\|f\|_\infty\) est le sup essentiel de \(|f|\).<br>Pour tout \(p\in[1,+\infty]\), l''espace \((L^p(X),\|\cdot\|_p)\) est complet (c''est un espace de Banach).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 11, diapo 5
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -1688,7 +1688,7 @@
 - id: mesure-a-084-1
   notion: mesure-n-0084
   recto: 'Déf : espaces \(\ell^p(\mathbb N)\) et \(\ell^\infty(\mathbb N)\)'
-  verso: On considère l'espace mesuré \((\mathbb N,\mathcal P(\mathbb N),\mathrm{card})\) et on pose \(\ell^p(\mathbb N)=\mathcal L^p(\mathbb N)\) (ou \(L^p(\mathbb N)\)). Ainsi, pour \(p\in[1,+\infty[\),<br>\[\ell^p(\mathbb N)=\Big\{u=(u_n)_{n\in\mathbb N}\ /\ \sum_{n\in\mathbb N}|u_n|^p<+\infty\Big\},\quad\|u\|_{\ell^p}=\Big(\sum_{n\in\mathbb N}|u_n|^p\Big)^{1/p}\]<br>et \(\ell^\infty(\mathbb N)=\{u=(u_n)_{n\in\mathbb N}\,/\,\exists C>0,\ |u_n|\le C,\ \forall n\in\mathbb N\}\), muni de la norme \(\|u\|_{\ell^\infty}=\sup_{n\in\mathbb N}|u_n|\).
+  verso: '<b>Cadre :</b> \(\mathcal P(\mathbb N)\) est la tribu de toutes les parties de \(\mathbb N\) et \(\mathrm{card}\) la mesure de comptage ; une fonction sur \(\mathbb N\) est une suite \(u=(u_n)_{n\in\mathbb N}\), à valeurs dans \(\mathbb R\) ou \(\mathbb C\).<br>On considère l''espace mesuré \((\mathbb N,\mathcal P(\mathbb N),\mathrm{card})\) et on pose \(\ell^p(\mathbb N)=\mathcal L^p(\mathbb N)\) (ou \(L^p(\mathbb N)\)). Ainsi, pour \(p\in[1,+\infty[\),<br>\[\ell^p(\mathbb N)=\Big\{u=(u_n)_{n\in\mathbb N}\ /\ \sum_{n\in\mathbb N}|u_n|^p<+\infty\Big\},\quad\|u\|_{\ell^p}=\Big(\sum_{n\in\mathbb N}|u_n|^p\Big)^{1/p}\]<br>et \(\ell^\infty(\mathbb N)=\{u=(u_n)_{n\in\mathbb N}\,/\,\exists C>0,\ |u_n|\le C,\ \forall n\in\mathbb N\}\), muni de la norme \(\|u\|_{\ell^\infty}=\sup_{n\in\mathbb N}|u_n|\).'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 11, diapo 8
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -1697,7 +1697,7 @@
 - id: mesure-a-084-2
   notion: mesure-n-0084
   recto: 'Prop. : inclusions entre espaces \(\ell^p(\mathbb N)\)'
-  verso: 'Pour tout \(p,q\in[1,+\infty]\) : \(q\le p\Rightarrow\ell^q(\mathbb N)\subset\ell^p(\mathbb N)\).<br>Remarque : pour le retenir, on voit que \(\ell^1(\mathbb N)\subset\ell^\infty(\mathbb N)\).<br>(complément : sens inverse de l''inclusion \(\mathcal L^p\subset\mathcal L^q\), \(p\ge q\), valable quand \(\mu(X)<+\infty\))'
+  verso: '<b>Cadre :</b> \(\ell^p(\mathbb N)\) est l''ensemble des suites \(u=(u_n)_{n\in\mathbb N}\) réelles ou complexes telles que \(\sum_n|u_n|^p<+\infty\) si \(p<+\infty\), et \(\ell^\infty(\mathbb N)\) celui des suites bornées.<br>Pour tout \(p,q\in[1,+\infty]\) : \(q\le p\Rightarrow\ell^q(\mathbb N)\subset\ell^p(\mathbb N)\).<br>Remarque : pour le retenir, on voit que \(\ell^1(\mathbb N)\subset\ell^\infty(\mathbb N)\).<br>(complément : sens inverse de l''inclusion \(\mathcal L^p\subset\mathcal L^q\), \(p\ge q\), valable quand \(\mu(X)<+\infty\))'
   source: UVSQ, Théorie de la mesure (M. Boulakia), séance 11, diapo 9
   chapitre: Chapitre 5 - Espaces Lp (UVSQ)
   priorite: 2
@@ -2279,7 +2279,7 @@
 - id: mesure-a-103-1
   notion: mesure-n-0103
   recto: 'Thm 3.1 : lemme de Fatou'
-  verso: 'Soit \(f_n\), \(n\in\mathbb N\), une suite de fonctions mesurables positives. Alors<br>\[0\le\int\liminf_nf_n\,d\mu\le\liminf_n\left(\int f_n\,d\mu\right)\le+\infty.\]<br>(Complément : aucune hypothèse de convergence ni de domination, seulement la positivité.)'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal A\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal A\)) ; pour tout \(n\), \(f_n:X\to\overline{\mathbb R}_+=[0,+\infty]\).<br>Soit \(f_n\), \(n\in\mathbb N\), une suite de fonctions mesurables positives. Alors<br>\[0\le\int\liminf_nf_n\,d\mu\le\liminf_n\left(\int f_n\,d\mu\right)\le+\infty.\]<br>(Complément : aucune hypothèse de convergence ni de domination, seulement la positivité.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.1, p. 15'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2288,7 +2288,7 @@
 - id: mesure-a-103-2
   notion: mesure-n-0103
   recto: 'Exemple 3.2 : intégrabilité de la limite par le lemme de Fatou'
-  verso: 'Soit \(f_n\), \(n\ge1\), une suite de fonctions intégrables telle que \(\sup_n\int|f_n|\,d\mu<+\infty\) et \(\lim_{n\to+\infty}f_n(x)=f(x)\) pour tout \(x\in X\). Alors \(f\in\mathcal L^1_{\mathbb K}(\mu)\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal A\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal A\)) ; pour tout \(n\), \(f_n:X\to\mathbb K\), et \(f:X\to\mathbb K\) est la limite simple. \(\mathcal L^1_{\mathbb K}(\mu)\) est l''ensemble des fonctions mesurables \(f:X\to\mathbb K\) telles que \(\int|f|\,d\mu<+\infty\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)).<br>Soit \(f_n\), \(n\ge1\), une suite de fonctions intégrables telle que \(\sup_n\int|f_n|\,d\mu<+\infty\) et \(\lim_{n\to+\infty}f_n(x)=f(x)\) pour tout \(x\in X\). Alors \(f\in\mathcal L^1_{\mathbb K}(\mu)\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Ex. 3.2, p. 15'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2297,7 +2297,7 @@
 - id: mesure-a-104-1
   notion: mesure-n-0104
   recto: 'Thm 3.3 : théorème de convergence dominée (TCD)'
-  verso: 'Soit \(f_n\), \(n\in\mathbb N\), une suite de fonctions de \(\mathcal L^1_{\mathbb K}(\mu)\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) telle que<br>1. il existe \(f:X\to\mathbb K\) mesurable telle que \(\lim_{n\to+\infty}f_n(x)=f(x)\) \(\mu\)-presque partout,<br>2. il existe \(g\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que pour tout \(n\in\mathbb N\), \(|f_n|\le g\) \(\mu\)-presque partout.<br>Alors \(f\in\mathcal L^1_{\mathbb K}(\mu)\) et<br>\[\lim_{n\to+\infty}\int f_n\,d\mu=\int f\,d\mu,\quad\text{et même}\quad\lim_{n\to+\infty}\int|f_n-f|\,d\mu=0.\]'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal A\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal A\)) ; \(\mathcal L^1_{\mathbb K}(\mu)\) est l''ensemble des fonctions mesurables \(f:X\to\mathbb K\) telles que \(\int|f|\,d\mu<+\infty\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)).<br>Soit \(f_n\), \(n\in\mathbb N\), une suite de fonctions de \(\mathcal L^1_{\mathbb K}(\mu)\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) telle que<br>1. il existe \(f:X\to\mathbb K\) mesurable telle que \(\lim_{n\to+\infty}f_n(x)=f(x)\) \(\mu\)-presque partout,<br>2. il existe \(g\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que pour tout \(n\in\mathbb N\), \(|f_n|\le g\) \(\mu\)-presque partout.<br>Alors \(f\in\mathcal L^1_{\mathbb K}(\mu)\) et<br>\[\lim_{n\to+\infty}\int f_n\,d\mu=\int f\,d\mu,\quad\text{et même}\quad\lim_{n\to+\infty}\int|f_n-f|\,d\mu=0.\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.3, p. 15'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2306,7 +2306,7 @@
 - id: mesure-a-104-2
   notion: mesure-n-0104
   recto: 'Rem. 3.4 : la domination doit être intégrable'
-  verso: 'L''hypothèse « \(g\) intégrable sur \(X\) » est indispensable ! Par exemple, dans le cas \(X=\mathbb R\) et \(\mu=\lambda\), \(g\) égale à une constante n''est pas valable comme fonction dominante.<br>Contre-exemple (Ex. 3.5, 1) : \(f_n=\mathbf 1_{[n,n+1]}\), \(n\ge0\). Pour tout \(n\), \(\int f_n\,d\lambda=1\), et pour tout \(x\in\mathbb R\), \(f_n(x)\to0\). Avec \(f=0\) : \(\lim\int f_n\,d\lambda=1\neq\int f\,d\lambda=0\). Il n''existe pas de fonction dominante intégrable.'
+  verso: '<b>Cadre :</b> Dans le théorème de convergence dominée sur un espace mesuré \((X,\mathcal A,\mu)\), \(g:X\to\mathbb R_+\) est la fonction dominante : \(|f_n|\le g\) \(\mu\)-p.p. pour tout \(n\). \(\lambda\) est la mesure de Lebesgue sur \((\mathbb R,\mathcal B(\mathbb R))\), où \(\mathcal B(\mathbb R)\) est la tribu borélienne.<br>L''hypothèse « \(g\) intégrable sur \(X\) » est indispensable ! Par exemple, dans le cas \(X=\mathbb R\) et \(\mu=\lambda\), \(g\) égale à une constante n''est pas valable comme fonction dominante.<br>Contre-exemple (Ex. 3.5, 1) : \(f_n=\mathbf 1_{[n,n+1]}\), \(n\ge0\). Pour tout \(n\), \(\int f_n\,d\lambda=1\), et pour tout \(x\in\mathbb R\), \(f_n(x)\to0\). Avec \(f=0\) : \(\lim\int f_n\,d\lambda=1\neq\int f\,d\lambda=0\). Il n''existe pas de fonction dominante intégrable.'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.4, p. 15'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2315,7 +2315,7 @@
 - id: mesure-a-104-3
   notion: mesure-n-0104
   recto: 'Exemple 3.5 (2) : une application du TCD'
-  verso: 'Soit \(f_n(x)=\left(1-\frac xn\right)^n\exp\left(\frac x2\right)\mathbf 1_{[0,n]}(x)\).<br>Pour tout \(x\), \(\lim_{n\to+\infty}f_n(x)=f(x):=\exp\left(-\frac x2\right)\mathbf 1_{\mathbb R_+^*}(x)\). De plus, pour tout \(n\in\mathbb N\) et tout \(x\in\mathbb R\), \(|f_n(x)|\le f(x)\), et \(\int f\,d\lambda=2<+\infty\).<br>Ainsi, par le TCD, \(\lim_{n\to+\infty}\int f_n(x)\,\lambda(dx)=2\).<br>(Domination : \(\left(1-\frac xn\right)^n\le e^{-x}\) sur \([0,n]\), par \(\ln(1-u)\le-u\). En \(x=0\), \(f_n(0)=1\) et \(f(0)=0\) : convergence et domination valent pour \(x\neq0\), donc \(\lambda\)-p.p., ce qui suffit au TCD ; compléments, vérifiés par Claude.)'
+  verso: '<b>Cadre :</b> \(\lambda\) est la mesure de Lebesgue sur \((\mathbb R,\mathcal B(\mathbb R))\), où \(\mathcal B(\mathbb R)\) est la tribu borélienne ; pour \(n\ge1\), \(f_n:\mathbb R\to\mathbb R_+\) est la fonction définie ci-dessous, et TCD = théorème de convergence dominée.<br>Soit \(f_n(x)=\left(1-\frac xn\right)^n\exp\left(\frac x2\right)\mathbf 1_{[0,n]}(x)\).<br>Pour tout \(x\), \(\lim_{n\to+\infty}f_n(x)=f(x):=\exp\left(-\frac x2\right)\mathbf 1_{\mathbb R_+^*}(x)\). De plus, pour tout \(n\in\mathbb N\) et tout \(x\in\mathbb R\), \(|f_n(x)|\le f(x)\), et \(\int f\,d\lambda=2<+\infty\).<br>Ainsi, par le TCD, \(\lim_{n\to+\infty}\int f_n(x)\,\lambda(dx)=2\).<br>(Domination : \(\left(1-\frac xn\right)^n\le e^{-x}\) sur \([0,n]\), par \(\ln(1-u)\le-u\). En \(x=0\), \(f_n(0)=1\) et \(f(0)=0\) : convergence et domination valent pour \(x\neq0\), donc \(\lambda\)-p.p., ce qui suffit au TCD ; compléments, vérifiés par Claude.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Ex. 3.5, p. 15'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2324,7 +2324,7 @@
 - id: mesure-a-105-1
   notion: mesure-n-0105
   recto: 'Thm 3.6 (1) : interversion série-intégrale, termes positifs'
-  verso: 'Soit \((u_n)_n\) une suite de fonctions mesurables. Si pour tout \(n\in\mathbb N\), \(u_n\ge0\), alors<br>\[\int\Big(\sum_nu_n\Big)\,d\mu=\sum_n\int u_n\,d\mu.\]<br>(Complément : égalité dans \(\overline{\mathbb R}_+\), sans autre hypothèse.)'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal A\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal A\)) ; pour tout \(n\), \(u_n:X\to\overline{\mathbb R}_+=[0,+\infty]\).<br>Soit \((u_n)_n\) une suite de fonctions mesurables. Si pour tout \(n\in\mathbb N\), \(u_n\ge0\), alors<br>\[\int\Big(\sum_nu_n\Big)\,d\mu=\sum_n\int u_n\,d\mu.\]<br>(Complément : égalité dans \(\overline{\mathbb R}_+\), sans autre hypothèse.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.6, p. 16'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2333,7 +2333,7 @@
 - id: mesure-a-105-2
   notion: mesure-n-0105
   recto: 'Thm 3.6 (2) : interversion série-intégrale, cas intégrable'
-  verso: 'Soit \((u_n)_n\) une suite de fonctions mesurables. Si \(\sum_n\int|u_n|\,d\mu<+\infty\), alors \(u_n\), \(\sum_n|u_n|\), \(\sum_nu_n\in\mathcal L^1_{\mathbb K}(\mu)\) (\(\sum_nu_n\) est définie \(\mu\)-presque partout), et<br>\[\int\Big(\sum_nu_n\Big)\,d\mu=\sum_n\int u_n\,d\mu.\]<br>(Exercice 3.7 : redémontrer le lemme de Borel-Cantelli à l''aide de ce théorème.)'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal A\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal A\)) ; pour tout \(n\), \(u_n:X\to\mathbb K\). \(\mathcal L^1_{\mathbb K}(\mu)\) est l''ensemble des fonctions mesurables \(f:X\to\mathbb K\) telles que \(\int|f|\,d\mu<+\infty\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)).<br>Soit \((u_n)_n\) une suite de fonctions mesurables. Si \(\sum_n\int|u_n|\,d\mu<+\infty\), alors \(u_n\), \(\sum_n|u_n|\), \(\sum_nu_n\in\mathcal L^1_{\mathbb K}(\mu)\) (\(\sum_nu_n\) est définie \(\mu\)-presque partout), et<br>\[\int\Big(\sum_nu_n\Big)\,d\mu=\sum_n\int u_n\,d\mu.\]<br>(Exercice 3.7 : redémontrer le lemme de Borel-Cantelli à l''aide de ce théorème.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.6, p. 16'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2342,7 +2342,7 @@
 - id: mesure-a-106-1
   notion: mesure-n-0106
   recto: 'Thm 3.8 : continuité sous le signe somme'
-  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) un espace mesuré, \((E,d)\) un espace métrique et \(f:X\times E\to\mathbb K\).<br>Supposons :<br>1. \(\forall u\in E\), \(x\mapsto f(x,u)\) est mesurable de \((X,\mathcal A)\) dans \((\mathbb K,\mathcal B(\mathbb K))\),<br>2. \(\mu(dx)\)-p.p., \(u\mapsto f(x,u)\) est continue en \(u_0\in E\),<br>3. il existe \(g\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\forall u\in E\), \(|f(x,u)|\le g(x)\) \(\mu(dx)\)-p.p.,<br>alors la fonction \(F\) définie par \(F(u)=\int f(x,u)\,\mu(dx)\) est bien définie pour tout \(u\in E\) et \(F\) est continue en \(u_0\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) un espace mesuré, \((E,d)\) un espace métrique et \(f:X\times E\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) ; \(\mathcal L^1_{\mathbb R_+}(\mu)\) est l''ensemble des fonctions mesurables positives \(\mu\)-intégrables.<br>Supposons :<br>1. \(\forall u\in E\), \(x\mapsto f(x,u)\) est mesurable de \((X,\mathcal A)\) dans \((\mathbb K,\mathcal B(\mathbb K))\),<br>2. \(\mu(dx)\)-p.p., \(u\mapsto f(x,u)\) est continue en \(u_0\in E\),<br>3. il existe \(g\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\forall u\in E\), \(|f(x,u)|\le g(x)\) \(\mu(dx)\)-p.p.,<br>alors la fonction \(F\) définie par \(F(u)=\int f(x,u)\,\mu(dx)\) est bien définie pour tout \(u\in E\) et \(F\) est continue en \(u_0\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.8, p. 16'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2351,7 +2351,7 @@
 - id: mesure-a-106-2
   notion: mesure-n-0106
   recto: 'Rem. 3.9 : limite sous le signe somme'
-  verso: 'Dans le Thm 3.8, on peut remplacer dans l''hypothèse 2 le terme « continue » par « a pour limite finie \(\ell(x)\) ». La conclusion devient « \(\ell\) est \(\mu\)-intégrable et \(F\) a pour limite finie \(\int\ell\,d\mu\) en \(u_0\) ».'
+  verso: '<b>Cadre :</b> Celui du Thm 3.8 : \((X,\mathcal A,\mu)\) est un espace mesuré, \((E,d)\) un espace métrique, \(u_0\in E\), \(f:X\times E\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) et \(F(u)=\int f(x,u)\,\mu(dx)\) pour \(u\in E\). Hypothèses 1 et 3 inchangées : \(x\mapsto f(x,u)\) mesurable pour tout \(u\), et \(|f(x,u)|\le g(x)\) \(\mu(dx)\)-p.p. avec \(g\) intégrable. Ici \(\ell(x)\) est la limite de \(u\mapsto f(x,u)\) en \(u_0\).<br>Dans le Thm 3.8, on peut remplacer dans l''hypothèse 2 le terme « continue » par « a pour limite finie \(\ell(x)\) ». La conclusion devient « \(\ell\) est \(\mu\)-intégrable et \(F\) a pour limite finie \(\int\ell\,d\mu\) en \(u_0\) ».'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.9, p. 16'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2360,7 +2360,7 @@
 - id: mesure-a-106-3
   notion: mesure-n-0106
   recto: 'Exemple 3.10 : continuité de la transformée de Fourier et d''une convolution'
-  verso: '1. Transformée de Fourier. Soit \(f\in\mathcal L^1_{\mathbb R}(\lambda)\) ; alors la fonction \(\hat f\) définie par \(\hat f(u)=\int e^{iux}f(x)\,\lambda(dx)\) est continue sur \(\mathbb R\).<br>2. Convolution. Soit \(\varphi\) une fonction continue bornée et \(f\in\mathcal L^1_{\mathbb R}(\lambda)\) ; alors la fonction \(\varphi\star f\) définie par \(\varphi\star f(u)=\int\varphi(u-x)f(x)\,\lambda(dx)\) est continue sur \(\mathbb R\).<br>(Dominations : \(|e^{iux}f(x)|=|f(x)|\) et \(|\varphi(u-x)f(x)|\le\|\varphi\|_\infty|f(x)|\) ; complément, vérifié par Claude.)'
+  verso: '<b>Cadre :</b> \(\lambda\) est la mesure de Lebesgue sur \((\mathbb R,\mathcal B(\mathbb R))\), où \(\mathcal B(\mathbb R)\) est la tribu borélienne ; \(\mathcal L^1_{\mathbb R}(\lambda)\) est l''ensemble des fonctions \(f:\mathbb R\to\mathbb R\) boréliennes et \(\lambda\)-intégrables ; \(u\in\mathbb R\) est le paramètre, \(x\in\mathbb R\) la variable d''intégration ; \(\varphi\) est définie sur \(\mathbb R\).<br>1. Transformée de Fourier. Soit \(f\in\mathcal L^1_{\mathbb R}(\lambda)\) ; alors la fonction \(\hat f\) définie par \(\hat f(u)=\int e^{iux}f(x)\,\lambda(dx)\) est continue sur \(\mathbb R\).<br>2. Convolution. Soit \(\varphi\) une fonction continue bornée et \(f\in\mathcal L^1_{\mathbb R}(\lambda)\) ; alors la fonction \(\varphi\star f\) définie par \(\varphi\star f(u)=\int\varphi(u-x)f(x)\,\lambda(dx)\) est continue sur \(\mathbb R\).<br>(Dominations : \(|e^{iux}f(x)|=|f(x)|\) et \(|\varphi(u-x)f(x)|\le\|\varphi\|_\infty|f(x)|\) ; complément, vérifié par Claude.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Ex. 3.10, p. 16'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2369,7 +2369,7 @@
 - id: mesure-a-107-1
   notion: mesure-n-0107
   recto: 'Thm 3.11 : dérivation sous le signe somme'
-  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) un espace mesuré, \(f:X\times I\to\mathbb K\), où \(I\) est un intervalle ouvert non vide de \(\mathbb R\).<br>Supposons :<br>1. \(\forall u\in I\), \(x\mapsto f(x,u)\in\mathcal L^1_{\mathbb R}(\mu)\),<br>2. \(\mu(dx)\)-p.p., \(u\mapsto f(x,u)\) est dérivable sur tout l''intervalle \(I\),<br>3. il existe \(g\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\forall u\in I\), \(\left|\frac{\partial f}{\partial u}(x,u)\right|\le g(x)\) \(\mu(dx)\)-p.p.,<br>alors la fonction \(F\) définie par \(F(u)=\int f(x,u)\,\mu(dx)\) est bien définie pour tout \(u\in I\), est dérivable, de dérivée<br>\[F''(u)=\int\frac{\partial f}{\partial u}(x,u)\,\mu(dx).\]'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) un espace mesuré, \(f:X\times I\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)), où \(I\) est un intervalle ouvert non vide de \(\mathbb R\) ; \(\mathcal L^1_{\mathbb R}(\mu)\) (resp. \(\mathcal L^1_{\mathbb R_+}(\mu)\)) est l''ensemble des fonctions mesurables réelles (resp. positives) \(\mu\)-intégrables.<br>Supposons :<br>1. \(\forall u\in I\), \(x\mapsto f(x,u)\in\mathcal L^1_{\mathbb R}(\mu)\),<br>2. \(\mu(dx)\)-p.p., \(u\mapsto f(x,u)\) est dérivable sur tout l''intervalle \(I\),<br>3. il existe \(g\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\forall u\in I\), \(\left|\frac{\partial f}{\partial u}(x,u)\right|\le g(x)\) \(\mu(dx)\)-p.p.,<br>alors la fonction \(F\) définie par \(F(u)=\int f(x,u)\,\mu(dx)\) est bien définie pour tout \(u\in I\), est dérivable, de dérivée<br>\[F''(u)=\int\frac{\partial f}{\partial u}(x,u)\,\mu(dx).\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Thm 3.11, p. 17'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2378,7 +2378,7 @@
 - id: mesure-a-107-2
   notion: mesure-n-0107
   recto: 'Rem. 3.12 : mesurabilité de la dérivée partielle'
-  verso: '\(x\mapsto\frac{\partial f}{\partial u}(x,u)\) est mesurable pour tout \(u\in I\) car<br>\[\frac{\partial f}{\partial u}(x,u)=\lim_{n\to+\infty}\frac{f(x,u+h_n)-f(x,u)}{h_n},\]<br>où \((h_n)_n\) est une suite de réels non nuls convergeant vers \(0\) (complément : limite simple de fonctions mesurables, Prop. 1.14).'
+  verso: '<b>Cadre :</b> Celui du Thm 3.11 : \((X,\mathcal A,\mu)\) est un espace mesuré, \(I\) un intervalle ouvert non vide de \(\mathbb R\), \(f:X\times I\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)), \(x\mapsto f(x,u)\) est intégrable (donc mesurable) pour tout \(u\in I\) et \(u\mapsto f(x,u)\) est dérivable sur \(I\).<br>\(x\mapsto\frac{\partial f}{\partial u}(x,u)\) est mesurable pour tout \(u\in I\) car<br>\[\frac{\partial f}{\partial u}(x,u)=\lim_{n\to+\infty}\frac{f(x,u+h_n)-f(x,u)}{h_n},\]<br>où \((h_n)_n\) est une suite de réels non nuls convergeant vers \(0\) (complément : limite simple de fonctions mesurables, Prop. 1.14).'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.12, p. 17'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2387,7 +2387,7 @@
 - id: mesure-a-107-3
   notion: mesure-n-0107
   recto: 'Exemple 3.13 : dérivée de la transformée de Fourier et d''une convolution'
-  verso: '1. Soit \(f\in\mathcal L^1_{\mathbb R}(\lambda)\) telle que \(x\mapsto xf(x)\in\mathcal L^1_{\mathbb R}(\lambda)\). Alors \(\hat f\) est dérivable et \((\hat f)''(u)=i\int e^{iux}xf(x)\,\lambda(dx)\).<br>2. Soit \(\varphi\) une fonction dérivable bornée, de dérivée bornée, et \(f\in\mathcal L^1_{\mathbb R}(\lambda)\). Alors \(\varphi\star f\) est dérivable et \((\varphi\star f)''=\varphi''\star f\).'
+  verso: '<b>Cadre :</b> \(\lambda\) est la mesure de Lebesgue sur \((\mathbb R,\mathcal B(\mathbb R))\), où \(\mathcal B(\mathbb R)\) est la tribu borélienne ; \(\mathcal L^1_{\mathbb R}(\lambda)\) est l''ensemble des fonctions \(f:\mathbb R\to\mathbb R\) boréliennes et \(\lambda\)-intégrables ; pour \(u\in\mathbb R\), \(\hat f(u)=\int e^{iux}f(x)\,\lambda(dx)\) (transformée de Fourier) et \(\varphi\star f(u)=\int\varphi(u-x)f(x)\,\lambda(dx)\) (convolution), avec \(\varphi\) définie sur \(\mathbb R\).<br>1. Soit \(f\in\mathcal L^1_{\mathbb R}(\lambda)\) telle que \(x\mapsto xf(x)\in\mathcal L^1_{\mathbb R}(\lambda)\). Alors \(\hat f\) est dérivable et \((\hat f)''(u)=i\int e^{iux}xf(x)\,\lambda(dx)\).<br>2. Soit \(\varphi\) une fonction dérivable bornée, de dérivée bornée, et \(f\in\mathcal L^1_{\mathbb R}(\lambda)\). Alors \(\varphi\star f\) est dérivable et \((\varphi\star f)''=\varphi''\star f\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Ex. 3.13, p. 17'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2396,7 +2396,7 @@
 - id: mesure-a-108-1
   notion: mesure-n-0108
   recto: 'Prop. 3.14 : mesure de densité \(f\) par rapport à \(\mu\)'
-  verso: 'Soit \(f:(X,\mathcal A)\to\mathbb R_+\) (mesurable). On pose pour tout \(A\in\mathcal A\),<br>\[\nu(A)=\int_Af\,d\mu=\int f\mathbf 1_A\,d\mu.\]<br>Alors \(\nu\) est une mesure sur \(\mathcal A\) notée \(f\cdot\mu\), vérifiant pour tout \(A\in\mathcal A\), \(\mu(A)=0\Rightarrow\nu(A)=0\).<br>De plus, \(\nu\) est une mesure finie si et seulement si \(f\in\mathcal L^1_{\mathbb R_+}(\mu)\), et dans ce cas \(\nu(X)=\int f\,d\mu\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal A\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal A\)) ; \(\mathcal L^1_{\mathbb R_+}(\mu)\) est l''ensemble des fonctions mesurables \(f:X\to\mathbb R_+\) telles que \(\int f\,d\mu<+\infty\).<br>Soit \(f:(X,\mathcal A)\to\mathbb R_+\) (mesurable). On pose pour tout \(A\in\mathcal A\),<br>\[\nu(A)=\int_Af\,d\mu=\int f\mathbf 1_A\,d\mu.\]<br>Alors \(\nu\) est une mesure sur \(\mathcal A\) notée \(f\cdot\mu\), vérifiant pour tout \(A\in\mathcal A\), \(\mu(A)=0\Rightarrow\nu(A)=0\).<br>De plus, \(\nu\) est une mesure finie si et seulement si \(f\in\mathcal L^1_{\mathbb R_+}(\mu)\), et dans ce cas \(\nu(X)=\int f\,d\mu\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Prop. 3.14, p. 17'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2405,7 +2405,7 @@
 - id: mesure-a-108-2
   notion: mesure-n-0108
   recto: 'Rem. 3.15 : composition et somme de densités'
-  verso: 'Soit \(g:(X,\mathcal A)\to\mathbb R_+\) mesurable, et \(\nu=f\cdot\mu\). Alors \(g\cdot\nu=g\cdot(f\cdot\mu)=(gf)\cdot\mu\), et \((f+g)\cdot\mu=f\cdot\mu+g\cdot\mu\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) est un espace mesuré (\(X\) un ensemble, \(\mathcal A\) une tribu sur \(X\), \(\mu\) une mesure sur \(\mathcal A\)) ; \(f:(X,\mathcal A)\to\mathbb R_+\) est mesurable et \(f\cdot\mu\) est la mesure de densité \(f\) par rapport à \(\mu\) : \((f\cdot\mu)(A)=\int_Af\,d\mu\) pour tout \(A\in\mathcal A\).<br>Soit \(g:(X,\mathcal A)\to\mathbb R_+\) mesurable, et \(\nu=f\cdot\mu\). Alors \(g\cdot\nu=g\cdot(f\cdot\mu)=(gf)\cdot\mu\), et \((f+g)\cdot\mu=f\cdot\mu+g\cdot\mu\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.15, p. 17'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2414,7 +2414,7 @@
 - id: mesure-a-109-1
   notion: mesure-n-0109
   recto: 'Déf. 3.16 (1) : mesure absolument continue'
-  verso: 'Si \(\mu\) et \(\nu\) vérifient la relation \(\forall A\in\mathcal A\), \(\mu(A)=0\Rightarrow\nu(A)=0\), alors on dit que \(\nu\) est absolument continue par rapport à \(\mu\), et on note \(\nu\ll\mu\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) est un espace mesurable (\(\mathcal A\) une tribu sur \(X\)), \(\mu\) et \(\nu\) sont deux mesures sur \((X,\mathcal A)\).<br>Si \(\mu\) et \(\nu\) vérifient la relation \(\forall A\in\mathcal A\), \(\mu(A)=0\Rightarrow\nu(A)=0\), alors on dit que \(\nu\) est absolument continue par rapport à \(\mu\), et on note \(\nu\ll\mu\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Déf. 3.16, p. 17'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2423,7 +2423,7 @@
 - id: mesure-a-109-2
   notion: mesure-n-0109
   recto: 'Déf. 3.16 (2) : densité, dérivée de Radon-Nikodym'
-  verso: 'Si \(\nu=f\cdot\mu\), \(f\) est appelée densité de \(\nu\) par rapport à \(\mu\), ou dérivée de Radon-Nikodym de \(\nu\) par rapport à \(\mu\). On note aussi \(f=\frac{d\nu}{d\mu}\).'
+  verso: '<b>Cadre :</b> \(\mu\) et \(\nu\) sont deux mesures sur un espace mesurable \((X,\mathcal A)\), \(f:(X,\mathcal A)\to\mathbb R_+\) est mesurable et \(f\cdot\mu\) est la mesure \(A\in\mathcal A\mapsto\int_Af\,d\mu\).<br>Si \(\nu=f\cdot\mu\), \(f\) est appelée densité de \(\nu\) par rapport à \(\mu\), ou dérivée de Radon-Nikodym de \(\nu\) par rapport à \(\mu\). On note aussi \(f=\frac{d\nu}{d\mu}\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Déf. 3.16, p. 17'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2432,7 +2432,7 @@
 - id: mesure-a-109-3
   notion: mesure-n-0109
   recto: 'Rem. 3.17 : théorème de Radon-Nikodym'
-  verso: 'On a la réciproque (théorème de Radon-Nikodym) : si \(\mu\) et \(\nu\) sont finies, alors on a équivalence entre \(\nu\ll\mu\) et l''existence de \(f\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\nu=f\cdot\mu\).<br>(Complément, vérifié par Claude : c''est la réciproque de la Prop. 3.14.)'
+  verso: '<b>Cadre :</b> \(\mu\) et \(\nu\) sont deux mesures sur un espace mesurable \((X,\mathcal A)\) ; \(\nu\ll\mu\) (absolue continuité) signifie : \(\forall A\in\mathcal A\), \(\mu(A)=0\Rightarrow\nu(A)=0\) ; \(f\cdot\mu\) est la mesure \(A\mapsto\int_Af\,d\mu\) ; \(\mathcal L^1_{\mathbb R_+}(\mu)\) est l''ensemble des fonctions mesurables \(f:X\to\mathbb R_+\) \(\mu\)-intégrables.<br>On a la réciproque (théorème de Radon-Nikodym) : si \(\mu\) et \(\nu\) sont finies, alors on a équivalence entre \(\nu\ll\mu\) et l''existence de \(f\in\mathcal L^1_{\mathbb R_+}(\mu)\) telle que \(\nu=f\cdot\mu\).<br>(Complément, vérifié par Claude : c''est la réciproque de la Prop. 3.14.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 3, Rem. 3.17, p. 17'
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 2
@@ -2441,7 +2441,7 @@
 - id: mesure-a-110-1
   notion: mesure-n-0110
   recto: 'Déf. 4.1 : rectangle mesurable, tribu produit'
-  verso: 'Soit \((X,\mathcal A)\) et \((Y,\mathcal B)\) deux espaces mesurables. Sur \(X\times Y\), on appelle rectangle mesurable toute partie de la forme \(A\times B\) avec \(A\in\mathcal A\) et \(B\in\mathcal B\).<br>On appelle tribu produit de \(\mathcal A\) et \(\mathcal B\) la tribu engendrée par tous les rectangles mesurables, et on la note \(\mathcal A\otimes\mathcal B\). C''est-à-dire<br>\[\mathcal A\otimes\mathcal B=\sigma(\mathcal A\times\mathcal B).\]'
+  verso: '<b>Cadre :</b> \(\mathcal A\) est une tribu sur l''ensemble \(X\), \(\mathcal B\) une tribu sur l''ensemble \(Y\) ; \(\mathcal A\times\mathcal B\) désigne ici l''ensemble des rectangles mesurables et \(\sigma(\cdot)\) la tribu engendrée.<br>Soit \((X,\mathcal A)\) et \((Y,\mathcal B)\) deux espaces mesurables. Sur \(X\times Y\), on appelle rectangle mesurable toute partie de la forme \(A\times B\) avec \(A\in\mathcal A\) et \(B\in\mathcal B\).<br>On appelle tribu produit de \(\mathcal A\) et \(\mathcal B\) la tribu engendrée par tous les rectangles mesurables, et on la note \(\mathcal A\otimes\mathcal B\). C''est-à-dire<br>\[\mathcal A\otimes\mathcal B=\sigma(\mathcal A\times\mathcal B).\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Déf. 4.1, p. 19'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2450,7 +2450,7 @@
 - id: mesure-a-110-2
   notion: mesure-n-0110
   recto: 'Rem. 4.2 : les rectangles forment un \(\pi\)-système ; unicité d''une mesure finie sur \(\mathcal A\otimes\mathcal B\)'
-  verso: 'L''ensemble des rectangles mesurables \(\mathcal C=\mathcal A\times\mathcal B\) est stable par intersection finie (on dit que c''est un \(\pi\)-système) et il contient \(X\times Y\). Alors si \(\mu\) et \(\nu\) sont des mesures finies sur \(\mathcal A\otimes\mathcal B\) et si \(\mu(C)=\nu(C)\) pour tout \(C\in\mathcal C\), alors \(\mu=\nu\) sur \(\mathcal A\otimes\mathcal B\). (Voir le théorème d''unicité dans le DM.)'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables (\(\mathcal A\) une tribu sur \(X\), \(\mathcal B\) une tribu sur \(Y\)) ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\). Ici \(\mu\) et \(\nu\) sont deux mesures sur le même espace \((X\times Y,\mathcal A\otimes\mathcal B)\).<br>L''ensemble des rectangles mesurables \(\mathcal C=\mathcal A\times\mathcal B\) est stable par intersection finie (on dit que c''est un \(\pi\)-système) et il contient \(X\times Y\). Alors si \(\mu\) et \(\nu\) sont des mesures finies sur \(\mathcal A\otimes\mathcal B\) et si \(\mu(C)=\nu(C)\) pour tout \(C\in\mathcal C\), alors \(\mu=\nu\) sur \(\mathcal A\otimes\mathcal B\). (Voir le théorème d''unicité dans le DM.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Rem. 4.2, p. 19'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2459,7 +2459,7 @@
 - id: mesure-a-110-3
   notion: mesure-n-0110
   recto: 'Déf. : tribu produit de \(d\) espaces mesurables, associativité'
-  verso: 'On étend au cas d''un nombre fini quelconque d''espaces mesurables \((X_1,\mathcal A_1),\dots,(X_d,\mathcal A_d)\) :<br>\[\mathcal A_1\otimes\mathcal A_2\otimes\dots\otimes\mathcal A_d=\sigma(\mathcal A_1\times\mathcal A_2\times\dots\times\mathcal A_d).\]<br>On a les propriétés d''associativité attendues : par exemple pour \(d=3\), \((\mathcal A_1\otimes\mathcal A_2)\otimes\mathcal A_3=\mathcal A_1\otimes(\mathcal A_2\otimes\mathcal A_3)=\mathcal A_1\otimes\mathcal A_2\otimes\mathcal A_3\) (Exercice 4.5 : en faire la preuve).'
+  verso: '<b>Cadre :</b> Pour \(1\le i\le d\), \(\mathcal A_i\) est une tribu sur l''ensemble \(X_i\) ; \(\mathcal A_1\times\dots\times\mathcal A_d\) désigne l''ensemble des pavés \(A_1\times\dots\times A_d\) avec \(A_i\in\mathcal A_i\), et \(\sigma(\cdot)\) la tribu engendrée ; la tribu obtenue est sur \(X_1\times\dots\times X_d\).<br>On étend au cas d''un nombre fini quelconque d''espaces mesurables \((X_1,\mathcal A_1),\dots,(X_d,\mathcal A_d)\) :<br>\[\mathcal A_1\otimes\mathcal A_2\otimes\dots\otimes\mathcal A_d=\sigma(\mathcal A_1\times\mathcal A_2\times\dots\times\mathcal A_d).\]<br>On a les propriétés d''associativité attendues : par exemple pour \(d=3\), \((\mathcal A_1\otimes\mathcal A_2)\otimes\mathcal A_3=\mathcal A_1\otimes(\mathcal A_2\otimes\mathcal A_3)=\mathcal A_1\otimes\mathcal A_2\otimes\mathcal A_3\) (Exercice 4.5 : en faire la preuve).'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, §4.1 (après la Prop. 4.4), p. 19'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2468,7 +2468,7 @@
 - id: mesure-a-111-1
   notion: mesure-n-0111
   recto: 'Prop. 4.3 (1) : mesurabilité des projections canoniques'
-  verso: 'Soit \(\pi_X:X\times Y\to X\) et \(\pi_Y:X\times Y\to Y\) les projections canoniques sur \(X\) et sur \(Y\) définies par \(\pi_X(x,y)=x\) et \(\pi_Y(x,y)=y\) (coquille du poly corrigée : « \(\pi_Y:X\times Y\to X\) »). Alors \(\pi_X\) et \(\pi_Y\) sont respectivement \((\mathcal A\otimes\mathcal B,\mathcal A)\)-mesurable et \((\mathcal A\otimes\mathcal B,\mathcal B)\)-mesurable.'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables (\(\mathcal A\) une tribu sur \(X\), \(\mathcal B\) une tribu sur \(Y\)) ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\).<br>Soit \(\pi_X:X\times Y\to X\) et \(\pi_Y:X\times Y\to Y\) les projections canoniques sur \(X\) et sur \(Y\) définies par \(\pi_X(x,y)=x\) et \(\pi_Y(x,y)=y\) (coquille du poly corrigée : « \(\pi_Y:X\times Y\to X\) »). Alors \(\pi_X\) et \(\pi_Y\) sont respectivement \((\mathcal A\otimes\mathcal B,\mathcal A)\)-mesurable et \((\mathcal A\otimes\mathcal B,\mathcal B)\)-mesurable.'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.3, p. 19'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2477,7 +2477,7 @@
 - id: mesure-a-111-2
   notion: mesure-n-0111
   recto: 'Prop. 4.3 (2) : \(\mathcal A\otimes\mathcal B\) est la plus petite tribu rendant les projections mesurables'
-  verso: 'Avec \(\pi_X\), \(\pi_Y\) les projections canoniques de \(X\times Y\) : si une tribu \(\mathcal T\) sur \(X\times Y\) rend \(\pi_X\) et \(\pi_Y\) respectivement \((\mathcal T,\mathcal A)\)-mesurable et \((\mathcal T,\mathcal B)\)-mesurable, alors \(\mathcal A\otimes\mathcal B\subset\mathcal T\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables (\(\mathcal A\) une tribu sur \(X\), \(\mathcal B\) une tribu sur \(Y\)) ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\) ; \(\pi_X(x,y)=x\) et \(\pi_Y(x,y)=y\).<br>Avec \(\pi_X\), \(\pi_Y\) les projections canoniques de \(X\times Y\) : si une tribu \(\mathcal T\) sur \(X\times Y\) rend \(\pi_X\) et \(\pi_Y\) respectivement \((\mathcal T,\mathcal A)\)-mesurable et \((\mathcal T,\mathcal B)\)-mesurable, alors \(\mathcal A\otimes\mathcal B\subset\mathcal T\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.3, p. 19'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2486,7 +2486,7 @@
 - id: mesure-a-112-1
   notion: mesure-n-0112
   recto: 'Prop. 4.4 : mesurabilité d''une application à valeurs dans un produit'
-  verso: 'Soit \((Z,\mathcal T)\) un espace mesurable et<br>\[f:(Z,\mathcal T)\to(X\times Y,\mathcal A\otimes\mathcal B),\quad z\mapsto(f_X(z),f_Y(z)).\]<br>La fonction \(f\) est \((\mathcal T,\mathcal A\otimes\mathcal B)\)-mesurable si et seulement si \(f_X\) et \(f_Y\) sont respectivement \((\mathcal T,\mathcal A)\)-mesurable et \((\mathcal T,\mathcal B)\)-mesurable.'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables (\(\mathcal A\) une tribu sur \(X\), \(\mathcal B\) une tribu sur \(Y\)) ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\) ; \(f_X:Z\to X\) et \(f_Y:Z\to Y\) sont les deux composantes de \(f\).<br>Soit \((Z,\mathcal T)\) un espace mesurable et<br>\[f:(Z,\mathcal T)\to(X\times Y,\mathcal A\otimes\mathcal B),\quad z\mapsto(f_X(z),f_Y(z)).\]<br>La fonction \(f\) est \((\mathcal T,\mathcal A\otimes\mathcal B)\)-mesurable si et seulement si \(f_X\) et \(f_Y\) sont respectivement \((\mathcal T,\mathcal A)\)-mesurable et \((\mathcal T,\mathcal B)\)-mesurable.'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.4, p. 19'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2513,7 +2513,7 @@
 - id: mesure-a-114-1
   notion: mesure-n-0114
   recto: 'Prop. 4.6 : \(\mathcal B(X)\otimes\mathcal B(Y)\) et \(\mathcal B(X\times Y)\)'
-  verso: 'Soit \(X\) et \(Y\) deux espaces topologiques (métriques). On a<br>1. \(\mathcal B(X)\otimes\mathcal B(Y)\subset\mathcal B(X\times Y)\).<br>2. Si \(X\) et \(Y\) sont à base dénombrable d''ouverts, alors \(\mathcal B(X)\otimes\mathcal B(Y)=\mathcal B(X\times Y)\).'
+  verso: '<b>Cadre :</b> \(\mathcal B(X)\) est la tribu borélienne de \(X\), engendrée par ses ouverts (de même pour \(Y\) et pour \(X\times Y\) muni de la topologie produit) ; \(\mathcal B(X)\otimes\mathcal B(Y)\) est la tribu produit sur \(X\times Y\).<br>Soit \(X\) et \(Y\) deux espaces topologiques (métriques). On a<br>1. \(\mathcal B(X)\otimes\mathcal B(Y)\subset\mathcal B(X\times Y)\).<br>2. Si \(X\) et \(Y\) sont à base dénombrable d''ouverts, alors \(\mathcal B(X)\otimes\mathcal B(Y)=\mathcal B(X\times Y)\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.6, p. 20'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2522,7 +2522,7 @@
 - id: mesure-a-114-2
   notion: mesure-n-0114
   recto: 'Exemple 4.7 : \(\mathcal B(\mathbb R^d)=\mathcal B(\mathbb R)^{\otimes d}\), sommes et produits mesurables'
-  verso: '1. \(\mathcal B(\mathbb R^d)=\mathcal B(\mathbb R)^{\otimes d}\).<br>2. La somme et le produit sont \(\mathcal B(\mathbb K)^{\otimes2}\)-mesurables (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)).<br>3. Sommes et produits de fonctions mesurables sont mesurables.'
+  verso: '<b>Cadre :</b> \(\mathcal B(E)\) est la tribu borélienne de \(E\), et \(\mathcal B(\mathbb R)^{\otimes d}=\mathcal B(\mathbb R)\otimes\dots\otimes\mathcal B(\mathbb R)\) (\(d\) fois). Au point 2, la somme et le produit sont les applications \((x,y)\mapsto x+y\) et \((x,y)\mapsto xy\) de \(\mathbb K^2\) dans \(\mathbb K\). Au point 3, les fonctions vont d''un même espace mesurable \((X,\mathcal A)\) dans \(\mathbb K\).<br>1. \(\mathcal B(\mathbb R^d)=\mathcal B(\mathbb R)^{\otimes d}\).<br>2. La somme et le produit sont \(\mathcal B(\mathbb K)^{\otimes2}\)-mesurables (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)).<br>3. Sommes et produits de fonctions mesurables sont mesurables.'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Ex. 4.7, p. 20'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2531,7 +2531,7 @@
 - id: mesure-a-115-1
   notion: mesure-n-0115
   recto: 'Déf. 4.8 : sections d''un ensemble'
-  verso: 'Soit \(C\subset X\times Y\). On appelle section de \(C\) d''abscisse \(x\) l''ensemble \(C_x=\{y\in Y : (x,y)\in C\}\).<br>De même, la section de \(C\) d''ordonnée \(y\) est l''ensemble \(C^y=\{x\in X : (x,y)\in C\}\).'
+  verso: '<b>Cadre :</b> \(X\) et \(Y\) sont deux ensembles, \(x\in X\) et \(y\in Y\).<br>Soit \(C\subset X\times Y\). On appelle section de \(C\) d''abscisse \(x\) l''ensemble \(C_x=\{y\in Y : (x,y)\in C\}\).<br>De même, la section de \(C\) d''ordonnée \(y\) est l''ensemble \(C^y=\{x\in X : (x,y)\in C\}\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Déf. 4.8, p. 20'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2540,7 +2540,7 @@
 - id: mesure-a-116-1
   notion: mesure-n-0116
   recto: 'Prop. 4.9 : sections d''un ensemble mesurable'
-  verso: 'Soit \(C\in\mathcal A\otimes\mathcal B\). Alors pour tout \(x\in X\), \(C_x\in\mathcal B\), et pour tout \(y\in Y\), \(C^y\in\mathcal A\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables (\(\mathcal A\) une tribu sur \(X\), \(\mathcal B\) une tribu sur \(Y\)) ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\) ; pour \(C\subset X\times Y\), \(C_x=\{y\in Y : (x,y)\in C\}\subset Y\) et \(C^y=\{x\in X : (x,y)\in C\}\subset X\) sont ses sections.<br>Soit \(C\in\mathcal A\otimes\mathcal B\). Alors pour tout \(x\in X\), \(C_x\in\mathcal B\), et pour tout \(y\in Y\), \(C^y\in\mathcal A\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.9, p. 20'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2549,7 +2549,7 @@
 - id: mesure-a-117-1
   notion: mesure-n-0117
   recto: 'Déf. 4.10 : sections d''une fonction'
-  verso: 'Soit \(f:X\times Y\to Z\). On appelle section d''abscisse \(x\) de \(f\) l''application \(f_x:y\in Y\mapsto f(x,y)\in Z\). De même, la section d''ordonnée \(y\) de \(f\) est \(f^y:x\in X\mapsto f(x,y)\in Z\).'
+  verso: '<b>Cadre :</b> \(X\), \(Y\) et \(Z\) sont trois ensembles, \(x\in X\) et \(y\in Y\) sont fixés.<br>Soit \(f:X\times Y\to Z\). On appelle section d''abscisse \(x\) de \(f\) l''application \(f_x:y\in Y\mapsto f(x,y)\in Z\). De même, la section d''ordonnée \(y\) de \(f\) est \(f^y:x\in X\mapsto f(x,y)\in Z\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Déf. 4.10, p. 20'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2558,7 +2558,7 @@
 - id: mesure-a-118-1
   notion: mesure-n-0118
   recto: 'Prop. 4.11 : sections d''une fonction mesurable'
-  verso: 'Soit \(f:(X\times Y,\mathcal A\otimes\mathcal B)\to\mathbb K\) mesurable. Alors pour tout \(x\in X\) et pour tout \(y\in Y\), \(f_x\) est \(\mathcal B\)-mesurable et \(f^y\) est \(\mathcal A\)-mesurable.'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables (\(\mathcal A\) une tribu sur \(X\), \(\mathcal B\) une tribu sur \(Y\)) ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\) ; \(\mathbb K=\mathbb R\) ou \(\mathbb C\) ; \(f_x:y\in Y\mapsto f(x,y)\) et \(f^y:x\in X\mapsto f(x,y)\) sont les sections de \(f\).<br>Soit \(f:(X\times Y,\mathcal A\otimes\mathcal B)\to\mathbb K\) mesurable. Alors pour tout \(x\in X\) et pour tout \(y\in Y\), \(f_x\) est \(\mathcal B\)-mesurable et \(f^y\) est \(\mathcal A\)-mesurable.'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.11, p. 20'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2567,7 +2567,7 @@
 - id: mesure-a-119-1
   notion: mesure-n-0119
   recto: 'Déf. 4.12 : mesure \(\sigma\)-finie'
-  verso: 'Une mesure \(\mu\) sur \((X,\mathcal A)\) est \(\sigma\)-finie s''il existe une suite croissante \((A_n)_{n\in\mathbb N}\) d''éléments de \(\mathcal A\) telle que<br>1. \(X=\bigcup^{\uparrow}_{n\in\mathbb N}A_n\),<br>2. \(\forall n\in\mathbb N\), \(\mu(A_n)<\infty\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) est un espace mesurable (\(\mathcal A\) une tribu sur l''ensemble \(X\)) ; \(\bigcup^{\uparrow}\) désigne la réunion d''une suite croissante : \(A_n\subset A_{n+1}\).<br>Une mesure \(\mu\) sur \((X,\mathcal A)\) est \(\sigma\)-finie s''il existe une suite croissante \((A_n)_{n\in\mathbb N}\) d''éléments de \(\mathcal A\) telle que<br>1. \(X=\bigcup^{\uparrow}_{n\in\mathbb N}A_n\),<br>2. \(\forall n\in\mathbb N\), \(\mu(A_n)<\infty\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Déf. 4.12, p. 21'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2576,7 +2576,7 @@
 - id: mesure-a-119-2
   notion: mesure-n-0119
   recto: 'Exemple 4.13 : une mesure \(\sigma\)-finie, une mesure qui ne l''est pas'
-  verso: '1. La mesure de Lebesgue sur \(\mathbb R\) est \(\sigma\)-finie.<br>2. Si \(X\) est non dénombrable et \(\mathcal A=\mathcal P(X)\), la mesure de comptage sur cet espace mesurable n''est pas \(\sigma\)-finie.'
+  verso: '<b>Cadre :</b> Une mesure sur \((X,\mathcal A)\) est \(\sigma\)-finie si \(X\) est réunion d''une suite croissante d''éléments de \(\mathcal A\) de mesure finie. \(\mathcal P(X)\) est la tribu de toutes les parties de \(X\), et la mesure de comptage associe à \(A\subset X\) son nombre d''éléments (\(+\infty\) si \(A\) est infini).<br>1. La mesure de Lebesgue sur \(\mathbb R\) est \(\sigma\)-finie.<br>2. Si \(X\) est non dénombrable et \(\mathcal A=\mathcal P(X)\), la mesure de comptage sur cet espace mesurable n''est pas \(\sigma\)-finie.'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Ex. 4.13, p. 21'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2585,7 +2585,7 @@
 - id: mesure-a-120-1
   notion: mesure-n-0120
   recto: 'Thm 4.14 (1) (admis) : existence et unicité de la mesure produit'
-  verso: 'Soit \((X,\mathcal A,\mu)\) et \((Y,\mathcal B,\nu)\) deux espaces mesurés avec \(\mu\) et \(\nu\) deux mesures \(\sigma\)-finies. Alors il existe une unique mesure \(m\) sur \(\mathcal A\otimes\mathcal B\) telle que pour tout \((A,B)\in\mathcal A\times\mathcal B\),<br>\[m(A\times B)=\mu(A)\nu(B).\]<br>On note \(m=\mu\otimes\nu\), et \(m\) est \(\sigma\)-finie.'
+  verso: '<b>Cadre :</b> \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\).<br>Soit \((X,\mathcal A,\mu)\) et \((Y,\mathcal B,\nu)\) deux espaces mesurés avec \(\mu\) et \(\nu\) deux mesures \(\sigma\)-finies. Alors il existe une unique mesure \(m\) sur \(\mathcal A\otimes\mathcal B\) telle que pour tout \((A,B)\in\mathcal A\times\mathcal B\),<br>\[m(A\times B)=\mu(A)\nu(B).\]<br>On note \(m=\mu\otimes\nu\), et \(m\) est \(\sigma\)-finie.'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Thm 4.14, p. 21'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2594,7 +2594,7 @@
 - id: mesure-a-120-2
   notion: mesure-n-0120
   recto: 'Thm 4.14 (2) (admis) : mesure produit d''un ensemble par ses sections'
-  verso: 'Soit \((X,\mathcal A,\mu)\) et \((Y,\mathcal B,\nu)\) deux espaces mesurés avec \(\mu\) et \(\nu\) \(\sigma\)-finies. Pour tout \(C\in\mathcal A\otimes\mathcal B\), les applications \(x\mapsto\nu(C_x)\) et \(y\mapsto\mu(C^y)\) sont mesurables et<br>\[\mu\otimes\nu(C)=\int_X\nu(C_x)\,\mu(dx)=\int_Y\mu(C^y)\,\nu(dy).\]'
+  verso: '<b>Cadre :</b> \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\) ; \(\mu\otimes\nu\) est la mesure produit sur \(\mathcal A\otimes\mathcal B\) (Thm 4.14 (1)) ; pour \(C\subset X\times Y\), \(C_x=\{y\in Y : (x,y)\in C\}\subset Y\) et \(C^y=\{x\in X : (x,y)\in C\}\subset X\) sont ses sections.<br>Soit \((X,\mathcal A,\mu)\) et \((Y,\mathcal B,\nu)\) deux espaces mesurés avec \(\mu\) et \(\nu\) \(\sigma\)-finies. Pour tout \(C\in\mathcal A\otimes\mathcal B\), les applications \(x\mapsto\nu(C_x)\) et \(y\mapsto\mu(C^y)\) sont mesurables et<br>\[\mu\otimes\nu(C)=\int_X\nu(C_x)\,\mu(dx)=\int_Y\mu(C^y)\,\nu(dy).\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Thm 4.14, p. 21'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2603,7 +2603,7 @@
 - id: mesure-a-120-3
   notion: mesure-n-0120
   recto: 'Rem. 4.15 : l''hypothèse de \(\sigma\)-finitude'
-  verso: 'Dans le Thm 4.14, sans l''hypothèse de \(\sigma\)-finitude, le résultat est en défaut en règle générale.'
+  verso: '<b>Cadre :</b> Le Thm 4.14 affirme que, pour deux espaces mesurés \((X,\mathcal A,\mu)\) et \((Y,\mathcal B,\nu)\) avec \(\mu\) et \(\nu\) \(\sigma\)-finies, il existe une unique mesure \(\mu\otimes\nu\) sur \(\mathcal A\otimes\mathcal B\) telle que \(\mu\otimes\nu(A\times B)=\mu(A)\nu(B)\), et qu''elle se calcule en intégrant la mesure des sections.<br>Dans le Thm 4.14, sans l''hypothèse de \(\sigma\)-finitude, le résultat est en défaut en règle générale.'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Rem. 4.15, p. 21'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2612,7 +2612,7 @@
 - id: mesure-a-121-1
   notion: mesure-n-0121
   recto: 'Prop. 4.16 : associativité du produit de mesures'
-  verso: 'L''opération \(\otimes\) est associative sur les mesures \(\sigma\)-finies.'
+  verso: '<b>Cadre :</b> \(\otimes\) associe à deux mesures \(\sigma\)-finies \(\mu\) sur \((X,\mathcal A)\) et \(\nu\) sur \((Y,\mathcal B)\) leur mesure produit \(\mu\otimes\nu\) sur \((X\times Y,\mathcal A\otimes\mathcal B)\). Associative : \((\mu_1\otimes\mu_2)\otimes\mu_3=\mu_1\otimes(\mu_2\otimes\mu_3)\) pour \(\mu_i\) mesure \(\sigma\)-finie sur \((X_i,\mathcal A_i)\).<br>L''opération \(\otimes\) est associative sur les mesures \(\sigma\)-finies.'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.16, p. 21'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2621,7 +2621,7 @@
 - id: mesure-a-122-1
   notion: mesure-n-0122
   recto: 'Prop. 4.17 : \(\int_Xf\,d\mu=\int_0^{+\infty}\mu(\{f>t\})\,dt\)'
-  verso: 'Soit \(\mu\) une mesure \(\sigma\)-finie sur \((X,\mathcal A)\) et \(f:(X,\mathcal A)\to\mathbb R_+\) mesurable. Alors<br>\[\int_Xf\,d\mu=\int_0^{+\infty}\mu(\{f>t\})\,dt.\]<br>(Application du produit de mesures : \(f(x)=\int_0^{+\infty}\mathbf 1_{\{t<f(x)\}}\,dt\), puis on intervertit ; complément, vérifié par Claude.)'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) est un espace mesurable (\(\mathcal A\) une tribu sur \(X\)) ; pour \(t\ge0\), \(\{f>t\}=\{x\in X : f(x)>t\}\in\mathcal A\) ; \(dt\) désigne la mesure de Lebesgue sur \(\mathbb R_+\).<br>Soit \(\mu\) une mesure \(\sigma\)-finie sur \((X,\mathcal A)\) et \(f:(X,\mathcal A)\to\mathbb R_+\) mesurable. Alors<br>\[\int_Xf\,d\mu=\int_0^{+\infty}\mu(\{f>t\})\,dt.\]<br>(Application du produit de mesures : \(f(x)=\int_0^{+\infty}\mathbf 1_{\{t<f(x)\}}\,dt\), puis on intervertit ; complément, vérifié par Claude.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.17, p. 21'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2630,7 +2630,7 @@
 - id: mesure-a-123-1
   notion: mesure-n-0123
   recto: 'Lemme 4.18 : invariance par translation de l''intégrale de Lebesgue sur \(\mathbb R\)'
-  verso: 'Soit \(f:(\mathbb R,\mathcal B(\mathbb R))\to\mathbb R_+\) borélienne. Alors pour tout \(a\in\mathbb R\),<br>\[\int_{\mathbb R}f(u-a)\,\lambda_1(du)=\int_{\mathbb R}f(u)\,\lambda_1(du).\]'
+  verso: '<b>Cadre :</b> \(\lambda_1\) est la mesure de Lebesgue sur \((\mathbb R,\mathcal B(\mathbb R))\), où \(\mathcal B(\mathbb R)\) est la tribu borélienne ; \(u\) est la variable d''intégration.<br>Soit \(f:(\mathbb R,\mathcal B(\mathbb R))\to\mathbb R_+\) borélienne. Alors pour tout \(a\in\mathbb R\),<br>\[\int_{\mathbb R}f(u-a)\,\lambda_1(du)=\int_{\mathbb R}f(u)\,\lambda_1(du).\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Lemme 4.18, p. 21'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2639,7 +2639,7 @@
 - id: mesure-a-124-1
   notion: mesure-n-0124
   recto: 'Prop. 4.19 : \(\lambda_1^{\otimes d}\) est la mesure de Lebesgue sur \(\mathbb R^d\)'
-  verso: 'Soit \(d\ge1\). On désigne par \(\lambda_d\) la mesure \(\lambda_d=\underbrace{\lambda_1\otimes\dots\otimes\lambda_1}_{d\text{ fois}}=\lambda_1^{\otimes d}\), où \(\lambda_1\) est la mesure de Lebesgue sur \((\mathbb R,\mathcal B(\mathbb R))\). \(\lambda_d\) est bien une mesure sur \((\mathbb R^d,\mathcal B(\mathbb R^d))\) car \(\mathcal B(\mathbb R^d)=\mathcal B(\mathbb R)^{\otimes d}\).<br>Prop. 4.19 : la mesure \(\lambda_d=\lambda_1^{\otimes d}\) est la mesure de Lebesgue sur \((\mathbb R^d,\mathcal B(\mathbb R^d))\) (celle du Thm 1.22). (Sa preuve utilise le Lemme 4.18.)'
+  verso: '<b>Cadre :</b> \(d\) est un entier, \(\mathcal B(\mathbb R^d)\) est la tribu borélienne de \(\mathbb R^d\) et \(\otimes\) le produit de mesures (ou de tribus).<br>Soit \(d\ge1\). On désigne par \(\lambda_d\) la mesure \(\lambda_d=\underbrace{\lambda_1\otimes\dots\otimes\lambda_1}_{d\text{ fois}}=\lambda_1^{\otimes d}\), où \(\lambda_1\) est la mesure de Lebesgue sur \((\mathbb R,\mathcal B(\mathbb R))\). \(\lambda_d\) est bien une mesure sur \((\mathbb R^d,\mathcal B(\mathbb R^d))\) car \(\mathcal B(\mathbb R^d)=\mathcal B(\mathbb R)^{\otimes d}\).<br>Prop. 4.19 : la mesure \(\lambda_d=\lambda_1^{\otimes d}\) est la mesure de Lebesgue sur \((\mathbb R^d,\mathcal B(\mathbb R^d))\) (celle du Thm 1.22). (Sa preuve utilise le Lemme 4.18.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.19, p. 21'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2648,7 +2648,7 @@
 - id: mesure-a-125-1
   notion: mesure-n-0125
   recto: 'Thm 4.20 : théorème de Fubini-Tonelli'
-  verso: 'Soit \(f:(X\times Y,\mathcal A\otimes\mathcal B)\to\overline{\mathbb R}_+\), \(\mu\) et \(\nu\) deux mesures \(\sigma\)-finies respectivement sur \((X,\mathcal A)\) et \((Y,\mathcal B)\). Alors<br>1. Les fonctions \(x\mapsto\int f(x,y)\,\nu(dy)\) et \(y\mapsto\int f(x,y)\,\mu(dx)\) sont respectivement \(\mathcal A\)- et \(\mathcal B\)-mesurables (positives).<br>2. On a<br>\[\int f\,d\mu\otimes\nu=\int\left(\int f(x,y)\,\mu(dx)\right)\nu(dy)=\int\left(\int f(x,y)\,\nu(dy)\right)\mu(dx)\le+\infty.\]<br>(Complément : aucune hypothèse d''intégrabilité, seulement \(f\ge0\) et la \(\sigma\)-finitude.)'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables (\(\mathcal A\) une tribu sur \(X\), \(\mathcal B\) une tribu sur \(Y\)) ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\) ; \(f\) est <b>mesurable</b>, à valeurs dans \(\overline{\mathbb R}_+=[0,+\infty]\) ; \(\mu\otimes\nu\) est la mesure produit sur \(\mathcal A\otimes\mathcal B\).<br>Soit \(f:(X\times Y,\mathcal A\otimes\mathcal B)\to\overline{\mathbb R}_+\), \(\mu\) et \(\nu\) deux mesures \(\sigma\)-finies respectivement sur \((X,\mathcal A)\) et \((Y,\mathcal B)\). Alors<br>1. Les fonctions \(x\mapsto\int f(x,y)\,\nu(dy)\) et \(y\mapsto\int f(x,y)\,\mu(dx)\) sont respectivement \(\mathcal A\)- et \(\mathcal B\)-mesurables (positives).<br>2. On a<br>\[\int f\,d\mu\otimes\nu=\int\left(\int f(x,y)\,\mu(dx)\right)\nu(dy)=\int\left(\int f(x,y)\,\nu(dy)\right)\mu(dx)\le+\infty.\]<br>(Complément : aucune hypothèse d''intégrabilité, seulement \(f\ge0\) et la \(\sigma\)-finitude.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Thm 4.20, p. 22'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2657,7 +2657,7 @@
 - id: mesure-a-125-2
   notion: mesure-n-0125
   recto: 'Rem. 4.21 : Fubini-Tonelli pour une indicatrice'
-  verso: 'Pour \(f=\mathbf 1_C\) (\(C\in\mathcal A\otimes\mathcal B\)), l''identité du Thm 4.20 équivaut à \(\int\nu(C_x)\,\mu(dx)=\int\mu(C^y)\,\nu(dy)=\mu\otimes\nu(C)\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) et \((Y,\mathcal B,\nu)\) sont deux espaces mesurés, avec \(\mu\) et \(\nu\) \(\sigma\)-finies ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\) ; \(\mu\otimes\nu\) est la mesure produit : l''unique mesure sur \(\mathcal A\otimes\mathcal B\) telle que \(\mu\otimes\nu(A\times B)=\mu(A)\nu(B)\) ; pour \(C\subset X\times Y\), \(C_x=\{y\in Y : (x,y)\in C\}\subset Y\) et \(C^y=\{x\in X : (x,y)\in C\}\subset X\) sont ses sections.<br>Pour \(f=\mathbf 1_C\) (\(C\in\mathcal A\otimes\mathcal B\)), l''identité du Thm 4.20 équivaut à \(\int\nu(C_x)\,\mu(dx)=\int\mu(C^y)\,\nu(dy)=\mu\otimes\nu(C)\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Rem. 4.21, p. 22'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2666,7 +2666,7 @@
 - id: mesure-a-125-3
   notion: mesure-n-0125
   recto: 'Exemple 4.22 : Fubini-Tonelli avec la mesure de comptage (série de fonctions positives)'
-  verso: 'Si \(Y=\mathbb N\) et \(\nu\) est la mesure de comptage (avec \(\mu\) une mesure \(\sigma\)-finie sur \((X,\mathcal A)\)), pour \(f\ge0\) mesurable :<br>\[\int f\,d\mu\otimes\nu=\int_{\mathbb N}\left(\int_Xf(x,n)\,\mu(dx)\right)\nu(dn)=\sum_{n\in\mathbb N}\int_Xf(x,n)\,\mu(dx)=\int_X\Big(\sum_{n\in\mathbb N}f(x,n)\Big)\mu(dx).\]'
+  verso: '<b>Cadre :</b> \(f:(X\times\mathbb N,\mathcal A\otimes\mathcal P(\mathbb N))\to\overline{\mathbb R}_+\) ; la mesure de comptage \(\nu\) sur \((\mathbb N,\mathcal P(\mathbb N))\) associe à une partie son nombre d''éléments, donc \(\int_{\mathbb N}u(n)\,\nu(dn)=\sum_nu(n)\) pour \(u\ge0\).<br>Si \(Y=\mathbb N\) et \(\nu\) est la mesure de comptage (avec \(\mu\) une mesure \(\sigma\)-finie sur \((X,\mathcal A)\)), pour \(f\ge0\) mesurable :<br>\[\int f\,d\mu\otimes\nu=\int_{\mathbb N}\left(\int_Xf(x,n)\,\mu(dx)\right)\nu(dn)=\sum_{n\in\mathbb N}\int_Xf(x,n)\,\mu(dx)=\int_X\Big(\sum_{n\in\mathbb N}f(x,n)\Big)\mu(dx).\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Ex. 4.22, p. 22'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2675,7 +2675,7 @@
 - id: mesure-a-126-1
   notion: mesure-n-0126
   recto: 'Thm 4.23 : théorème de Fubini-Lebesgue'
-  verso: 'Soit \(f:(X\times Y,\mathcal A\otimes\mathcal B)\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) intégrable, i.e. dans \(\mathcal L^1_{\mathbb K}(\mu\otimes\nu)\), où \(\mu\) et \(\nu\) sont des mesures \(\sigma\)-finies respectivement sur \((X,\mathcal A)\) et \((Y,\mathcal B)\). Alors<br>1. \(\mu(dx)\)-p.p., \(y\mapsto f(x,y)\in\mathcal L^1_{\mathbb K}(\nu)\), et \(\nu(dy)\)-p.p., \(x\mapsto f(x,y)\in\mathcal L^1_{\mathbb K}(\mu)\) ;<br>2. \(x\mapsto\int f(x,y)\,\nu(dy)\in\mathcal L^1_{\mathbb K}(\mu)\) et \(y\mapsto\int f(x,y)\,\mu(dx)\in\mathcal L^1_{\mathbb K}(\nu)\) (fonctions définies respectivement \(\mu\)-p.p. et \(\nu\)-p.p.) ;<br>3. on a<br>\[\int f\,d\mu\otimes\nu=\int\left(\int f(x,y)\,\mu(dx)\right)\nu(dy)=\int\left(\int f(x,y)\,\nu(dy)\right)\mu(dx).\]'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables (\(\mathcal A\) une tribu sur \(X\), \(\mathcal B\) une tribu sur \(Y\)) ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\) ; \(\mu\otimes\nu\) est la mesure produit ; \(\mathcal L^1_{\mathbb K}(\mu)\) est l''ensemble des fonctions mesurables à valeurs dans \(\mathbb K\) et \(\mu\)-intégrables (de même pour \(\nu\) et \(\mu\otimes\nu\)).<br>Soit \(f:(X\times Y,\mathcal A\otimes\mathcal B)\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) intégrable, i.e. dans \(\mathcal L^1_{\mathbb K}(\mu\otimes\nu)\), où \(\mu\) et \(\nu\) sont des mesures \(\sigma\)-finies respectivement sur \((X,\mathcal A)\) et \((Y,\mathcal B)\). Alors<br>1. \(\mu(dx)\)-p.p., \(y\mapsto f(x,y)\in\mathcal L^1_{\mathbb K}(\nu)\), et \(\nu(dy)\)-p.p., \(x\mapsto f(x,y)\in\mathcal L^1_{\mathbb K}(\mu)\) ;<br>2. \(x\mapsto\int f(x,y)\,\nu(dy)\in\mathcal L^1_{\mathbb K}(\mu)\) et \(y\mapsto\int f(x,y)\,\mu(dx)\in\mathcal L^1_{\mathbb K}(\nu)\) (fonctions définies respectivement \(\mu\)-p.p. et \(\nu\)-p.p.) ;<br>3. on a<br>\[\int f\,d\mu\otimes\nu=\int\left(\int f(x,y)\,\mu(dx)\right)\nu(dy)=\int\left(\int f(x,y)\,\nu(dy)\right)\mu(dx).\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Thm 4.23, p. 22'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2684,7 +2684,7 @@
 - id: mesure-a-126-2
   notion: mesure-n-0126
   recto: 'Rem. 4.24 : sans intégrabilité, les intégrales itérées peuvent différer'
-  verso: 'Si \(f\) n''est pas intégrable sur \(X\times Y\), on peut avoir les deux intégrales itérées \(\int(\int f\,d\mu)\,d\nu\) et \(\int(\int f\,d\nu)\,d\mu\) bien définies et de valeurs distinctes. (Complément, méthode : vérifier d''abord \(\int|f|\,d\mu\otimes\nu<+\infty\) par Fubini-Tonelli appliqué à \(|f|\), puis appliquer Fubini-Lebesgue.)'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) et \((Y,\mathcal B,\nu)\) sont deux espaces mesurés, avec \(\mu\) et \(\nu\) \(\sigma\)-finies ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\) ; \(\mu\otimes\nu\) est la mesure produit : l''unique mesure sur \(\mathcal A\otimes\mathcal B\) telle que \(\mu\otimes\nu(A\times B)=\mu(A)\nu(B)\) ; \(f:X\times Y\to\mathbb K\) est mesurable (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)).<br>Si \(f\) n''est pas intégrable sur \(X\times Y\), on peut avoir les deux intégrales itérées \(\int(\int f\,d\mu)\,d\nu\) et \(\int(\int f\,d\nu)\,d\mu\) bien définies et de valeurs distinctes. (Complément, méthode : vérifier d''abord \(\int|f|\,d\mu\otimes\nu<+\infty\) par Fubini-Tonelli appliqué à \(|f|\), puis appliquer Fubini-Lebesgue.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Rem. 4.24, p. 22'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2693,7 +2693,7 @@
 - id: mesure-a-126-3
   notion: mesure-n-0126
   recto: 'Rem. 4.25 : cas particulier \(f(x,y)=u(x)v(y)\)'
-  verso: 'Si \(f(x,y)=u(x)v(y)\) avec \(u\in\mathcal L^1(\mu)\) et \(v\in\mathcal L^1(\nu)\), alors, d''après le théorème de Fubini-Tonelli,<br>\[\int|f|\,d\mu\otimes\nu=\int|u(x)||v(y)|\,\mu\otimes\nu(dx,dy)=\|u\|_1\|v\|_1<+\infty.\]<br>Donc \(f\) est \(\mu\otimes\nu\)-intégrable, donc \(\int f(x,y)\,\mu\otimes\nu(dx,dy)=\left(\int u\,d\mu\right)\left(\int v\,d\nu\right)\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) et \((Y,\mathcal B,\nu)\) sont deux espaces mesurés, avec \(\mu\) et \(\nu\) \(\sigma\)-finies ; \(\mathcal A\otimes\mathcal B\) est la tribu produit sur \(X\times Y\), engendrée par les rectangles \(A\times B\) avec \(A\in\mathcal A\), \(B\in\mathcal B\) ; \(\mu\otimes\nu\) est la mesure produit : l''unique mesure sur \(\mathcal A\otimes\mathcal B\) telle que \(\mu\otimes\nu(A\times B)=\mu(A)\nu(B)\) ; \(u:X\to\mathbb K\) et \(v:Y\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)), \(\|u\|_1=\int|u|\,d\mu\) et \(\|v\|_1=\int|v|\,d\nu\).<br>Si \(f(x,y)=u(x)v(y)\) avec \(u\in\mathcal L^1(\mu)\) et \(v\in\mathcal L^1(\nu)\), alors, d''après le théorème de Fubini-Tonelli,<br>\[\int|f|\,d\mu\otimes\nu=\int|u(x)||v(y)|\,\mu\otimes\nu(dx,dy)=\|u\|_1\|v\|_1<+\infty.\]<br>Donc \(f\) est \(\mu\otimes\nu\)-intégrable, donc \(\int f(x,y)\,\mu\otimes\nu(dx,dy)=\left(\int u\,d\mu\right)\left(\int v\,d\nu\right)\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Rem. 4.25, p. 22'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2702,7 +2702,7 @@
 - id: mesure-a-127-1
   notion: mesure-n-0127
   recto: 'Prop. 4.26 : formule d''intégration par parties'
-  verso: 'Soit \(f,g\) localement intégrables sur \(\mathbb R\), i.e. intégrables sur tout intervalle borné de \(\mathbb R\). Alors les fonctions définies pour tout \(x\in\mathbb R\) par \(F(x)=\int_0^xf(t)\,dt\) et \(G(x)=\int_0^xg(t)\,dt\) vérifient<br>\[\int_0^xf(t)G(t)\,dt=F(x)G(x)-\int_0^xF(t)g(t)\,dt.\]<br>(Complément : application de Fubini, sans dérivabilité demandée à \(F\) et \(G\).)'
+  verso: '<b>Cadre :</b> \(f\) et \(g\) sont des fonctions boréliennes de \(\mathbb R\) dans \(\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)), \(dt\) est la mesure de Lebesgue sur \(\mathbb R\) et, pour \(x<0\), \(\int_0^x=-\int_x^0\).<br>Soit \(f,g\) localement intégrables sur \(\mathbb R\), i.e. intégrables sur tout intervalle borné de \(\mathbb R\). Alors les fonctions définies pour tout \(x\in\mathbb R\) par \(F(x)=\int_0^xf(t)\,dt\) et \(G(x)=\int_0^xg(t)\,dt\) vérifient<br>\[\int_0^xf(t)G(t)\,dt=F(x)G(x)-\int_0^xF(t)g(t)\,dt.\]<br>(Complément : application de Fubini, sans dérivabilité demandée à \(F\) et \(G\).)'
   source: 'Poly de mesure Paris Cité (complet), ch. 4, Prop. 4.26, p. 22'
   chapitre: 'Chapitre 4 - Mesures produit et théorèmes de Fubini'
   priorite: 2
@@ -2711,7 +2711,7 @@
 - id: mesure-a-128-1
   notion: mesure-n-0128
   recto: 'Déf. 5.1 : mesure image'
-  verso: 'Soit \(\theta:(X,\mathcal A)\to(Y,\mathcal B)\) une application mesurable et soit \(\mu\) une mesure sur \((X,\mathcal A)\).<br>La mesure image de \(\mu\) par l''application \(\theta\) est la mesure \(\nu\) définie par<br>\[\nu(B)=\mu\big(\theta^{-1}(B)\big)\quad\text{pour tout }B\in\mathcal B.\]<br>On note \(\nu=\theta_*\mu\) ou \(\theta(\mu)\) ou \(\mu_\theta\).'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables (\(\mathcal A\) une tribu sur \(X\), \(\mathcal B\) une tribu sur \(Y\)) ; \(\theta^{-1}(B)=\{x\in X : \theta(x)\in B\}\in\mathcal A\). La mesure image \(\nu\) est une mesure sur l''espace d''arrivée \((Y,\mathcal B)\).<br>Soit \(\theta:(X,\mathcal A)\to(Y,\mathcal B)\) une application mesurable et soit \(\mu\) une mesure sur \((X,\mathcal A)\).<br>La mesure image de \(\mu\) par l''application \(\theta\) est la mesure \(\nu\) définie par<br>\[\nu(B)=\mu\big(\theta^{-1}(B)\big)\quad\text{pour tout }B\in\mathcal B.\]<br>On note \(\nu=\theta_*\mu\) ou \(\theta(\mu)\) ou \(\mu_\theta\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Déf. 5.1, p. 23'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2720,7 +2720,7 @@
 - id: mesure-a-128-2
   notion: mesure-n-0128
   recto: 'Rem. 5.2 : mesure image, finitude et \(\sigma\)-finitude'
-  verso: '— \(\nu=\theta_*\mu\) est bien une mesure (cf. TD4).<br>— Si \(\mu\) est une mesure finie, alors \(\theta_*\mu\) est aussi une mesure finie.<br>— Si \(\mu\) est \(\sigma\)-finie, \(\theta_*\mu\) ne l''est pas nécessairement.'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables, \(\mu\) est une mesure sur \((X,\mathcal A)\) et \(\theta:X\to Y\) est une application mesurable ; \(\theta_*\mu\) est la mesure image, sur \((Y,\mathcal B)\) : \(\theta_*\mu(B)=\mu(\theta^{-1}(B))\) pour \(B\in\mathcal B\).<br>— \(\nu=\theta_*\mu\) est bien une mesure (cf. TD4).<br>— Si \(\mu\) est une mesure finie, alors \(\theta_*\mu\) est aussi une mesure finie.<br>— Si \(\mu\) est \(\sigma\)-finie, \(\theta_*\mu\) ne l''est pas nécessairement.'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Rem. 5.2, p. 23'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2729,7 +2729,7 @@
 - id: mesure-a-128-3
   notion: mesure-n-0128
   recto: 'Rem. 5.3 : la tribu image'
-  verso: 'On peut définir \(\nu=\theta_*\mu\) sur une tribu plus grande que \(\mathcal B\) : la tribu image de \(\mathcal A\) par \(\theta\), définie par \(\{B\subset Y : \theta^{-1}(B)\in\mathcal A\}\). C''est la plus grande tribu sur \(Y\) rendant \(\theta\) mesurable comme fonction sur \((X,\mathcal A)\). (Complément : c''est la tribu induite du Lemme 1.10.)'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables, \(\mu\) est une mesure sur \((X,\mathcal A)\) et \(\theta:X\to Y\) est une application mesurable ; \(\theta_*\mu\) est la mesure image, sur \((Y,\mathcal B)\) : \(\theta_*\mu(B)=\mu(\theta^{-1}(B))\) pour \(B\in\mathcal B\).<br>On peut définir \(\nu=\theta_*\mu\) sur une tribu plus grande que \(\mathcal B\) : la tribu image de \(\mathcal A\) par \(\theta\), définie par \(\{B\subset Y : \theta^{-1}(B)\in\mathcal A\}\). C''est la plus grande tribu sur \(Y\) rendant \(\theta\) mesurable comme fonction sur \((X,\mathcal A)\). (Complément : c''est la tribu induite du Lemme 1.10.)'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Rem. 5.3, p. 23'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2738,7 +2738,7 @@
 - id: mesure-a-129-1
   notion: mesure-n-0129
   recto: 'Thm 5.4 : théorème de transfert (intégrale par rapport à une mesure image)'
-  verso: 'Soit \(\theta:(X,\mathcal A)\to(Y,\mathcal B)\) mesurable, \(\mu\) une mesure sur \((X,\mathcal A)\), et \(f:(Y,\mathcal B)\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) mesurable. Alors \(f\) est \(\theta_*\mu\)-intégrable si et seulement si \(f\circ\theta\) est \(\mu\)-intégrable, et dans ce cas,<br>\[\int_Yf\,d(\theta_*\mu)=\int_Xf\circ\theta\,d\mu.\]'
+  verso: '<b>Cadre :</b> \((X,\mathcal A)\) et \((Y,\mathcal B)\) sont deux espaces mesurables ; \(\theta_*\mu\) est la mesure image, sur \((Y,\mathcal B)\) : \(\theta_*\mu(B)=\mu(\theta^{-1}(B))\) pour \(B\in\mathcal B\).<br>Soit \(\theta:(X,\mathcal A)\to(Y,\mathcal B)\) mesurable, \(\mu\) une mesure sur \((X,\mathcal A)\), et \(f:(Y,\mathcal B)\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) mesurable. Alors \(f\) est \(\theta_*\mu\)-intégrable si et seulement si \(f\circ\theta\) est \(\mu\)-intégrable, et dans ce cas,<br>\[\int_Yf\,d(\theta_*\mu)=\int_Xf\circ\theta\,d\mu.\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Thm 5.4, p. 23'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2747,7 +2747,7 @@
 - id: mesure-a-129-2
   notion: mesure-n-0129
   recto: 'Exemple 5.5 : mesure invariante ; invariance de \(\lambda_d\) par translation'
-  verso: 'Soit \(\theta:(X,\mathcal A)\to(X,\mathcal A)\). Si \(\mu\) est invariante par \(\theta\), i.e. \(\theta_*\mu=\mu\), alors pour tout \(f\in\mathcal L^1_{\mathbb K}(\mu)\), \(\int_Xf\,d\mu=\int_Xf\circ\theta\,d\mu\).<br>Application : \(\lambda_d\) est invariante par les translations \(\tau_a:x\mapsto x-a\), \(a\in\mathbb R^d\). Par suite, pour tout \(a\in\mathbb R^d\) et tout \(f\in\mathcal L^1_{\mathbb K}(\lambda_d)\),<br>\[\int_{\mathbb R^d}f(x\pm a)\,dx=\int_{\mathbb R^d}f(x)\,dx.\]'
+  verso: '<b>Cadre :</b> \((X,\mathcal A,\mu)\) est un espace mesuré, \(\theta\) est mesurable et \(\theta_*\mu(A)=\mu(\theta^{-1}(A))\) pour \(A\in\mathcal A\) (mesure image). \(\mathcal L^1_{\mathbb K}(\mu)\) est l''ensemble des fonctions mesurables \(f:X\to\mathbb K\) telles que \(\int|f|\,d\mu<+\infty\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)). \(\lambda_d\) est la mesure de Lebesgue sur \((\mathbb R^d,\mathcal B(\mathbb R^d))\), \(dx\) désigne \(\lambda_d(dx)\).<br>Soit \(\theta:(X,\mathcal A)\to(X,\mathcal A)\). Si \(\mu\) est invariante par \(\theta\), i.e. \(\theta_*\mu=\mu\), alors pour tout \(f\in\mathcal L^1_{\mathbb K}(\mu)\), \(\int_Xf\,d\mu=\int_Xf\circ\theta\,d\mu\).<br>Application : \(\lambda_d\) est invariante par les translations \(\tau_a:x\mapsto x-a\), \(a\in\mathbb R^d\). Par suite, pour tout \(a\in\mathbb R^d\) et tout \(f\in\mathcal L^1_{\mathbb K}(\lambda_d)\),<br>\[\int_{\mathbb R^d}f(x\pm a)\,dx=\int_{\mathbb R^d}f(x)\,dx.\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Ex. 5.5, p. 23'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2756,7 +2756,7 @@
 - id: mesure-a-130-1
   notion: mesure-n-0130
   recto: 'Prop. 5.6 : changement de variables affine'
-  verso: 'Soit \(u\) un endomorphisme inversible de \(\mathbb R^d\) (i.e. \(u\in GL(\mathbb R^d)\)), et \(b\in\mathbb R^d\). Alors pour tout \(f\in\mathcal L^1_{\mathbb K}(\lambda_d)\),<br>\[\int_{\mathbb R^d}f(u(x)+b)\,dx=\frac1{|\det(u)|}\int_{\mathbb R^d}f(x)\,dx.\]'
+  verso: '<b>Cadre :</b> \(\lambda_d\) est la mesure de Lebesgue sur \((\mathbb R^d,\mathcal B(\mathbb R^d))\), \(dx\) désigne \(\lambda_d(dx)\) ; \(\mathcal L^1_{\mathbb K}(\lambda_d)\) est l''ensemble des fonctions boréliennes \(f:\mathbb R^d\to\mathbb K\) \(\lambda_d\)-intégrables (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)).<br>Soit \(u\) un endomorphisme inversible de \(\mathbb R^d\) (i.e. \(u\in GL(\mathbb R^d)\)), et \(b\in\mathbb R^d\). Alors pour tout \(f\in\mathcal L^1_{\mathbb K}(\lambda_d)\),<br>\[\int_{\mathbb R^d}f(u(x)+b)\,dx=\frac1{|\det(u)|}\int_{\mathbb R^d}f(x)\,dx.\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Prop. 5.6, p. 24'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2765,7 +2765,7 @@
 - id: mesure-a-130-2
   notion: mesure-n-0130
   recto: 'Cor. 5.7 : image de la mesure de Lebesgue par une application affine'
-  verso: 'Soit \(u\in GL(\mathbb R^d)\) et \(b\in\mathbb R^d\). L''image de \(\lambda_d\) par \(x\mapsto u(x)+b\) est la mesure \(|\det(u)|^{-1}\lambda_d\).'
+  verso: '<b>Cadre :</b> \(GL(\mathbb R^d)\) est l''ensemble des endomorphismes inversibles de \(\mathbb R^d\) ; \(\lambda_d\) est la mesure de Lebesgue sur \((\mathbb R^d,\mathcal B(\mathbb R^d))\) ; l''image de \(\lambda_d\) par \(\theta\) est la mesure \(B\in\mathcal B(\mathbb R^d)\mapsto\lambda_d(\theta^{-1}(B))\).<br>Soit \(u\in GL(\mathbb R^d)\) et \(b\in\mathbb R^d\). L''image de \(\lambda_d\) par \(x\mapsto u(x)+b\) est la mesure \(|\det(u)|^{-1}\lambda_d\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Cor. 5.7, p. 24'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2774,7 +2774,7 @@
 - id: mesure-a-131-1
   notion: mesure-n-0131
   recto: 'Déf. (§5.2) : restriction \(\lambda_D\), jacobien, \(C^1\)-difféomorphisme'
-  verso: 'Soit \(D\) un ouvert de \(\mathbb R^d\) ; on note \(\lambda_D=\mathbf 1_D\cdot\lambda_d\) la restriction de \(\lambda_d\) à \(D\). Ainsi \(\int_Df\,d\lambda_d=\int_{\mathbb R^d}f\,d\lambda_D\).<br>Soit \(\varphi:\Delta\to D\) une application différentiable de \(\Delta\) ouvert de \(\mathbb R^d\) dans \(D\). Pour tout \(u\in\Delta\), \(\varphi''(u)\) est une application linéaire de \(\mathbb R^d\) dans \(\mathbb R^d\), et on appelle jacobien de \(\varphi\) au point \(u\) la quantité \(J_\varphi(u)=\det\varphi''(u)\).<br>Par définition, \(\varphi:\Delta\to D\) est un \(C^1\)-difféomorphisme si \(\varphi\) est bijective, de classe \(C^1\) sur \(\Delta\) et si \(\varphi^{-1}\) est de classe \(C^1\) sur \(D\).<br>On rappelle qu''une application est \(C^1\) sur un ouvert de \(\mathbb R^d\) si et seulement si toutes ses dérivées partielles existent et sont continues en tout point de l''ouvert.'
+  verso: '<b>Cadre :</b> \(\lambda_d\) est la mesure de Lebesgue sur \(\mathbb R^d\) ; \(\mathbf 1_D\cdot\lambda_d\) est la mesure de densité \(\mathbf 1_D\) par rapport à \(\lambda_d\) ; \(f\) est une fonction borélienne sur \(\mathbb R^d\), positive ou \(\lambda_D\)-intégrable.<br>Soit \(D\) un ouvert de \(\mathbb R^d\) ; on note \(\lambda_D=\mathbf 1_D\cdot\lambda_d\) la restriction de \(\lambda_d\) à \(D\). Ainsi \(\int_Df\,d\lambda_d=\int_{\mathbb R^d}f\,d\lambda_D\).<br>Soit \(\varphi:\Delta\to D\) une application différentiable de \(\Delta\) ouvert de \(\mathbb R^d\) dans \(D\). Pour tout \(u\in\Delta\), \(\varphi''(u)\) est une application linéaire de \(\mathbb R^d\) dans \(\mathbb R^d\), et on appelle jacobien de \(\varphi\) au point \(u\) la quantité \(J_\varphi(u)=\det\varphi''(u)\).<br>Par définition, \(\varphi:\Delta\to D\) est un \(C^1\)-difféomorphisme si \(\varphi\) est bijective, de classe \(C^1\) sur \(\Delta\) et si \(\varphi^{-1}\) est de classe \(C^1\) sur \(D\).<br>On rappelle qu''une application est \(C^1\) sur un ouvert de \(\mathbb R^d\) si et seulement si toutes ses dérivées partielles existent et sont continues en tout point de l''ouvert.'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, §5.2, p. 24'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2783,7 +2783,7 @@
 - id: mesure-a-132-1
   notion: mesure-n-0132
   recto: 'Thm 5.8 : théorème d''inversion locale'
-  verso: 'Soit \(\Delta\) un ouvert de \(\mathbb R^d\) et \(\varphi:\Delta\to\mathbb R^d\) de classe \(C^1\). Si \(x\in\Delta\) est tel que \(\varphi''(x)\) soit inversible, alors il existe un voisinage ouvert \(V_x\) de \(x\) dans \(\Delta\) tel que \(\varphi_{|V_x}\) soit un difféomorphisme de \(V_x\) sur son image (ouverte) \(\varphi(V_x)\).'
+  verso: '<b>Cadre :</b> \(\varphi''(x)\) est la différentielle de \(\varphi\) au point \(x\) (application linéaire de \(\mathbb R^d\) dans \(\mathbb R^d\)) et \(\varphi_{|V_x}\) la restriction de \(\varphi\) à \(V_x\).<br>Soit \(\Delta\) un ouvert de \(\mathbb R^d\) et \(\varphi:\Delta\to\mathbb R^d\) de classe \(C^1\). Si \(x\in\Delta\) est tel que \(\varphi''(x)\) soit inversible, alors il existe un voisinage ouvert \(V_x\) de \(x\) dans \(\Delta\) tel que \(\varphi_{|V_x}\) soit un difféomorphisme de \(V_x\) sur son image (ouverte) \(\varphi(V_x)\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Thm 5.8, p. 24'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2792,7 +2792,7 @@
 - id: mesure-a-133-1
   notion: mesure-n-0133
   recto: 'Thm 5.9 : caractérisation des \(C^1\)-difféomorphismes'
-  verso: 'Soit \(\Delta\) un ouvert de \(\mathbb R^d\). Alors \(\varphi:\Delta\to\mathbb R^d\) est un \(C^1\)-difféomorphisme sur \(D=\varphi(\Delta)\) si et seulement si<br>1. \(\varphi\) est injective sur \(\Delta\),<br>2. \(\varphi\) est de classe \(C^1\) sur \(\Delta\),<br>3. \(\forall u\in\Delta\) (le poly écrit « \(u\in D\) »), \(\varphi''(u)\) est inversible \(\iff\varphi''(u)\in GL_d(\mathbb R)\iff J_\varphi(u)\neq0\).<br>\(D\) est alors un ouvert de \(\mathbb R^d\) et pour tout \(x\in D\),<br>\[(\varphi^{-1})''(x)=\big(\varphi''(\varphi^{-1}(x))\big)^{-1}.\]'
+  verso: '<b>Cadre :</b> \(\varphi''(u)\) est la différentielle de \(\varphi\) au point \(u\) (application linéaire de \(\mathbb R^d\) dans \(\mathbb R^d\)) et \(J_\varphi(u)=\det\varphi''(u)\) son jacobien ; \(GL_d(\mathbb R)\) est l''ensemble des matrices \(d\times d\) inversibles.<br>Soit \(\Delta\) un ouvert de \(\mathbb R^d\). Alors \(\varphi:\Delta\to\mathbb R^d\) est un \(C^1\)-difféomorphisme sur \(D=\varphi(\Delta)\) si et seulement si<br>1. \(\varphi\) est injective sur \(\Delta\),<br>2. \(\varphi\) est de classe \(C^1\) sur \(\Delta\),<br>3. \(\forall u\in\Delta\) (le poly écrit « \(u\in D\) »), \(\varphi''(u)\) est inversible \(\iff\varphi''(u)\in GL_d(\mathbb R)\iff J_\varphi(u)\neq0\).<br>\(D\) est alors un ouvert de \(\mathbb R^d\) et pour tout \(x\in D\),<br>\[(\varphi^{-1})''(x)=\big(\varphi''(\varphi^{-1}(x))\big)^{-1}.\]'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Thm 5.9, p. 24'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2801,7 +2801,7 @@
 - id: mesure-a-134-1
   notion: mesure-n-0134
   recto: 'Thm 5.10 (1) : changement de variables, forme « mesure image »'
-  verso: 'Soit \(\varphi\) un \(C^1\)-difféomorphisme de \(\Delta\) dans \(D\), où \(\Delta\) et \(D\) sont des ouverts de \(\mathbb R^d\). Alors on a équivalence entre les assertions 1, 2, 3 (et toutes sont vraies, la preuve de l''une étant admise : Rem. 5.11) :<br>1. \(\lambda_D=\varphi(|J_\varphi|\cdot\lambda_\Delta)\). C''est-à-dire, \(\lambda_D\) est la mesure image par \(\varphi\) de la mesure de densité \(|J_\varphi|\) par rapport à la mesure de Lebesgue sur \(\Delta\).'
+  verso: '<b>Cadre :</b> \(\varphi''(u)\) est la différentielle de \(\varphi\) au point \(u\) (application linéaire de \(\mathbb R^d\) dans \(\mathbb R^d\)) et \(J_\varphi(u)=\det\varphi''(u)\) son jacobien ; \(\lambda_D=\mathbf 1_D\cdot\lambda_d\) et \(\lambda_\Delta=\mathbf 1_\Delta\cdot\lambda_d\) sont les restrictions à \(D\) et à \(\Delta\) de la mesure de Lebesgue \(\lambda_d\) de \(\mathbb R^d\). \(\varphi(m)\) désigne la mesure image de \(m\) par \(\varphi\).<br>Soit \(\varphi\) un \(C^1\)-difféomorphisme de \(\Delta\) dans \(D\), où \(\Delta\) et \(D\) sont des ouverts de \(\mathbb R^d\). Alors on a équivalence entre les assertions 1, 2, 3 (et toutes sont vraies, la preuve de l''une étant admise : Rem. 5.11) :<br>1. \(\lambda_D=\varphi(|J_\varphi|\cdot\lambda_\Delta)\). C''est-à-dire, \(\lambda_D\) est la mesure image par \(\varphi\) de la mesure de densité \(|J_\varphi|\) par rapport à la mesure de Lebesgue sur \(\Delta\).'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Thm 5.10, p. 24'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2810,7 +2810,7 @@
 - id: mesure-a-134-2
   notion: mesure-n-0134
   recto: 'Thm 5.10 (2) : changement de variables, fonctions positives'
-  verso: 'Soit \(\varphi\) un \(C^1\)-difféomorphisme de \(\Delta\) dans \(D\), où \(\Delta\) et \(D\) sont des ouverts de \(\mathbb R^d\). Pour tout \(f:D\to\mathbb R_+\) borélienne, on a<br>\[\int_Df(x)\,dx=\int_\Delta f(\varphi(u))\,|J_\varphi(u)|\,du\le+\infty.\]<br>(Complément, vérifié par Claude : le Thm 5.10 affirme l''équivalence entre (1) \(\lambda_D=\varphi(|J_\varphi|\cdot\lambda_\Delta)\), (2) et (3).)'
+  verso: '<b>Cadre :</b> \(\varphi''(u)\) est la différentielle de \(\varphi\) au point \(u\) (application linéaire de \(\mathbb R^d\) dans \(\mathbb R^d\)) et \(J_\varphi(u)=\det\varphi''(u)\) son jacobien ; \(\lambda_D=\mathbf 1_D\cdot\lambda_d\) et \(\lambda_\Delta=\mathbf 1_\Delta\cdot\lambda_d\) sont les restrictions à \(D\) et à \(\Delta\) de la mesure de Lebesgue \(\lambda_d\) de \(\mathbb R^d\) ; \(dx\) et \(du\) désignent la mesure de Lebesgue.<br>Soit \(\varphi\) un \(C^1\)-difféomorphisme de \(\Delta\) dans \(D\), où \(\Delta\) et \(D\) sont des ouverts de \(\mathbb R^d\). Pour tout \(f:D\to\mathbb R_+\) borélienne, on a<br>\[\int_Df(x)\,dx=\int_\Delta f(\varphi(u))\,|J_\varphi(u)|\,du\le+\infty.\]<br>(Complément, vérifié par Claude : le Thm 5.10 affirme l''équivalence entre (1) \(\lambda_D=\varphi(|J_\varphi|\cdot\lambda_\Delta)\), (2) et (3).)'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Thm 5.10, p. 24'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
@@ -2819,7 +2819,7 @@
 - id: mesure-a-134-3
   notion: mesure-n-0134
   recto: 'Thm 5.10 (3) : changement de variables, fonctions intégrables'
-  verso: 'Soit \(\varphi\) un \(C^1\)-difféomorphisme de \(\Delta\) dans \(D\), où \(\Delta\) et \(D\) sont des ouverts de \(\mathbb R^d\). Pour tout \(f:D\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) borélienne, \(f\) est \(\lambda_D\)-intégrable sur \(D\) si et seulement si \((f\circ\varphi)|J_\varphi|\) est \(\lambda_\Delta\)-intégrable sur \(\Delta\), et dans ce cas,<br>\[\int_Df(x)\,dx=\int_\Delta f(\varphi(u))\,|J_\varphi(u)|\,du.\]<br>(Rem. 5.11 : on admet dans ce cours la preuve de l''une quelconque des assertions ; les équivalences annoncées découlent du théorème précédent.)<br>(Complément, vérifié par Claude : le Thm 5.10 affirme l''équivalence entre (1) \(\lambda_D=\varphi(|J_\varphi|\cdot\lambda_\Delta)\), (2) et (3).)'
+  verso: '<b>Cadre :</b> \(\varphi''(u)\) est la différentielle de \(\varphi\) au point \(u\) (application linéaire de \(\mathbb R^d\) dans \(\mathbb R^d\)) et \(J_\varphi(u)=\det\varphi''(u)\) son jacobien ; \(\lambda_D=\mathbf 1_D\cdot\lambda_d\) et \(\lambda_\Delta=\mathbf 1_\Delta\cdot\lambda_d\) sont les restrictions à \(D\) et à \(\Delta\) de la mesure de Lebesgue \(\lambda_d\) de \(\mathbb R^d\) ; \(dx\) et \(du\) désignent la mesure de Lebesgue.<br>Soit \(\varphi\) un \(C^1\)-difféomorphisme de \(\Delta\) dans \(D\), où \(\Delta\) et \(D\) sont des ouverts de \(\mathbb R^d\). Pour tout \(f:D\to\mathbb K\) (\(\mathbb K=\mathbb R\) ou \(\mathbb C\)) borélienne, \(f\) est \(\lambda_D\)-intégrable sur \(D\) si et seulement si \((f\circ\varphi)|J_\varphi|\) est \(\lambda_\Delta\)-intégrable sur \(\Delta\), et dans ce cas,<br>\[\int_Df(x)\,dx=\int_\Delta f(\varphi(u))\,|J_\varphi(u)|\,du.\]<br>(Rem. 5.11 : on admet dans ce cours la preuve de l''une quelconque des assertions ; les équivalences annoncées découlent du théorème précédent.)<br>(Complément, vérifié par Claude : le Thm 5.10 affirme l''équivalence entre (1) \(\lambda_D=\varphi(|J_\varphi|\cdot\lambda_\Delta)\), (2) et (3).)'
   source: 'Poly de mesure Paris Cité (complet), ch. 5, Thm 5.10, p. 24'
   chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables'
   priorite: 2
