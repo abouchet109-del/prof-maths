@@ -48,7 +48,9 @@ seulement_vitaux_des: {proba: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Défini
 # matière ; rien la veille ni le jour de cet examen : la répartition finit donc le 10/01 (proba ; examen de mesure le 12/01).
 cartes_apres_fin:
   - {matiere: proba, des: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Définition", debut: 2026-12-25, fin: 2027-01-10}
-  # 21/12/2026 : topologie retirée (l'utilisateur ne fait pas les chapitres au-delà du 2.5, compacts compris)
+  # 22/12/2026 : topologie remise (retirée le 21/12), cartes seulement, environ 10 par jour, pour prendre de l'avance ; pas à
+  # l'examen, donc aucune obligation de finir. Rien la veille de l'examen (06/01) ; le 07/01, après l'examen.
+  - {matiere: topologie, des: "Chapitre 3 - Espace compact > 3.1 Définitions et propriétés", debut: 2026-12-25, fin: 2027-01-07, cartes_par_jour: 10}
 # 16/12/2026 : au-delà de la limite de cours, seuls ces exercices vitaux d'application de topologie (hors annales,
 # 260 min) entrent dans l'objectif ; pas avant `des` (leurs cartes arrivent ci-dessus), répartis jusqu'au 05/01.
 # 21/12/2026 : les 11 exercices de topologie au-delà du 2.5 (compacts, EVN) retirés : l'utilisateur ne fait pas ces chapitres.

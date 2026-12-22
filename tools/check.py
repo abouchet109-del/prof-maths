@@ -192,6 +192,8 @@ def verifier(racine=E.RACINE) -> list[str]:
                 assert r.get("matiere") in E.MATIERES, f"cartes_apres_fin : matière inconnue ({r.get('matiere')})"
                 assert r.get("des"), f"cartes_apres_fin : `des` manquant ({r.get('matiere')})"
                 assert E.en_date(r["debut"]) <= E.en_date(r["fin"]), f"cartes_apres_fin : période inversée ({r['debut']}..{r['fin']})"
+                n = r.get("cartes_par_jour")               # 22/12/2026 : facultatif
+                assert n is None or (type(n) is int and n > 0), f"cartes_apres_fin : cartes_par_jour invalide ({n})"
         except (AssertionError, KeyError, ValueError, TypeError) as ex:
             erreurs.append(f"state/dispo.yaml : {ex}")
 

@@ -107,6 +107,23 @@ def test_cours_en_avance_reparti_sur_les_jours_de_travail_dans_l_ordre_du_poly()
     assert a["avance_infos"][0]["notions"] == 10
 
 
+def test_cours_en_avance_a_rythme_fixe():
+    """22/12/2026 : `cartes_par_jour` : notions entières, total le plus proche, au moins une, rien après `fin`."""
+    notions, cartes = donnees(n4=6)
+    cartes += [carte(f"c-p4-0-{k}", "p4-0") for k in range(2)] + [carte(f"c-p4-3-{k}", "p4-3") for k in range(6)]
+    regle = {"matiere": "proba", "des": "Chapitre 4 - V > 4.1 B", "debut": "2026-12-25", "fin": "2026-12-27", "cartes_par_jour": 5}
+    c = ctx([], notions=notions, cartes=cartes, dispo=dispo_avance(cartes_apres_fin=[regle]))
+    a = cartes_du_jour(c, D(2026, 12, 25))                       # 3 + 1 + 1 cartes ; la notion de 7 cartes attend
+    assert {"-".join(i.split("-")[:3]) for i in a["avance"]} == \
+        {"c-p4-0", "c-p4-1", "c-p4-2"} and len(a["avance"]) == 5
+    assert cartes_du_jour(c, D(2026, 12, 27))["avance_infos"][0]["notions"] == 3      # dernier jour : pas de rattrapage
+    assert cartes_du_jour(c, D(2026, 12, 28))["avance"] == []
+    sept = ctx([], notions=notions, cartes=cartes, dispo=dispo_avance(cartes_apres_fin=[{**regle, "cartes_par_jour": 9}]))
+    assert len(cartes_du_jour(sept, D(2026, 12, 25))["avance"]) == 12                 # 12 est plus près de 9 que 5
+    petit = ctx([], notions=notions, cartes=cartes, dispo=dispo_avance(cartes_apres_fin=[{**regle, "cartes_par_jour": 1}]))
+    assert len(cartes_du_jour(petit, D(2026, 12, 25))["avance"]) == 3                 # au moins une notion entière
+
+
 def test_cours_en_avance_au_dela_de_la_limite_de_cours_et_rien_les_jours_off():
     notions, cartes = donnees()
     avancement = {"topologie": "Chapitre 2 - Complet > 2.5 Baire"}
@@ -228,3 +245,5 @@ def test_check_dispo_vitaux_et_cartes_apres_fin(tmp_path):
     assert any("sous-chapitre inconnu" in x for x in erreurs(cartes_apres_fin=[{**bon, "des": "Chapitre 4 - V"}]))
     assert any("matière inconnue" in x for x in erreurs(seulement_vitaux_des={"algebre": "x"}))
     assert any("période inversée" in x for x in erreurs(cartes_apres_fin=[{**bon, "fin": "2026-12-01"}]))
+    assert erreurs(cartes_apres_fin=[{**bon, "cartes_par_jour": 10}]) == []
+    assert any("cartes_par_jour invalide" in x for x in erreurs(cartes_apres_fin=[{**bon, "cartes_par_jour": 0}]))

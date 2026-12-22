@@ -327,7 +327,7 @@ def hors_vitaux(ctx, e) -> bool:
 
 # ------------------------------------------------------- cours en avance (hors examen)
 def regle_en_avance(ctx, notion_id) -> int | None:
-    """16/12/2026 (`dispo.cartes_apres_fin` : [{matiere, des, debut, fin}]) : rang de la règle qui reporte après
+    """16/12/2026 (`dispo.cartes_apres_fin` : [{matiere, des, debut, fin[, cartes_par_jour]}]) : rang de la règle qui reporte après
     `fin_cartes` les cartes de cette notion (sous-chapitre `des` ou après), sinon None."""
     n = (ctx.get("notions") or {}).get(notion_id) or {}
     if not n.get("chapitre") or not n.get("sous_chapitre"):
@@ -1283,11 +1283,23 @@ def anki(ctx, plan, client=None) -> dict:
         restantes = list(dict.fromkeys(notion_de[i] for i in ids_r if i in neuves))
         jusqu = fin if plan["date"] <= fin else E.fin_globale(ctx["dispo"])
         jours = max(1, sum(jour_avant_examen(ctx["dispo"], j, r["matiere"]) for j in E.jours(plan["date"], jusqu)))
-        choisies = set(restantes[:math.ceil(len(restantes) / jours)])
+        par_jour = r.get("cartes_par_jour")
+        if par_jour:      # 22/12/2026 : rythme fixe, notions entières, total le plus proche ; rien après `fin`
+            if plan["date"] > fin:
+                continue
+            tailles = collections.Counter(notion_de[i] for i in ids_r if i in neuves)
+            choisies, total = set(), 0
+            for u in restantes:
+                if choisies and total + tailles[u] - par_jour >= par_jour - total:
+                    break
+                choisies.add(u)
+                total += tailles[u]
+        else:
+            choisies = set(restantes[:math.ceil(len(restantes) / jours)])
         avance += [i for i in ids_r if notion_de[i] in choisies and i in a_apprendre]
         if choisies:
             avance_infos.append({"matiere": r["matiere"], "des": r["des"], "notions": len(choisies),
-                                 "restantes": len(restantes), "fin": fin})
+                                 "restantes": len(restantes), "fin": fin, "par_jour": par_jour})
     d_abord = [i for i in nouvelles + requises if i not in seules and notion_de.get(i) in requis]
     revues = [] if off else [i for i in ids_tous + [i for i in cours if i not in set(ids_tous)]
                              if i in hors and i in a_apprendre]
@@ -1784,7 +1796,8 @@ def rediger(ctx, plan, cartes) -> list[str]:
                              + ([f"nid:{','.join(map(str, nids_av))}"] if nids_av else []))
         L += ["", f"## Cours en avance (hors examen) — {sum(x['notions'] for x in infos)} notions",
               " ; ".join(f"{NOMS[x['matiere']]} dès le {x['des'].split(' - ')[0].lower()} : {x['notions']} notions sur "
-                         f"{x['restantes']} restantes, jusqu'au {x['fin']}" for x in infos) + ".",
+                         f"{x['restantes']} restantes, " + (f"environ {x['par_jour']} cartes par jour " if x.get("par_jour")
+                                                            else "") + f"jusqu'au {x['fin']}" for x in infos) + ".",
               "```", f"({req_av}) -is:suspended", "```"]
     L += ["", f"## Anki — exercices à revoir ({len(exos)} nouvelles)"]
     L += ["```", f"({_requete(exos)}) (is:new or (is:learn -is:review)) -is:suspended", "```",
