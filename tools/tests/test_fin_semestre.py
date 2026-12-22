@@ -269,6 +269,31 @@ def test_jour_d_examen_rien_de_nouveau_quelle_que_soit_la_matiere():
     assert E.matieres_en_examen(c["dispo"], D(2027, 1, 11)) == {"proba", "mesure"}
 
 
+def test_jour_d_examen_trois_heures_de_travail():
+    """22/12/2026 : `minutes_jour_examen`. Autres matières ce jour-là ; révision seule si un examen suit le lendemain."""
+    d = dispo_blanc(fin="2027-01-12", minutes_jour_examen=180, minutes_cours_jour=30, calibrer_exercices=True,
+                    examens_par_matiere={"topologie": "2027-01-07", "modelisation": "2027-01-11", "mesure": "2027-01-12",
+                                         "proba": "2027-01-13"},
+                    fin_par_matiere={"topologie": "2027-01-06", "modelisation": "2027-01-10", "mesure": "2027-01-11",
+                                     "proba": "2027-01-12"},
+                    exceptions=[{"type": "veille", "date": "2027-01-11", "matieres": ["mesure"]},
+                                {"type": "veille", "date": "2027-01-12", "matieres": ["proba"]}])
+    exos = [ex("t1", "topologie", sc="A"), an("m-exam", "2025-26", "exam", "modelisation", 90)] + \
+        [ex(f"p{k}", "proba", sc="A", temps=60) for k in range(60)]
+    c = ctx(exos, [], dispo=d)
+    p = P.plan_jour(c, D(2027, 1, 7))
+    # 150 min d'exercices et 30 de cours, jamais relevés par le calibrage ; ni la matière qui passe, ni un blanc
+    assert p["info"]["minutes_exercices"] == 150 and p["bilan"]["besoin_jour"] > 150
+    assert p["items"] and {e["matiere"] for e, _ in p["items"]} == {"proba"} and not p.get("blanc")
+    assert "jour d'examen" in texte(c, p).splitlines()[0]
+    # le 11 : la mesure passe le lendemain, 3 h de révision, rien de nouveau (même pour la proba)
+    p = P.plan_jour(c, D(2027, 1, 11))
+    t = texte(c, p)
+    assert p["items"] == [] and "3 h de révision" in t and "Veille d'examen : Mesure" in t and "Probabilités" not in t
+    # le 13, dernier examen : rien
+    assert P.plan_jour(c, D(2027, 1, 13))["items"] == [] and "révision" not in texte(c, P.plan_jour(c, D(2027, 1, 13)))
+
+
 def test_examen_blanc_modelisation_examen_suppose_le_04_01():
     c = ctx(exos_blancs(), [], dispo=dispo_blanc())          # `examens` : 2027-01-04, pas de date propre pour la modélisation
     assert E.examen_matiere(c["dispo"], "modelisation") == D(2027, 1, 4)

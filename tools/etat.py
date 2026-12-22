@@ -286,10 +286,19 @@ def jour_info(dispo, d: dt.date) -> dict:
     # Jour d'examen (règle du 17/12/2026) : un jour de `examens_par_matiere` ne reçoit rien de nouveau, quelle que
     # soit la matière (cartes dues seulement) ; capacité 0, comme une veille de toutes les matières. Il passe avant le
     # calendrier : même hors période ou off, une séance lancée ce jour-là reste vide.
+    # `minutes_jour_examen` (22/12/2026) : temps de travail total ce jour-là, jamais relevé par le calibrage (`fixe`).
+    # Si une autre matière a son examen le lendemain (`veille`), tout ce temps va à sa révision, sans rien de nouveau.
     examen = matieres_en_examen(dispo, d)
     if examen:
         info.update(raison="jour d'examen", minutes_exercices=0, minutes_cours=0, veille_jour=True,
                     examen_jour=sorted(examen))
+        total = dispo.get("minutes_jour_examen") or 0
+        demain = veille_matieres(dispo, d) - examen
+        if total and demain:
+            info.update(veille=sorted(demain), minutes_revision=total)
+        elif total and any(fin_matiere(dispo, m) >= d for m in MATIERES if m not in examen):
+            cours = min(total, dispo["minutes_cours_jour"])
+            info.update(minutes_exercices=total - cours, minutes_cours=cours, veille_jour=False, fixe=True)
         return info
     if d < debut or d > fin:
         info.update(off=True, raison="hors période")

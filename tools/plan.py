@@ -468,6 +468,7 @@ def bilan(ctx, d: dt.date, exos, etats, info=None) -> dict:
     minutes = [E.jour_info(dispo, j)["minutes_exercices"] for j in E.jours(d, fin)]
     if info is not None and minutes:
         minutes[0] = info["minutes_exercices"]
+    fixes = [bool(E.jour_info(dispo, j).get("fixe")) for j in E.jours(d, fin)]     # 22/12/2026 : jour d'examen, non calibré
     # Échéances par matière (règle du 12/12/2026) : une matière dont l'échéance est passée n'est plus planifiée,
     # sa charge ne compte plus ; chaque échéance D doit tenir la charge des matières qui finissent au plus tard à D.
     fins = {m: E.fin_matiere(dispo, m) for m in E.MATIERES}
@@ -481,19 +482,20 @@ def bilan(ctx, d: dt.date, exos, etats, info=None) -> dict:
         # 15/12/2026 : un jour où toutes les matières du groupe sont en veille d'examen ne compte pas pour lui
         mins = [x if not (v := E.veille_matieres(dispo, j)) or any(m not in v for m in ms) else 0
                 for x, j in zip(minutes[:n], jours_liste[:n])]
-        groupes.append({"fin": D, "charge": sum(sum(par[m].values()) for m in ms),
-                        "minutes": mins, "jours": sum(1 for x in mins if x > 0)})
+        groupes.append({"fin": D, "charge": sum(sum(par[m].values()) for m in ms), "minutes": mins,
+                        "fixe": sum(x for x, f in zip(mins, fixes) if f),
+                        "jours": sum(1 for x, f in zip(mins, fixes) if x > 0 and not f)})
     # Calibrage (demande du 04/12/2026 : « je travaille plus s'il le faut ») : chaque jour de travail reçoit au moins
     # la charge restante divisée par le nombre de jours de travail restants, pour tout finir avant `fin` ; avec des
     # échéances par matière, le plus exigeant des groupes (charge jusqu'à D / jours jusqu'à D).
-    besoin = max((math.ceil(g["charge"] / g["jours"]) for g in groupes if g["jours"]), default=0) \
+    besoin = max((math.ceil(max(0, g["charge"] - g["fixe"]) / g["jours"]) for g in groupes if g["jours"]), default=0) \
         if dispo.get("calibrer_exercices") else 0
     besoin_brut = besoin
     if dispo.get("minutes_exercices_max"):           # relecture du 04/12/2026 : plafond, avec alerte au-delà
         besoin = min(besoin, dispo["minutes_exercices_max"])
 
     def cap(ms):
-        return sum(max(m, besoin) if m > 0 else 0 for m in ms)
+        return sum(m if f else max(m, besoin) if m > 0 else 0 for m, f in zip(ms, fixes))
 
     capacite = cap(minutes)
     marge = min((cap(g["minutes"]) - g["charge"] for g in groupes), default=capacite - total)
@@ -575,7 +577,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     # 15/12/2026 : veille de toutes les matières actives ; 17/12/2026 : jour d'examen : aucun exercice.
     if info["off"] or info.get("veille_jour"):
         return plan
-    if plan["bilan"]["besoin_jour"] > info["minutes_exercices"]:
+    if plan["bilan"]["besoin_jour"] > info["minutes_exercices"] and not info.get("fixe"):
         info = plan["info"] = {**info, "minutes_exercices": plan["bilan"]["besoin_jour"], "calibre": True}
     restant = info["minutes_exercices"]
     ids = set()
@@ -592,7 +594,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
 
     # 15/12/2026 : une matière en veille d'examen n'a aucun exercice ce jour-là ; l'intuition (state/intuition.yaml)
     # a sa propre voie, après la base de la matière : la base (bloc, annales) ne la voit pas.
-    veille = set(info.get("veille") or [])
+    veille = set(info.get("veille") or []) | set(info.get("examen_jour") or [])
     exos_tous = [e for e in exos if e["matiere"] not in veille and not hors_vitaux(ctx, e)]
     intu = intuition_ids(ctx)
     plus = ids_en_plus(ctx)
@@ -648,7 +650,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
     # (b0) 15/12/2026 : examen blanc daté (dispo `examens_blancs_dates`). Jamais avant J-BLANC_DEBUT de l'examen de la
     # matière ; à partir de là, il passe en tête chaque jour jusqu'à ce qu'il soit fait (visé : au plus tard J-BLANC_FIN).
     # Un seul par jour, l'examen le plus proche d'abord ; entier, même s'il dépasse un peu le budget du jour.
-    if dates:
+    if dates and not info.get("examen_jour"):      # jamais un examen blanc un jour d'examen (16/12/2026)
         prets = []
         for m, es in blancs.items():
             examen = E.examen_matiere(ctx["dispo"], m)
@@ -1476,10 +1478,13 @@ def echeance(ctx, plan) -> list[str]:
         autres = [m for m in E.MATIERES if m not in propres]
         lignes.append("- Échéances : " + " ; ".join(f"{m} le {E.fin_matiere(ctx['dispo'], m)}" for m in propres)
                       + (f" ; {', '.join(autres)} le {E.fin_base(ctx['dispo'])}" if autres else "") + ".")
-    if ctx["dispo"].get("examens_a_confirmer"):
-        par_m = ctx["dispo"].get("examens_par_matiere") or {}
-        lignes.append("- Examens : " + "".join(f"{m} le {v} ; " for m, v in par_m.items())
-                      + f"autres : semaine du {ctx['dispo']['examens']} (à confirmer).")
+    par_m = ctx["dispo"].get("examens_par_matiere") or {}
+    doute = ctx["dispo"].get("examens_a_confirmer")
+    if par_m or doute:
+        noms = [f"{m} le {v}" for m, v in par_m.items()]
+        if doute or any(m not in par_m for m in E.MATIERES):
+            noms.append(f"autres : semaine du {ctx['dispo']['examens']} (à confirmer)")
+        lignes.append("- Examens : " + " ; ".join(noms) + ".")
     if ctx["dispo"].get("examens_blancs_dates"):     # 15/12/2026
         bl = examens_blancs(ctx, plan["exos"], True)
         lignes.append(f"- Examens blancs (de J-{BLANC_DEBUT} à J-{BLANC_FIN} de l'examen, un par jour au plus) : "
@@ -1603,11 +1608,15 @@ def reprises_en_plus(ctx, plan) -> list[dict]:
 
 def rediger(ctx, plan, cartes) -> list[str]:
     d, info = plan["date"], plan["info"]
-    if info.get("examen_jour"):          # 17/12/2026 : rien de nouveau, seulement les cartes dues
+    if info.get("examen_jour") and not info.get("fixe"):          # 17/12/2026 : rien de nouveau
         noms = " ; ".join(NOMS[m].lower() for m in info["examen_jour"])
+        if info.get("minutes_revision"):     # 22/12/2026 : un autre examen le lendemain
+            return [f"# NOW — {JOURS[d.weekday()]} {d} (jour d'examen : {noms})", "",
+                    f"Après l'examen : {heures(info['minutes_revision'])} de révision pour celui de demain, rien de nouveau.",
+                    ""] + lignes_veille(ctx, plan) + ["", "## Anki — à réviser", "- Toutes les cartes dues : `is:due`"]
         return [f"# NOW — {JOURS[d.weekday()]} {d} (jour d'examen : {noms})", "", "Jour d'examen : rien de nouveau.",
                 "", "## Anki — à réviser", "- Toutes les cartes dues : `is:due`"]
-    nature = info["raison"] if info["off"] else ("veille d'examen" if info.get("veille_jour")
+    nature = info["raison"] if info["off"] or info.get("fixe") else ("veille d'examen" if info.get("veille_jour")
                                                  else "quota" if info["quota"] else "normal")
     if plan.get("seance"):
         nature = info["raison"] or nature

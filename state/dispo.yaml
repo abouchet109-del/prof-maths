@@ -1,11 +1,12 @@
 # Disponibilités pour les révisions (lu par tools/plan.py).
 debut: 2026-11-03
-fin: 2027-01-03                  # rien n'est planifié après cette date
-examens: 2027-01-04              # « semaine du 9 janvier » (un samedi) : on vise le lundi 04/01 par prudence
-examens_a_confirmer: true        # dates exactes à confirmer
-examens_par_matiere: {mesure: 2027-01-11, topologie: 2027-01-07, proba: 2027-01-11}   # 12/12/2026 : examen final de mesure la semaine du 11/01 ; 15/12/2026 : topologie le 07/01, proba la semaine du 11/01 (annoncés par l’utilisateur)
-fin_par_matiere: {mesure: 2027-01-10, topologie: 2027-01-06, proba: 2027-01-10}   # 12/12/2026 : mesure jusqu’au dimanche 10/01 ; 15/12/2026 : topologie jusqu’au 06/01, proba jusqu’au 10/01 ; les autres matières
-                                 # gardent `fin` ; le calibrage tient chaque échéance (etat.fin_matiere)
+fin: 2027-01-12                  # dernier jour planifiable (22/12/2026) : veille du dernier examen
+examens: 2027-01-07              # premier examen ; chaque matière a sa date ci-dessous
+examens_a_confirmer: false       # 22/12/2026 : les quatre dates sont données par l'utilisateur
+examens_par_matiere: {topologie: 2027-01-07, modelisation: 2027-01-11, mesure: 2027-01-12, proba: 2027-01-13}   # 22/12/2026
+fin_par_matiere: {topologie: 2027-01-06, modelisation: 2027-01-10, mesure: 2027-01-11, proba: 2027-01-12}   # la veille de chaque examen (sans exercice nouveau, voir `veille`) ;
+                                 # le calibrage tient chaque échéance (etat.fin_matiere)
+minutes_jour_examen: 180         # 22/12/2026 : 3 h de travail un jour d'examen (cours compris) ; tout en révision s'il y a un examen le lendemain
 minutes_exercices_jour: 150            # 2 h d'exercices nouveaux + 30 min de reprises (choix du 10/11/2026)
 minutes_cours_jour: 30
 notions_cours_jour: 4            # notions au « Cours » par séance (choix du 12/11/2026 : 4 au lieu de 3 ; elles vont vite, les cartes couvrent les énoncés)
@@ -32,8 +33,10 @@ exceptions:
   - {type: quota, du: 2026-12-21, au: 2027-01-03, minutes_exercices_jour: 240}
   # 15/12/2026 : veille d'examen = aucun exercice nouveau pour ces matières ; si toutes les matières encore actives
   # ce jour-là y sont, capacité 0 (comme un jour off pour les exercices). Section « Veille d'examen » de NOW.md.
-  - {type: veille, date: 2027-01-06, matieres: [topologie]}          # topologie : examen le 07/01 ; mesure et proba continuent
-  - {type: veille, date: 2027-01-10, matieres: [mesure, proba]}      # examens la semaine du 11/01 (veille du lundi 11/01 supposé)
+  - {type: veille, date: 2027-01-06, matieres: [topologie]}          # les autres matières continuent
+  - {type: veille, date: 2027-01-10, matieres: [modelisation]}       # mesure et proba continuent
+  - {type: veille, date: 2027-01-11, matieres: [mesure]}             # jour de l'examen de modélisation : 3 h de révision
+  - {type: veille, date: 2027-01-12, matieres: [proba]}              # jour de l'examen de mesure : 3 h de révision
 examens_blancs_dates: true       # 15/12/2026 : un examen blanc chronométré par matière (dernière année d'annale, copie de
 limite_examen_blanc: {proba: "Chapitre 3 - Caractériser une loi > 3.5.5 Relations avec les moments"}   # 16/12/2026 : l'examen de proba ne porte que sur les ch. 1 à 3, même si la limite de cours va jusqu'au ch. 5 (pour la mesure)
                                  # l'examen final), entre J-4 et J-2 de son examen ; mesure : aucun (pas d'annale de Paris Cité)
@@ -57,3 +60,4 @@ cartes_d_un_coup: [modelisation]  # 16/12/2026 : proba retirée (ses ch. 4-5 rou
 au_moins_une_fois_par_semaine: [modelisation]   # 09/12/2026 : au moins un bloc par semaine tant qu'il en reste
 matieres_du_jour:                # 17/12/2026 : ce jour-là, le bloc (et son complément) ne prend que ces matières
   2026-12-17: [topologie, mesure]   # demande de l'utilisateur : pas de modélisation aujourd'hui
+  2026-12-22: [topologie, mesure, proba]   # demande de l'utilisateur : pas de modélisation aujourd'hui

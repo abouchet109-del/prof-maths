@@ -171,7 +171,7 @@ def verifier(racine=E.RACINE) -> list[str]:
                 for m, v in (dispo.get(c) or {}).items():
                     assert m in E.MATIERES, f"{c} : matière inconnue ({m})"
                     E.en_date(v)
-            for c in ["minutes_reprises_max", "cartes_par_jour"]:
+            for c in ["minutes_reprises_max", "cartes_par_jour", "minutes_jour_examen"]:
                 assert c not in dispo or (isinstance(dispo[c], int) and dispo[c] >= 0), f"{c} : entier positif attendu"
             for x in dispo.get("exceptions", []):
                 assert E.type_exception(x) in ("off", "quota", "veille"), f"type d'exception inconnu ({x['type']})"
