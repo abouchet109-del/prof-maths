@@ -1385,7 +1385,9 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
 
     - charge : minutes au moins pour y arriver, si chaque exercice passe à sa prochaine tentative
       (jamais tenté : `temps_min` ; à revoir : le temps de sa reprise, partielle si des questions sont justes) ;
-    - requis : exercices à faire passer acquis par semaine, sur les jours de travail restants ;
+    - requis : exercices à faire passer acquis par semaine, sur les jours de travail restants, pour l'échéance la
+      plus exigeante (`requis_fin`, `requis_matieres`, `requis_reste`, `jours`) ;
+    - perdus : exercices restants d'une matière qui n'a plus aucun jour de travail (hors du requis) ;
     - observe : exercices passés acquis sur les 7 derniers jours ; tentatives et réussites seul sur 7 jours ;
     - fin_projetee : date à ce rythme (None si aucun acquis sur 7 jours) ;
     - minutes_jour : minutes d'exercices par jour de travail pour tenir la charge."""
@@ -1395,8 +1397,9 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
     qmap = E.questions(resultats, d)
     nb_reste = len(reste)
     dispo = ctx["dispo"]
-    # Échéances par matière (12/12/2026) : le rythme requis et la projection sont ceux du groupe le plus en
-    # retard (matières qui finissent au plus tard à D, jours de travail jusqu'à D).
+    # Échéances par matière (12/12/2026) : un groupe par échéance D (matières qui finissent au plus tard à D, jours
+    # de travail jusqu'à D). La projection est celle du groupe le plus en retard. 22/12/2026 : le requis est le plus
+    # élevé des groupes ; avant, sans exercice sur 7 jours, il se réduisait à la première échéance (la topologie).
     fins = {m: E.fin_matiere(dispo, m) for m in E.MATIERES}
     reste = [e for e in reste if fins.get(e["matiere"], d) >= d]
     charge = sum(reprise_partielle(e, qmap.get(e["id"]))["temps_min"] if etats[e["id"]]["etat"] == "a_revoir"
@@ -1414,16 +1417,24 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
         return d + dt.timedelta(math.ceil(len(rs) * 7 / observe)) if observe and rs else None
 
     def retard(g):
-        p = projection(g[1])
-        return ((p or dt.date.max) - g[0]) if g[1] else dt.timedelta.min
+        return (projection(g[1]) - g[0]) if g[1] else dt.timedelta.min
 
-    fin, rs, jours = max(groupes, key=retard)
+    # sans rythme observé, aucune projection à comparer : la dernière échéance, qui couvre toutes les matières
+    fin, rs, _ = max(groupes, key=retard) if observe else groupes[-1]
+    perdus = max((r for _, r, j in groupes if not j), key=len, default=[])
+    tenables = [(D, len(r) - len(perdus), j, r) for D, r, j in groupes if j]
+    r_fin, r_reste, jours, r_exos = max(tenables, key=lambda g: (g[1] / g[2], g[0]), default=(fin, 0, 0, []))
+
+    def matieres(exos):
+        return [m for m in E.MATIERES if any(e["matiere"] == m for e in exos)]
 
     def mins(rs):
         return sum(reprise_partielle(e, qmap.get(e["id"]))["temps_min"] if etats[e["id"]]["etat"] == "a_revoir"
                    else e["temps_min"] for e in rs)
     return {"objectif": len(objectif), "acquis": len(objectif) - nb_reste, "reste": len(reste), "charge": charge,
-            "jours": jours, "fin": fin, "requis": math.ceil(len(rs) * 7 / jours) if jours else None,
+            "jours": jours, "fin": fin, "requis": math.ceil(r_reste * 7 / jours) if jours else None,
+            "requis_fin": r_fin, "requis_reste": r_reste, "perdus": perdus, "matieres_reste": matieres(reste),
+            "requis_matieres": [m for m in matieres(r_exos) if m not in matieres(perdus)], "fin_matieres": matieres(rs),
             "observe": observe, "tentatives": len(recents),
             "seuls": sum(1 for r in recents if r["resultat"] == "reussi"),
             "fin_projetee": projection(rs),
@@ -1438,15 +1449,20 @@ def lignes_rythme(r, capacite: int, premier=False) -> list[str]:
         return L + ["- Rythme : objectif atteint."]
     if not r["jours"]:
         return L + ["- Rythme : **plus aucun jour de travail avant l'échéance**."]
-    L.append(f"- Rythme : il faut {r['requis']} exercices {'vus pour la première fois' if premier else 'réussis seul'} par semaine ({r['jours']} jours de travail "
+    L.append(f"- Rythme : il faut {r['requis']} exercices {'vus pour la première fois' if premier else 'réussis seul'} par semaine, environ {math.ceil(r['requis_reste'] / r['jours'])} par jour de travail "
+             f"({r['requis_reste']} exercices, {', '.join(r['requis_matieres'])}, d'ici le {r['requis_fin']} : {r['jours']} jours de travail "
              f"restants) ; 7 derniers jours : {r['observe']}, pour {r['tentatives']} tentatives dont {r['seuls']} "
              f"réussies seul.")
+    if r["perdus"]:
+        L.append(f"- **ALERTE** : plus aucun jour de travail pour {len(r['perdus'])} exercices ("
+                 + ", ".join(m for m in E.MATIERES if any(e["matiere"] == m for e in r["perdus"])) + ").")
+    de = "" if r["fin_matieres"] == r["matieres_reste"] else " (" + ", ".join(r["fin_matieres"]) + ")"
     if r["fin_projetee"] is None:
-        L.append(f"- Projection : **aucun exercice {'vu' if premier else 'réussi seul'} sur 7 jours : à ce rythme, pas fini le {r['fin']}**.")
+        L.append(f"- Projection : **aucun exercice {'vu' if premier else 'réussi seul'} sur 7 jours : à ce rythme, pas fini le {r['fin']}{de}**.")
     elif r["fin_projetee"] > r["fin"]:
-        L.append(f"- Projection : **fin le {r['fin_projetee']}, après le {r['fin']}**.")
+        L.append(f"- Projection : **fin le {r['fin_projetee']}, après le {r['fin']}{de}**.")
     else:
-        L.append(f"- Projection : fin le {r['fin_projetee']} (échéance {r['fin']}).")
+        L.append(f"- Projection : fin le {r['fin_projetee']} (échéance {r['fin']}{de}).")
     if r["charge"] > capacite:
         L.append(f"- **ALERTE** : la charge dépasse la capacité. Il faudrait {r['minutes_jour']} min d'exercices "
                  "par jour, ou réduire l'objectif.")

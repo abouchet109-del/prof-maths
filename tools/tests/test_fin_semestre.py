@@ -294,6 +294,35 @@ def test_jour_d_examen_trois_heures_de_travail():
     assert P.plan_jour(c, D(2027, 1, 13))["items"] == [] and "révision" not in texte(c, P.plan_jour(c, D(2027, 1, 13)))
 
 
+def test_rythme_requis_est_celui_de_l_echeance_la_plus_exigeante():
+    """22/12/2026 : sans exercice sur 7 jours, la ligne « Rythme » annonçait la topologie seule comme un total."""
+    exos = [ex(f"t{k}", "topologie", t=20) for k in range(4)] + [ex(f"p{k}", "proba", t=20) for k in range(30)]
+    d = D(2026, 12, 10)
+    c = ctx(exos, [], dispo={"premier_passage": True, "exceptions": [], "fin": "2026-12-23",
+                             "fin_par_matiere": {"topologie": "2026-12-16", "proba": "2026-12-23"}})
+
+    def r_de(c, jour=d):
+        return P.rythme(c, jour, exos, P._etats(exos, c["resultats"], jour, True))
+    r = r_de(c)
+    # topologie : 4 en 7 jours ; tout : 34 en 14 jours, plus exigeant
+    assert (r["requis"], r["requis_reste"], r["jours"], r["requis_fin"]) == (17, 34, 14, D(2026, 12, 23))
+    t = "\n".join(P.lignes_rythme(r, 9999, True))
+    assert "il faut 17 exercices" in t and "34 exercices, topologie, proba" in t and "pas fini le 2026-12-23**" in t
+    # la première échéance l'emporte quand elle est la plus serrée, et la ligne nomme sa matière
+    c2 = dict(c, dispo=dict(c["dispo"], fin_par_matiere={"topologie": "2026-12-10", "proba": "2026-12-23"}))
+    r = r_de(c2)
+    assert r["requis"] == 28 and r["requis_matieres"] == ["topologie"]
+    # avec un rythme observé, la projection garde l'échéance la plus en retard
+    c3 = dict(c, resultats=[res("2026-12-08", "t0"), res("2026-12-08", "t1")])
+    r = r_de(c3)
+    assert r["fin"] == D(2026, 12, 23) and r["fin_projetee"] > r["fin"] and r["requis_reste"] == 32
+    # veille de la topologie : ses exercices restants sont signalés, pas comptés dans le requis
+    c4 = dict(c2, dispo=dict(c2["dispo"], exceptions=[{"type": "veille", "date": "2026-12-10", "matieres": ["topologie"]}]))
+    r = r_de(c4)
+    assert len(r["perdus"]) == 4 and (r["requis_reste"], r["requis_matieres"]) == (30, ["proba"])
+    assert "plus aucun jour de travail pour 4 exercices (topologie)" in "\n".join(P.lignes_rythme(r, 9999, True))
+
+
 def test_annales_apres_le_bloc_qui_termine_les_vitaux():
     """22/12/2026 : le jour des derniers vitaux, les annales remplissent le temps qui reste, après le bloc."""
     exos = [ex("v1", "proba", sc="A", t=60), an("a-24", "2023-24", "exam", t=40), an("a-23", "2022-23", "exam", t=40),
