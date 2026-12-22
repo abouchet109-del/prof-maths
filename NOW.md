@@ -1,4 +1,4 @@
-# NOW — séance mar. 2026-12-22 12:27 (séance hors calendrier (jour off))
+# NOW — séance mar. 2026-12-22 12:36 (séance hors calendrier (jour off))
 
 Bloc du jour : Mesure — Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Compléments (CM du 20/10) (vitaux vus 0/0)
 Dernier jour travaillé : 2026-12-12 (sam.)
@@ -68,8 +68,8 @@ Paquet filtré à part : cherche l'attaque avant de retourner la carte.
 
 ## Échéance
 - Objectif (annales, vital, important vus une première fois) : 97/207 exercices ; au moins 3610 min pour 4311 min de capacité.
-- Rythme : il faut 13 exercices vus pour la première fois par semaine (14 jours de travail restants) ; 7 derniers jours : 0, pour 0 tentatives dont 0 réussies seul.
-- Projection : **aucun exercice vu sur 7 jours : à ce rythme, pas fini le 2027-01-06**.
+- Rythme : il faut 41 exercices vus pour la première fois par semaine, environ 6 par jour de travail (110 exercices, topologie, mesure, modelisation, proba, d'ici le 2027-01-12 : 19 jours de travail restants) ; 7 derniers jours : 0, pour 0 tentatives dont 0 réussies seul.
+- Projection : **aucun exercice vu sur 7 jours : à ce rythme, pas fini le 2027-01-12**.
 - Premier passage restant (exercices jamais vus ; les reprises sont gérées par l'utilisateur) : 3610 min ; capacité jusqu'au 2027-01-12 : 4311 min ; marge : 701 min.
 - Temps d'exercices calibré : au moins 183 min par jour de travail (charge restante / jours restants), recalculé à chaque séance : un jour faible relève les suivants.
 - Annales : après tous les vitaux et importants vus une fois (matières d'échéance au plus tard le 2027-01-12).
