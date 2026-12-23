@@ -1,4 +1,4 @@
-# NOW — séance mer. 2026-12-23 11:27 (quota)
+# NOW — séance mer. 2026-12-23 11:28 (quota)
 
 Bloc du jour : Topologie — Chapitre 1 - Espace métrique > 1.8 Application entre deux espaces métriques (vitaux vus 4/4)
 Dernier jour travaillé : 2026-12-22 (mar.)
