@@ -53,7 +53,7 @@ Anki est lu en lecture seule par AnkiConnect (cartes apprises) ; Anki fermé, le
 | 0 Tri et inventaire | fait |
 | 1 Formats | fait (`docs/FORMATS.md`, complété au fil des étapes) |
 | 2-3 Extraction des exercices | fait : topologie 233, mesure 110 + 82 UVSQ, modélisation 33, probas 47 + 162 UVSQ (entrées UVSQ créées depuis les tableurs, énoncé lu seulement si planifié) |
-| 3b Vérification sur images | fait : annales de Paris Cité et énoncés douteux ; 10 fautes de maths corrigées. Restent `a_verifier` : `topo-partiel2020-21-ex01` et `ex02` (sujet absent), `topo-exam2021-22-ex01`, `mes-td4-ex03`, `mes-td4-ex05` (coquilles dans les PDF) |
+| 3b Vérification sur images | fait : annales de Paris Cité et énoncés douteux ; 10 fautes de maths corrigées. Restent `a_verifier` : `topo-exam2021-22-ex01`, `mes-td4-ex03`, `mes-td4-ex05` (coquilles dans les PDF) |
 | 4 Lecture d'Anki | fait, depuis `tgmathankidonnées.apkg` (instantané, pas de lecture en direct) |
 | 5 Notions | fait : 382 notions (topologie 94, mesure 69, modélisation 75, probas 144) |
 | 6 Classement | fait pour les 4 matières (Opus) ; voir le bilan ci-dessous |
@@ -163,3 +163,4 @@ Aucun processus ne garantit 100 % de justesse. Le dispositif vise à s'en approc
 2. Sinon : rédaction, puis un second agent résout l'exercice sans voir ce corrigé, et les deux sont comparés ; les calculs passent par SymPy ou une vérification numérique quand c'est possible.
 3. Désaccord non résolu : l'exercice est signalé « à vérifier » et n'est jamais présenté comme sûr.
 4. Chaque corrigé affiche son statut : `officiel`, `verifie` ou `absent`.
+5. Les 35 corrigés de topologie du 23/12/2026 (`matieres/topologie/corriges.pdf`) : preuves relues étape par étape et résultats calculables contrôlés numériquement, mais **sans** second agent indépendant (point 2 non fait).

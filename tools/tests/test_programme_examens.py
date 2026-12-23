@@ -124,3 +124,25 @@ def test_jour_allege_jamais_releve_par_le_calibrage():
         ctx["exercices"] = es
         return P.plan_jour(ctx, D(2026, 11, 30))["minutes"]
     assert minutes() > 40 >= minutes(plafond=True) > 0
+
+
+def test_page_du_corrige_affichee_et_origine_signalee():
+    ref = {"fichier": "m/corriges.pdf", "page": 3}
+    assert P._corrige({"corrige": {"statut": "verifie", "ref": ref}}) == " · corrigé : m/corriges.pdf p.3 (par Claude, à confirmer)"
+    assert P._corrige({"corrige": {"statut": "officiel", "ref": {**ref, "page": None}}}) == " · corrigé : m/corriges.pdf"
+    assert P._corrige({"corrige": {"statut": "absent", "ref": None}}) == ""
+
+
+def test_relier_ne_touche_que_le_corrige_et_jamais_un_officiel(tmp_path):
+    import corriges
+    f = tmp_path / "exercices.yaml"
+    a = "- id: a\n  titre: x\n  corrige:\n    statut: absent\n    ref: null\n  qualite_extraction: ok\n"
+    b = "- id: b\n  corrige:\n    statut: officiel\n    ref:\n      fichier: o.pdf\n      page: 1\n"
+    f.write_bytes((a + b).replace("\n", "\r\n").encode())
+    for page in (2, 5):          # relançable : la page se met à jour
+        assert corriges.relier(f, {"a": page}, "c.pdf") == ["a"]
+    texte = f.read_bytes().decode()
+    assert "\n" not in texte.replace("\r\n", "") and texte.replace("\r\n", "\n").endswith(b)
+    assert yaml.safe_load(texte)[0]["corrige"] == {"statut": "verifie", "ref": {"fichier": "c.pdf", "page": 5}}
+    with pytest.raises(SystemExit):
+        corriges.relier(f, {"b": 1}, "c.pdf")

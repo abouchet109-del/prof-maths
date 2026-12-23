@@ -25,8 +25,10 @@
   temps_min: 10
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 2
   qualite_extraction: ok
 - id: topo-td1-ex02
   titre: Topologies à 4 éléments sur {1,2,3}
@@ -52,14 +54,16 @@
   temps_min: 15
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 3
   qualite_extraction: ok
 - id: topo-td1-ex03
   titre: Bissectrice pour les distances d_p
   enonce: |
     Soient $a=(1,0)$ et $b=(2,2)\in\mathbb R^2$. Déterminer l'ensemble des points $x\in\mathbb R^2$ tels que $d_p(a,x)=d_p(b,x)$ pour $p=1$, $p=2$, puis $p=+\infty$, où
-    $$\forall x,y\in\mathbb R^2,\quad d_p(x,y)=\begin{cases}\left(|x_1-y_1|^p+|x_2-y_2|^p\right)^{1/p} & \text{si } p\neq+\infty,\ \max(|x_1-y_1|,|x_2-y_2|) & \text{si } p=+\infty.\end{cases}$$
+    $$\forall x,y\in\mathbb R^2,\quad d_p(x,y)=\begin{cases}\left(|x_1-y_1|^p+|x_2-y_2|^p\right)^{1/p} & \text{si } p\neq+\infty,\\ \max(|x_1-y_1|,|x_2-y_2|) & \text{si } p=+\infty.\end{cases}$$
   sources:
   - etab: paris-cite
     fichier: topologie/td/td1.pdf
@@ -81,8 +85,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 4
   qualite_extraction: ok
 - id: topo-td1-ex04
   titre: 'Ouvert et/ou fermé : onze exemples'
@@ -308,8 +314,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 5
   qualite_extraction: ok
 - id: topo-td1-ex11
   titre: Cinq ensembles distincts (adhérence/intérieur)
@@ -337,8 +345,10 @@
   temps_min: 15
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 6
   qualite_extraction: ok
 - id: topo-td1-ex12
   titre: Adhérence et intérieur d'une intersection
@@ -377,8 +387,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 7
   qualite_extraction: ok
 - id: topo-td1-ex13
   titre: A ∪ int(A^c) est dense
@@ -476,8 +488,10 @@
   temps_min: 25
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 8
   qualite_extraction: ok
 - id: topo-td2-ex02
   titre: d_1 et d_infini sur R[X], suite (X^n)
@@ -544,8 +558,10 @@
   temps_min: 10
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 9
   qualite_extraction: ok
 - id: topo-td2-ex04
   titre: Valeurs d'adhérence quand u_{n+1}-u_n tend vers 0
@@ -572,8 +588,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 10
   qualite_extraction: ok
 - id: topo-td2-ex05
   titre: Suites bornées croissantes dans l^infini
@@ -699,8 +717,10 @@
   temps_min: 5
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 11
   qualite_extraction: ok
 - id: topo-td2-ex09
   titre: Image d'une partie dense par une surjection continue
@@ -734,8 +754,10 @@
   temps_min: 15
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 12
   qualite_extraction: ok
 - id: topo-td2-ex10
   titre: Continuité sur un recouvrement par des restrictions
@@ -766,8 +788,10 @@
   temps_min: 25
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 13
   qualite_extraction: ok
 - id: topo-td2-ex11
   titre: Un ouvert de (C([0,1]),d_infini) défini par un sinus d'intégrale
@@ -827,8 +851,10 @@
   temps_min: 15
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 14
   qualite_extraction: ok
 - id: topo-td3-ex02
   titre: Deux distances sur N*
@@ -863,8 +889,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 15
   qualite_extraction: ok
 - id: topo-td3-ex03
   titre: Homéomorphisme uniformément continu et complétude
@@ -894,8 +922,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 16
   qualite_extraction: ok
 - id: topo-td3-ex04
   titre: Image d'une intersection décroissante de fermés de diamètre nul
@@ -924,8 +954,10 @@
   temps_min: 25
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 17
   qualite_extraction: ok
 - id: topo-td3-ex05
   titre: Contraction stricte sans point fixe
@@ -961,8 +993,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 18
   qualite_extraction: ok
 - id: topo-td3-ex06
   titre: 'Opérateur intégral : Φ non contractante, Φ∘Φ contractante'
@@ -995,8 +1029,10 @@
   temps_min: 35
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 19
   qualite_extraction: ok
 - id: topo-td3-ex07
   titre: 'Système non linéaire dans R^2 : solution unique'
@@ -1024,8 +1060,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 20
   qualite_extraction: ok
 - id: topo-td3-ex08
   titre: 'Point fixe dépendant d''un paramètre : continuité'
@@ -1066,8 +1104,10 @@
   temps_min: 35
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 21
   qualite_extraction: ok
 - id: topo-td3-ex09
   titre: 'Baire : R non dénombrable, point isolé'
@@ -1098,8 +1138,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 22
   qualite_extraction: ok
 - id: topo-td3-ex10
   titre: Limite en +infini à partir de suites (f(nx))
@@ -1129,8 +1171,10 @@
   temps_min: 40
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 23
   qualite_extraction: ok
 - id: topo-td4-ex01
   titre: Intersection et réunion de compacts ; fermé + compact
@@ -1673,8 +1717,10 @@
   temps_min: 40
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 24
   qualite_extraction: ok
 - id: topo-exam2021-22-ex04
   titre: 'Système orthonormé : identité de Parseval avec distance à F'
@@ -1962,7 +2008,7 @@
 - id: topo-partiel2020-21-ex01
   titre: Propriétés topologiques de [-1,0[ ∪ ]0,1]
   enonce: |
-    [Énoncé non reproduit dans le PDF, qui ne contient que le corrigé de l'examen partiel du 10 novembre 2020. D'après le corrigé : on étudie l'ensemble $X=[-1,0[\,\cup\,]0,1]$, dans $\mathbb R$ puis comme espace métrique, pour savoir s'il est fermé, ouvert, complet, compact.]
+    On munit l'ensemble $[-1,0[\,\cup\,]0,1]$ de la distance usuelle. En justifiant rapidement les réponses, dire si $[-1,0[\,\cup\,]0,1]$ est fermé dans $\mathbb R$, ouvert dans $\mathbb R$, fermé dans lui-même, ouvert dans lui-même, complet, compact.
   sources:
   - etab: paris-cite
     fichier: topologie/annales/partiel-2020-21-corrige.pdf
@@ -1994,11 +2040,20 @@
     ref:
       fichier: topologie/annales/partiel-2020-21-corrige.pdf
       page: 1
-  qualite_extraction: a_verifier
+  qualite_extraction: ok
 - id: topo-partiel2020-21-ex02
   titre: Espaces enchaînés (epsilon-chaînes) et connexité
   enonce: |
-    [Énoncé non reproduit dans le PDF, qui ne contient que le corrigé de l'examen partiel du 10 novembre 2020. D'après le corrigé : définition d'une $\epsilon$-chaîne $x_1,\dots,x_n$ de $x$ à $y$ (avec $d(x_k,x_{k+1})<\epsilon$), de $C^\epsilon_x$ ensemble des points atteints par une $\epsilon$-chaîne issue de $x$, et d'espace enchaîné ; questions : $X=[-1,0[\,\cup\,]0,1]$ est enchaîné mais non connexe ; $C^\epsilon_x$ est fermé et ouvert ; connexe implique enchaîné ; un espace compact enchaîné est connexe.]
+    Soit $(X,d)$ un espace métrique. Pour tous $\epsilon>0$ et $x,y\in X$, on appelle $\epsilon$-chaîne de $x$ à $y$ un ensemble fini de points $\{x_1,\cdots,x_n\}$ dans $X$ tel que
+    $$x_1=x,\quad x_n=y\quad\text{et}\quad d(x_k,x_{k+1})<\epsilon,\ \forall k\in\{1,\dots,n-1\}.$$
+    On dit que $X$ est bien enchaîné si, pour tous $\epsilon>0$ et $x,y\in X$, il existe une $\epsilon$-chaîne de $x$ à $y$.
+    1. L'espace $[-1,0[\,\cup\,]0,1]$, muni de la distance usuelle, est-il bien enchaîné (ne pas justifier la réponse) ? Est-il connexe (justifier rapidement la réponse) ?
+    2. Pour tous $\epsilon>0$ et $x\in X$, on pose
+    $$C^\epsilon_x=\{y\in X\ /\ \text{il existe une }\epsilon\text{-chaîne de }x\text{ à }y\}.$$
+    (a) Montrer que $C^\epsilon_x$ est fermé.
+    (b) Montrer que $C^\epsilon_x$ est ouvert.
+    (c) Montrer qu'un espace connexe est bien enchaîné.
+    3. Montrer que, si $X$ est compact et bien enchaîné, alors $X$ est connexe (on pourra considérer une fonction continue de $X$ dans $\{0,1\}$ et appliquer le théorème de Heine).
   sources:
   - etab: paris-cite
     fichier: topologie/annales/partiel-2020-21-corrige.pdf
@@ -2031,7 +2086,7 @@
     ref:
       fichier: topologie/annales/partiel-2020-21-corrige.pdf
       page: 1
-  qualite_extraction: a_verifier
+  qualite_extraction: ok
 - id: topo-partiel2021-22-ex01
   titre: 'Disques D_n : intérieur, adhérence, inclusion, réunion'
   enonce: |
@@ -2065,8 +2120,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 25
   qualite_extraction: ok
 - id: topo-partiel2021-22-ex02
   titre: Deux continues égales sur une partie dense
@@ -2096,8 +2153,10 @@
   temps_min: 10
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 26
   qualite_extraction: ok
 - id: topo-partiel2021-22-ex03
   titre: Distance de Hausdorff-like sur les fermés
@@ -2134,8 +2193,10 @@
   temps_min: 40
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 27
   qualite_extraction: ok
 - id: topo-partiel2021-22-ex04
   titre: Équation fonctionnelle f(t) - λ f(t^2) = g(t)
@@ -2165,8 +2226,10 @@
   temps_min: 30
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 28
   qualite_extraction: ok
 - id: topo-partiel2021-22-ex05
   titre: Projection d'un fermé du produit, X compact
@@ -2242,8 +2305,10 @@
   temps_min: 40
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 29
   qualite_extraction: ok
 - id: topo-partiel2022-23-ex04
   titre: 'Baire : pas de réunion dénombrable d''ensembles rares'
@@ -2274,8 +2339,10 @@
   temps_min: 20
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 30
   qualite_extraction: ok
 - id: topo-partiel2023-24-ex03
   titre: 'Deux contractions qui commutent : point fixe commun'
@@ -2303,8 +2370,10 @@
   temps_min: 25
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 31
   qualite_extraction: ok
 - id: topo-partiel2023-24-ex04
   titre: U∩K et V∩K compacts (trois preuves)
@@ -2382,8 +2451,10 @@
   temps_min: 40
   indice_tableur: null
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 32
   qualite_extraction: ok
 - id: topo-dm2020-21-ex01
   titre: 'Ensemble diagonale de R^2 : ouvert, fermé, compact, complet'
@@ -3777,8 +3848,10 @@
     importance: Important
     difficulte: ★★★
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 33
   qualite_extraction: ok
 - id: topo-uvsq-td1-ex17
   titre: Norme sup sur A et sur son adhérence
@@ -4672,8 +4745,10 @@
     importance: Vital
     difficulte: ★★
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 34
   qualite_extraction: ok
 - id: topo-uvsq-td3-ex01q2
   titre: (C([-1,1]),||.||_1) n'est pas complet
@@ -4703,8 +4778,10 @@
     importance: Vital
     difficulte: ★★★
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 35
   qualite_extraction: ok
 - id: topo-uvsq-td3-ex02
   titre: Convergence de la série exponentielle de matrices
@@ -6813,8 +6890,10 @@
     importance: Vital
     difficulte: ★
   corrige:
-    statut: absent
-    ref: null
+    statut: verifie
+    ref:
+      fichier: matieres/topologie/corriges.pdf
+      page: 36
   qualite_extraction: ok
 - id: topo-uvsq-cc2-2025-ex02q1
   titre: T = Id + Phi est bijective

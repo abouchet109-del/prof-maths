@@ -32,7 +32,7 @@ Contrat commun aux agents et aux scripts. Tout est en UTF-8. Les chaînes conten
     remarque: null
   corrige:
     statut: absent                 # officiel|verifie|absent
-    ref: null                      # {fichier: ..., page: ...} si officiel
+    ref: null                      # {fichier: ..., page: ...} si officiel (dans bibliotheque/) ou verifie (matieres/<matiere>/corriges.pdf, depuis la racine)
   qualite_extraction: ok           # ok|a_verifier : formule illisible ou énoncé douteux
 ```
 
@@ -320,3 +320,5 @@ Ensembles : **à consolider** = niveau `inconnue`, `recitee` ou `fragile`, ou au
 Un corrigé officiel peut contenir une erreur (constaté sur le corrigé de `mes-td1-ex05`, où lim sup et lim inf sont inversées) : en cas de désaccord au debrief, on vérifie plutôt que de trancher par autorité.
 
 Priorité au corrigé officiel. Sans corrigé officiel, un corrigé n'est écrit qu'à la demande, puis vérifié (voir `docs/PLAN.md`, étape 8). Son statut reste visible.
+
+**Corrigés rédigés par Claude (23/12/2026, demande de l'utilisateur, topologie d'abord)** : `matieres/<matiere>/corriges.md`, une section `## <id>` par exercice (idée clé, solution avec la raison de chaque étape, piège), versionné avec son PDF pour servir sur les deux PC. `python tools/corriges.py <matiere>` refait `corriges.pdf` (un exercice par page) et écrit `corrige: {statut: verifie, ref}` ; il refuse de remplacer un corrigé officiel. Jamais présenté comme officiel : les cartes gardent « Pas de corrigé officiel : solution vérifiée par Claude, à confirmer » (`check.py`).

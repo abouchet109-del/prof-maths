@@ -1703,6 +1703,16 @@ def _source(e) -> str:
     return f"{s.get('etab', '?')} : {s.get('numero', '?')}"
 
 
+def _corrige(e) -> str:
+    """23/12/2026 : où lire le corrigé, seul en cas de blocage ; un corrigé rédigé par Claude (`verifie`) est signalé."""
+    c = e.get("corrige") or {}
+    r = c.get("ref") if isinstance(c.get("ref"), dict) else {}
+    if not r.get("fichier"):
+        return ""
+    return (f" · corrigé : {r['fichier']}" + (f" p.{r['page']}" if r.get("page") else "")
+            + (" (par Claude, à confirmer)" if c.get("statut") == "verifie" else ""))
+
+
 def _ref(n) -> str:
     """Où lire la notion : le PDF et la page, sinon « prérequis L1-L2 » (pas de poly)."""
     s = n.get("source") or {}
@@ -1864,7 +1874,7 @@ def rediger(ctx, plan, cartes) -> list[str]:
                 L.append(f"### {titre} ({sum(e['temps_min'] for e, _ in groupe)} min)")
             for e, g in groupe:
                 etiquette = g.replace("suite", "annale") if genre in ("annale", "suite") else ""
-                ligne = f"- [ ] `{e['id']}` {etiquette + ' · ' if etiquette else ''}{_court(e['titre'])} · {e['temps_min']} min · {_source(e)}"
+                ligne = f"- [ ] `{e['id']}` {etiquette + ' · ' if etiquette else ''}{_court(e['titre'])} · {e['temps_min']} min · {_source(e)}{'' if genre == 'blanc' else _corrige(e)}"
                 if e.get("a_refaire"):
                     pts = e.get("points") or {}
                     reste = " ; ".join(RESTE_LISIBLE.get(q, q) + (f" ({pts[q]})" if pts.get(q) else "")

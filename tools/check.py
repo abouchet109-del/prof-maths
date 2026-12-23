@@ -264,7 +264,7 @@ def verifier(racine=E.RACINE) -> list[str]:
     for f, data in charges.items():
         if f.name.startswith("exercices") and f.parent.parent.name == "matieres":
             matiere_exo.update({e.get("id"): f.parent.name for e in data or []})
-            sans_corrige |= {e.get("id") for e in data or [] if (e.get("corrige") or {}).get("statut") == "absent"}
+            sans_corrige |= {e.get("id") for e in data or [] if (e.get("corrige") or {}).get("statut") in ("absent", "verifie")}
     cartes_exo = {}
     for f, data in charges.items():
         if f.name != "cartes.yaml":
