@@ -114,3 +114,13 @@ def test_noter_ajoute_une_preuve_et_respecte_les_regles(tmp_path):
 
 def test_apres_la_cible_rythme_fixe():
     assert len(questions(d=D(2026, 12, 8))["notions"]) == 2
+
+
+def test_jour_allege_jamais_releve_par_le_calibrage():
+    exc = {"type": "quota", "du": "2026-11-30", "au": "2026-11-30", "minutes_exercices_jour": 40}
+    es = [{**td(f"e{i}", "vital"), "ordre": i} for i in range(40)]
+    def minutes(**x):
+        ctx = monde(calibrer_exercices=True, minutes_exercices_max=600, exceptions=[{**exc, **x}])
+        ctx["exercices"] = es
+        return P.plan_jour(ctx, D(2026, 11, 30))["minutes"]
+    assert minutes() > 40 >= minutes(plafond=True) > 0

@@ -312,6 +312,8 @@ def jour_info(dispo, d: dt.date) -> dict:
                 info["quota"] = True
                 info["minutes_exercices"] = ex.get("minutes_exercices_jour", info["minutes_exercices"])
                 info["minutes_cours"] = ex.get("minutes_cours_jour", info["minutes_cours"])
+                if ex.get("plafond"):          # 23/12/2026 : jour allégé, jamais relevé par le calibrage
+                    info.update(fixe=True, raison="jour allégé")
     if info["off"]:
         info.update(minutes_exercices=0, minutes_cours=0)
         return info

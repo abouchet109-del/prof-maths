@@ -181,6 +181,7 @@ def verifier(racine=E.RACINE) -> list[str]:
                     assert not inconnues, f"veille du {x['date']} : matière inconnue ({', '.join(map(str, inconnues))})"
                     continue
                 assert E.en_date(x["du"]) <= E.en_date(x["au"]), f"période inversée ({x['du']}..{x['au']})"
+                assert isinstance(x.get("plafond", False), bool), "exception quota : plafond : booléen attendu"
             assert isinstance(dispo.get("examens_blancs_dates", False), bool), "examens_blancs_dates : booléen attendu"
             for cle in ("limite_examen_blanc", "seulement_vitaux_des"):      # 16/12/2026
                 for m in dispo.get(cle) or {}:
