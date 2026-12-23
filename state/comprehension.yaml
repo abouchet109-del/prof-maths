@@ -113,11 +113,11 @@ notions:
       extrait: 'distance discrete : B(a,r)={a} pour r<=1, X pour r>1 ; boule fermee X des r=1 ; centre dans sa boule'
       verdict: juste
       exercice: topo-td1-ex08
-    - date: &id001 2026-12-08
+    - date: 2026-12-08
       source: cours
       extrait: 'à froid : 0 est dans la boule fermée B(0,1) (distance 0) et pas dans la sphère'
       verdict: juste
-    maj: *id001
+    maj: 2026-12-08
   topo-n-0012:
     niveau: fragile
     vision: les ouverts d'une distance = les boules ouvertes ({a}, X, vide pour la distance discrète)
@@ -144,11 +144,11 @@ notions:
       extrait: 'ouverts de la metrique discrete : retrouve {x}=B(x,1) ouvert puis toute partie ouverte, apres relance (non ecrit dans la reprise)'
       verdict: partiel
       exercice: topo-td1-ex08
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: '{a,b} ouvert en discrète : passe par X privé d''un point (ne vaut qu''à 3 points), dit ne pas être sûr ; « est-ce une boule » non traité'
       verdict: partiel
-    maj: *id001
+    maj: 2026-12-08
   topo-n-0015:
     niveau: fragile
     vision: d(A,B) = inf des d(a,b) ; pense qu'il faut calculer l'inf exactement, pas qu'il suffit d'une suite de couples
@@ -188,12 +188,12 @@ notions:
       source: question
       extrait: 'pourquoi F = inter U_n et U_n ouvert : dit « réunion de boules » puis « intersection », double inclusion non terminée'
       verdict: partiel
-    - date: &id002 2026-12-08
+    - date: 2026-12-08
       source: exercice
       exercice: topo-td2-ex07
       extrait: Q2 et Q3 lues en correction ; Q1 dit faite avec les suites, rédaction non vue
       verdict: partiel
-    maj: *id002
+    maj: 2026-12-08
   topo-n-0022:
     niveau: fragile
     vision: adhérence = plus petit fermé ; il connaît 5 caractérisations mais ne sait pas laquelle utiliser
@@ -290,7 +290,7 @@ notions:
     - date: 2026-11-08
       texte: 'densité de {g != 0} <=> g non nulle sur aucun intervalle : lit « ne s''annule sur aucun intervalle » comme « ne s''annule jamais »'
       statut: ouverte
-    - date: &id003 2026-12-03
+    - date: 2026-12-03
       texte: 'énonce « A dense dans X => int A vide » (faux : R est dense dans R et son intérieur est R) ; le juste est A dense <=> int(A^c) vide (Prop. 9) ; il applique ensuite juste à Q et R\Q'
       statut: ouverte
     preuves:
@@ -313,11 +313,11 @@ notions:
       exercice: topo-td1-ex14
       extrait: 'ex14 oral : U ouvert non vide, U inter A ouvert, B dense ; oublie que A dense rend U inter A non vide ; contre-exemple Q / Q^c juste'
       verdict: partiel
-    - date: *id003
+    - date: 2026-12-03
       source: cours
       extrait: conjecture fausse sur la densité et l'intérieur ; corrigée par le contre-exemple R ; bon usage de Prop. 9 pour int(R\Q)
       verdict: partiel
-    maj: *id003
+    maj: 2026-12-03
   topo-n-0023:
     niveau: fragile
     vision: 'int(A^c) = X \ adhérence(A) : complémentaire de l''adhérence = intérieur du complémentaire'
@@ -336,11 +336,11 @@ notions:
       source: cours
       extrait: 'retrouve int(A^c)=X \ adh(A) et en déduit int(Q^c)=vide ; généralise : A dense dans X <=> int(A^c)=vide'
       verdict: juste
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: 'à froid : int(R\Q) = R \ adh(Q) = vide, puis int(Q) vide par densité des irrationnels ; chemin confus à l''oral'
       verdict: juste
-    maj: *id001
+    maj: 2026-12-08
   topo-n-0003:
     niveau: fragile
     vision: stabilité par intersection finie seulement ; l'intersection des ]-1/n,1/n[ vaut {0}, qui n'est pas ouvert
@@ -356,15 +356,15 @@ notions:
       extrait: dit non pour l'intersection infinie, mais ne trouve pas d'exemple (donne ]-1/n,1/n[ -> {0})
       verdict: partiel
       exercice: topo-td1-ex05
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: 'à froid : une intersection infinie d''ouverts n''est pas toujours ouverte (seulement finie)'
       verdict: juste
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: contre-exemple ]-1/n,1/n[ -> {0} donné après l'indication « intervalles centrés en 0 qui rétrécissent »
       verdict: partiel
-    maj: *id001
+    maj: 2026-12-08
   topo-n-0007:
     niveau: fragile
     vision: 'metrique discrete : boules {a} et X ; toute partie est ouverte et fermee (retrouve apres relance)'
@@ -509,6 +509,9 @@ notions:
     - date: '2026-12-11'
       statut: ouverte
       texte: continuité décroissante énoncée sans μ(A_1)<+∞ ; contre-exemple [n,+∞[ pour λ trouvé après un indice
+    - date: '2026-12-22'
+      statut: ouverte
+      texte: met la condition de finitude de la continuité décroissante sur l’intersection au lieu d’un A_n ; redit R+ pour [0,+∞]
     preuves:
     - date: 2026-11-09
       source: exercice
@@ -523,7 +526,15 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'définition à froid : μ(∅)=0 et σ-additivité justes ; continuités croissante et décroissante retrouvées, mais valeurs dans R+ et hypothèse de finie manquante'
-    maj: '2026-12-11'
+    - date: '2026-12-22'
+      source: cours
+      verdict: partiel
+      extrait: 'définition : μ(∅)=0 et σ-additivité ; R+ corrigé sur m(ℕ), finitude corrigée sur A_n={n,n+1,…}'
+    - date: '2026-12-22'
+      source: question
+      verdict: partiel
+      extrait: 'proba : continuité décroissante automatique (après reprise) ; σ-finie : non, sans contre-exemple'
+    maj: '2026-12-22'
   mesure-n-0042:
     niveau: fragile
     vision: 'négligeable : A ⊂ B avec B ∈ T et μ(B)=0 ; A n''est pas forcément mesurable (exemple [0,1/4[ ⊂ A, μ(A)=0)'
@@ -615,7 +626,7 @@ notions:
       texte: dit les événements {X>=t} croissants en t (ex6 td3) ; le 07/12 prouve seul à froid que t'>t donne {X>=t'} inclus dans {X>=t}, donc décroissants
     liens: []
     liens_manquants: []
-    maj: '2026-12-10'
+    maj: '2026-12-22'
     niveau: fragile
     preuves:
     - date: 2026-11-10
@@ -634,6 +645,10 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'réunion des {X<=x-1/n} : dit vide, puis {X<x} en posant par écrit'
+    - date: '2026-12-22'
+      source: cours
+      verdict: partiel
+      extrait: dit « intersection » pour la continuité croissante ; trouve « union » sur A_n={0..n}
     vision: 'croissante : réunion (tout ce qui est attrapé un jour) ; décroissante : intersection (ce qui survit à tout)'
   proba-n-0117:
     niveau: fragile
@@ -946,7 +961,7 @@ notions:
     - date: 2026-11-19
       texte: 'R non dénombrable : « il y a plus de points que N » n''est pas une preuve ; ne connaît pas la preuve par segments emboîtés (carte topo-a-039-2)'
       statut: ouverte
-    - date: *id003
+    - date: 2026-12-03
       texte: 'exposant p de Z dans 2^p : propose |p| (g(1,2)=g(-1,2), perd le signe) avant de reprendre f ; formules successives 2n+1, 2n+2, 2n+3 pour les négatifs corrigées par test sur un chiffre'
       statut: ouverte
     preuves:
@@ -962,19 +977,19 @@ notions:
       source: cours
       extrait: 'N x N : ne trouve pas 2^m 3^n seul ; décodage de 72 : répond (5,2) au lieu de (3,2) (compte tous les facteurs)'
       verdict: partiel
-    - date: *id003
+    - date: 2026-12-03
       source: cours
       extrait: 'Z->N : f(n)=2n+1 pour n<0 (négatif), puis 2n+2, 2n+3 ; trouve -2n+1 seul après test sur un chiffre ; cas mixte pair/impair vu seul'
       verdict: partiel
-    - date: *id003
+    - date: 2026-12-03
       source: cours
       extrait: 'N x N / Z x N* : trouve seul 2^p 3^q et l''unicité de la décomposition ; oublie que p est dans Z'
       verdict: partiel
-    - date: *id003
+    - date: 2026-12-03
       source: cours
       extrait: 'Q->N : bien défini seulement après qu''on lui a montré 1/2 et 2/4 ; h(-6/8) : oublie f et la réduction'
       verdict: faux
-    maj: *id003
+    maj: 2026-12-03
   topo-n-0018:
     niveau: fragile
     vision: intérieur = plus grand ouvert contenu dans A = réunion des boules ouvertes contenues dans A ; x intérieur si une boule ENTIERE autour de x est dans A
@@ -1008,10 +1023,10 @@ notions:
     - date: 2026-11-19
       texte: contre-exemple de l'inclusion stricte cherché avec deux OUVERTS (donne l'égalité) ; voit ensuite qu'il faut des fermés qui se touchent mais ne calcule pas ; le 03/12 trouve seul [0,1] et [1,2] après un premier essai avec deux ouverts, qu'il explique (égalité)
       statut: reparee
-    - date: *id003
+    - date: 2026-12-03
       texte: 'dit « intersection de toutes les boules ouvertes incluses dans A » (faux : c''est la réunion, intersection vide sur ]0,1[) ; sa raison (intersection infinie d''ouverts non ouverte) est valable mais pas suffisante'
       statut: ouverte
-    - date: *id003
+    - date: 2026-12-03
       texte: 'preuve de int A U int B inclus dans int(A U B) : raisonne sur les points et conclut dans A U B au lieu de int(A U B) (deux fois) ; la croissance int A inclus dans int(A U B) n''est trouvée qu''après indication'
       statut: ouverte
     preuves:
@@ -1019,19 +1034,19 @@ notions:
       source: cours
       extrait: 'inclusion stricte int A U int B / int(A U B) : essaie ]0,1[ et ]1,2[ (égalité) ; puis [0,1] et [1,2] sans calculer'
       verdict: partiel
-    - date: *id003
+    - date: 2026-12-03
       source: cours
       extrait: 'int Q : invoque la densité de Q (mauvais sens) ; preuve par la boule trouvée seul ensuite ; boule contient un irrationnel : q*sqrt2 donné'
       verdict: partiel
-    - date: *id003
+    - date: 2026-12-03
       source: cours
       extrait: 'int(R\Q) : applique correctement la Prop. 9 (complémentaire de l''adhérence de Q) et trouve vide'
       verdict: juste
-    - date: *id003
+    - date: 2026-12-03
       source: cours
       extrait: contre-exemple [0,1] et [1,2] seul, calcule les trois ensembles ; ouverts ]0,1[,]1,2[ donnent l'égalité (expliqué)
       verdict: juste
-    maj: *id003
+    maj: 2026-12-03
   topo-n-0025:
     niveau: fragile
     vision: frontière = adhérence privée de l'intérieur ; adh(A) = int A U frontière (union disjointe)
@@ -1047,11 +1062,11 @@ notions:
       exercice: topo-uvsq-cc1-2024-ex03q3
       extrait: 'cc1 ex03q3 : dit avoir passé vite et ne pas l''avoir réussi (rédaction perdue)'
       verdict: faux
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: 'à froid : Fr(Q) = adh \ int = R \ vide = R ; avait d''abord dit « vide » puis recalculé par la définition'
       verdict: juste
-    maj: *id001
+    maj: 2026-12-08
   topo-n-0047:
     niveau: fragile
     vision: 'Voisinages : sent que sa formulation cloche, sans la retrouver.'
@@ -1537,15 +1552,15 @@ notions:
       texte: voit que pour casser l'égalité il faut deux fermés qui se touchent
     liens_manquants: []
     confusions:
-    - date: *id003
+    - date: 2026-12-03
       texte: écrit que l'inclusion int A U int B dans int(A U B) se prouve point par point en passant par A U B ; ne passe par la croissance (A inclus dans A U B) qu'après indication
       statut: ouverte
     preuves:
-    - date: *id003
+    - date: 2026-12-03
       source: cours
       extrait: '[0,1] et [1,2] : int de l''union ]0,2[ contient 1, union des int ne le contient pas ; trouvé seul après essai ]0,1[,]1,2['
       verdict: juste
-    maj: *id003
+    maj: 2026-12-03
   topo-n-0024:
     niveau: fragile
     vision: 'adh(A U B)=adh A U adh B (égalité) et adh(A inter B) inclus dans adh A inter adh B (inclusion), dualité avec l''intérieur par complémentaire (Prop. 9) ; contre-exemple : deux ouverts qui se touchent ]0,1[ et ]1,2['
@@ -1556,20 +1571,20 @@ notions:
     - vers: topo-n-0043
       texte: 'ne démarre pas f(adh A) dans adh f(A) : suite dans A, puis continuité'
     confusions:
-    - date: *id003
+    - date: 2026-12-03
       texte: 'contre-exemple de adh(A inter B) strictement inclus dans adh A inter adh B : propose ]0,1[ et ]1/2,2[ (égalité) avant d''avoir deux ensembles qui se touchent sans point commun'
       statut: ouverte
     preuves:
-    - date: *id003
+    - date: 2026-12-03
       source: cours
       extrait: 'énonce à froid : union égalité, intersection inclusion ; contre-exemple ]0,1[ et ]1,2[ trouvé après un premier essai en égalité et mon indication'
       verdict: partiel
-    - date: *id002
+    - date: 2026-12-08
       source: exercice
       exercice: topo-uvsq-td2-ex10q1
       extrait: 'f(adh A) inclus dans adh f(A) : correction demandée après un indice'
       verdict: faux
-    maj: *id002
+    maj: 2026-12-08
   mesure-n-0038:
     niveau: fragile
     vision: μ(∪A_n) ≤ Σ μ(A_n) pour une suite dénombrable ; la σ-additivité donne l'égalité pour des disjoints ; l'écart vient des chevauchements (μ(A∩B)>0)
@@ -1913,56 +1928,56 @@ notions:
       texte: voit seul que la boule de d_inf est un carré ouvert, puis le justifie par le max
     liens_manquants: []
     confusions:
-    - date: *id001
+    - date: 2026-12-08
       texte: appelle d_1 la distance euclidienne (c'est d_2)
       statut: ouverte
-    - date: *id001
+    - date: 2026-12-08
       texte: croit que d_1 sur R^2 ne vient pas d'une norme (seulement de la distance produit) ; admis après correction
       statut: ouverte
     preuves:
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: 'à froid : B_inf(0,1) = carré de côté 2 sans les bords ; justification venue après une relance (max<1 ssi les deux <1)'
       verdict: juste
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: hésite sur d_1 (« la distance euclidienne ») ; après la formule d_p, (0,6;0,6) est hors de la boule de d_1
       verdict: partiel
-    maj: *id001
+    maj: 2026-12-08
   topo-n-0034:
     niveau: fragile
     vision: 'Lipschitz : une distance reste coincée entre deux multiples de l''autre pour tous x,y ; uniforme : alpha ne dépend pas de x'
     liens: []
     liens_manquants: []
     confusions:
-    - date: *id001
+    - date: 2026-12-08
       texte: croit toutes les distances équivalentes en dimension finie (ce sont les normes)
       statut: ouverte
-    - date: *id001
+    - date: 2026-12-08
       texte: 'constantes de d_inf <= d_1 <= 2 d_inf : donne le rayon 1/2 à la place de 1 et 2'
       statut: ouverte
-    - date: *id001
+    - date: 2026-12-08
       texte: cherche un alpha fonction de d_1(x,y) et d_inf(x,y) au lieu de eps seul
       statut: ouverte
     preuves:
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: reformule Lipschitz avec C1, C2 encadrant d_B par d_A, après explication
       verdict: juste
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: à froid, ne trouve pas les constantes entre d_1 et d_inf et répond « topologique » au lieu de Lipschitz
       verdict: faux
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: 'distingue seul : alpha peut dépendre de x en topologique, pas en uniforme'
       verdict: juste
-    - date: *id002
+    - date: 2026-12-08
       source: exercice
       exercice: topo-td2-ex02
       extrait: 'Q5 : non équivalentes car les limites diffèrent (juste) ; manquait « mêmes voisinages, donc mêmes limites »'
       verdict: partiel
-    maj: *id002
+    maj: 2026-12-08
   topo-n-0035:
     niveau: fragile
     vision: même topologie = tout ouvert de l'une est ouvert de l'autre ; ce ne sont pas les mêmes boules
@@ -1970,15 +1985,15 @@ notions:
     liens_manquants: []
     confusions: []
     preuves:
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: 'à froid : deux normes équivalentes définissent la même topologie (étendu à tort aux distances)'
       verdict: partiel
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: s'étonne que les boules diffèrent, puis voit seul que c'est le caractère ouvert qui est partagé
       verdict: juste
-    maj: *id001
+    maj: 2026-12-08
   topo-n-0036:
     niveau: fragile
     vision: 'Lipschitz => uniforme : on prend alpha = eps/2 avec d_1 <= 2 d_inf'
@@ -1986,26 +2001,26 @@ notions:
     liens_manquants: []
     confusions: []
     preuves:
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: trouve alpha = eps/2 après qu'on lui a écrit la chaîne d_1 <= 2 d_inf < 2 alpha
       verdict: partiel
-    maj: *id001
+    maj: 2026-12-08
   topo-n-0042:
     niveau: fragile
     vision: deux suites extraites de limites différentes => pas de convergence (« grossière non-convergence »)
     liens: []
     liens_manquants: []
     confusions:
-    - date: *id001
+    - date: 2026-12-08
       texte: croit qu'une extractrice strictement croissante peut tendre vers 3 (elle tend vers +inf ; c'est u_phi(n) qui peut tendre vers 3)
       statut: ouverte
     preuves:
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: 'à froid : (-1)^n diverge par les extractions 2n et 2n+1 ; énonce le bon sens de l''implication après hésitation'
       verdict: juste
-    maj: *id001
+    maj: 2026-12-08
   topo-n-0044:
     niveau: fragile
     vision: des « étages » où la suite revient tout le temps ; on extrait la partie qui intéresse
@@ -2014,30 +2029,30 @@ notions:
       texte: obtient les valeurs d'adhérence de (-1)^n par deux suites extraites
     liens_manquants: []
     confusions:
-    - date: *id001
+    - date: 2026-12-08
       texte: 'mêle la définition à celle de la convergence : met « pour tout n >= N » au lieu de « il existe n >= N »'
       statut: ouverte
-    - date: *id001
+    - date: 2026-12-08
       texte: croit qu'il faut une régularité (un même schéma) à partir d'un rang pour avoir une valeur d'adhérence
       statut: ouverte
     preuves:
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: 'à froid : valeurs d''adhérence de (-1)^n = 1 et -1, justifiées par extraction'
       verdict: juste
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: 'définition avec eps et N : quantificateurs de la convergence'
       verdict: faux
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: 'explique le voisinage : il contient une boule, donc même définition en topologique'
       verdict: juste
-    - date: *id001
+    - date: 2026-12-08
       source: cours
       extrait: suite à une seule valeur d'adhérence non convergente (1 si pair, n si impair), après un indice
       verdict: juste
-    maj: *id001
+    maj: 2026-12-08
   topo-n-0040:
     niveau: fragile
     vision: 'converger : la distance à la limite tend vers 0, et cela dépend de la distance choisie (X^n pour d_1 et d_inf)'
@@ -2045,70 +2060,78 @@ notions:
     liens_manquants: []
     confusions: []
     preuves:
-    - date: *id002
+    - date: 2026-12-08
       source: exercice
       exercice: topo-td2-ex02
       extrait: X^n -> 0 pour d_1 mais pas pour d_inf (reussi déclaré en Q3, Q5 presque)
       verdict: juste
-    maj: *id002
+    maj: 2026-12-08
   topo-n-0033:
     niveau: inconnue
     vision: avait pensé que la distance produit donnait « 2 fois la valeur absolue » (raisonne comme si X = R)
     liens: []
     liens_manquants: []
     confusions:
-    - date: *id002
+    - date: 2026-12-08
       texte: raisonne dans X métrique quelconque comme dans R (valeur absolue, continuité des polynômes)
       statut: ouverte
     preuves:
-    - date: *id002
+    - date: 2026-12-08
       source: exercice
       exercice: topo-td2-ex06
       extrait: 'Q2 : continuité de d par « les polynômes sont continus » ; voit ensuite que cela ne vaut que sur R'
       verdict: faux
-    maj: *id002
+    maj: 2026-12-08
   mesure-n-0080:
     niveau: fragile
     vision: f_*μ = ν impose μ(f⁻¹(B)) = ν(B) ; exister = fabriquer μ par cette formule puis vérifier que c'est une mesure
     liens: []
     liens_manquants: []
     confusions:
-    - date: &id004 2026-12-08
+    - date: 2026-12-08
       texte: 'existence : ne voit pas d''abord qu''on construit μ puis qu''on vérifie (la prend pour une mesure déjà donnée) ; compris après 3 explications'
       statut: ouverte
     preuves:
-    - date: *id004
+    - date: 2026-12-08
       source: exercice
       exercice: mes-td4-ex05
       extrait: 'reformule seul l''unicité : ν est donnée, donc deux solutions ont les mêmes valeurs sur chaque f⁻¹(B)'
       verdict: juste
-    - date: *id004
+    - date: 2026-12-08
       source: exercice
       exercice: mes-td4-ex05
       extrait: 'reformule le « bien défini » : deux B pour le même A donneraient deux valeurs de ν ; surjectivité'
       verdict: juste
-    - date: *id004
+    - date: 2026-12-08
       source: exercice
       exercice: mes-td4-ex05
       extrait: 'existence : « on prend la formule, on montre que c''est une mesure et que ça redonne ν » (après explication)'
       verdict: partiel
-    maj: *id004
+    maj: 2026-12-08
   mesure-n-0013:
     niveau: fragile
     vision: ''
     liens: []
     liens_manquants: []
     confusions:
-    - date: *id004
+    - date: 2026-12-08
       texte: ne connaît pas l'unicité d'une mesure par un générateur (stable par ∩, mesures finies) ; expliqué, non vérifié
       statut: ouverte
+    - date: '2026-12-22'
+      statut: ouverte
+      texte: ne sait pas énoncer l’unicité des mesures (π-système générateur) ni le lemme de classe monotone ; σ-finie confondue avec finie
     preuves:
-    - date: *id004
+    - date: 2026-12-08
       source: exercice
       exercice: mes-td4-ex06
       extrait: 'relecture de la carte : demande « c''est quoi cette histoire de générateur » à la question 7'
       verdict: partiel
-    maj: *id004
+    - date: '2026-12-22'
+      source: question
+      verdict: faux
+      extrait: « j’ai oublié ce que c’est l’unicité des mesures » (question de cours d’examen)
+      exercice: mes-dm-s3
+    maj: '2026-12-22'
   mesure-p-0002:
     niveau: inconnue
     vision: 'Ses mots : « prendre un point de tous les éléments de la partition » ; « on a passé trop de temps, je comprends rien du tout » sur les classes de Vitali'
@@ -2250,7 +2273,12 @@ notions:
       verdict: juste
       extrait: 'ex. 10 Q3 (a) : sait que Beppo-Levi demande la croissance de la suite'
       exercice: mes-td5-ex03
-    maj: '2026-12-11'
+    - date: '2026-12-22'
+      source: exercice
+      verdict: juste
+      extrait: 'interversion pour f_n≥0 : reconnaît seul Beppo-Levi sur les sommes partielles'
+      exercice: mes-td5-ex04
+    maj: '2026-12-22'
   mesure-n-0104:
     niveau: fragile
     vision: 'TCD : convergence simple, domination par une fonction intégrable indépendante de n'
@@ -2260,6 +2288,9 @@ notions:
     - date: '2026-12-11'
       statut: ouverte
       texte: 'domination : « mesurable donc finie p.p. donc bornée » (fausses implications) ; croit que des f_n bornées chacune donnent la domination (il faut une borne uniforme en n, contre-exemple f_n=n) ; cite « intégrable donc finie p.p. » en oubliant l''intégrabilité'
+    - date: '2026-12-22'
+      statut: ouverte
+      texte: justifie l’intégrabilité par la continuité de chaque g_n sur [0,n] au lieu d’un majorant intégrable commun
     preuves:
     - date: '2026-12-11'
       source: exercice
@@ -2276,7 +2307,16 @@ notions:
       verdict: juste
       extrait: ex. 10 Q1 à Q3 réussies seul (limite simple, intégrales, hypothèses manquantes) ; Q4 domination par 1/x pour la mesure à densité non rédigée
       exercice: mes-td5-ex03
-    maj: '2026-12-11'
+    - date: '2026-12-22'
+      source: exercice
+      verdict: juste
+      extrait: limite et domination justes ; indicatrice 1_[0,n] oubliée (déclaré, rédaction non vue)
+      exercice: mes-td5-ex06
+    - date: '2026-12-22'
+      source: question
+      verdict: partiel
+      extrait: '(1-x/n)^n : indicatrice, majorant e^{-x} et limite 1 justes à froid ; intégrabilité mal justifiée'
+    maj: '2026-12-22'
   mesure-n-0044:
     niveau: fragile
     vision: 'p.p. : l''ensemble où la propriété est fausse est négligeable'
@@ -2292,7 +2332,11 @@ notions:
       verdict: partiel
       extrait: 'ex. 9 : tout fait sauf la disjonction de cas sur la partie négligeable P_Z (léger)'
       exercice: mes-td5-ex09
-    maj: '2026-12-11'
+    - date: '2026-12-22'
+      source: question
+      verdict: partiel
+      extrait: ne pense pas à « intégrable positive ⇒ finie p.p. » après Beppo-Levi
+    maj: '2026-12-22'
   topo-n-0030:
     niveau: fragile
     vision: Montre qu'une partie est ouverte d'un sous-espace en trouvant l'ouvert O de l'espace entier.
@@ -2424,10 +2468,77 @@ notions:
       extrait: propose d(u_p,u_q) ≤ k^n d(u1,u0) ; somme géométrique et facteur 1−k non compris
       verdict: faux
     maj: 2026-12-12
+  mesure-n-0029:
+    niveau: fragile
+    vision: 'mesure trace : μ(A∩B), ne voit que B ; on divise par μ(B) pour une probabilité'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-22'
+      statut: ouverte
+      texte: pour la mesure conditionnelle, demande μ(B)≠0 sans μ(B)<+∞
+    preuves:
+    - date: '2026-12-22'
+      source: cours
+      verdict: juste
+      extrait: construit seul μ(A∩B) et la normalisation par μ(B) avant enseignement
+    - date: '2026-12-22'
+      source: cours
+      verdict: partiel
+      extrait: 'μ(B)<+∞ ajouté après le test : comptage, B = pairs, ∞/∞'
+    maj: '2026-12-22'
+  mesure-n-0045:
+    niveau: fragile
+    vision: F(x)=μ(]-∞,x]) ; continuité à droite = continuité décroissante sur ]-∞,x+1/n]
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-22'
+      statut: ouverte
+      texte: 'ne voit pas seul que ∩ ]-∞,-n] est vide (pense au « singleton -∞ ») : prendre un réel quelconque et l’exclure'
+    preuves:
+    - date: '2026-12-22'
+      source: cours
+      verdict: partiel
+      extrait: continuité à droite trouvée avec un dessin ; limite en -∞ donnée par Claude
+    maj: '2026-12-22'
+  mesure-n-0105:
+    niveau: fragile
+    vision: une somme est une intégrale contre la mesure de comptage ; Beppo-Levi puis TCD sur les sommes partielles
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-22'
+      statut: ouverte
+      texte: de Σ∫|f_n|<∞ ne conclut pas seul « Σ|f_n| finie p.p. », donc convergence absolue p.p. (pas partout)
+    preuves:
+    - date: '2026-12-22'
+      source: exercice
+      verdict: partiel
+      extrait: convergence p.p. des sommes partielles trouvée avec un indice (palier 1)
+      exercice: mes-td5-ex04
+    - date: '2026-12-22'
+      source: question
+      verdict: partiel
+      extrait: Beppo-Levi sur |f_n| juste ; « finie p.p. » manque
+    maj: '2026-12-22'
+  mesure-n-0106:
+    niveau: recitee
+    vision: 'hypothèses : mesurable en x, continue en u0 p.p., dominée'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-22'
+      source: question
+      verdict: partiel
+      extrait: demande ce que veut dire « μ(dx)-presque partout » dans le Thm 3.8 ; contrôle (Dirac) resté sans réponse
+    maj: '2026-12-22'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
 - 'bloque plus sur la redaction ecrite que sur l''idee ; saute les justifications qu''il juge ''immediates'' (vide dans T_n, denombrabilite, bien defini) : lui faire ecrire la sous-partie manquante'
 - 'dit « inattention » ou « c''est l''oral » pour des confusions de fond (ouvert/boule ouverte, point dans la boule / boule dans l''ensemble, ponctuel/uniforme) : trancher cas par cas, lui faire écrire la définition avant d''appliquer'
 - 'bon réflexe : retrouve seul des identités et fait des liens (sup dans l''adhérence) ; en fin de séance, fatigué, il bâcle et écrit faux (exo 5) : lui faire relire les ensembles calculés'
-- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice ; 08/12 : dictée vocale (« 1,5 » pour 1/2, « ellipsis » pour Lipschitz, « 3 inversé » pour ε) : s''agace si on lui reprend un mot mal transcrit, vérifier le sens avant de corriger ; un exemple chiffré puis un dessin débloquent ; 08/12 exercices : demande indice puis correction question par question, veut tous les « arguments vitaux » écrits ; 09/12 : le soir, fatigué, lâche une notion longue (« on a passé trop de temps ») ; demande le corrigé puis dit « réussi » : demander la rédaction ; 10/12 : de tête il se trompe, poser par écrit ou tester sur un chiffre le débloque ; 11/12 : cours à voix haute juste mais rapide, oublie ∅, B_n mesurables et hypothèses (finitude) quand il rédige de tête ; veut passer vite d''un exercice à l''autre'
+- 'teste volontiers sur un chiffre quand on le lui demande et s''autocorrige ; confond « dans » et « hors » dans les disjonctions (De Morgan : « hors des deux ») ; raisonne sur les points au lieu de composer des inclusions d''ensembles (croissance) ; fatigué, perd le fil et s''énerve : passer à l''exercice ; dicte à l''oral (« inclus » pour ∈, formules à relire) ; fatigué le 05/12 : verdicts faux, ne finit pas ; 07/12 pressé (10 min) : tranche vite (« basique », « lâche ça »), saute les calculs qu''il juge évidents (borne d''intégrale fausse en F(t)) : lui faire écrire la ligne ; démontre seul à froid la décroissance de {X>=t} ; en modélisation : veut un schéma dessiné (pas d''ASCII ni d''histoire), la notation E[Z | Z_n=k] sans indicatrice ; 08/12 : dictée vocale (« 1,5 » pour 1/2, « ellipsis » pour Lipschitz, « 3 inversé » pour ε) : s''agace si on lui reprend un mot mal transcrit, vérifier le sens avant de corriger ; un exemple chiffré puis un dessin débloquent ; 08/12 exercices : demande
+  indice puis correction question par question, veut tous les « arguments vitaux » écrits ; 09/12 : le soir, fatigué, lâche une notion longue (« on a passé trop de temps ») ; demande le corrigé puis dit « réussi » : demander la rédaction ; 10/12 : de tête il se trompe, poser par écrit ou tester sur un chiffre le débloque ; 11/12 : cours à voix haute juste mais rapide, oublie ∅, B_n mesurables et hypothèses (finitude) quand il rédige de tête ; veut passer vite d''un exercice à l''autre ; 22/12 : démo difficile à refaire à voix haute (demander l’idée clé) ; refuse qu’on affirme sans démontrer'

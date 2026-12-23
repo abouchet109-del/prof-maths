@@ -1029,3 +1029,37 @@
   resultat: presque
   palier_aide: 0
   note: tranché par l'utilisateur ; rédaction non transmise, erreur non précisée
+- date: 2026-12-22
+  exercice: mes-dm-s3
+  resultat: aide
+  palier_aide: 4
+  note: conversation parallèle ; Q1 et Q4 déclarées réussies, rédaction non vue
+  questions:
+    Q1: reussi
+    Q2: aide
+    Q3: aide
+    Q4: reussi
+    Q5: non_fait
+  points:
+    Q2: lemme de classe monotone inconnu, correction lue
+    Q3: 'σ-finie confondue avec finie : passer par les traces sur E_n'
+    Q5: 'non commencé : contre-exemple sans π-système'
+- date: 2026-12-22
+  exercice: mes-td5-ex04
+  resultat: aide
+  palier_aide: 1
+  note: null
+  questions:
+    Q1: aide
+    Q2: non_fait
+  points:
+    Q1: 'indice : convergence p.p. des sommes partielles avant le TCD'
+    Q2: traité sans le facteur 2 ; calculer d'abord chaque ∫f_n
+- date: 2026-12-22
+  exercice: mes-td5-ex06
+  resultat: reussi
+  palier_aide: 0
+  note: tranché par l'utilisateur ; indicatrice 1_[0,n] oubliée ; rédaction non vue
+  questions:
+    Q1: reussi
+    Q2: reussi

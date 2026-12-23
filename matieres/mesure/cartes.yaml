@@ -3255,3 +3255,84 @@
   chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
   priorite: 1
   tags: [exercice]
+- id: ex-mes-dm-s3
+  exercice: mes-dm-s3
+  notion: mesure-n-0026
+  recto: |-
+    <b>Exo mes-dm-s3 : théorème d'unicité de mesures</b><br>
+    \(\mu,\nu\) mesures sur \((E,\mathcal A)\), \(\mathcal B\subset\mathcal A\) un \(\pi\)-système (stable par intersection finie) contenant \(E\), avec \(\sigma(\mathcal B)=\mathcal A\), et \(\mu=\nu\) sur \(\mathcal B\).<br>
+    <b>Théorème :</b> (a) si \(\mu(E)=\nu(E)\lt+\infty\), alors \(\mu=\nu\) sur \(\mathcal A\) ; (b) de même s'il existe \(E_n\in\mathcal B\) croissants, de réunion \(E\), avec \(\mu(E_n)=\nu(E_n)\lt+\infty\).<br>
+    1. \(\mu,\nu\) finies : \(\mathcal C=\{A\in\mathcal A:\mu(A)=\nu(A)\}\) est une classe monotone contenant \(\mathcal B\).<br>
+    2. Conclure par le lemme de classe monotone.<br>
+    3. Cas (b) : avec \(\mu_n=\mu(\cdot\cap E_n)\), \(\nu_n=\nu(\cdot\cap E_n)\), montrer \(\mu_n=\nu_n\) sur \(\mathcal A\).<br>
+    4. Conclure.<br>
+    5. Contre-exemple si \(\mathcal B\) n'est pas un \(\pi\)-système.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> l'ensemble des « bons » \(A\) est une classe monotone ; le cas \(\sigma\)-fini se ramène au cas fini par les traces sur \(E_n\).<br><br>
+    <b>Classe monotone :</b> contient \(E\), stable par différence (\(A\subset B\Rightarrow B\setminus A\)) et par réunion croissante. <b>Lemme :</b> si \(\mathcal B\) est un \(\pi\)-système contenant \(E\), la plus petite classe monotone contenant \(\mathcal B\) est \(\sigma(\mathcal B)\).<br><br>
+    <b>Correction (pas de corrigé officiel : vérifiée par Claude, à confirmer) :</b><br>
+    1a. \(\mathcal B\subset\mathcal C\) (\(\mathcal B\subset\mathcal A\) et \(\mu=\nu\) sur \(\mathcal B\)) ; en particulier \(E\in\mathcal C\) (\(E\in\mathcal B\)).<br>
+    1b. \(A\subset B\) dans \(\mathcal C\) : \(\mu(B)=\mu(A)+\mu(B\setminus A)\) (additivité), et \(\mu(A)\lt+\infty\) (mesure finie), donc \(\mu(B\setminus A)=\mu(B)-\mu(A)=\nu(B)-\nu(A)=\nu(B\setminus A)\).<br>
+    1c. \(A_k\in\mathcal C\) croissants : \(\mu(\bigcup A_k)=\lim\mu(A_k)=\lim\nu(A_k)=\nu(\bigcup A_k)\) (continuité croissante).<br>
+    2. \(\mathcal C\) classe monotone contenant \(\mathcal B\) (1), donc \(\sigma(\mathcal B)\subset\mathcal C\) (lemme). Or \(\sigma(\mathcal B)=\mathcal A\) (hypothèse) et \(\mathcal C\subset\mathcal A\) : \(\mathcal C=\mathcal A\), donc \(\mu=\nu\).<br>
+    3. On prend les \(E_n\) du point (b). \(\mu_n(E)=\mu(E_n)=\nu(E_n)=\nu_n(E)\lt+\infty\) (hypothèse). Pour \(B\in\mathcal B\) : \(B\cap E_n\in\mathcal B\) (\(\pi\)-système), donc \(\mu_n(B)=\mu(B\cap E_n)=\nu(B\cap E_n)=\nu_n(B)\). D'après 1-2, \(\mu_n=\nu_n\) sur \(\mathcal A\).<br>
+    4. \(A\in\mathcal A\) : \((A\cap E_n)\) croît (\(E_n\) croissants) et a pour réunion \(A\) (\(\bigcup E_n=E\)). Donc \(\mu(A)=\lim\mu(A\cap E_n)=\lim\nu(A\cap E_n)=\nu(A)\) (continuité croissante, question 3).<br>
+    5. \(E=\{1,2,3,4\}\), \(\mathcal A=\mathcal P(E)\), \(\mathcal B=\{\{1,2\},\{2,3\},E\}\) : \(\sigma(\mathcal B)=\mathcal P(E)\) (on obtient les singletons), mais \(\{2\}\notin\mathcal B\). \(\mu\) : masse \(\frac14\) en chaque point ; \(\nu\) : masse \(\frac12\) en 2 et en 4, nulle en 1 et 3. Elles coïncident sur \(\mathcal B\), mais \(\mu(\{2\})=\frac14\ne\frac12=\nu(\{2\})\).<br><br>
+    <b>Piège :</b> \(\sigma\)-finie n'est pas finie (comptage sur \(\mathbb N\)) ; la question 3 a besoin des \(E_n\in\mathcal B\) du point (b), pas de ceux de la seule définition « \(\sigma\)-finie ».<br>
+    <b>Coquilles / points d'attention :</b> lemme de classe monotone inconnu ; σ-finie confondue avec finie. L'énoncé du théorème d'unicité est une question de cours d'examen (contrôle final 2025-26).
+  source: 'Énoncé : mesure/dm/dm-facultatif-lebesgue.pdf p.2 (Partie I, 3). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer. Séance du 2026-12-22.'
+  chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-td5-ex04
+  exercice: mes-td5-ex04
+  notion: mesure-n-0105
+  recto: |-
+    <b>Exo mes-td5-ex04 : interversion série-intégrale</b><br>
+    \((E,\mathcal A,\mu)\) mesuré, \((f_n)_{n\in\mathbb N}\) fonctions \(\mu\)-intégrables.<br>
+    1. Montrer que si \(\sum_n\int|f_n|\,d\mu\lt+\infty\), alors \(\int\sum_nf_n\,d\mu=\sum_n\int f_n\,d\mu\). (Commencer par \(f_n\ge0\).)<br>
+    2. Pour \(n\ge1\), \(f_n(x)=e^{-nx}-2e^{-2nx}\) si \(x\gt0\), \(0\) sinon. Calculer et comparer \(\int_{\mathbb R}\sum_nf_n\,dx\) et \(\sum_n\int_{\mathbb R}f_n\,dx\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> Beppo-Levi sur \(\sum|f_n|\) donne une domination intégrable des sommes partielles, puis TCD.<br><br>
+    <b>Correction (pas de corrigé officiel : vérifiée par Claude, à confirmer) :</b><br>
+    <i>1, cas \(f_n\ge0\).</i> \(S_N=\sum_{n\le N}f_n\) est mesurable positive et croît vers \(S=\sum f_n\). Donc \(\int S=\lim\int S_N\) (Beppo-Levi, Thm 2.9) \(=\lim\sum_{n\le N}\int f_n\) (linéarité, somme finie) \(=\sum\int f_n\).<br>
+    <i>1, cas général.</i><br>
+    1a. \(g=\sum|f_n|\) : \(\int g=\sum\int|f_n|\lt+\infty\) (cas positif, hypothèse).<br>
+    1b. Donc \(g\lt+\infty\) \(\mu\)-p.p. (positive d'intégrale finie) : la série converge absolument, donc converge, \(\mu\)-p.p. On note \(S\) sa somme.<br>
+    1c. TCD (Thm 3.3) : \(S_N\in\mathcal L^1\) ✓ ; \(S_N\to S\) p.p. ✓ ; \(|S_N|\le g\) ✓, \(g\) intégrable indépendante de \(N\) ✓. Donc \(\int S_N\to\int S\).<br>
+    1d. \(\int S_N=\sum_{n\le N}\int f_n\) (linéarité) : d'où l'égalité.<br>
+    <i>2.</i><br>
+    2a. Pour \(x\gt0\) : \(\sum_{n\ge1}f_n(x)=\frac1{e^x-1}-\frac2{e^{2x}-1}\) (séries géométriques) \(=\frac1{e^x+1}\).<br>
+    2b. \(\int_0^{+\infty}\frac{e^{-x}}{1+e^{-x}}dx=\big[-\ln(1+e^{-x})\big]_0^{+\infty}=\ln2\).<br>
+    2c. \(\int f_n=\frac1n-2\cdot\frac1{2n}=0\), donc \(\sum\int f_n=0\ne\ln2\).<br>
+    2d. L'hypothèse de 1 est bien fausse : \(\int|f_n|=\frac1{2n}\) (poser \(t=nx\)), de somme \(+\infty\).<br><br>
+    <b>Piège :</b> ce sont les sommes partielles \(S_N\) qui doivent converger pour le TCD, pas les \(f_n\).<br>
+    <b>Coquilles / points d'attention :</b> convergence p.p. des \(S_N\) trouvée avec un indice ; question 2 traitée sans le facteur 2 (avec lui, les \(f_n\) changent de signe et Beppo-Levi ne s'applique plus).
+  source: 'Énoncé : mesure/td/td5.pdf p.1 (Ex 4) ; n≥1 précisé (f_0 non intégrable). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer. Séance du 2026-12-22.'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 1
+  tags: [exercice]
+- id: ex-mes-td5-ex06
+  exercice: mes-td5-ex06
+  notion: mesure-n-0104
+  recto: |-
+    <b>Exo mes-td5-ex06 : limite par convergence dominée</b><br>
+    1. Montrer que \(\ln(1+x)\le x\) pour tout \(x\ge0\).<br>
+    2. \(I_n=\int_0^n\big(1+\frac xn\big)^ne^{-2x}dx\), \(n\ge1\). Déterminer \(\lim I_n\) par le théorème de convergence dominée.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> mettre l'indicatrice \(\mathbf 1_{[0,n]}\) dans la fonction pour intégrer sur un domaine fixe, puis dominer par \(e^{-x}\).<br><br>
+    <b>Correction (pas de corrigé officiel : vérifiée par Claude, à confirmer) :</b><br>
+    1. \(\varphi(x)=x-\ln(1+x)\) : \(\varphi(0)=0\) et \(\varphi'(x)=\frac x{1+x}\ge0\), donc \(\varphi\ge0\).<br>
+    2a. \(g_n=\mathbf 1_{[0,n]}\big(1+\frac xn\big)^ne^{-2x}\) sur \([0,+\infty[\) : \(I_n=\int_0^{+\infty}g_n\) ; \(g_n\) mesurable positive.<br>
+    2b. \(x\) fixé, dès que \(n\ge x\) : \(g_n(x)=e^{n\ln(1+x/n)}e^{-2x}\to e^{x}e^{-2x}=e^{-x}\).<br>
+    2c. Domination : \(n\ln(1+\frac xn)\le x\) (question 1), donc \(0\le g_n(x)\le e^{-x}\), intégrable sur \([0,+\infty[\) et indépendante de \(n\) ✓.<br>
+    2d. TCD (Thm 3.3) : \(\lim I_n=\int_0^{+\infty}e^{-x}dx=1\).<br><br>
+    <b>Piège :</b> des \(g_n\) chacune intégrable (continues sur \([0,n]\)) ne donnent pas la domination : il faut un seul majorant intégrable pour tous les \(n\).<br>
+    <b>Coquilles / points d'attention :</b> indicatrice \(\mathbf 1_{[0,n]}\) oubliée (bornes prises \(0,+\infty\) sans elle).
+  source: 'Énoncé : mesure/td/td5.pdf p.1 (Ex 6). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer. Séance du 2026-12-22.'
+  chapitre: 'Chapitre 3 - Théorèmes de convergence et applications'
+  priorite: 1
+  tags: [exercice]
