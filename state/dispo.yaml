@@ -30,7 +30,7 @@ annales_libres_des: 2026-12-07   # à partir de cette date, toutes les annales p
 exceptions:
   - {type: "off", du: 2026-11-21, au: 2026-11-22}
   - {type: "off", du: 2026-12-19, au: 2026-12-22}   # 15/12/2026 : l'utilisateur ne peut pas travailler du 19 au 22 inclus
-  - {type: quota, du: 2026-12-21, au: 2026-12-23, minutes_exercices_jour: 240}   # 23/12/2026 : fin du quota avancée du 03/01 (programme fini le 06/01, environ 6 exercices par jour, le temps se calibre seul)
+  - {type: quota, du: 2026-12-21, au: 2026-12-22, minutes_exercices_jour: 240}   # 23/12/2026 : fin du quota avancée du 03/01 au 22/12 (programme fini le 06/01, environ 6 exercices par jour, le temps se calibre seul)
   # 15/12/2026 : veille d'examen = aucun exercice nouveau pour ces matières ; si toutes les matières encore actives
   # ce jour-là y sont, capacité 0 (comme un jour off pour les exercices). Section « Veille d'examen » de NOW.md.
   - {type: veille, date: 2027-01-06, matieres: [topologie]}          # les autres matières continuent
