@@ -1,4 +1,4 @@
-# NOW — séance mer. 2026-12-23 11:28 (quota)
+# NOW — séance mer. 2026-12-23 12:39 (quota)
 
 Bloc du jour : Topologie — Chapitre 1 - Espace métrique > 1.8 Application entre deux espaces métriques (vitaux vus 4/4)
 Dernier jour travaillé : 2026-12-22 (mar.)
@@ -47,10 +47,10 @@ Outils → Créer un paquet filtré, coller, décocher “replanifier les cartes
 (("Id:topo-a-063-2" or "Id:topo-a-072-2" or "Id:topo-a-073-2" or "Id:topo-a-073-3" or "Id:topo-a-073-4" or "Id:topo-a-079-4" or "Id:topo-a-080-3") (is:new or (is:learn -is:review))) -is:suspended
 ```
 
-## Anki — cours, à apprendre ensuite (42 nouvelles + 17 anciennes)
-Notions du jour : 5 pour les exercices du jour d'abord, puis 25 dans l'ordre du poly, sur un quota de 25 (chaque notion avec toutes ses cartes). Il reste 25 notions de cours à apprendre (toutes matières) d'ici le 2026-12-23, sur 1 jours de travail.
+## Anki — cours, à apprendre ensuite (28 nouvelles + 9 anciennes)
+Notions du jour : 5 pour les exercices du jour d'abord, puis 17 dans l'ordre du poly, sur un quota de 17 (chaque notion avec toutes ses cartes). Il reste 17 notions de cours à apprendre (toutes matières) d'ici le 2026-12-23, sur 1 jours de travail.
 ```
-((("Id:mesure-a-126-1" or "Id:mesure-a-126-2" or "Id:mesure-a-126-3" or "Id:mesure-a-074-2" or "Id:mesure-a-127-1" or "Id:mesure-a-128-1" or "Id:mesure-a-128-2" or "Id:mesure-a-128-3" or "Id:mesure-a-129-1" or "Id:mesure-a-129-2" or "Id:mesure-a-130-1" or "Id:mesure-a-130-2" or "Id:mesure-a-131-1" or "Id:mesure-a-132-1" or "Id:mesure-a-133-1" or "Id:mesure-a-134-1" or "Id:mesure-a-134-2" or "Id:mesure-a-134-3" or "Id:mesure-a-022-1" or "Id:mesure-a-022-2" or "Id:mesure-a-023-1" or "Id:mesure-a-023-2" or "Id:mesure-a-079-1" or "Id:mesure-a-082-1" or "Id:mesure-a-082-2" or "Id:mesure-a-082-3" or "Id:mesure-a-084-1" or "Id:mesure-a-084-2" or "Id:mesure-a-024-1" or "Id:mesure-a-024-2" or "Id:mesure-a-024-3" or "Id:mesure-a-078-1" or "Id:mesure-a-078-2" or "Id:mesure-a-080-1" or "Id:mesure-a-081-1" or "Id:mesure-a-083-1" or "Id:proba-a-036-1" or "Id:proba-a-038-1" or "Id:proba-a-038-2" or "Id:proba-a-039-1" or "Id:proba-a-041-1" or "Id:proba-a-041-2") (is:new or (is:learn -is:review))) or nid:1773068477825,1773068496875,1773068569248,1786961767155,1786961798813,1786961886402,1786961909203,1786961925269,1786961950469,1768230541263,1768239052778,1769038893935,1771932178310,1771932298536,1768230564879,1771932860001,1771932760675) -is:suspended
+((("Id:mesure-a-126-1" or "Id:mesure-a-126-2" or "Id:mesure-a-126-3" or "Id:mesure-a-074-2" or "Id:mesure-a-127-1" or "Id:mesure-a-128-1" or "Id:mesure-a-128-2" or "Id:mesure-a-128-3" or "Id:mesure-a-129-1" or "Id:mesure-a-129-2" or "Id:mesure-a-130-1" or "Id:mesure-a-130-2" or "Id:mesure-a-131-1" or "Id:mesure-a-132-1" or "Id:mesure-a-133-1" or "Id:mesure-a-134-1" or "Id:mesure-a-134-2" or "Id:mesure-a-134-3" or "Id:mesure-a-022-1" or "Id:mesure-a-022-2" or "Id:mesure-a-023-1" or "Id:mesure-a-023-2" or "Id:proba-a-036-1" or "Id:proba-a-038-1" or "Id:proba-a-038-2" or "Id:proba-a-039-1" or "Id:proba-a-041-1" or "Id:proba-a-041-2") (is:new or (is:learn -is:review))) or nid:1773068477825,1773068496875,1773068569248,1786961767155,1786961798813,1786961886402,1786961909203,1786961925269,1786961950469) -is:suspended
 ```
 Paquet filtré “replanifier” **coché** : une ancienne carte déjà apprise ne compte réapprise qu'une fois revue (journal d'Anki).
 
