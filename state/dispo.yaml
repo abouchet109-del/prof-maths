@@ -51,6 +51,8 @@ cartes_apres_fin:
   # 22/12/2026 : topologie remise (retirée le 21/12), cartes seulement, environ 10 par jour, pour prendre de l'avance ; pas à
   # l'examen, donc aucune obligation de finir. Rien la veille de l'examen (06/01) ; le 07/01, après l'examen.
   - {matiere: topologie, des: "Chapitre 3 - Espace compact > 3.1 Définitions et propriétés", debut: 2026-12-25, fin: 2027-01-07, cartes_par_jour: 10}
+  # 23/12/2026 : espaces L^p de mesure, hors programme de l'examen (écrit dans le poly, ch. 6 p. 25) : cartes repoussées après les examens.
+  - {matiere: mesure, des: "Chapitre 6 - Espaces $L^p$ (UVSQ) > I Définitions et propriétés", debut: 2027-01-14, fin: 2027-01-14}
 # 16/12/2026 : au-delà de la limite de cours, seuls ces exercices vitaux d'application de topologie (hors annales,
 # 260 min) entrent dans l'objectif ; pas avant `des` (leurs cartes arrivent ci-dessus), répartis jusqu'au 05/01.
 # 21/12/2026 : les 11 exercices de topologie au-delà du 2.5 (compacts, EVN) retirés : l'utilisateur ne fait pas ces chapitres.
