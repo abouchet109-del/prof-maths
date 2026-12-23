@@ -63,3 +63,4 @@ au_moins_une_fois_par_semaine: [modelisation]   # 09/12/2026 : au moins un bloc 
 matieres_du_jour:                # 17/12/2026 : ce jour-là, le bloc (et son complément) ne prend que ces matières
   2026-12-17: [topologie, mesure]   # demande de l'utilisateur : pas de modélisation aujourd'hui
   2026-12-22: [topologie, mesure, proba]   # demande de l'utilisateur : pas de modélisation aujourd'hui
+  2026-12-23: [topologie, mesure, proba]   # demande de l'utilisateur : pas de modélisation aujourd'hui
