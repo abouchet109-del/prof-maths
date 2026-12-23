@@ -3911,7 +3911,7 @@
       page: 2
   qualite_extraction: ok
 - id: mes-exa2526-ex00
-  titre: 'Questions de cours (contrôle final 2025-26)'
+  titre: 'Questions de cours Q1 à Q4 (contrôle final 2025-26 ; Q5 à Q8 : probabilités, hors examen)'
   enonce: |
     Question de cours (6 pts).
     1. Donner la définition d'une mesure sur un espace mesurable $(E,\mathcal A)$.
@@ -3932,7 +3932,7 @@
   annale:
     nature: exam
     annee: 2025-26
-    duree_min: 180
+    duree_min: 90                  # 23/12/2026 : part mesure du sujet (3 h en tout, probabilités comprises)
   disponible: true
   sous_chapitre: 'Questions de cours > Mesure (Q1 à Q4) et probabilités (Q5 à Q8)'
   methodes:
@@ -3985,7 +3985,7 @@
   annale:
     nature: exam
     annee: 2025-26
-    duree_min: 180
+    duree_min: 90                  # 23/12/2026 : part mesure du sujet (3 h en tout, probabilités comprises)
   disponible: true
   sous_chapitre: 'Chapitre 5 - Mesure image. Théorème de changement de variables > 5.2 Théorème de changement de variables'
   methodes:
@@ -4038,7 +4038,7 @@
     nature: exam
     annee: 2025-26
     duree_min: 180
-  disponible: true
+  disponible: false                # 23/12/2026 : probabilités (ch. 4-5), hors de l'examen de mesure de cette année
   sous_chapitre: 'Hors cours actuel > Probabilités : lois, transformée de Laplace, théorèmes limites'
   methodes:
   - mes-m-14
@@ -4086,7 +4086,7 @@
     nature: exam
     annee: 2025-26
     duree_min: 180
-  disponible: true
+  disponible: false                # 23/12/2026 : probabilités (ch. 4-5), hors de l'examen de mesure de cette année
   sous_chapitre: 'Hors cours actuel > Probabilités : vecteurs gaussiens'
   methodes: []
   notions:
