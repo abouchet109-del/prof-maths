@@ -468,7 +468,7 @@
   type_source: td
   annale: null
   disponible: true
-  sous_chapitre: Chapitre 4 - Vecteurs aléatoires > 4.3.1 Loi gaussienne sur R
+  sous_chapitre: Chapitre 2 - Variables aléatoires réelles > 2.3 Variables aléatoires à densité
   methodes:
   - proba-m-03
   - proba-m-06
@@ -1254,7 +1254,7 @@
       page: null
   qualite_extraction: ok
 - id: pro-par2526-ex01
-  titre: 'Cours : loi géométrique et fonction caractéristique'
+  titre: 'Cours : loi géométrique (Q2, fonction caractéristique : hors programme)'
   enonce: |
     Soit $X$ une variable aléatoire de loi géométrique de paramètre $p\in]0,1[$.
 
@@ -1271,7 +1271,7 @@
     nature: partiel
     annee: 2025-26
   disponible: true
-  sous_chapitre: Chapitre 3 - Caractériser une loi > 3.5.2 Fonctions caractéristiques de lois classiques
+  sous_chapitre: Chapitre 2 - Variables aléatoires réelles > 2.2 Lois discrètes classiques
   methodes:
   - proba-m-01
   - proba-m-02
@@ -1603,7 +1603,7 @@
       page: null
   qualite_extraction: ok
 - id: pro-exa2526-ex01
-  titre: 'Cours : loi de Poisson et simulation en R'
+  titre: 'Cours : loi de Poisson et simulation en R (Q1.3, fonction caractéristique : hors programme)'
   enonce: |
     1. Soit $X$ une variable de Poisson de paramètre $\lambda>0$.
        1. Donner $\mathbb{P}(X=n)$ pour tout $n\in\mathbb{N}$.
@@ -1621,7 +1621,7 @@
     nature: exam
     annee: 2025-26
   disponible: true
-  sous_chapitre: Chapitre 3 - Caractériser une loi > 3.5.2 Fonctions caractéristiques de lois classiques
+  sous_chapitre: Chapitre 2 - Variables aléatoires réelles > 2.2 Lois discrètes classiques
   methodes:
   - proba-m-01
   - proba-m-02

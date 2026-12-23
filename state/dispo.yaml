@@ -38,7 +38,7 @@ exceptions:
   - {type: veille, date: 2027-01-11, matieres: [mesure]}             # jour de l'examen de modélisation : 3 h de révision
   - {type: veille, date: 2027-01-12, matieres: [proba]}              # jour de l'examen de mesure : 3 h de révision
 examens_blancs_dates: true       # 15/12/2026 : un examen blanc chronométré par matière (dernière année d'annale, copie de
-limite_examen_blanc: {proba: "Chapitre 3 - Caractériser une loi > 3.5.5 Relations avec les moments"}   # 16/12/2026 : l'examen de proba ne porte que sur les ch. 1 à 3, même si la limite de cours va jusqu'au ch. 5 (pour la mesure)
+limite_examen_blanc: {proba: "Chapitre 3 - Caractériser une loi > 3.4.3 Variables aléatoires bornées"}   # 16/12/2026 : l'examen de proba ne porte que sur les ch. 1 à 3, même si la limite de cours va jusqu'au ch. 5 (pour la mesure)
                                  # l'examen final), entre J-4 et J-2 de son examen ; mesure : aucun (pas d'annale de Paris Cité)
 # 16/12/2026 : proba à partir du ch. 4, seuls les exercices `vital` (annales comprises) entrent dans l'objectif, la charge
 # et le planning (surtout des exercices d'application) ; rien n'est supprimé.
@@ -47,7 +47,8 @@ seulement_vitaux_des: {proba: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Défini
 # (les notions dont un exercice du jour a besoin arrivent quand même, comme d'habitude). Tout est vu avant l'examen de la
 # matière ; rien la veille ni le jour de cet examen : la répartition finit donc le 10/01 (proba ; examen de mesure le 12/01).
 cartes_apres_fin:
-  - {matiere: proba, des: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Définition", debut: 2026-12-25, fin: 2027-01-10}
+  # 23/12/2026 : à partir des fonctions caractéristiques (3.5), hors programme de l'examen de proba (annonce du prof) ; avant : 4.1.1.
+  - {matiere: proba, des: "Chapitre 3 - Caractériser une loi > 3.5.1 Définition et premières propriétés", debut: 2026-12-25, fin: 2027-01-10}
   # 22/12/2026 : topologie remise (retirée le 21/12), cartes seulement, environ 10 par jour, pour prendre de l'avance ; pas à
   # l'examen, donc aucune obligation de finir. Rien la veille de l'examen (06/01) ; le 07/01, après l'examen.
   - {matiere: topologie, des: "Chapitre 3 - Espace compact > 3.1 Définitions et propriétés", debut: 2026-12-25, fin: 2027-01-07, cartes_par_jour: 10}
