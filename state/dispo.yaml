@@ -48,12 +48,25 @@ seulement_vitaux_des: {proba: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Défini
 # matière ; rien la veille ni le jour de cet examen : la répartition finit donc le 10/01 (proba ; examen de mesure le 12/01).
 cartes_apres_fin:
   # 23/12/2026 : à partir des fonctions caractéristiques (3.5), hors programme de l'examen de proba (annonce du prof) ; avant : 4.1.1.
-  - {matiere: proba, des: "Chapitre 3 - Caractériser une loi > 3.5.1 Définition et premières propriétés", debut: 2026-12-25, fin: 2027-01-10}
+  - {matiere: proba, des: "Chapitre 3 - Caractériser une loi > 3.5.1 Définition et premières propriétés", debut: 2026-12-25, fin: 2027-01-05}   # fin : ch. 4-5 « en 2 jours » (l'utilisateur) ; rien avant que le programme soit fini (`bonus_vitaux`)
   # 22/12/2026 : topologie remise (retirée le 21/12), cartes seulement, environ 10 par jour, pour prendre de l'avance ; pas à
   # l'examen, donc aucune obligation de finir. Rien la veille de l'examen (06/01) ; le 07/01, après l'examen.
   - {matiere: topologie, des: "Chapitre 3 - Espace compact > 3.1 Définitions et propriétés", debut: 2026-12-25, fin: 2027-01-07, cartes_par_jour: 10}
   # 23/12/2026 : espaces L^p de mesure, hors programme de l'examen (écrit dans le poly, ch. 6 p. 25) : cartes repoussées après les examens.
   - {matiere: mesure, des: "Chapitre 6 - Espaces $L^p$ (UVSQ) > I Définitions et propriétés", debut: 2027-01-14, fin: 2027-01-14}
+  # 23/12/2026 : mesure à partir de 1.3 (fonctions mesurables), hors programme de l'examen (annonce du prof) : cours appris
+  # quand même, un peu chaque jour. Après la règle L^p ci-dessus : la première règle qui convient gagne.
+  - {matiere: mesure, des: "Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.3.1 Définition", debut: 2026-12-25, fin: 2027-01-10}
+# 23/12/2026 (demande de l'utilisateur) : 1. tous les TD de Paris Cité au programme, même secondaires ou exotiques, et les
+# annales au programme ; 2. ensuite seulement, en bonus, les vitaux hors programme, autant que possible.
+tous_les_td: true
+bonus_vitaux: true               # le bonus et les cartes hors programme (cartes_apres_fin) attendent que tout le programme soit vu
+# 23/12/2026 (demande de l'utilisateur) : tout le programme fini (exercices hors examens blancs, cours tenu) le 02/01 au soir ;
+# repli le 06/01, veille de l'examen de topologie. Le temps par jour se calibre sur la première date pas encore passée.
+fin_programme: [2027-01-02, 2027-01-06]
+# 23/12/2026 : reprise de cours allongée chaque jour (à la place des 30 min, même méthode : skill seance), sur le programme seulement ;
+# `apres` : notions par jour une fois `fin_programme` passé.
+reprise_cours: {debut: 2026-12-24, apres: 15}
 # 16/12/2026 : au-delà de la limite de cours, seuls ces exercices vitaux d'application de topologie (hors annales,
 # 260 min) entrent dans l'objectif ; pas avant `des` (leurs cartes arrivent ci-dessus), répartis jusqu'au 05/01.
 # 21/12/2026 : les 11 exercices de topologie au-delà du 2.5 (compacts, EVN) retirés : l'utilisateur ne fait pas ces chapitres.

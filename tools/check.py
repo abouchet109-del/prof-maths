@@ -388,6 +388,20 @@ def verifier(racine=E.RACINE) -> list[str]:
         for cle, m, sc in departs:
             if m in E.MATIERES and sc and (m, sc) not in connus:
                 erreurs.append(f"state/dispo.yaml : {cle} : sous-chapitre inconnu pour {m} ({sc})")
+        for cle in ("tous_les_td", "bonus_vitaux"):                    # 23/12/2026
+            if not isinstance(dispo.get(cle, False), bool):
+                erreurs.append(f"state/dispo.yaml : {cle} : true ou false attendu")
+        try:
+            dates = [E.en_date(x) for x in dispo.get("fin_programme") or []]
+            if dates != sorted(set(dates)):
+                erreurs.append("state/dispo.yaml : fin_programme : dates croissantes attendues")
+            q = dispo.get("reprise_cours")
+            if q is not None:
+                E.en_date(q["debut"])
+                if not isinstance(q["apres"], int) or q["apres"] < 1:
+                    erreurs.append("state/dispo.yaml : reprise_cours : `apres` doit être un entier positif")
+        except (KeyError, TypeError, ValueError) as ex:
+            erreurs.append(f"state/dispo.yaml : fin_programme ou reprise_cours invalide ({ex})")
         for r in dispo.get("exercices_en_plus") or []:
             try:
                 m, liste = r["matiere"], r["ids"]

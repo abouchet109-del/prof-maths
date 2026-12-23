@@ -3,6 +3,6 @@
 #   topologie: "Chapitre 1 - Espace métrique > 1.4 Intérieur, adhérence et frontière"
 # null = pas de limite.
 topologie: "Chapitre 2 - Espace complet > 2.5 Théorème de Baire"   # 16/12/2026 : examen final jusqu’aux espaces métriques et complets (annoncé par l’utilisateur) ; avant : 5.7 (EVN, 15/12)
-mesure: null
+mesure: "Chapitre 1 - Tribus, espaces mesurables et applications mesurables > 1.2 Tribu engendrée et tribu borélienne"   # 23/12/2026, annonce du prof : rappels (TD 1), tribus et ensembles mesurables (TD 2 jusque vers l'ex. 6 ; tout le TD 2 est gardé), questions de cours sans preuve
 proba: "Chapitre 3 - Caractériser une loi > 3.4.3 Variables aléatoires bornées"   # 23/12/2026, annonce du prof : ch. 1 et 2 en entier (TD 1 et 2), début du ch. 3 (fonction de répartition, moments ; TD 3 conseillé), ni fonctions caractéristiques (3.5) ni vecteurs (ch. 4) ; avant, 3.5.5, même jour : les ch. 4 et 5 ne tombent à aucun examen (dit par l'utilisateur) : aucun exercice, cartes seulement, un peu chaque jour (`cartes_apres_fin` de dispo.yaml) ; avant, 5.3.3, 16/12/2026 : ch. 4 et 5 rétablis, ils tombent au contrôle final de mesure (vecteurs gaussiens, Borel-Cantelli, convergences, LGN, TCL) ; l'examen de proba reste limité aux ch. 1 à 3 (`limite_examen_blanc` de dispo.yaml) ; avant, 14/12 : 3.5.5
 modelisation: null
