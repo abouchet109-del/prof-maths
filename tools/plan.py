@@ -781,8 +781,11 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         # suite et que toutes finissent ensemble ; dans une matière, l'ordre ci-dessus (examen blanc en dernier).
         rang, nb = {}, collections.Counter(e["matiere"] for e in annales)
         vus_m = collections.Counter()
+        # 23/12/2026 : rang en jours, d'après les jours de travail jusqu'à l'échéance de la matière (la topologie, examinée
+        # la première, passe assez tôt) ; même échéance partout = même ordre qu'avant.
+        jours_m = {m: max(1, jours_travail(ctx["dispo"], d, fins[m], [m])) for m in nb}
         for e in annales:
-            rang[e["id"]] = (vus_m[e["matiere"]] + 0.5) / nb[e["matiere"]]
+            rang[e["id"]] = (vus_m[e["matiere"]] + 0.5) / nb[e["matiere"]] * jours_m[e["matiere"]]
             vus_m[e["matiere"]] += 1
         return sorted(annales, key=lambda e: (rang[e["id"]], E.MATIERES.index(e["matiere"]) if e["matiere"] in E.MATIERES else 9))
     annales = ordonner_annales(annales)
@@ -816,7 +819,14 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         for e in exos_tous:
             if e["id"] in plus and etats[e["id"]]["etat"] != "maitrise" and E.categorie(e) in ("vital", "important"):
                 a_part[e["matiere"]] += e["temps_min"]
-        charge = {k: (v["vital"] + v["important"] - a_part[k]) / max(1, jours_travail(ctx["dispo"], d, fins[k], [k]))
+        # 23/12/2026 : avec `fin_programme`, les annales à venir comptent aussi (elles attendent la fin du bloc de la
+        # matière : la topologie doit finir ses TD assez tôt pour avoir le temps de ses annales).
+        an = collections.Counter()
+        if cible_programme(ctx["dispo"], d):
+            for e in exos_p:
+                if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais" and courants.get(e["matiere"]):
+                    an[e["matiere"]] += e["temps_min"]
+        charge = {k: (v["vital"] + v["important"] + an[k] - a_part[k]) / max(1, jours_travail(ctx["dispo"], d, fins[k], [k]))
                   for k, v in par.items()}
     m = matiere_du_jour(ctx.get("blocs"), resultats, d, rotation, charge,
                         ctx["dispo"].get("au_moins_une_fois_par_semaine"))
@@ -936,8 +946,9 @@ def reprise_cours(ctx, plan) -> dict:
     """23/12/2026 (`dispo.reprise_cours: {debut, apres}`, demande de l'utilisateur) : notions du programme reprises
     chaque jour, pour toutes les tenir à la date de `fin_programme`. À faire : les notions pas encore `tenue` ou `reliee`
     sur une preuve datée de `debut` ou après. Quota = reste / jours jusqu'à cette date ; ensuite `apres` notions par
-    jour, celles qui restent fragiles, puis les plus anciennes. Pas encore interrogées d'abord, matières mélangées en
-    proportion de ce qui reste, ordre du poly. Veille d'examen : la matière examinée seulement. `demo` : la notion a une
+    jour. Ordre : en alternance une ancienne pas encore tenue (la plus ancienne d'abord) et une nouvelle (matières
+    mélangées en proportion de ce qui reste, ordre du poly), puis celles ratées le jour même, puis les tenues les plus
+    anciennes. `ordre` donne toute la suite (`tools/reprise.py suite`), `notions` la part du jour. Veille d'examen : la matière examinée seulement. `demo` : la notion a une
     démonstration au poly (jamais en mesure : questions de cours sans preuve)."""
     regle = ctx["dispo"].get("reprise_cours")
     d = plan["date"]
@@ -968,14 +979,24 @@ def reprise_cours(ctx, plan) -> dict:
             du_m = sorted((n for n in ns if n["matiere"] == m), key=lambda n: (E.cle_sc(_sc_notion(n)), n["id"]))
             res += [((k + 0.5) / len(du_m), E.MATIERES.index(m), n) for k, n in enumerate(du_m)]
         return [n for *_, n in sorted(res, key=lambda t: t[:2])]
-    ordre = melange([n for n in reste if derniere(n["id"]) < debut])
-    ordre += sorted((n for n in reste if derniere(n["id"]) >= debut), key=lambda n: derniere(n["id"]))
-    if not cible or veille:
-        ordre += sorted((n for n in notions if n["id"] in tenues), key=lambda n: derniere(n["id"]))
+    def par_date(ns):
+        return sorted(ns, key=lambda n: derniere(n["id"]))
+    nouvelles = melange([n for n in reste if derniere(n["id"]) < debut])
+    anciennes = par_date(n for n in reste if debut <= derniere(n["id"]) < str(d))
+    ratees = par_date(n for n in reste if derniere(n["id"]) >= max(debut, str(d)))
+    k = min(len(anciennes), len(nouvelles))
+    ordre = [n for paire in zip(anciennes, nouvelles) for n in paire] + anciennes[k:] + nouvelles[k:]
+    if cible and not veille:
+        nb = min(nb, len(ordre))          # la part du jour ne redonne pas ce qui a déjà été vu aujourd'hui
+    ordre += ratees + par_date(n for n in notions if n["id"] in tenues)
+    statuts = {n["id"]: s for s, ns in (("nouvelle", nouvelles), ("ancienne pas tenue", anciennes),
+                                        ("ratée aujourd'hui", ratees)) for n in ns}
+    avec_demo = {n["id"] for n in notions if n["matiere"] != "mesure"
+                 and (n["id"] in preuves or n.get("type") == "demonstration")}
     choix = sorted(ordre[:nb], key=lambda n: (E.MATIERES.index(n["matiere"]), E.cle_sc(_sc_notion(n)), n["id"]))
     return {"notions": choix, "total": len(notions), "tenues": len(tenues), "reste": len(reste), "cible": cible,
-            "demos": {n["id"] for n in choix if n["matiere"] != "mesure"
-                      and (n["id"] in preuves or n.get("type") == "demonstration")}}
+            "demos": {n["id"] for n in choix} & avec_demo, "avec_demo": avec_demo, "ordre": ordre,
+            "statuts": {n["id"]: statuts.get(n["id"], "tenue, à rafraîchir") for n in notions}}
 
 
 def lignes_reprise_cours(ctx, plan) -> list[str]:

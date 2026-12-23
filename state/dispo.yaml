@@ -30,7 +30,7 @@ annales_libres_des: 2026-12-07   # à partir de cette date, toutes les annales p
 exceptions:
   - {type: "off", du: 2026-11-21, au: 2026-11-22}
   - {type: "off", du: 2026-12-19, au: 2026-12-22}   # 15/12/2026 : l'utilisateur ne peut pas travailler du 19 au 22 inclus
-  - {type: quota, du: 2026-12-21, au: 2027-01-03, minutes_exercices_jour: 240}
+  - {type: quota, du: 2026-12-21, au: 2026-12-23, minutes_exercices_jour: 240}   # 23/12/2026 : fin du quota avancée du 03/01 (programme fini le 06/01, environ 6 exercices par jour, le temps se calibre seul)
   # 15/12/2026 : veille d'examen = aucun exercice nouveau pour ces matières ; si toutes les matières encore actives
   # ce jour-là y sont, capacité 0 (comme un jour off pour les exercices). Section « Veille d'examen » de NOW.md.
   - {type: veille, date: 2027-01-06, matieres: [topologie]}          # les autres matières continuent
@@ -48,7 +48,7 @@ seulement_vitaux_des: {proba: "Chapitre 4 - Vecteurs aléatoires > 4.1.1 Défini
 # matière ; rien la veille ni le jour de cet examen : la répartition finit donc le 10/01 (proba ; examen de mesure le 12/01).
 cartes_apres_fin:
   # 23/12/2026 : à partir des fonctions caractéristiques (3.5), hors programme de l'examen de proba (annonce du prof) ; avant : 4.1.1.
-  - {matiere: proba, des: "Chapitre 3 - Caractériser une loi > 3.5.1 Définition et premières propriétés", debut: 2026-12-25, fin: 2027-01-05}   # fin : ch. 4-5 « en 2 jours » (l'utilisateur) ; rien avant que le programme soit fini (`bonus_vitaux`)
+  - {matiere: proba, des: "Chapitre 3 - Caractériser une loi > 3.5.1 Définition et premières propriétés", debut: 2026-12-25, fin: 2027-01-08}   # fin : ch. 4-5 « en 2 jours » (l'utilisateur) ; rien avant que le programme soit fini (`bonus_vitaux`)
   # 22/12/2026 : topologie remise (retirée le 21/12), cartes seulement, environ 10 par jour, pour prendre de l'avance ; pas à
   # l'examen, donc aucune obligation de finir. Rien la veille de l'examen (06/01) ; le 07/01, après l'examen.
   - {matiere: topologie, des: "Chapitre 3 - Espace compact > 3.1 Définitions et propriétés", debut: 2026-12-25, fin: 2027-01-07, cartes_par_jour: 10}
@@ -61,12 +61,12 @@ cartes_apres_fin:
 # annales au programme ; 2. ensuite seulement, en bonus, les vitaux hors programme, autant que possible.
 tous_les_td: true
 bonus_vitaux: true               # le bonus et les cartes hors programme (cartes_apres_fin) attendent que tout le programme soit vu
-# 23/12/2026 (demande de l'utilisateur) : tout le programme fini (exercices hors examens blancs, cours tenu) le 02/01 au soir ;
-# repli le 06/01, veille de l'examen de topologie. Le temps par jour se calibre sur la première date pas encore passée.
-fin_programme: [2027-01-02, 2027-01-06]
+# 23/12/2026 (demande de l'utilisateur) : tout le programme fini (exercices hors examens blancs, cours tenu) le 06/01
+# (choisi plutôt que le 02/01 : garder du temps pour refaire les anciens exercices) ; topologie le 05/01, rien de nouveau la veille.
+fin_programme: [2027-01-06]
 # 23/12/2026 : reprise de cours allongée chaque jour (à la place des 30 min, même méthode : skill seance), sur le programme seulement ;
 # `apres` : notions par jour une fois `fin_programme` passé.
-reprise_cours: {debut: 2026-12-24, apres: 15}
+reprise_cours: {debut: 2026-12-23, apres: 15}
 # 16/12/2026 : au-delà de la limite de cours, seuls ces exercices vitaux d'application de topologie (hors annales,
 # 260 min) entrent dans l'objectif ; pas avant `des` (leurs cartes arrivent ci-dessus), répartis jusqu'au 05/01.
 # 21/12/2026 : les 11 exercices de topologie au-delà du 2.5 (compacts, EVN) retirés : l'utilisateur ne fait pas ces chapitres.

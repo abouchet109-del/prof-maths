@@ -221,7 +221,7 @@ Règles :
 
 ## Modèle de compréhension (`state/comprehension.yaml`)
 
-Ce que le système pense que l'utilisateur comprend, notion par notion, d'après ce qu'il **dit** (explications à voix haute, questions, raisonnements en exercice) : c'est la donnée principale, la réponse seule n'en est qu'une partie. Écrit au debrief seulement (jamais pendant la séance), lu par la séance et par `plan.py`. Une entrée n'existe que pour une notion travaillée.
+Ce que le système pense que l'utilisateur comprend, notion par notion, d'après ce qu'il **dit** (explications à voix haute, questions, raisonnements en exercice) : c'est la donnée principale, la réponse seule n'en est qu'une partie. Écrit au debrief, sauf les notions de la reprise de cours, notées au fur et à mesure par `tools/reprise.py noter`, lu par la séance et par `plan.py`. Une entrée n'existe que pour une notion travaillée.
 
 ```yaml
 notions:
@@ -309,7 +309,7 @@ Ensembles : **à consolider** = niveau `inconnue`, `recitee` ou `fragile`, ou au
 - **`tous_les_td: true`** (23/12/2026) : un exercice de TD de Paris Cité dans la limite de cours, secondaire ou exotique, compte comme `important` au chargement (`plan.td_au_programme`) ; le fichier garde sa valeur (`importance_fiche` en mémoire).
 - **`fin_programme`** (23/12/2026) : dates croissantes. La première pas encore passée est l'échéance commune de tout le programme (hors examens blancs, qui gardent J-4 à J-2) : le temps par jour et le rythme se calibrent dessus.
 - **`bonus_vitaux: true`** (23/12/2026) : quand plus rien du programme n'attend, les exercices `vital` au-delà de la limite de cours (annales comprises) remplissent la séance, section « Bonus » ; hors objectif et charge, jamais pour une matière déjà examinée. Les cartes de `cartes_apres_fin` attendent aussi ce moment, même après leur `debut`.
-- **`reprise_cours: {debut, apres}`** (23/12/2026) : section « Reprise du cours au programme » de `NOW.md`, à la place du cours de 30 min (`plan.reprise_cours`). Notions du programme pas encore `tenue` ou `reliee` sur une preuve datée de `debut` ou après, réparties jusqu'à `fin_programme` ; ensuite `apres` notions par jour. Veille d'examen : la matière examinée seulement.
+- **`reprise_cours: {debut, apres}`** (23/12/2026) : section « Reprise du cours au programme » de `NOW.md`, à la place du cours de 30 min (`plan.reprise_cours`). Notions du programme pas encore `tenue` ou `reliee` sur une preuve datée de `debut` ou après, réparties jusqu'à `fin_programme` ; ensuite `apres` notions par jour. Une ancienne pas encore tenue alterne avec une nouvelle ; `tools/reprise.py suite` donne la suite sans fin. Veille d'examen : la matière examinée seulement.
 - **`exercices_en_plus`** (16/12/2026) : liste de `{matiere, des, ids}` : exercices au-delà de la limite de cours gardés quand même dans l'objectif et la charge ; planifiés à partir de `des`, répartis jusqu'à la veille de l'examen (section « Application hors limite de cours » de `NOW.md`). `check.py` refuse un id inconnu, d'une autre matière, ou une annale.
 
 ## Exercices d'intuition (`state/intuition.yaml`)

@@ -7,7 +7,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import check as C  # noqa: E402
 import plan as P  # noqa: E402
+import pytest  # noqa: E402
+import reprise as R  # noqa: E402
+import yaml  # noqa: E402
 import test_regles as T  # noqa: E402
 
 D = dt.date
@@ -74,12 +78,38 @@ def test_questions_reparties_jusqu_a_la_cible_programme_seulement():
     assert questions(d=D(2026, 11, 23)) == {}
 
 
-def test_question_tenue_seulement_sur_preuve_recente_et_non_vues_d_abord():
+def test_question_tenue_seulement_sur_preuve_recente_et_ancienne_alternee():
     def e(niveau, jour):
         return {"niveau": niveau, "maj": jour, "preuves": [{"date": jour, "source": "cours", "verdict": "juste"}]}
     q = questions({"n0": e("tenue", "2026-11-25"), "n1": e("tenue", "2026-11-10"), "n2": e("fragile", "2026-11-26")})
     assert q["tenues"] == 1 and q["reste"] == 5
-    assert [n["id"] for n in q["notions"]] == ["n1", "n3", "n4"]
+    assert [n["id"] for n in q["ordre"]] == ["n2", "n1", "n3", "n4", "n5", "n0"]      # ancienne, nouvelle, …, tenue en dernier
+    assert [n["id"] for n in q["notions"]] == ["n1", "n2", "n3"]
+
+
+def test_ratee_aujourd_hui_revient_apres_le_reste_pas_dans_la_part_du_jour():
+    q = questions({"n0": {"niveau": "fragile", "preuves": [{"date": "2026-11-30"}]}}, n=3)
+    assert [n["id"] for n in q["ordre"]] == ["n1", "n2", "n0"] and q["statuts"]["n0"] == "ratée aujourd'hui"
+
+
+ENTETE = "# en-tête gardé\nnotions:\n  a:\n    niveau: fragile\n    confusions:\n    - {date: 2026-11-01, texte: x, statut: ouverte}\n" \
+    "    preuves: []\n    maj: '2026-11-01'\nstyle: []\n"
+
+
+def test_noter_ajoute_une_preuve_et_respecte_les_regles(tmp_path):
+    f = tmp_path / "comprehension.yaml"
+    f.write_text(ENTETE, encoding="utf-8")
+    with pytest.raises(ValueError, match="confusion ouverte"):
+        R.noter(f, {"a"}, "a", "tenue", "énoncé juste", D(2026, 11, 30))
+    assert f.read_text(encoding="utf-8") == ENTETE
+    c = R.noter(f, {"a"}, "a", "tenue", "énoncé juste", D(2026, 11, 30), reparee=True)
+    assert (c["niveau"], c["preuves"][-1]["verdict"]) == ("tenue", "juste")
+    R.noter(f, {"a", "b"}, "b", "fragile", "oublie complet", D(2026, 11, 30), confusion="complet/fermé")
+    texte = f.read_text(encoding="utf-8")
+    assert texte.startswith("# en-tête gardé\n")
+    assert C.verifier_comprehension(yaml.safe_load(texte), {"a": 1, "b": 1}, {}, D(2026, 11, 30)) == []
+    with pytest.raises(ValueError, match="inconnue"):
+        R.noter(f, {"a"}, "z", "fragile", "x", D(2026, 11, 30))
 
 
 def test_apres_la_cible_rythme_fixe():
