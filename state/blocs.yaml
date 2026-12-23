@@ -69,3 +69,6 @@
 '2026-12-22':
   matiere: mesure
   sous_chapitre: Chapitre 1 - Tribus, espaces mesurables et applications mesurables > Compléments (CM du 20/10)
+'2026-12-23':
+  matiere: modelisation
+  sous_chapitre: Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank > 2.3.3 Convergence vers la mesure invariante
