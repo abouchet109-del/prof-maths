@@ -73,5 +73,5 @@
   matiere: topologie
   sous_chapitre: Chapitre 1 - Espace métrique > 1.1 Rappels sur la théorie des ensembles
 '2026-12-24':
-  matiere: modelisation
-  sous_chapitre: Chapitre 1 - Modèle de Galton-Watson et séries génératrices > 1.2.2 Sommes de variables indépendantes
+  matiere: proba
+  sous_chapitre: Chapitre 1 - Rappels sur le modèle probabiliste > 1.3 Probabilité

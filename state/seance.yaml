@@ -2157,6 +2157,14 @@
   - mod-td2-ex08
   - mod-td2-ex03
   - mod-td2-ex07
+  - pro-td1-ex01
+  - pro-td1-ex02
+  - pro-td1-ex03
+  - pro-td1-ex04
+  - pro-td1-ex10
+  - pro-td1-ex09
+  - pro-td2-ex04
+  - pro-td2-ex09
   cartes:
   - mod-a-050-1
   - mod-a-051-1
@@ -2210,7 +2218,19 @@
   - ex-topo-uvsq-cc1-2024-ex03q2
   - ex-topo-uvsq-cc1-2025-ex03q1
   - ex-topo-uvsq-td1-ex12
-  anciennes: []
+  - proba-a-126-2
+  - proba-a-058-1
+  - proba-a-058-2
+  - proba-a-058-3
+  - proba-a-061-1
+  - proba-a-061-2
+  - proba-a-061-3
+  - proba-a-153-1
+  anciennes:
+  - 1728482592105
+  - 1728482805611
+  - 1728572400647
+  - 1728572543907
   anki: true
   marge_debut: 13
   restant_debut: 2700
