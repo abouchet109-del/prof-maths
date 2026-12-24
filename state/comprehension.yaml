@@ -117,7 +117,11 @@ notions:
       source: cours
       extrait: 'à froid : 0 est dans la boule fermée B(0,1) (distance 0) et pas dans la sphère'
       verdict: juste
-    maj: 2026-12-08
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'en passant : boule ouverte = points y avec d(x,y)<r, juste ; fermée et sphère non dites'
+    maj: '2026-12-24'
   topo-n-0012:
     niveau: fragile
     vision: les ouverts d'une distance = les boules ouvertes ({a}, X, vide pour la distance discrète)
@@ -148,7 +152,11 @@ notions:
       source: cours
       extrait: '{a,b} ouvert en discrète : passe par X privé d''un point (ne vaut qu''à 3 points), dit ne pas être sûr ; « est-ce une boule » non traité'
       verdict: partiel
-    maj: 2026-12-08
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'en passant : ouvert = tout point a une boule incluse (dit incluse dans X au lieu de O)'
+    maj: '2026-12-24'
   topo-n-0015:
     niveau: fragile
     vision: d(A,B) = inf des d(a,b) ; pense qu'il faut calculer l'inf exactement, pas qu'il suffit d'une suite de couples
@@ -245,10 +253,6 @@ notions:
       texte: énonce la caractérisation séquentielle des fermés de façon circulaire
       statut: ouverte
     preuves:
-    - date: 2026-11-08
-      source: cours
-      extrait: a refait seul l'argument t_n -> x, f(t_n)=0, donc f(x)=0, après explication (exemple g(t)=t)
-      verdict: juste
     - date: 2026-11-09
       source: exercice
       extrait: f nulle sur {g!=0} dense + f continue + caracterisation sequentielle => f=0 sur son adherence
@@ -273,7 +277,11 @@ notions:
       source: cours
       extrait: dans « fermé d'un complet est complet », caractérisation séquentielle énoncée de façon circulaire ; reformulée
       verdict: partiel
-    maj: 2026-12-12
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'en passant : A fermé ssi toute suite convergente de A converge dans A ; « espace métrique » non précisé'
+    maj: '2026-12-24'
   topo-n-0028:
     niveau: fragile
     vision: 'dense = adhérence égale à tout l''espace ; il a l''intuition du « mince filet » du bord qui se rattrape par l''adhérence ; a retrouvé seul : dense dans X <=> int(complémentaire) vide, à condition de préciser l''espace ambiant X ; dense <=> rencontre tout ouvert non vide'
@@ -350,6 +358,9 @@ notions:
     - date: 2026-11-09
       statut: reparee
       texte: 'justifie par la stabilite par intersection qu''une intersection INFINIE d''ouverts est ouverte (ex05 Q3) : seule l''intersection finie est stable'
+    - date: '2026-12-24'
+      texte: 'dit topologie stable par intersection dénombrable : seulement finie (la confusion du 09/11 revient)'
+      statut: ouverte
     preuves:
     - date: 2026-11-09
       source: question
@@ -364,7 +375,11 @@ notions:
       source: cours
       extrait: contre-exemple ]-1/n,1/n[ -> {0} donné après l'indication « intervalles centrés en 0 qui rétrécissent »
       verdict: partiel
-    maj: 2026-12-08
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'à froid : dit stable par intersection DÉNOMBRABLE et union quelconque, contient vide ; oublie X dans la topologie ; ouverts = éléments'
+    maj: '2026-12-24'
   topo-n-0007:
     niveau: fragile
     vision: 'metrique discrete : boules {a} et X ; toute partie est ouverte et fermee (retrouve apres relance)'
@@ -466,11 +481,6 @@ notions:
       statut: ouverte
       texte: écrit « x inclus dans Y » pour ∈, « f(x) inclus dans l'union » (encore à l'oral le 11/12) ; dit « ensemble d'éléments » au lieu de ensemble de parties
     preuves:
-    - date: 2026-11-09
-      source: exercice
-      extrait: 'Q1 : T''={mu(E)=0 ou mu(X\E)=0} tribu, deux cas sur les E_n, sous-additivite puis monotonie'
-      verdict: juste
-      exercice: mes-cc1-2324-ex01
     - date: 2026-11-23
       source: cours
       extrait: axiomes dits justes avant l'enseignement ; ne sait pas dire pourquoi pas P(X) (Vitali, admis) ; X ∈ T et ∩ dénombrable par De Morgan écrits seul
@@ -493,7 +503,11 @@ notions:
       verdict: partiel
       extrait: 'tribu trace : arguments manquants pour la stabilité par complémentaire (presque)'
       exercice: mes-tdrev-ex03
-    maj: '2026-12-11'
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'en passant : définition d''une tribu juste (vide et Omega, complémentaire, réunion dénombrable, partie de P(Omega))'
+    maj: '2026-12-24'
   mesure-n-0026:
     niveau: fragile
     vision: 'mesure : T → [0,+∞], σ-additive sur des suites disjointes ; μ(∅)=0 permet de passer à l''additivité finie en complétant par ∅'
@@ -534,7 +548,11 @@ notions:
       source: question
       verdict: partiel
       extrait: 'proba : continuité décroissante automatique (après reprise) ; σ-finie : non, sans contre-exemple'
-    maj: '2026-12-22'
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'en passant : mesure = vide de mesure nulle + sigma-additivité ; A_1 fini requis pour la continuité décroissante ; [0,+inf] non dit'
+    maj: '2026-12-24'
   mesure-n-0042:
     niveau: fragile
     vision: 'négligeable : A ⊂ B avec B ∈ T et μ(B)=0 ; A n''est pas forcément mesurable (exemple [0,1/4[ ⊂ A, μ(A)=0)'
@@ -619,15 +637,15 @@ notions:
   proba-n-0002:
     confusions:
     - date: 2026-11-10
-      statut: ouverte
+      statut: reparee
       texte: melange les noms continuite croissante/decroissante ; definition ou theoreme selon le point de depart (sa prepa part de la sigma-additivite)
     - date: '2026-12-06'
       statut: reparee
       texte: dit les événements {X>=t} croissants en t (ex6 td3) ; le 07/12 prouve seul à froid que t'>t donne {X>=t'} inclus dans {X>=t}, donc décroissants
     liens: []
     liens_manquants: []
-    maj: '2026-12-22'
-    niveau: fragile
+    maj: '2026-12-24'
+    niveau: tenue
     preuves:
     - date: 2026-11-10
       extrait: comprend (iii) apres explication ; retrouve la decroissante a partir de la croissante par complementaire
@@ -649,6 +667,10 @@ notions:
       source: cours
       verdict: partiel
       extrait: dit « intersection » pour la continuité croissante ; trouve « union » sur A_n={0..n}
+    - date: '2026-12-24'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : sigma-additivité équivalente à la continuité ; croissante (A_n inclus A_n+1) et décroissante bien nommées, finie car P(Omega)=1'
     vision: 'croissante : réunion (tout ce qui est attrapé un jour) ; décroissante : intersection (ce qui survit à tout)'
   proba-n-0117:
     niveau: fragile
@@ -751,7 +773,7 @@ notions:
       verdict: partiel
     maj: '2026-12-07'
   mod-n-0001:
-    niveau: fragile
+    niveau: tenue
     vision: phi_X(z)=somme P(X=k) z^k ; R >= 1 parce que (a_k * 1^k) est bornée par 1 (a_k est une probabilité)
     liens:
     - vers: mod-p-0003
@@ -763,7 +785,11 @@ notions:
       source: cours
       extrait: a conclu R = 1 au lieu de R >= 1 ; r=1 donné en relance
       verdict: partiel
-    maj: 2026-11-11
+    - date: '2026-12-24'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : G(s)=E[s^X] (transfert), R>=1 car somme des P(X=k)=1, déf. sur [-1,1], G(0)=P(X=0) avec 0^0=1, G(1)=1'
+    maj: '2026-12-24'
   mod-n-0002:
     niveau: fragile
     vision: 'binomiale (Newton) et Poisson (série exponentielle) justes à froid ; géométrique : confond N et N* (écrit ps/(1-qs) pour la loi sur N), domaine déjà faux le 11/11'
@@ -797,9 +823,13 @@ notions:
       source: cours
       extrait: géométrique sur N encore fausse (pqs/(1-qs)) puis p/(1-qs), rayon 1/q et série depuis 0 compris
       verdict: partiel
-    maj: '2026-12-07'
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'Bernoulli, binomiale (indépendance), Poisson, géométrique N* justes à froid ; sur N : (p/q)/(1-qs) au lieu de p/(1-qs)'
+    maj: '2026-12-24'
   mod-n-0003:
-    niveau: fragile
+    niveau: tenue
     vision: mêmes fonctions génératrices sur [-1,1] donnent la même loi (unicité des coefficients)
     liens: []
     liens_manquants: []
@@ -810,9 +840,13 @@ notions:
       exercice: mod-td1-ex03
       extrait: a conclu S ~ B(2n,1/2) par caractérisation des lois ; interprétation non ressortie
       verdict: partiel
-    maj: 2026-11-11
+    - date: '2026-12-24'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : même loi, pas X=Y (X Bernoulli(1/2) et 1-X) ; pourquoi : unicité des coefficients d''une série entière (après relance)'
+    maj: '2026-12-24'
   mod-n-0004:
-    niveau: fragile
+    niveau: tenue
     vision: phi de la somme de variables indépendantes = produit des phi (lemme des coalitions)
     liens: []
     liens_manquants:
@@ -837,7 +871,11 @@ notions:
       source: cours
       extrait: produit des fonctions génératrices pour une somme indépendante, juste à froid
       verdict: juste
-    maj: '2026-12-07'
+    - date: '2026-12-24'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : indépendance, s^(X+Y)=s^X s^Y, lemme des coalitions puis E du produit = produit des E ; cite aussi la convolution'
+    maj: '2026-12-24'
   mod-n-0005:
     niveau: fragile
     vision: E[X]=phi'(1) et Var = phi''(1)+phi'(1)-phi'(1)^2 ; moment d'ordre k fini <=> phi de classe C^k sur [0,1]
@@ -859,7 +897,11 @@ notions:
       source: question
       extrait: 'pourquoi évaluer phi''(1) : a répondu « définie en 1 », puis l''argument des moments'
       verdict: partiel
-    maj: 2026-11-11
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'à froid : E[X]=G''(1-) et Var=G''''(1-)+G''(1-)-G''(1-)^2 avec moment d''ordre 1 ou 2 ; raison du 1- (R peut valoir 1) non donnée'
+    maj: '2026-12-24'
   mod-n-0008:
     niveau: fragile
     vision: Z_n = taille de la génération n, X_{n,j} = nombre d'enfants de l'individu j ; Z_{n+1} = somme jusqu'à Z_n (borne aléatoire) ; si Z_n=0 la suite reste nulle (extinction)
@@ -1410,7 +1452,7 @@ notions:
       verdict: juste
     maj: '2026-12-07'
   mod-n-0006:
-    niveau: fragile
+    niveau: inconnue
     vision: 'G''(1)=E[X] : dérivation terme à terme dans le rayon ; voit seul que s=1 est au bord (R=1) ; sait qu''il faut la convergence uniforme de la série des dérivées sur [0,1]'
     liens:
     - vers: mod-p-0003
@@ -1430,7 +1472,11 @@ notions:
       source: cours
       extrait: ne voit pas pourquoi la normale suffit ici (série à termes positifs)
       verdict: partiel
-    maj: '2026-12-03'
+    - date: '2026-12-24'
+      source: cours
+      verdict: faux
+      extrait: 'à froid : « je sais pas du tout » pour l''idée clé de lim G''(s) = E[X] quand s tend vers 1-'
+    maj: '2026-12-24'
   proba-n-0064:
     niveau: fragile
     vision: phi_X(t)=E[e^{itX}] utilisée pour M_n en 1.3 mais calcul complexe hésitant ; définition pas vue en cours avant l'annale
@@ -2534,6 +2580,195 @@ notions:
       verdict: partiel
       extrait: demande ce que veut dire « μ(dx)-presque partout » dans le Thm 3.8 ; contrôle (Dirac) resté sans réponse
     maj: '2026-12-22'
+  topo-n-0001:
+    niveau: tenue
+    vision: 'à froid : les deux lois pour une famille quelconque ; preuve : x hors de l''union, donc hors de chaque A_i, donc dans l''intersection des A_i^c'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : les deux lois pour une famille quelconque ; preuve : x hors de l''union, donc hors de chaque A_i, donc dans l''intersection des A_i^c'
+    maj: '2026-12-24'
+  proba-n-0001:
+    niveau: fragile
+    vision: P(vide)=0 et sigma-additivité, puis dit qu'on en redémontre P(Omega)=1 (faux) ; [0,1] non dit ; continuité donnée
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-24'
+      texte: 'croit que P(Omega)=1 se déduit de P(vide)=0 et de la sigma-additivité : c''est un axiome (contre-exemple : mesure nulle)'
+      statut: ouverte
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: P(vide)=0 et sigma-additivité, puis dit qu'on en redémontre P(Omega)=1 (faux) ; [0,1] non dit ; continuité donnée
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'après correction : card(A)/2 sur {1,2,3} rejeté car P(Omega)=3/2, P(vide)=0 et sigma-additivité vraies'
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'après correction : card(A)/2 sur {1,2,3} rejeté car P(Omega)=3/2, P(vide)=0 et sigma-additivité vraies'
+    maj: '2026-12-24'
+  topo-n-0002:
+    niveau: fragile
+    vision: 'à froid : ne retrouve pas (inter A_i) U (inter B_j) = inter sur (i,j) de (A_i U B_j) ; part d''une union d''intersections'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: faux
+      extrait: 'à froid : ne retrouve pas (inter A_i) U (inter B_j) = inter sur (i,j) de (A_i U B_j) ; part d''une union d''intersections'
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: après le cas à un seul ensemble enseigné, reconstruit les deux formules en l'appliquant deux fois (double union et double intersection)
+    maj: '2026-12-24'
+  proba-n-0003:
+    niveau: fragile
+    vision: 'à froid : (Omega, tribu) sans P, et croit que l''espace probabilisé est autre chose ; définition d''une tribu juste'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-24'
+      texte: 'appelle (Omega, tribu) un espace de probabilité : c''est l''espace probabilisable ; avec P, espace de probabilité = probabilisé'
+      statut: ouverte
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'à froid : (Omega, tribu) sans P, et croit que l''espace probabilisé est autre chose ; définition d''une tribu juste'
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'dé : Omega={1..6}, masses 1/6 (passe par la loi d''une variable) ; la tribu P(Omega) et P(A)=card(A)/6 non données'
+    maj: '2026-12-24'
+  proba-n-0011:
+    niveau: tenue
+    vision: 'en passant, à froid : partie de P(Omega) contenant vide et Omega, stable par complémentaire et réunion dénombrable'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: juste
+      extrait: 'en passant, à froid : partie de P(Omega) contenant vide et Omega, stable par complémentaire et réunion dénombrable'
+    maj: '2026-12-24'
+  proba-n-0023:
+    niveau: fragile
+    vision: 'en passant : E de s^X par transfert, existence par convergence absolue ; formule générale non énoncée'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'en passant : E de s^X par transfert, existence par convergence absolue ; formule générale non énoncée'
+    maj: '2026-12-24'
+  proba-n-0013:
+    niveau: fragile
+    vision: 'en passant : la mesurabilité de X sert à définir la loi (préimages dans la tribu)'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'en passant : la mesurabilité de X sert à définir la loi (préimages dans la tribu)'
+    maj: '2026-12-24'
+  topo-n-0004:
+    niveau: fragile
+    vision: 'à froid : complémentaire ouvert, vide et X ouverts et fermés, ]0,1] ni l''un ni l''autre ; puis « fermé = points isolés et d''accumulation »'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-24'
+      texte: dit qu'un fermé est l'ensemble des points isolés et d'accumulation (c'est l'adhérence) ; oublie x dans A pour un point isolé
+      statut: ouverte
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'à froid : complémentaire ouvert, vide et X ouverts et fermés, ]0,1] ni l''un ni l''autre ; puis « fermé = points isolés et d''accumulation »'
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'après relance, corrige seul : points isolés et d''accumulation = l''adhérence'
+    maj: '2026-12-24'
+  topo-n-0027:
+    niveau: fragile
+    vision: 'en passant : boules épointées justes en métrique ; en topologique dit « il existe un voisinage » pour l''accumulation (c''est « tout »)'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'en passant : boules épointées justes en métrique ; en topologique dit « il existe un voisinage » pour l''accumulation (c''est « tout »)'
+    maj: '2026-12-24'
+  topo-n-0005:
+    niveau: tenue
+    vision: 'à froid : intersection quelconque et union finie de fermés, par De Morgan ; contre-exemple union des {x}, x dans ]0,1['
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : intersection quelconque et union finie de fermés, par De Morgan ; contre-exemple union des {x}, x dans ]0,1['
+    maj: '2026-12-24'
+  proba-n-0004:
+    niveau: fragile
+    vision: 'à froid : P(A^c), monotonie démontrée par B = A union (B inter A^c), sous-additivité ; strict « si A inter B non vide » (faux : P(A inter B)>0)'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'à froid : P(A^c), monotonie démontrée par B = A union (B inter A^c), sous-additivité ; strict « si A inter B non vide » (faux : P(A inter B)>0)'
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'après l''exemple [0,1], [1,2] sur [0,2] : reconnaît qu''il faut P(A inter B) non nulle'
+    maj: '2026-12-24'
+  proba-n-0005:
+    niveau: fragile
+    vision: 'à froid : crible pour 3 événements juste (après hésitation) ; formule générale oubliée'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: partiel
+      extrait: 'à froid : crible pour 3 événements juste (après hésitation) ; formule générale oubliée'
+    maj: '2026-12-24'
+  mesure-n-0004:
+    niveau: tenue
+    vision: 'à froid : M_n=sup des u_k, k>=n, décroît (sup sur un ensemble plus petit), m_n croît, donc limites (éventuellement infinies)'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-24'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : M_n=sup des u_k, k>=n, décroît (sup sur un ensemble plus petit), m_n croît, donc limites (éventuellement infinies)'
+    maj: '2026-12-24'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'

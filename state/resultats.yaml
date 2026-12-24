@@ -1063,3 +1063,51 @@
   questions:
     Q1: reussi
     Q2: reussi
+- date: 2026-12-23
+  exercice: topo-td1-ex01
+  resultat: aide
+  palier_aide: 4
+  note: indice Q1 puis correction Q1 et Q2 (chat latéral)
+  questions:
+    Q1: aide
+    Q2: aide
+  points:
+    Q1: notation P(X) inconnue ; équivalences Y ⊂ A∩B lues en correction
+    Q2: 'une seule inclusion, contre-exemple : lus en correction'
+- date: 2026-12-23
+  exercice: topo-td1-ex02
+  resultat: aide
+  palier_aide: 3
+  note: 3 topologies, 9 après indice ; 9 paires au lieu de 15, stabilité non vérifiée ; puis seul cas card U = card V
+- date: 2026-12-23
+  exercice: topo-td1-ex03
+  resultat: aide
+  palier_aide: 4
+  note: indice p=1, corrections p=1, 2, inf ; paramétrisation (7/2-2t, t) trouvée seul
+- date: 2026-12-23
+  exercice: topo-td1-ex10
+  resultat: aide
+  palier_aide: 4
+  note: ne savait plus les notations adh/int
+  questions:
+    Q1: aide
+    Q2: aide
+  points:
+    Q1: une seule inégalité ; inf non atteint ; approcher α, β puis triangulaire
+    Q2: 'moins de couples donc inf plus grand : lu en correction'
+- date: 2026-12-23
+  exercice: topo-td1-ex11
+  resultat: aide
+  palier_aide: 4
+  note: indice, choisit un semi-ouvert (3 ensembles distincts), puis correction
+- date: 2026-12-23
+  exercice: topo-td2-ex03
+  resultat: aide
+  palier_aide: 4
+  note: 'correction donnée d''emblée, puis reformulation par la séparation : idée juste'
+  questions:
+    Q1: aide
+    Q2: aide
+  points:
+    Q1: 'refait après correction : « plus petites boules », logique inversée'
+    Q2: contre-exemple (topologie grossière) lu en correction

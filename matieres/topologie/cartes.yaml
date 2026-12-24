@@ -5104,3 +5104,75 @@
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
   tags: [exercice]
+- id: ex-topo-td1-ex01
+  exercice: topo-td1-ex01
+  notion: topo-n-0001
+  recto: |-
+    <b>Exo topo-td1-ex01 : comparer les parties</b><br>\(X\) ensemble non vide, \(A,B\) deux parties de \(X\), \(\mathcal P(E)\) l'ensemble des parties de \(E\). Comparer :<br>1. \(\mathcal P(A\cap B)\) et \(\mathcal P(A)\cap\mathcal P(B)\)<br>2. \(\mathcal P(A\cup B)\) et \(\mathcal P(A)\cup\mathcal P(B)\)<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> être une partie de \(A\cap B\), c'est être une partie de \(A\) et une partie de \(B\) ; pour la réunion, un seul sens marche.<br><br><b>Arguments à écrire absolument :</b> des équivalences pour 1 ; une inclusion et un contre-exemple pour 2.<br><br><b>Correction.</b><br>1. Pour toute partie \(C\) de \(X\) : \(C\in\mathcal P(A\cap B)\iff C\subset A\cap B\) (définition de \(\mathcal P\)).<br>2. \(\iff C\subset A\) et \(C\subset B\) (définition de l'intersection).<br>3. \(\iff C\in\mathcal P(A)\cap\mathcal P(B)\). Il y a donc <b>égalité</b>.<br>4. Si \(C\subset A\) ou \(C\subset B\), alors \(C\subset A\cup B\) (car \(A,B\subset A\cup B\)). Donc \(\mathcal P(A)\cup\mathcal P(B)\subset\mathcal P(A\cup B)\).<br>5. La réciproque est fausse : \(X=\{1,2\}\), \(A=\{1\}\), \(B=\{2\}\). La partie \(\{1,2\}\) est dans \(\mathcal P(A\cup B)\), ni dans \(\mathcal P(A)\) ni dans \(\mathcal P(B)\).<br><br><b>En plus :</b> égalité en 2 si et seulement si \(A\subset B\) ou \(B\subset A\).<br><b>Piège :</b> « comparer » demande l'inclusion vraie <b>et</b> un contre-exemple pour l'autre.<br><b>Coquilles / points d'attention :</b> notation \(\mathcal P\) à connaître : \(C\in\mathcal P(A)\) veut dire \(C\subset A\).
+  source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 1). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.2).'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td1-ex02
+  exercice: topo-td1-ex02
+  notion: topo-n-0003
+  recto: |-
+    <b>Exo topo-td1-ex02 : topologies à 4 éléments</b><br>\(X=\{1,2,3\}\). Donner la liste des topologies sur \(X\) possédant 4 éléments.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(\tau=\{\emptyset,X,U,V\}\), tout se joue sur \(U\cap V\) et \(U\cup V\).<br><br><b>Arguments à écrire absolument :</b> deux cas (emboîtées ou non) ; la réciproque (ces familles sont des topologies) ; le décompte.<br><br><b>Correction.</b><br>1. \(\tau\) contient \(\emptyset\) et \(X\) (définition), donc \(\tau=\{\emptyset,X,U,V\}\) avec \(U\ne V\), différentes de \(\emptyset\) et de \(X\).<br>2. \(U\cap V\) et \(U\cup V\) sont dans \(\tau\) (stabilité par intersection finie et par réunion).<br>3. <b>Cas emboîté</b> \(U\subset V\) : \(U\cap V=U\), \(U\cup V=V\), donc \(\tau\) est bien une topologie.<br>4. Alors \(U\) a un élément et \(V\) en a deux : 3 choix pour \(U\), puis 2 pour \(V\), soit <b>6</b>.<br>5. <b>Cas non emboîté</b> : \(U\cap V\) est différent de \(U\), \(V\), \(X\), donc \(U\cap V=\emptyset\) (étape 2).<br>6. De même \(U\cup V\) est différent de \(U\), \(V\), \(\emptyset\), donc \(U\cup V=X\). Ainsi \(V=U^c\).<br>7. Réciproquement \(\{\emptyset,X,U,U^c\}\) est une topologie ; l'une des deux est un singleton : <b>3</b>.<br>8. <b>Réponse : 9 topologies.</b><br><br><b>Piège :</b> \(\{\emptyset,X,\{1\},\{2\}\}\) n'en est pas une (il manque \(\{1,2\}\)).<br><b>Coquilles / points d'attention :</b> 3 trouvées d'abord (les emboîtées oubliées) ; « au plus 9 » ne suffit pas, il faut montrer que les 9 conviennent ; il y a 15 paires \(\{U,V\}\) possibles, pas 9.
+  source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 2). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.3).'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td1-ex03
+  exercice: topo-td1-ex03
+  notion: topo-n-0010
+  recto: |-
+    <b>Exo topo-td1-ex03 : équidistance pour d_p</b><br>\(a=(1,0)\), \(b=(2,2)\) dans \(\mathbb R^2\). Déterminer \(\{x:\ d_p(a,x)=d_p(b,x)\}\) pour \(p=1\), \(p=2\), \(p=+\infty\), où \(d_p(x,y)=(|x_1-y_1|^p+|x_2-y_2|^p)^{1/p}\) et \(d_\infty(x,y)=\max(|x_1-y_1|,|x_2-y_2|)\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> enlever les valeurs absolues par cas ; pour \(p=+\infty\), se centrer au milieu \((\tfrac32,1)\) et utiliser la symétrie.<br><br><b>Arguments à écrire absolument :</b> distances positives (carrés) ; les cas pour les valeurs absolues ; qu'il n'y a pas d'autres solutions.<br><br><b>Correction, p = 2.</b><br>1. Les distances sont positives, on compare les carrés : \((x_1-1)^2+x_2^2=(x_1-2)^2+(x_2-2)^2\).<br>2. \(\iff 2x_1+4x_2=7\) : droite, la médiatrice de \([a,b]\).<br><br><b>p = 1.</b><br>3. L'équation s'écrit \(\varphi(x_1)=\psi(x_2)\), avec \(\varphi(s)=|s-1|-|s-2|\) et \(\psi(s)=|s-2|-|s|\).<br>4. \(\varphi\) vaut \(-1\) si \(s\le1\), \(2s-3\) sur \([1,2]\), \(1\) si \(s\ge2\). \(\psi\) vaut \(2\) si \(s\le0\), \(2-2s\) sur \([0,2]\), \(-2\) si \(s\ge2\).<br>5. \(\varphi\in[-1,1]\), donc \(x_2\in[0,2]\) et \(x_2=1-\tfrac12\varphi(x_1)\).<br>6. On obtient : \(x_2=\tfrac32\) si \(x_1\le1\) ; \(x_2=\tfrac52-x_1\) sur \([1,2]\) ; \(x_2=\tfrac12\) si \(x_1\ge2\).<br><br><b>p = ∞.</b><br>7. \(u=x_1-\tfrac32\), \(v=x_2-1\) : \(G=\max(|u+\tfrac12|,|v+1|)\), \(D=\max(|u-\tfrac12|,|v-1|)\), on veut \(G=D\).<br>8. \((u,v)\to(-u,-v)\) échange \(G\) et \(D\) : ensemble symétrique, il suffit de \(v\ge0\).<br>9. \(v=0\), \(u\ge0\) : \(G=\max(u+\tfrac12,1)\), \(D=\max(|u-\tfrac12|,1)\) ; solution si et seulement si \(u\le\tfrac12\). Donc \(|u|\le\tfrac12\).<br>10. \(v\gt0\), \(u\ge0\) : \(G\gt D\) (car \(v+1\gt\max(1,|v-1|)\)), aucune solution.<br>11. \(v\gt0\), \(u=-w\lt0\) : \(G=\max(|w-\tfrac12|,v+1)\), \(D=\max(w+\tfrac12,|v-1|)\) ; \(G=D\iff v+1=w+\tfrac12\), soit \(u=-v-\tfrac12\).<br>12. Retour à \(x\) : \(x_1+x_2=2\) si \(x_1\le1\) ; \(x_2=1\) sur \([1,2]\) ; \(x_1+x_2=3\) si \(x_1\ge2\).<br><br><b>Piège :</b> pour \(p=1\) et \(\infty\) ce n'est pas une droite.<br><b>Coquilles / points d'attention :</b> paramétrisation \((\tfrac72-2t,t)\) de la droite trouvée seul ; \(p=1\) et \(\infty\) non démarrés sans aide.
+  source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 3). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.4).'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td1-ex10
+  exercice: topo-td1-ex10
+  notion: topo-n-0015
+  recto: |-
+    <b>Exo topo-td1-ex10 : distance des adhérences et des intérieurs</b><br>\(A,B\) parties non vides d'un espace métrique \((X,d)\), \(d(A,B)=\inf\{d(a,b):a\in A,b\in B\}\). Comparer avec \(d(A,B)\) :<br>1. \(d(\bar A,\bar B)\)<br>2. \(d(\mathring A,\mathring B)\) (intérieurs non vides)<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> un inf sur un ensemble plus grand est plus petit ; l'adhérence ne le change pas car on approche chaque point adhérent à \(\varepsilon\) près.<br><br><b>Arguments à écrire absolument :</b> les deux inégalités en 1 ; \(a,b\) à moins de \(\varepsilon\) ; inégalité triangulaire ; passage à l'inf ; un contre-exemple en 2.<br><br><b>Correction.</b><br>1. \(A\times B\subset\bar A\times\bar B\), donc \(d(\bar A,\bar B)\le d(A,B)\) (inf sur un ensemble plus grand).<br>2. Soient \(x\in\bar A\), \(y\in\bar B\), \(\varepsilon\gt0\). Il existe \(a\in A\), \(b\in B\) avec \(d(x,a)\lt\varepsilon\), \(d(y,b)\lt\varepsilon\) (point adhérent).<br>3. \(d(A,B)\le d(a,b)\le d(a,x)+d(x,y)+d(y,b)\le d(x,y)+2\varepsilon\) (inégalité triangulaire).<br>4. \(\varepsilon\to0\) : \(d(A,B)\le d(x,y)\) (vrai pour tout \(\varepsilon\)).<br>5. Inf sur \(x,y\) : \(d(A,B)\le d(\bar A,\bar B)\). Donc <b>égalité</b>.<br>6. \(\mathring A\times\mathring B\subset A\times B\), donc \(d(\mathring A,\mathring B)\ge d(A,B)\).<br>7. Strict possible : \(A=\{0\}\cup\,]2,3[\), \(B=\,]-1,0[\) : \(d(A,B)=0\) mais \(d(\mathring A,\mathring B)=2\).<br><br><b>Piège :</b> l'inf n'est pas forcément atteint : \(d(a,b)\gt m\) pour tous \(a,b\) ne donne que \(d(A,B)\ge m\).<br><b>Coquilles / points d'attention :</b> « \(d(a,b)\gt d(A,B)\) pour tous \(a,b\) » n'est pas absurde ; un exemple d'égalité ne prouve pas l'égalité en général.
+  source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 10). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.5).'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td1-ex11
+  exercice: topo-td1-ex11
+  notion: topo-n-0024
+  recto: |-
+    <b>Exo topo-td1-ex11 : cinq ensembles distincts</b><br>Donner une partie \(A\) de \(\mathbb R\) (distance usuelle) telle que \(A\), \(\mathring A\), \(\bar A\), l'intérieur de \(\bar A\) et l'adhérence de \(\mathring A\) soient tous distincts.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> réunir un trou, un point isolé et des rationnels : chacun sépare deux des cinq ensembles.<br><br><b>Arguments à écrire absolument :</b> les cinq ensembles calculés ; la densité de \(\mathbb Q\) et de \(\mathbb R\setminus\mathbb Q\) ; des points témoins qui les distinguent.<br><br><b>Correction.</b><br>1. \(A=\,]0,1[\,\cup\,]1,2[\,\cup\{3\}\cup(\mathbb Q\cap[4,5])\).<br>2. \(\mathring A=\,]0,1[\,\cup\,]1,2[\) (autour de 3 ou d'un rationnel de \([4,5]\), il y a des irrationnels hors de \(A\)).<br>3. \(\bar A=[0,2]\cup\{3\}\cup[4,5]\) (adhérence d'une réunion finie ; densité de \(\mathbb Q\)).<br>4. Intérieur de \(\bar A\) : \(]0,2[\,\cup\,]4,5[\) (3 est isolé, les bords ne sont pas intérieurs).<br>5. Adhérence de \(\mathring A\) : \([0,2]\).<br>6. Les points \(0,1,3,4{,}5,\sqrt{17}\) distinguent les cinq ensembles : appartenances (non,non,oui,oui,non) pour \(A\) ; toutes « non » pour \(\mathring A\) ; toutes « oui » pour \(\bar A\) ; (non,oui,non,oui,oui) pour l'intérieur de \(\bar A\) ; (oui,oui,non,non,non) pour l'adhérence de \(\mathring A\).<br><br><b>Piège :</b> donner \(A\) ne suffit pas, il faut calculer les cinq et montrer qu'ils diffèrent.<br><b>Coquilles / points d'attention :</b> un semi-ouvert seul ne donne que 3 ensembles distincts.
+  source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 11). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.6).'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td2-ex03
+  exercice: topo-td2-ex03
+  notion: topo-n-0040
+  recto: |-
+    <b>Exo topo-td2-ex03 : unicité de la limite</b><br>\((X,d)\) espace métrique.<br>1. Montrer que si \((x_n)\) converge vers \(l_1\) et vers \(l_2\), alors \(l_1=l_2\).<br>2. Est-ce vrai dans tout espace topologique ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> l'inégalité triangulaire coince \(d(l_1,l_2)\) entre 0 et une quantité qui tend vers 0.<br><br><b>Arguments à écrire absolument :</b> inégalité triangulaire ; \(d(l_1,l_2)=0\Rightarrow l_1=l_2\) ; pour 2, la convergence avec les voisinages.<br><br><b>Correction.</b><br>1. Pour tout \(n\) : \(0\le d(l_1,l_2)\le d(l_1,x_n)+d(x_n,l_2)\) (inégalité triangulaire).<br>2. Le membre de droite tend vers 0 (\(x_n\to l_1\) et \(x_n\to l_2\)).<br>3. Donc \(d(l_1,l_2)=0\), d'où \(l_1=l_2\) (axiome de séparation d'une distance).<br>4. Non : \(X\) à deux points au moins, topologie grossière \(\{\emptyset,X\}\).<br>5. Le seul ouvert contenant \(x\) est \(X\), donc toute suite converge vers tout point (définition de la convergence).<br><br><b>Autre méthode</b> (séparation) : si \(l_1\ne l_2\), il existe des ouverts disjoints \(U\ni l_1\), \(V\ni l_2\) (métrique donc séparé) ; à partir d'un rang \(x_n\in U\cap V=\emptyset\) : absurde.<br><br><b>Piège :</b> en topologie générale il faut « séparé ».<br><b>Coquilles / points d'attention :</b> pas de « plus petites boules » (il n'y en a pas) ; l'ordre : la séparation donne les boules disjointes, puis la convergence met \(x_n\) dans les deux.
+  source: 'Énoncé : topologie/td/td2.pdf p.1 (Ex 3). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.9).'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
