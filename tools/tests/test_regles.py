@@ -1502,6 +1502,7 @@ def test_rythme_objectif_et_projection():
     assert r["fin_projetee"] == D(2026, 11, 24)                         # 2 restants à 1 par semaine
     texte = "\n".join(P.lignes_rythme(r, 1000))
     assert "1/3 exercices" in texte and "ALERTE" not in texte
+    assert "(plus 4 faits hors programme, 5 en tout)" in "\n".join(P.lignes_rythme({**r, "faits": 5}, 1000, True))
     assert "ALERTE" in "\n".join(P.lignes_rythme(r, 10))
     c0 = ctx([ex("v1")])
     r0 = P.rythme(c0, d, c0["exercices"], P._etats(c0["exercices"], [], d))

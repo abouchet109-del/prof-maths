@@ -995,6 +995,7 @@ def reprise_cours(ctx, plan) -> dict:
                  and (n["id"] in preuves or n.get("type") == "demonstration")}
     choix = sorted(ordre[:nb], key=lambda n: (E.MATIERES.index(n["matiere"]), E.cle_sc(_sc_notion(n)), n["id"]))
     return {"notions": choix, "total": len(notions), "tenues": len(tenues), "reste": len(reste), "cible": cible,
+            "vues": sum(bool(derniere(n["id"])) for n in notions),
             "demos": {n["id"] for n in choix} & avec_demo, "avec_demo": avec_demo, "ordre": ordre,
             "statuts": {n["id"]: statuts.get(n["id"], "tenue, à rafraîchir") for n in notions}}
 
@@ -1004,7 +1005,7 @@ def lignes_reprise_cours(ctx, plan) -> list[str]:
     if not q or not q["notions"]:
         return []
     L = [f"## Reprise du cours au programme ({len(q['notions'])} notions, dont {len(q['demos'])} avec démo)",
-         f"Tenues sur preuve : {q['tenues']}/{q['total']} ; il en reste {q['reste']}"
+         f"Déjà travaillées avec Claude : {q['vues']}/{q['total']}, dont {q['tenues']} tenues sur preuve ; il en reste {q['reste']}"
          + (f", à tenir le {q['cible']}." if q["cible"] else ".")]
     for m in E.MATIERES:
         ns = [n for n in q["notions"] if n["matiere"] == m]
@@ -1599,6 +1600,7 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
         return sum(reprise_partielle(e, qmap.get(e["id"]))["temps_min"] if etats[e["id"]]["etat"] == "a_revoir"
                    else e["temps_min"] for e in rs)
     return {"objectif": len(objectif), "acquis": len(objectif) - nb_reste, "reste": len(reste), "charge": charge,
+            "faits": sum(s["etat"] != "jamais" for s in etats.values()),
             "jours": jours, "fin": fin, "requis": math.ceil(r_reste * 7 / jours) if jours else None,
             "requis_fin": r_fin, "requis_reste": r_reste, "perdus": perdus, "matieres_reste": matieres(reste),
             "requis_matieres": [m for m in matieres(r_exos) if m not in matieres(perdus)], "fin_matieres": matieres(rs),
@@ -1610,7 +1612,9 @@ def rythme(ctx, d: dt.date, exos, etats, resultats=None) -> dict:
 
 def lignes_rythme(r, capacite: int, premier=False) -> list[str]:
     fait = "vus une première fois" if premier else "réussis seul une fois"
-    L = [f"- Objectif (annales, vital, important {fait}) : {r['acquis']}/{r['objectif']} exercices ; "
+    hors = r["faits"] - r["acquis"] if premier else 0          # 24/12/2026 : sinon le compte semble oublier des exercices faits
+    L = [f"- Objectif (annales, vital, important {fait}) : {r['acquis']}/{r['objectif']} exercices"
+         + (f" (plus {hors} faits hors programme, {r['faits']} en tout)" if hors > 0 else "") + " ; "
          f"au moins {r['charge']} min pour {capacite} min de capacité."]
     if not r["reste"]:
         return L + ["- Rythme : objectif atteint."]

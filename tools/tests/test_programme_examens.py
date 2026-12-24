@@ -82,7 +82,7 @@ def test_question_tenue_seulement_sur_preuve_recente_et_ancienne_alternee():
     def e(niveau, jour):
         return {"niveau": niveau, "maj": jour, "preuves": [{"date": jour, "source": "cours", "verdict": "juste"}]}
     q = questions({"n0": e("tenue", "2026-11-25"), "n1": e("tenue", "2026-11-10"), "n2": e("fragile", "2026-11-26")})
-    assert q["tenues"] == 1 and q["reste"] == 5
+    assert q["tenues"] == 1 and q["reste"] == 5 and q["vues"] == 3
     assert [n["id"] for n in q["ordre"]] == ["n2", "n1", "n3", "n4", "n5", "n0"]      # ancienne, nouvelle, …, tenue en dernier
     assert [n["id"] for n in q["notions"]] == ["n1", "n2", "n3"]
 
