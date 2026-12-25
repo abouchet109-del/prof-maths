@@ -77,3 +77,4 @@
 | 23/12/2026 | Corrigés sans source officielle rédigés d’avance par Claude pour la topologie (35 exercices, `matieres/topologie/corriges.pdf`), à la demande de l’utilisateur ; page affichée dans `NOW.md` | Pendant une séance |
 | 23/12/2026 | Jour allégé possible (`plafond: true` sur une exception `quota`) : le 23/12, 6 exercices au lieu de 11, à la demande de l’utilisateur ; le reste s’étale | (aucune) |
 | 24/12/2026 | `NOW.md` affiche aussi les exercices faits hors programme (total) et les notions déjà travaillées ; les 31 cartes d’exercices hors programme sont suspendues dans Anki (réactivables après les examens), à la demande de l’utilisateur | plan.py |
+| 25/12/2026 | `NOW.md` : énoncé absent de ce PC, renvoi au corrigé officiel (qui reprend l’énoncé) au lieu d’un lien mort ; les cartes « nouvelles » deviennent « cartes » (elles sont nouvelles ou en apprentissage) ; plus de « sur 0 jours de travail » une fois l’échéance du cours passée | plan.py |

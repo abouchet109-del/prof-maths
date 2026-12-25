@@ -1702,6 +1702,14 @@ def echeance(ctx, plan) -> list[str]:
 def _source(e) -> str:
     s = next((s for s in e.get("sources") or [] if s.get("fichier")), None)
     if s:
+        # 25/12/2026 : PDF d'énoncé absent de ce PC (`bibliotheque/` n'est pas versionnée) : les corrigés de Paris Cité
+        # reprennent l'énoncé, on renvoie donc au corrigé officiel plutôt qu'à un lien mort.
+        c = e.get("corrige") or {}
+        ref = c.get("ref") if isinstance(c.get("ref"), dict) else {}
+        biblio = E.RACINE / "bibliotheque"
+        if (c.get("statut") == "officiel" and ref.get("fichier") and not (biblio / s["fichier"]).exists()
+                and (biblio / ref["fichier"]).exists()):
+            return f"énoncé dans le corrigé ({s.get('numero')} ; {s['fichier']} absent de ce PC)"
         return f"{s['fichier']} p.{s.get('page')} ({s.get('numero')})"
     s = (e.get("sources") or [{}])[0]
     return f"{s.get('etab', '?')} : {s.get('numero', '?')}"
@@ -1945,10 +1953,10 @@ def rediger(ctx, plan, cartes) -> list[str]:
     d_abord = cartes.get("d_abord") or []
     if d_abord:
         # 02/12/2026 : paquet filtré à part, à apprendre AVANT le reste et avant les exercices du jour.
-        L += ["", f"## Anki — d'abord : le cours des exercices du jour ({len(d_abord)} nouvelles)",
+        L += ["", f"## Anki — d'abord : le cours des exercices du jour ({len(d_abord)} cartes)",
               "```", f"(({_requete(d_abord)}) (is:new or (is:learn -is:review))) -is:suspended", "```"]
     apprendre = [i for i in cartes["nouvelles"] + req if i not in set(d_abord)]
-    L += ["", f"## Anki — cours, à apprendre ensuite ({len(apprendre)} nouvelles"
+    L += ["", f"## Anki — cours, à apprendre ensuite ({len(apprendre)} cartes"
               + (f", dont {nrev} hors quota à revoir d'un coup (tag `hors_quota`)" if nrev else "")
               + (f" + {len(anciennes)} anciennes" if anciennes else "") + ")"]
     p = cartes.get("plafond")
@@ -1956,9 +1964,13 @@ def rediger(ctx, plan, cartes) -> list[str]:
         L.append((f"Notions du jour : {p['notions_requises']} pour les exercices du jour d'abord, puis "
                   if p.get("notions_requises") else "Notions du jour : ")
                  + f"{p.get('notions_jour', 0)} dans l'ordre du poly, sur un quota de {p['plafond']}"
-                 + f" (chaque notion avec toutes ses cartes). Il reste {p['restantes']} notions de cours à apprendre "
-                 f"(toutes matières) d'ici le {p['fin']}, sur {p['jours']} jours de travail"
-                 + (f" (minimum `notions_par_jour` : {p['base']})." if p["plafond"] == p["base"] else "."))
+                 + " (chaque notion avec toutes ses cartes). "
+                 # 25/12/2026 : échéance passée, « d'ici le …, sur 0 jours » ne veut plus rien dire
+                 + ("Cours au programme : toutes les notions ont été données." if not p["restantes"] else
+                    f"Il reste {p['restantes']} notions de cours à apprendre (toutes matières)"
+                    + (f" d'ici le {p['fin']}, sur {p['jours']} jours de travail" if p["jours"] else
+                       f", échéance du {p['fin']} passée")
+                    + (f" (minimum `notions_par_jour` : {p['base']})." if p["plafond"] == p["base"] else ".")))
     # Cartes du système : jamais une carte déjà apprise (en apprentissage : pas encore apprise). Anciennes notes :
     # sans filtre d'état, car une note hors ECG déjà apprise dans Anki se réapprend (règle du 18/11/2026).
     requete = " or ".join(([f"(({_requete(apprendre)}) (is:new or (is:learn -is:review)))"] if apprendre else [])
@@ -1979,7 +1991,7 @@ def rediger(ctx, plan, cartes) -> list[str]:
                          f"{x['restantes']} restantes, " + (f"environ {x['par_jour']} cartes par jour " if x.get("par_jour")
                                                             else "") + f"jusqu'au {x['fin']}" for x in infos) + ".",
               "```", f"({req_av}) -is:suspended", "```"]
-    L += ["", f"## Anki — exercices à revoir ({len(exos)} nouvelles)"]
+    L += ["", f"## Anki — exercices à revoir ({len(exos)} cartes)"]
     L += ["```", f"({_requete(exos)}) (is:new or (is:learn -is:review)) -is:suspended", "```",
           "Paquet filtré à part : cherche l'attaque avant de retourner la carte."] if exos else ["- (aucune)"]
     if plan.get("en_plus"):

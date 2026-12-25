@@ -1392,7 +1392,7 @@ def test_cartes_d_exercices_a_part_avec_leur_plafond():
     assert a["nouvelles"] == ["eT", "eM", "rev"]                  # le cours garde tout son plafond
     assert len(a["exercices"]) == 2 and set(a["exercices"]) <= {"x1", "x2", "x3"}
     texte = "\n".join(P.rediger(c, p, a))
-    assert "## Anki — exercices à revoir (2 nouvelles)" in texte
+    assert "## Anki — exercices à revoir (2 cartes)" in texte
     cours = texte.split("## Anki — cours, à apprendre")[1].split("## Anki — exercices")[0]
     assert "x1" not in cours and "x2" not in cours and "x3" not in cours
     # « tout le sujet du jour » : le cours seul
@@ -1612,7 +1612,7 @@ def test_notions_requises_et_sous_chapitre_sans_exercice():
     assert k["nouvelles"] == ["cA"] and k["requises"] == ["cB1", "cB2", "cC"]    # plafond 1, + 3 requises (pas cD)
     L = P.rediger(c, p, k)
     assert any("sous-chapitre sans exercice" in x and "`n-b`" in x for x in L)
-    assert any("d'abord : le cours des exercices du jour (4 nouvelles)" in x for x in L)    # 02/12/2026
+    assert any("d'abord : le cours des exercices du jour (4 cartes)" in x for x in L)    # 02/12/2026
     c["comprehension"] = {"notions": {"n-b": {"niveau": "tenue", "maj": "2026-11-03"}}}
     assert P.notions_sans_exercice(c, p) == []                                # déjà tenue : omise
 
@@ -1685,8 +1685,8 @@ def test_hors_quota_toutes_servies_sans_compter_comme_notions():
     assert k["requises"][-2:] == ["cL1", "cL2"] and "cD" not in k["requises"]   # toutes, mais pas cD (n-d normale)
     assert k["plafond"]["cartes_revues"] == 2 and k["plafond"]["notions_requises"] == 3
     L = P.rediger(c, p, k)
-    assert any("d'abord : le cours des exercices du jour (4 nouvelles)" in x for x in L)
-    assert any("à apprendre ensuite (2 nouvelles" in x and "dont 2 hors quota" in x for x in L)
+    assert any("d'abord : le cours des exercices du jour (4 cartes)" in x for x in L)
+    assert any("à apprendre ensuite (2 cartes" in x and "dont 2 hors quota" in x for x in L)
 
 
 def test_requises_d_une_autre_matiere_comptent_dans_le_quota_et_passent_d_abord():

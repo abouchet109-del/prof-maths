@@ -146,3 +146,18 @@ def test_relier_ne_touche_que_le_corrige_et_jamais_un_officiel(tmp_path):
     assert yaml.safe_load(texte)[0]["corrige"] == {"statut": "verifie", "ref": {"fichier": "c.pdf", "page": 5}}
     with pytest.raises(SystemExit):
         corriges.relier(f, {"b": 1}, "c.pdf")
+
+
+def test_enonce_absent_de_ce_pc_renvoie_au_corrige_officiel(tmp_path, monkeypatch):
+    """25/12/2026 : pas de lien mort vers un énoncé que ce PC n'a pas, si le corrigé officiel est là."""
+    monkeypatch.setattr(P.E, "RACINE", tmp_path)
+    td = tmp_path / "bibliotheque" / "td"
+    td.mkdir(parents=True)
+    e = {"sources": [{"fichier": "td/td1.pdf", "page": 1, "numero": "Ex 4"}],
+         "corrige": {"statut": "officiel", "ref": {"fichier": "td/td1-corrige.pdf", "page": None}}}
+    assert P._source(e) == "td/td1.pdf p.1 (Ex 4)"            # ni l'un ni l'autre : référence habituelle
+    (td / "td1-corrige.pdf").touch()
+    assert P._source(e) == "énoncé dans le corrigé (Ex 4 ; td/td1.pdf absent de ce PC)"
+    assert P._source({**e, "corrige": {**e["corrige"], "statut": "verifie"}}) == "td/td1.pdf p.1 (Ex 4)"
+    (td / "td1.pdf").touch()
+    assert P._source(e) == "td/td1.pdf p.1 (Ex 4)"
