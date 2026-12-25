@@ -334,6 +334,7 @@
   - proba-n-0002
   importance: secondaire
   justification: symétrique de td1-ex05 (liminf)
+  doublon_de: pro-td1-ex05   # 24/12/2026 : demande de l'utilisateur (même exercice côté liminf), ne plus le planifier
   difficulte: 2
   temps_min: 25
   indice_tableur: null

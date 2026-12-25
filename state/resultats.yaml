@@ -1111,3 +1111,50 @@
   points:
     Q1: 'refait après correction : « plus petites boules », logique inversée'
     Q2: contre-exemple (topologie grossière) lu en correction
+- date: 2026-12-24
+  exercice: pro-td1-ex01
+  resultat: reussi
+  palier_aide: 0
+  note: verdict de l'utilisateur ; arguments justes à l'oral avant le corrigé ; absurde inutile en Q1
+- date: 2026-12-24
+  exercice: pro-td1-ex02
+  resultat: aide
+  palier_aide: 4
+  note: 2 indices puis corrigé lu ; n'exprimait pas P({a}), P({b}), P({c}) en fonction de x et y
+- date: 2026-12-24
+  exercice: pro-td1-ex03
+  resultat: presque
+  palier_aide: 0
+  note: validé par l'utilisateur ; Q1 sautée, même raisonnement que l'ex 1
+  questions:
+    Q1: reussi
+    Q2: presque
+    Q3: presque
+  points:
+    Q2: bonne idée à l'oral (récurrence), pas rédigée
+    Q3: 'calcul juste, univers faux : confond tentative, événements et issues'
+- date: 2026-12-25
+  exercice: pro-td1-ex04
+  resultat: presque
+  palier_aide: 0
+  note: tranché par l'utilisateur après lecture du corrigé ; rédaction non vue
+- date: 2026-12-25
+  exercice: pro-td1-ex09
+  resultat: reussi
+  palier_aide: 0
+  note: verdict de l'utilisateur après lecture du corrigé ; rédaction non vue
+- date: 2026-12-25
+  exercice: pro-td2-ex04
+  resultat: aide
+  palier_aide: 4
+  note: rédaction non vue
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: aide
+    Q4: aide
+  points:
+    Q1: 'méthode rappelée puis fait seul ; a<0 : changement de variable décroissant'
+    Q2: moments pairs trouvés par Gamma ; passage de Γ(p+1/2) à (2p)!/(2^p p!) expliqué
+    Q3: 'pensait gamma : c''est une log-normale ; densité à refaire'
+    Q4: correction demandée directement
