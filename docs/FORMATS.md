@@ -290,7 +290,8 @@ Ce qu'il a raté en exercice, qui est réutilisable et qui n'est pas dans le pol
   essais: [{date: '2026-12-26', verdict: juste, extrait: "ce qu'il a dit"}]      # juste | partiel | faux
 ```
 - `acquis` : réponse `juste` sans aide, un autre jour que la création du point et que tout essai précédent. Un essai raté ensuite le rouvre.
-- `plan.points_du_jour` : 3 par jour au plus, encore ouverts, pas vus le jour même, matière pas encore examinée, le plus ancien d'abord. `NOW.md` les donne sous « Après le cours ».
+- `plan.points_sans_fin` (`reprise.py points --suite`) : s'il veut continuer, sans limite, jusqu'à ce qu'il dise stop ; ouverts pas vus du jour, puis notés du jour, puis ratés du jour sur un autre cas, puis acquis à rafraîchir.
+- `plan.points_du_jour` : 3 par jour d'office, encore ouverts, pas vus le jour même, matière pas encore examinée, le plus ancien d'abord. `NOW.md` les donne sous « Après le cours ».
 
 ## Résultat d'un exercice (`state/resultats.yaml`)
 `reussi` (seul), `aide` (réussi avec un indice), `presque` (pas loin avec l'aide), `non_fait` (ouvert, mais bloqué dès le début). Un exercice pas commencé n'a pas de ligne : il revient seul au prochain plan. Correspondance avec les tableurs : Réussi → `reussi`, Pas loin → `presque`, Loin et Non fait → `non_fait`.

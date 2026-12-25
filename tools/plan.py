@@ -1034,12 +1034,26 @@ def lignes_reprise_cours(ctx, plan) -> list[str]:
 def points_du_jour(ctx, d, nb=3) -> list[dict]:
     """25/12/2026 (demande de l'utilisateur) : points de méthode ratés en exercice (state/points.yaml), encore ouverts, à
     poser à froid après le cours : ni créés ni essayés le jour même, jamais une matière déjà passée ; d'abord ceux vus il
-    y a le plus longtemps, puis l'examen le plus proche. `nb` par jour au plus : le cours reste la priorité."""
-    def vu(p):
-        return max([str(p["cree"])] + [str(x["date"]) for x in p.get("essais") or []])
-    return sorted((p for p in ctx.get("points") or [] if p["statut"] == "ouvert" and vu(p) < str(d)
-                   and E.examen_matiere(ctx["dispo"], p["matiere"]) > d), 
-                  key=lambda p: (vu(p), E.examen_matiere(ctx["dispo"], p["matiere"]), p["id"]))[:nb]
+    y a le plus longtemps, puis l'examen le plus proche. `nb` par jour prévus d'office : le cours reste la priorité (`points_sans_fin` s'il veut continuer)."""
+    return [p for p in points_sans_fin(ctx, d) if p["statut"] == "ouvert" and _vu_point(p) < str(d)][:nb]
+
+
+def _vu_point(p) -> str:
+    return max([str(p["cree"])] + [str(x["date"]) for x in p.get("essais") or []])
+
+
+def points_sans_fin(ctx, d) -> list[dict]:
+    """25/12/2026 (demande de l'utilisateur : « à l'infini aussi », comme le cours) : tous les points de méthode, dans
+    l'ordre où les poser, jamais à court. Les ouverts pas vus aujourd'hui, puis ceux notés aujourd'hui et pas encore
+    essayés, puis ceux ratés aujourd'hui (sur un autre cas), puis les acquis et les justes du jour, à rafraîchir."""
+    def rang(p):
+        du_jour = [x for x in p.get("essais") or [] if str(x["date"]) == str(d)]
+        if p["statut"] == "acquis" or (du_jour and du_jour[-1]["verdict"] == "juste"):
+            return 3
+        return 2 if du_jour else 1 if _vu_point(p) >= str(d) else 0
+    return sorted((p for p in ctx.get("points") or [] if E.examen_matiere(ctx["dispo"], p["matiere"]) > d),
+                  key=lambda p: (rang(p), _vu_point(p), len(p.get("essais") or []),
+                                 E.examen_matiere(ctx["dispo"], p["matiere"]), p["id"]))
 
 
 def lignes_points(ctx, plan) -> list[str]:

@@ -11,6 +11,8 @@ suite et garde ce qui a été prouvé au fur et à mesure (rien n'est perdu si l
 
 Points de méthode ratés en exercice, qui ne sont pas dans le cours (state/points.yaml, 25/12/2026), après le cours :
   reprise.py points [--tous]                  ceux à poser aujourd'hui ; --tous : la liste entière avec l'avancement
+  reprise.py points --suite [--nb 5] [--sauf pt-001,pt-002]      sans fin, jusqu'à ce qu'il dise stop : relancer après
+      chaque lot ; --sauf : posés dans le lot d'avant (ignoré s'il ne reste qu'eux)
   reprise.py point-ajouter <exercice> "<point>" [--question Q2]
   reprise.py point-noter <id> <juste|partiel|faux> --vu "ce qu'il a dit" [--aide]
       `juste` sans aide, un autre jour que le dernier raté : le point est acquis et ne revient plus
@@ -131,15 +133,21 @@ def _ecrire_points(chemin: Path, pts):
                       encoding="utf-8", newline="\n")
 
 
-def lignes_points(ctx, d: dt.date, tous=False) -> list[str]:
+def lignes_points(ctx, d: dt.date, tous=False, sans_fin=False, nb=5, sauf=()) -> list[str]:
     pts = ctx.get("points") or []
     choix = pts if tous else P.points_du_jour(ctx, d)
+    if sans_fin:
+        file = P.points_sans_fin(ctx, d)
+        choix = ([p for p in file if p["id"] not in set(sauf)] or file)[:nb]
     acquis = sum(p["statut"] == "acquis" for p in pts)
     return [f"Points de méthode : {acquis} acquis sur {len(pts)}."] + [
         f"- {p['id']} · {P.NOMS[p['matiere']]} · {p['exercice']}{' ' + p['question'] if p.get('question') else ''} · "
         f"{p['point']} · {p['statut']}, {len(p['essais'])} essai(s)"
         + (f", dernier : {p['essais'][-1]['verdict']} le {p['essais'][-1]['date']}" if p["essais"] else "")
-        for p in choix] + ([] if choix else ["- (aucun à poser aujourd'hui)"])
+        for p in choix] + ([] if choix else ["- (aucun à poser aujourd'hui)"]) + (
+        ["Un cas nouveau à chaque fois, jamais l'énoncé de l'exercice ni une question déjà posée. Noter chaque réponse "
+         "(`point-noter`), puis relancer `points --suite --sauf <ceux du lot>` sans demander s'il continue : lui seul dit stop."]
+        if sans_fin and choix else [] if tous else ["S'il veut continuer après ceux-là : `points --suite` (sans fin)."])
 
 
 def main():
@@ -160,6 +168,9 @@ def main():
     n.add_argument("--exercice")
     t = sp.add_parser("points")
     t.add_argument("--tous", action="store_true")
+    t.add_argument("--suite", action="store_true")
+    t.add_argument("--nb", type=int, default=5)
+    t.add_argument("--sauf", default="")
     aj = sp.add_parser("point-ajouter")
     aj.add_argument("exercice")
     aj.add_argument("point")
@@ -174,7 +185,7 @@ def main():
     if a.cmd.startswith("point"):
         chemin = E.RACINE / "state" / "points.yaml"
         if a.cmd == "points":
-            print("\n".join(lignes_points(P.contexte(), d, a.tous)))
+            print("\n".join(lignes_points(P.contexte(), d, a.tous, a.suite, a.nb, [x for x in a.sauf.split(",") if x])))
             return
         try:
             if a.cmd == "point-ajouter":

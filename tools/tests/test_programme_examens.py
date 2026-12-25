@@ -204,3 +204,19 @@ def test_confusion_de_cours_notee_pendant_un_exercice(tmp_path):
     f.write_text("style: []\nnotions:\n  n-a: {niveau: fragile, preuves: []}\n", encoding="utf-8")
     c = R.noter(f, {"n-a": {}}, "n-a", "fragile", "dit que", D(2026, 11, 25), confusion="confond", exercice="vital")
     assert c["preuves"][-1]["exercice"] == "vital" and P.cours_rate_en_exercice(c, "2026-11-24")
+
+
+def test_points_de_methode_sans_fin():
+    """25/12/2026 : jamais à court ; un point acquis ou juste du jour ne revient qu'après tous les autres."""
+    p = lambda i, essais=(), statut="ouvert", cree="2026-11-20": {  # noqa: E731
+        "id": i, "exercice": "vital", "matiere": "topologie", "point": i, "cree": cree, "statut": statut,
+        "essais": [{"date": d, "verdict": v} for d, v in essais]}
+    c, d = monde(), D(2026, 11, 25)
+    c["points"] = [p("pt-001", [("2026-11-21", "juste")], "acquis"), p("pt-002", [("2026-11-25", "partiel")]),
+                   p("pt-003", cree="2026-11-25"), p("pt-004"), p("pt-005", [("2026-11-25", "faux"), ("2026-11-25", "juste")])]
+    ids = lambda ps: [x["id"] for x in ps]  # noqa: E731
+    assert ids(P.points_sans_fin(c, d)) == ["pt-004", "pt-003", "pt-002", "pt-001", "pt-005"]
+    assert ids(P.points_du_jour(c, d)) == ["pt-004"]
+    L = "\n".join(R.lignes_points(c, d, sans_fin=True, nb=2, sauf=["pt-004", "pt-003"]))
+    assert "pt-002" in L and "pt-001" in L and "pt-004" not in L
+    assert "pt-004" in "\n".join(R.lignes_points(c, d, sans_fin=True, sauf=ids(c["points"])))      # reprend du début
