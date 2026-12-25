@@ -94,6 +94,29 @@ def verifier_comprehension(data, notions, exos, aujourdhui=None) -> list[str]:
     return erreurs
 
 
+def verifier_points(data, exos) -> list[str]:
+    """`state/points.yaml` (25/12/2026) : points de méthode, écrits par `tools/reprise.py`."""
+    if not isinstance(data or [], list) or not all(isinstance(p, dict) for p in data or []):
+        return ["points.yaml : liste d'entrées attendue"]
+    erreurs, vus = [], set()
+    for p in data or []:
+        ou = f"points.yaml {p.get('id')}"
+        if not re.fullmatch(r"pt-\d{3,}", str(p.get("id"))) or p.get("id") in vus:
+            erreurs.append(f"{ou} : id invalide ou en double")
+        vus.add(p.get("id"))
+        if (exos.get(p.get("exercice")) or {}).get("matiere", "?") != p.get("matiere"):
+            erreurs.append(f"{ou} : exercice inconnu ou d'une autre matière ({p.get('exercice')})")
+        if p.get("statut") not in ("ouvert", "acquis") or not p.get("point") or not _date_valide(p.get("cree")):
+            erreurs.append(f"{ou} : statut, point ou date de création invalide")
+        essais = p.get("essais")
+        if not isinstance(essais, list) or not all(isinstance(x, dict) and _date_valide(x.get("date")) and x.get("verdict") in (
+                "juste", "partiel", "faux") for x in essais):
+            erreurs.append(f"{ou} : essais invalides")
+        elif p.get("statut") == "acquis" and (not essais or essais[-1]["verdict"] != "juste"):
+            erreurs.append(f"{ou} : acquis sans un dernier essai juste")
+    return erreurs
+
+
 def verifier_intuition(data, exos) -> list[str]:
     """`state/intuition.yaml` : `{matiere: [{id, raison}]}` (écrit par la session qui choisit les exercices d'intuition)."""
     if not data:
@@ -377,6 +400,7 @@ def verifier(racine=E.RACINE) -> list[str]:
     erreurs += verifier_comprehension(charges.get(racine / "state" / "comprehension.yaml"), notions, exos)
 
     # 5 quinquies. exercices d'intuition (15/12/2026) : le fichier absent ou vide est valide
+    erreurs += verifier_points(charges.get(racine / "state" / "points.yaml"), exos)
     erreurs += verifier_intuition(charges.get(racine / "state" / "intuition.yaml"), exos)
 
     # 5 sexies. 16/12/2026 : les sous-chapitres de départ de dispo.yaml existent (faute de frappe = règle sans effet)

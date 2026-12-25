@@ -69,6 +69,7 @@ def contexte(racine=E.RACINE) -> dict:
         "seances": E.charger_yaml(racine / "state" / "seance.yaml", {}),
         "exportees": charger_exportees(racine),
         "comprehension": E.charger_yaml(racine / "state" / "comprehension.yaml", {}),
+        "points": E.charger_yaml(racine / "state" / "points.yaml", []),
         "intuition": E.charger_yaml(racine / "state" / "intuition.yaml", {}),     # 15/12/2026 (écrit par une autre session)
     })
 
@@ -942,6 +943,14 @@ def cours_du_jour(ctx, plan) -> list[dict]:
     return [ctx["notions"][n] for n in vues if n in ctx["notions"]][:n_max]
 
 
+def cours_rate_en_exercice(c, debut) -> bool:
+    """Une confusion ouverte depuis `debut`, montrée par un exercice, et rien de prouvé sur la notion après ce jour-là."""
+    preuves = (c or {}).get("preuves") or []
+    dernier = max((str(p["date"]) for p in preuves), default="")
+    return any(str(x["date"]) == dernier >= str(debut) and any(str(p["date"]) == dernier and p.get("source") == "exercice"
+                                                              for p in preuves) for x in _ouvertes(c or {}))
+
+
 def reprise_cours(ctx, plan) -> dict:
     """23/12/2026 (`dispo.reprise_cours: {debut, apres}`, demande de l'utilisateur) : notions du programme reprises
     chaque jour, pour toutes les tenir à la date de `fin_programme`. À faire : les notions pas encore `tenue` ou `reliee`
@@ -986,16 +995,21 @@ def reprise_cours(ctx, plan) -> dict:
     ratees = par_date(n for n in reste if derniere(n["id"]) >= max(debut, str(d)))
     k = min(len(anciennes), len(nouvelles))
     ordre = [n for paire in zip(anciennes, nouvelles) for n in paire] + anciennes[k:] + nouvelles[k:]
+    # 25/12/2026 (demande de l'utilisateur) : cours mal compris révélé par un exercice, pas encore reposé : en premier.
+    urgentes = {n["id"] for n in ordre if cours_rate_en_exercice(comp.get(n["id"]), debut)}
+    ordre.sort(key=lambda n: n["id"] not in urgentes)
     if cible and not veille:
         nb = min(nb, len(ordre))          # la part du jour ne redonne pas ce qui a déjà été vu aujourd'hui
     ordre += ratees + par_date(n for n in notions if n["id"] in tenues)
     statuts = {n["id"]: s for s, ns in (("nouvelle", nouvelles), ("ancienne pas tenue", anciennes),
                                         ("ratée aujourd'hui", ratees)) for n in ns}
+    statuts.update({i: "à poser en premier : cours raté dans un exercice" for i in urgentes})
     avec_demo = {n["id"] for n in notions if n["matiere"] != "mesure"
                  and (n["id"] in preuves or n.get("type") == "demonstration")}
     choix = sorted(ordre[:nb], key=lambda n: (E.MATIERES.index(n["matiere"]), E.cle_sc(_sc_notion(n)), n["id"]))
     return {"notions": choix, "total": len(notions), "tenues": len(tenues), "reste": len(reste), "cible": cible,
             "vues": sum(bool(derniere(n["id"])) for n in notions),
+            "urgentes": [n["id"] for n in choix if n["id"] in urgentes],
             "demos": {n["id"] for n in choix} & avec_demo, "avec_demo": avec_demo, "ordre": ordre,
             "statuts": {n["id"]: statuts.get(n["id"], "tenue, à rafraîchir") for n in notions}}
 
@@ -1007,12 +1021,32 @@ def lignes_reprise_cours(ctx, plan) -> list[str]:
     L = [f"## Reprise du cours au programme ({len(q['notions'])} notions, dont {len(q['demos'])} avec démo)",
          f"Déjà travaillées avec Claude : {q['vues']}/{q['total']}, dont {q['tenues']} tenues sur preuve ; il en reste {q['reste']}"
          + (f", à tenir le {q['cible']}." if q["cible"] else ".")]
+    if q["urgentes"]:
+        L.append("- **En premier**, cours raté dans un exercice : " + " ; ".join(f"`{i}`" for i in q["urgentes"]))
     for m in E.MATIERES:
         ns = [n for n in q["notions"] if n["matiere"] == m]
         if ns:
             L.append(f"- {NOMS[m]} : " + " ; ".join(f"`{n['id']}` {_court(n['titre'], 45)}"
                                                     + (" **(démo)**" if n["id"] in q["demos"] else "") for n in ns))
     return L
+
+
+def points_du_jour(ctx, d, nb=3) -> list[dict]:
+    """25/12/2026 (demande de l'utilisateur) : points de méthode ratés en exercice (state/points.yaml), encore ouverts, à
+    poser à froid après le cours : ni créés ni essayés le jour même, jamais une matière déjà passée ; d'abord ceux vus il
+    y a le plus longtemps, puis l'examen le plus proche. `nb` par jour au plus : le cours reste la priorité."""
+    def vu(p):
+        return max([str(p["cree"])] + [str(x["date"]) for x in p.get("essais") or []])
+    return sorted((p for p in ctx.get("points") or [] if p["statut"] == "ouvert" and vu(p) < str(d)
+                   and E.examen_matiere(ctx["dispo"], p["matiere"]) > d), 
+                  key=lambda p: (vu(p), E.examen_matiere(ctx["dispo"], p["matiere"]), p["id"]))[:nb]
+
+
+def lignes_points(ctx, plan) -> list[str]:
+    pts = [] if plan["info"]["off"] else points_du_jour(ctx, plan["date"])
+    return ["", f"## Après le cours : points de méthode de tes exercices ({len(pts)}, pas des questions de cours)"] + [
+        f"- `{p['id']}` {p['point']} · raté dans `{p['exercice']}`{' ' + p['question'] if p.get('question') else ''}"
+        for p in pts] if pts else []
 
 
 # ------------------------------------------------------------------ Anki
@@ -1942,6 +1976,7 @@ def rediger(ctx, plan, cartes) -> list[str]:
             L.append(_court("- Avant les exercices qui suivent, à voir aussi (sous-chapitre sans exercice) : "
                             + " ; ".join(f"`{n['id']}` {_court(n['titre'], 35)}" for n in sans_exo[:4])
                             + (f" ; + {len(sans_exo) - 4}" if len(sans_exo) > 4 else ""), 300))
+        L += lignes_points(ctx, plan)
         rech = recherche_sujet(sujet, ctx.get("couverture"), ctx["cartes"])
         L += ["", "## Anki — tout le sujet du jour"]
         L += ["```", rech, "```"] if rech else ["- (aucune carte pour ces notions)"]

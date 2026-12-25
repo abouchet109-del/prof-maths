@@ -161,3 +161,46 @@ def test_enonce_absent_de_ce_pc_renvoie_au_corrige_officiel(tmp_path, monkeypatc
     assert P._source({**e, "corrige": {**e["corrige"], "statut": "verifie"}}) == "td/td1.pdf p.1 (Ex 4)"
     (td / "td1.pdf").touch()
     assert P._source(e) == "td/td1.pdf p.1 (Ex 4)"
+
+
+def test_point_de_methode_acquis_seulement_a_froid_et_pose_apres_le_cours(tmp_path):
+    """25/12/2026 : créé le 24 ; le jour même il n'est pas posé ; aidé puis juste le même jour ne suffit pas."""
+    f, exos = tmp_path / "points.yaml", {"vital": {"matiere": "topologie"}}
+    c = monde(reprise_cours={"debut": "2026-11-24", "apres": 2})
+    lire = lambda: yaml.safe_load(f.read_text(encoding="utf-8"))  # noqa: E731
+    assert R.ajouter_point(f, exos, "vital", "retirer les pairs", D(2026, 11, 24), "Q2")["id"] == "pt-001"
+    for mauvais in (("vital", "retirer les pairs"), ("absent", "x")):
+        with pytest.raises(ValueError):
+            R.ajouter_point(f, exos, *mauvais, D(2026, 11, 24))
+    c["points"] = lire()
+    assert P.points_du_jour(c, D(2026, 11, 24)) == [] and len(P.points_du_jour(c, D(2026, 11, 25))) == 1
+    assert R.noter_point(f, "pt-001", "juste", "aidé", D(2026, 11, 25), aide=True)["essais"][-1]["verdict"] == "partiel"
+    assert R.noter_point(f, "pt-001", "juste", "vient d'être aidé", D(2026, 11, 25))["statut"] == "ouvert"
+    assert R.noter_point(f, "pt-001", "juste", "seul, à froid", D(2026, 11, 26))["statut"] == "acquis"
+    c["points"] = lire()
+    assert P.points_du_jour(c, D(2026, 11, 27)) == [] and C.verifier_points(lire(), exos) == []
+    assert R.noter_point(f, "pt-001", "faux", "oublié", D(2026, 11, 28))["statut"] == "ouvert"
+    assert C.verifier_points([{**lire()[0], "statut": "acquis"}], exos)          # acquis sur un essai faux : refusé
+    c["points"] = lire()
+    L = P.rediger(c, p := P.plan_jour(c, D(2026, 11, 30)), P.anki(c, p))
+    titres = [x for x in L if x.startswith("## ")]
+    i = next(k for k, x in enumerate(titres) if x.startswith("## Après le cours"))
+    assert titres[i - 1].startswith(("## Reprise du cours", "## Cours"))
+
+
+def test_cours_rate_dans_un_exercice_pose_en_premier_puis_rentre_dans_le_rang():
+    c = lambda *preuves, statut="ouverte": {"confusions": [{"date": "2026-11-25", "texte": "x", "statut": statut}],  # noqa: E731
+                                            "preuves": [{"date": d, "source": s} for d, s in preuves]}
+    ex, cours = ("2026-11-25", "exercice"), ("2026-11-25", "cours")
+    assert P.cours_rate_en_exercice(c(ex), "2026-11-24") and P.cours_rate_en_exercice(c(cours, ex), "2026-11-24")
+    assert not P.cours_rate_en_exercice(c(cours), "2026-11-24")                          # confusion vue au cours : rotation
+    assert not P.cours_rate_en_exercice(c(ex, ("2026-11-26", "cours")), "2026-11-24")    # déjà reposée depuis
+    assert not P.cours_rate_en_exercice(c(ex), "2026-11-26")                             # d'avant la reprise de cours
+    assert not P.cours_rate_en_exercice(c(ex, statut="reparee"), "2026-11-24") and not P.cours_rate_en_exercice(None, "x")
+
+
+def test_confusion_de_cours_notee_pendant_un_exercice(tmp_path):
+    f = tmp_path / "c.yaml"
+    f.write_text("style: []\nnotions:\n  n-a: {niveau: fragile, preuves: []}\n", encoding="utf-8")
+    c = R.noter(f, {"n-a": {}}, "n-a", "fragile", "dit que", D(2026, 11, 25), confusion="confond", exercice="vital")
+    assert c["preuves"][-1]["exercice"] == "vital" and P.cours_rate_en_exercice(c, "2026-11-24")

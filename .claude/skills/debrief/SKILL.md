@@ -46,6 +46,11 @@ Demander, en un seul message, pour chaque exercice du plan : le niveau, le temps
   - Étiquettes : celles de l'énoncé (`Q1`, `Q2a`…), réutilisées à l'identique d'une séance à l'autre. Pour une partie de question qu'on peut refaire seule, `Q1-directe`, `Q1-reciproque` : écrire alors toutes ses parties ; elles remplacent `Q1`.
   - Ne jamais éditer `state/resultats.yaml` à la main, ni réécrire une ancienne ligne.
 
+- **Point de méthode à reposer** (règle du 25/12/2026 ; ne pas redoubler ce qui a été noté en séance : `tools/reprise.py points --tous`) : pour un exercice non réussi seul, trier la cause du blocage.
+  - Elle vient du **cours** (définition, théorème, hypothèse) : `confusions` de la notion (§3), avec une `preuve` du jour `source: exercice` : le plan la repose en premier à la séance suivante.
+  - C'est une **méthode ou un calcul réutilisable, absent du poly** (ex. produit des impairs, bornes d'un changement de variable) : `.venv/Scripts/python.exe tools/reprise.py point-ajouter <exercice> "<ce qu'il faut savoir faire>" [--question Q2]`, 2 par exercice au plus, aussi en log rapide. Il sera reposé à froid après le cours, jusqu'à être acquis.
+  - Coquille ou détail propre à l'énoncé : ni l'un ni l'autre, le `--point` du résultat suffit.
+
 ## 3. Évaluer la compréhension
 
 1. **Pour chaque notion travaillée** (cours, « À consolider », notions des exercices faits), relire dans la conversation ce qu'il a dit : ses explications, ses questions, ses raisonnements en exercice, les aides qu'il a demandées, et pour chaque exercice non réussi seul la **cause du blocage** trouvée en séance (notion pas tenue, lien pas fait, méthode pas reconnue : elle va dans `confusions` ou `liens_manquants`) et ce qu'il a dit en retenir. Ses questions ne donnent pas de cartes : elles montrent où sa compréhension s'arrête.
@@ -99,7 +104,7 @@ Le debrief ne régénère aucun plan. Il écrit ce qui s'est réellement passé.
    - les cartes apprises dans la séance, lues dans Anki (ou « Anki fermé » : non relevées) ;
    - la marge recalculée.
 3. `.venv/Scripts/python.exe tools/check.py`. **Pas de commit tant qu'il échoue.**
-4. `git add` avec des chemins explicites : `journal/<date>.md`, `state/comprehension.yaml`, `state/` (dont `a_revoir.yaml`, `seance.yaml`), `matieres/*/cartes.yaml` et `notions.yaml` touchés, `anki/registre.csv`, `NOW.md`.
+4. `git add` avec des chemins explicites : `journal/<date>.md`, `state/comprehension.yaml`, `state/` (dont `a_revoir.yaml`, `points.yaml`, `seance.yaml`), `matieres/*/cartes.yaml` et `notions.yaml` touchés, `anki/registre.csv`, `NOW.md`.
 5. `git commit -m "debrief: <date>"`, un seul commit, puis `git push`.
 
 ## 6. Clore (3 à 5 lignes)

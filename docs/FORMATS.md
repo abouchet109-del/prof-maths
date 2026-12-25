@@ -276,6 +276,22 @@ Ensembles : **à consolider** = niveau `inconnue`, `recitee` ou `fragile`, ou au
 
 **(e) `check.py`** refuse : un fichier dont la racine n'a pas exactement `notions` (dict) et `style` (liste de 6 chaînes au plus) ; un id de notion inconnu (clé ou `vers`), ou `vers` égal à la clé ; un `niveau` hors des cinq ; un `statut` hors `ouverte|reparee` ; une `source` hors `cours|exercice|question`, un `verdict` hors `juste|partiel|faux` ; un `exercice` inconnu ; une date (`maj`, confusions, preuves) qui n'est pas AAAA-MM-JJ valide ou qui est postérieure à aujourd'hui ; plus de 6 preuves ou 8 confusions ; un `extrait` de plus de 160 caractères ; `tenue` ou `reliee` avec une confusion ouverte ; `reliee` sans `liens`. Le fichier absent ou `notions: {}` est valide.
 
+## Points de méthode (`state/points.yaml`, 25/12/2026)
+Ce qu'il a raté en exercice, qui est réutilisable et qui n'est pas dans le poly. Une incompréhension du cours va dans `confusions` de `comprehension.yaml`, pas ici. Écrit seulement par `tools/reprise.py`.
+
+```yaml
+- id: pt-001
+  exercice: pro-td2-ex04
+  matiere: proba
+  question: Q2                 # facultatif
+  point: "…"                   # ce qu'il faut savoir faire, 160 caractères au plus
+  cree: '2026-12-25'
+  statut: ouvert               # ouvert | acquis
+  essais: [{date: '2026-12-26', verdict: juste, extrait: "ce qu'il a dit"}]      # juste | partiel | faux
+```
+- `acquis` : réponse `juste` sans aide, un autre jour que la création du point et que tout essai précédent. Un essai raté ensuite le rouvre.
+- `plan.points_du_jour` : 3 par jour au plus, encore ouverts, pas vus le jour même, matière pas encore examinée, le plus ancien d'abord. `NOW.md` les donne sous « Après le cours ».
+
 ## Résultat d'un exercice (`state/resultats.yaml`)
 `reussi` (seul), `aide` (réussi avec un indice), `presque` (pas loin avec l'aide), `non_fait` (ouvert, mais bloqué dès le début). Un exercice pas commencé n'a pas de ligne : il revient seul au prochain plan. Correspondance avec les tableurs : Réussi → `reussi`, Pas loin → `presque`, Loin et Non fait → `non_fait`.
 

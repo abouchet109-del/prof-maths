@@ -5,8 +5,15 @@ suite et garde ce qui a été prouvé au fur et à mesure (rien n'est perdu si l
       notions suivantes : une ancienne pas encore tenue, une nouvelle, et ainsi de suite ; puis celles ratées aujourd'hui ;
       puis, quand tout est tenu, les plus anciennes. --sauf : déjà vues dans la conversation, pas encore notées
   reprise.py noter <id> <inconnue|recitee|fragile|tenue|reliee> --vu "ce qu'il a dit ou fait"
-      [--confusion "..."] [--reparee] [--vision "ses mots"]
-      preuve datée du jour dans state/comprehension.yaml ; --reparee : ses confusions ouvertes sont réparées (à froid)
+      [--confusion "..."] [--reparee] [--vision "ses mots"] [--exercice <id>]
+      preuve datée du jour dans state/comprehension.yaml ; --reparee : ses confusions ouvertes sont réparées (à froid) ;
+      --exercice : c'est un exercice qui l'a montré ; avec --confusion, la notion passe en premier à la séance suivante
+
+Points de méthode ratés en exercice, qui ne sont pas dans le cours (state/points.yaml, 25/12/2026), après le cours :
+  reprise.py points [--tous]                  ceux à poser aujourd'hui ; --tous : la liste entière avec l'avancement
+  reprise.py point-ajouter <exercice> "<point>" [--question Q2]
+  reprise.py point-noter <id> <juste|partiel|faux> --vu "ce qu'il a dit" [--aide]
+      `juste` sans aide, un autre jour que le dernier raté : le point est acquis et ne revient plus
 """
 from __future__ import annotations
 
@@ -20,6 +27,10 @@ import yaml
 import etat as E
 import plan as P
 
+ENTETE_POINTS = """# Points de méthode ratés en exercice et absents du cours, reposés à froid APRÈS le cours du jour (25/12/2026).
+# Écrit par `tools/reprise.py point-ajouter` et `point-noter`, jamais à la main. Une incompréhension du cours n'est pas
+# ici : elle va dans `confusions` de state/comprehension.yaml. Format : docs/FORMATS.md, « Points de méthode ».
+"""
 VERDICTS = {"inconnue": "faux", "recitee": "partiel", "fragile": "partiel", "tenue": "juste", "reliee": "juste"}
 
 
@@ -43,7 +54,8 @@ def lignes_suite(ctx, d, nb=5, sauf=(), matiere=None) -> list[str]:
     return L + ([] if ns else ["- (aucune notion)"])
 
 
-def noter(chemin: Path, notions, i, niveau, vu, d: dt.date, confusion=None, reparee=False, vision=None) -> dict:
+def noter(chemin: Path, notions, i, niveau, vu, d: dt.date, confusion=None, reparee=False, vision=None,
+           exercice=None) -> dict:
     """Ajoute une preuve et fixe le niveau ; ValueError si les règles de docs/FORMATS.md sont violées."""
     if i not in notions:
         raise ValueError(f"notion inconnue : {i}")
@@ -67,14 +79,67 @@ def noter(chemin: Path, notions, i, niveau, vu, d: dt.date, confusion=None, repa
         raise ValueError(f"{niveau} impossible, confusion ouverte (--reparee si elle l'est) : " + " ; ".join(ouvertes))
     if niveau == "reliee" and not c.get("liens"):
         raise ValueError("reliee : il faut un lien (`liens`), à écrire au debrief ; noter `tenue`")
-    c["preuves"] = ((c.get("preuves") or []) + [{"date": str(d), "source": "cours", "verdict": VERDICTS[niveau],
-                                                 "extrait": vu}])[-6:]
+    c["preuves"] = ((c.get("preuves") or []) + [{"date": str(d), "source": "exercice" if exercice else "cours",
+                                                 **({"exercice": exercice} if exercice else {}),
+                                                 "verdict": VERDICTS[niveau], "extrait": vu}])[-6:]
     c.update(niveau=niveau, maj=str(d))
     if vision:
         c["vision"] = vision
     chemin.write_text(texte[:pos] + yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=1000),
                       encoding="utf-8", newline="\n")
     return c
+
+
+def ajouter_point(chemin: Path, exos, exercice, texte, d: dt.date, question=None) -> dict:
+    """Nouveau point `ouvert` ; ValueError si l'exercice est inconnu ou le point déjà noté pour cette question."""
+    if exercice not in exos:
+        raise ValueError(f"exercice inconnu : {exercice}")
+    if not texte.strip() or len(texte) > 160:
+        raise ValueError("point : une ligne, 160 caractères au plus")
+    pts = E.charger_yaml(chemin, []) or []
+    if any(p["exercice"] == exercice and p["point"] == texte for p in pts):
+        raise ValueError("ce point est déjà noté")
+    p = {"id": f"pt-{max((int(x['id'][3:]) for x in pts), default=0) + 1:03d}", "exercice": exercice,
+         "matiere": exos[exercice]["matiere"], **({"question": question} if question else {}), "point": texte,
+         "cree": str(d), "statut": "ouvert", "essais": []}
+    _ecrire_points(chemin, pts + [p])
+    return p
+
+
+def noter_point(chemin: Path, i, verdict, vu, d: dt.date, aide=False) -> dict:
+    """Ajoute un essai. Acquis seulement à froid : `juste`, sans aide, et ni créé ni raté le jour même."""
+    pts = E.charger_yaml(chemin, []) or []
+    p = next((x for x in pts if x["id"] == i), None)
+    if p is None:
+        raise ValueError(f"point inconnu : {i}")
+    if not vu.strip() or len(vu) > 160:
+        raise ValueError("--vu : une ligne, 160 caractères au plus")
+    if aide and verdict == "juste":
+        verdict = "partiel"
+    froid = str(p["cree"]) < str(d) and not any(str(x["date"]) == str(d) for x in p["essais"])
+    p["essais"].append({"date": str(d), "verdict": verdict, "extrait": vu})
+    if verdict != "juste":
+        p["statut"] = "ouvert"
+    elif froid:
+        p["statut"] = "acquis"
+    _ecrire_points(chemin, pts)
+    return p
+
+
+def _ecrire_points(chemin: Path, pts):
+    chemin.write_text(ENTETE_POINTS + yaml.safe_dump(pts, allow_unicode=True, sort_keys=False, width=1000),
+                      encoding="utf-8", newline="\n")
+
+
+def lignes_points(ctx, d: dt.date, tous=False) -> list[str]:
+    pts = ctx.get("points") or []
+    choix = pts if tous else P.points_du_jour(ctx, d)
+    acquis = sum(p["statut"] == "acquis" for p in pts)
+    return [f"Points de méthode : {acquis} acquis sur {len(pts)}."] + [
+        f"- {p['id']} · {P.NOMS[p['matiere']]} · {p['exercice']}{' ' + p['question'] if p.get('question') else ''} · "
+        f"{p['point']} · {p['statut']}, {len(p['essais'])} essai(s)"
+        + (f", dernier : {p['essais'][-1]['verdict']} le {p['essais'][-1]['date']}" if p["essais"] else "")
+        for p in choix] + ([] if choix else ["- (aucun à poser aujourd'hui)"])
 
 
 def main():
@@ -92,14 +157,43 @@ def main():
     n.add_argument("--confusion")
     n.add_argument("--reparee", action="store_true")
     n.add_argument("--vision")
+    n.add_argument("--exercice")
+    t = sp.add_parser("points")
+    t.add_argument("--tous", action="store_true")
+    aj = sp.add_parser("point-ajouter")
+    aj.add_argument("exercice")
+    aj.add_argument("point")
+    aj.add_argument("--question")
+    no = sp.add_parser("point-noter")
+    no.add_argument("id")
+    no.add_argument("verdict", choices=["juste", "partiel", "faux"])
+    no.add_argument("--vu", required=True)
+    no.add_argument("--aide", action="store_true")
     a = p.parse_args()
     d = dt.date.today()
+    if a.cmd.startswith("point"):
+        chemin = E.RACINE / "state" / "points.yaml"
+        if a.cmd == "points":
+            print("\n".join(lignes_points(P.contexte(), d, a.tous)))
+            return
+        try:
+            if a.cmd == "point-ajouter":
+                pt = ajouter_point(chemin, {e["id"]: e for e in E.charger_exercices(E.RACINE)}, a.exercice, a.point, d,
+                                   a.question)
+            else:
+                pt = noter_point(chemin, a.id, a.verdict, a.vu, d, a.aide)
+        except ValueError as ex:
+            sys.exit(f"Rien d'écrit : {ex}")
+        print(f"{pt['id']} : {pt['statut']}")
+        return
     if a.cmd == "suite":
         print("\n".join(lignes_suite(P.contexte(), d, a.nb, [x for x in a.sauf.split(",") if x], a.matiere)))
         return
+    if a.exercice and a.exercice not in {e["id"] for e in E.charger_exercices(E.RACINE)}:
+        sys.exit(f"Rien d'écrit : exercice inconnu : {a.exercice}")
     try:
         noter(E.RACINE / "state" / "comprehension.yaml", E.charger_notions(E.RACINE), a.id, a.niveau, a.vu, d,
-              a.confusion, a.reparee, a.vision)
+              a.confusion, a.reparee, a.vision, a.exercice)
     except ValueError as ex:
         sys.exit(f"Rien d'écrit : {ex}")
     print(f"{a.id} : {a.niveau}")
