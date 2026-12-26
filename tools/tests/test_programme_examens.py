@@ -101,6 +101,21 @@ def test_nombre_du_jour_suit_le_taux_de_reussite_et_les_jours_manques():
     assert len(questions(fait, d=D(2026, 11, 26), n=40)["notions"]) < tot          # déjà fait aujourd'hui : déduit
 
 
+def test_cours_etale_jusqu_a_l_examen_de_chaque_matiere():
+    """26/12/2026 (choix de l'utilisateur) : topologie finie pour son examen, les autres ensuite."""
+    dispo = {**monde()["dispo"], "exceptions": [{"type": "veille", "date": "2026-12-06", "matieres": ["topologie"]},
+                                                {"type": "veille", "date": "2026-12-10", "matieres": ["mesure"]}],
+             "examens_par_matiere": {"topologie": "2026-12-07", "mesure": "2026-12-11"}, "fin": "2026-12-11",
+             "fin_par_matiere": {"topologie": "2026-12-06", "mesure": "2026-12-10"}}
+    d = D(2026, 12, 1)
+    assert (P.jours_cours(dispo, d, "topologie"), P.jours_cours(dispo, d, "mesure")) == (5, 8)      # veilles exclues
+    nb, parts = P.parts_du_jour(dispo, d, {"topologie": 20, "mesure": 60, "proba": 0})
+    assert nb == 10 and parts == {"topologie": 4.0, "mesure": 6.0}
+    nb, parts = P.parts_du_jour(dispo, d, {"topologie": 50, "mesure": 8, "proba": 0})
+    assert nb == 10 and parts["topologie"] == 10 and parts["mesure"] < 1           # la première échéance commande
+    assert P.parts_du_jour(dispo, D(2026, 12, 7), {"topologie": 0, "mesure": 6})[1] == {"mesure": 2.0}
+
+
 def test_groupe_note_tenu_dit_les_morceaux_qui_manquent(tmp_path):
     f = tmp_path / "comprehension.yaml"
     f.write_text("style: []\nnotions:\n  z: {niveau: fragile, preuves: []}\n", encoding="utf-8")

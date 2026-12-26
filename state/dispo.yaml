@@ -67,7 +67,9 @@ bonus_vitaux: true               # le bonus et les cartes hors programme (cartes
 fin_programme: [2027-01-06]
 # 23/12/2026 : reprise de cours allongée chaque jour (à la place des 30 min, même méthode : skill seance), sur le programme seulement ;
 # `apres` : notions par jour une fois `fin_programme` passé.
-reprise_cours: {debut: 2026-12-23, apres: 15}
+# 26/12/2026 (demande de l'utilisateur) : `par_examen` : le cours de chaque matière est étalé jusqu'à son examen, la veille
+# pour rattraper (topologie le 06/01, modélisation le 10, mesure le 11, proba le 12) ; `fin_programme` ne vaut plus que pour les exercices.
+reprise_cours: {debut: 2026-12-23, apres: 15, par_examen: true}
 # 16/12/2026 : au-delà de la limite de cours, seuls ces exercices vitaux d'application de topologie (hors annales,
 # 260 min) entrent dans l'objectif ; pas avant `des` (leurs cartes arrivent ci-dessus), répartis jusqu'au 05/01.
 # 21/12/2026 : les 11 exercices de topologie au-delà du 2.5 (compacts, EVN) retirés : l'utilisateur ne fait pas ces chapitres.

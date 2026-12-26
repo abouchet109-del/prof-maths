@@ -429,6 +429,8 @@ def verifier(racine=E.RACINE) -> list[str]:
                 E.en_date(q["debut"])
                 if not isinstance(q["apres"], int) or q["apres"] < 1:
                     erreurs.append("state/dispo.yaml : reprise_cours : `apres` doit être un entier positif")
+                if not isinstance(q.get("par_examen", False), bool):
+                    erreurs.append("state/dispo.yaml : reprise_cours : `par_examen` : true ou false attendu")
         except (KeyError, TypeError, ValueError) as ex:
             erreurs.append(f"state/dispo.yaml : fin_programme ou reprise_cours invalide ({ex})")
         for r in dispo.get("exercices_en_plus") or []:
