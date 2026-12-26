@@ -1,4 +1,8 @@
-"""Paquets filtrés « Vertes du jour » : une carte verte = révision due (ni bleue, ni en apprentissage).
+"""Paquets filtrés du jour. Verte = révision due ; bleue = jamais vue ; en apprentissage = rouge.
+
+- « Vertes du jour » : cours, par matière puis par chapitre ;
+- « Exercices du jour » : verts, en apprentissage, bleus, par matière ;
+- « Cours en apprentissage » : par matière.
 
 Demande de l'utilisateur (26/12/2026) : refaits chaque jour, sans rien trier à la main, par matière puis par chapitre.
 Ce fichier n'importe pas l'interface d'Anki : il se teste sur une copie de la collection.
@@ -6,14 +10,19 @@ Il ne crée et ne supprime que des paquets FILTRÉS : les cartes gardent leur pa
 """
 import re
 
-RACINE = "Vertes du jour"
+VERTES, EXERCICES, ROUGES = "Vertes du jour", "Exercices du jour", "Cours en apprentissage"
+RACINES = (VERTES, EXERCICES, ROUGES)
 BASE = "tg::Maths::L3 Paris Cité"
 MATIERES = {"Topologie": "Topologie", "Modélisation": "Modélisation", "Mesure et intégration": "Mesure",
             "Probabilités 5": "Probabilités"}
+VERSION = 2                                  # à augmenter si les paquets changent : ils sont refaits le jour même
 CLE_JOUR = "prof_maths_vertes_jour"          # dans la collection, donc synchronisé : un seul PC construit chaque jour
 # Paquets verts faits à la main le 23/12 : vidés (jamais supprimés), sinon ils retiennent leurs cartes.
 ANCIENS = re.compile(r"\d\d-\d\d - (vertes .+|exos verts)")
-VERTE = "is:due -is:learn -is:suspended -deck:filtered"
+LIBRE = "-is:suspended -deck:filtered"
+VERTE = f"is:due -is:learn {LIBRE}"
+ROUGE = f"is:due is:learn {LIBRE}"           # pas celles dont la prochaine étape est un autre jour
+BLEUE = f"is:new {LIBRE}"
 EXO = '(tag:exercice or "deck:*::Exercices" or "deck:*::Exercices::*")'
 
 
@@ -27,8 +36,10 @@ def voulus(noms):
     for m, court in MATIERES.items():
         prefixe = f"{BASE}::{m}::"
         for chap in sorted({n[len(prefixe):].split("::")[0] for n in noms if n.startswith(prefixe)}):
-            res[f"{RACINE}::{court}::{chap}"] = f"{_q(prefixe + chap)} {VERTE} -{EXO}"
-        res[f"{RACINE}::Exercices::{court}"] = f"{_q(f'{BASE}::{m}')} {VERTE} {EXO}"
+            res[f"{VERTES}::{court}::{chap}"] = f"{_q(prefixe + chap)} {VERTE} -{EXO}"
+        for couleur, etat in (("Verts", VERTE), ("En apprentissage", ROUGE), ("Bleus", BLEUE)):
+            res[f"{EXERCICES}::{couleur}::{court}"] = f"{_q(f'{BASE}::{m}')} {etat} {EXO}"
+        res[f"{ROUGES}::{court}"] = f"{_q(f'{BASE}::{m}')} {ROUGE} -{EXO}"
     return res
 
 
@@ -36,7 +47,7 @@ def construire(col):
     """Refait tous les paquets ; renvoie {nom: nombre de cartes}."""
     decks = {d.name: d.id for d in col.decks.all_names_and_ids(include_filtered=True)}
     filtres = {n: i for n, i in decks.items() if col.decks.is_filtered(i)}
-    miens = {n: i for n, i in filtres.items() if n.startswith(RACINE + "::")}
+    miens = {n: i for n, i in filtres.items() if n.split("::")[0] in RACINES}
     for n, i in filtres.items():
         if n in miens or ANCIENS.fullmatch(n):
             col.sched.empty_filtered_deck(i)
@@ -56,9 +67,18 @@ def construire(col):
     vides = [i for n, i in miens.items() if n not in faits]   # filtrés et déjà vidés ci-dessus
     if vides:
         col.decks.remove(vides)
-    col.set_config(CLE_JOUR, col.sched.today)
+    _retirer_dossiers_vides(col)
+    col.set_config(CLE_JOUR, [col.sched.today, VERSION])
     return faits
 
 
+def _retirer_dossiers_vides(col):
+    """Retire les sous-dossiers du jour restés sans paquet ni carte (jamais un paquet qui contient une carte)."""
+    for d in sorted(col.decks.all_names_and_ids(), key=lambda d: -len(d.name)):
+        if d.name.split("::")[0] in RACINES and not col.decks.is_filtered(d.id) and not col.decks.children(d.id) \
+                and not col.db.scalar("select count() from cards where did=? or odid=?", d.id, d.id):
+            col.decks.remove([d.id])
+
+
 def a_faire(col):
-    return col.get_config(CLE_JOUR, None) != col.sched.today
+    return col.get_config(CLE_JOUR, None) != [col.sched.today, VERSION]

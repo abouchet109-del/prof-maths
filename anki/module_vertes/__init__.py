@@ -1,7 +1,7 @@
-"""Module Anki de prof-maths : refait « Vertes du jour » une fois par jour, tout seul (voir vertes.py).
+"""Module Anki de prof-maths : refait les paquets du jour une fois par jour, tout seul (voir vertes.py).
 
 Installé par `python tools/anki_connect.py installer-module`, Anki à relancer ensuite. À la main : Outils → Refaire
-les paquets verts du jour. Il attend la synchro d'ouverture et ne fait rien pendant une révision.
+les paquets du jour. Il attend la synchro d'ouverture et ne fait rien pendant une révision.
 """
 import time
 
@@ -20,10 +20,10 @@ def refaire():
         faits = vertes.construire(mw.col)
     except Exception as ex:
         _etat["echec"] = mw.col.sched.today      # pas de nouvel essai en boucle ; le menu reste possible
-        showWarning(f"Prof-maths : paquets verts non refaits.\n{ex}")
+        showWarning(f"Prof-maths : paquets du jour non refaits.\n{ex}")
         return
     mw.reset()
-    tooltip(f"Vertes du jour : {sum(faits.values())} cartes, {len(faits)} paquets", period=4000)
+    tooltip(f"Paquets du jour : {sum(faits.values())} cartes, {len(faits)} paquets", period=4000)
 
 
 def verifier():
@@ -51,6 +51,6 @@ gui_hooks.sync_did_finish.append(lambda: _synchro(False))
 _minuterie = QTimer(mw)
 qconnect(_minuterie.timeout, verifier)
 _minuterie.start(20_000)
-_action = QAction("Refaire les paquets verts du jour", mw)
+_action = QAction("Refaire les paquets du jour", mw)
 qconnect(_action.triggered, lambda *_: refaire())
 mw.form.menuTools.addAction(_action)

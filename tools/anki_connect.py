@@ -9,8 +9,8 @@ Usage (depuis la racine du projet, Anki ouvert avec AnkiConnect pour tout sauf -
     python tools/anki_connect.py vertes
     python tools/anki_connect.py installer-module
 
-`vertes` (26/12/2026) : lit les paquets « Vertes du jour » (cartes dues, par matière et chapitre) et dit s'ils sont à
-jour. Ils sont refaits une fois par jour par le module Anki `anki/module_vertes/`, pas par ce script : AnkiConnect ne
+`vertes` (26/12/2026) : lit les paquets du jour (« Vertes du jour », « Exercices du jour », « Cours en apprentissage »)
+et dit s'ils sont à jour. Ils sont refaits une fois par jour par le module Anki `anki/module_vertes/`, pas par ce script : AnkiConnect ne
 sait pas créer un paquet filtré. `installer-module` copie ce module dans Anki ; relancer Anki ensuite.
 
 `transferer` (09/12/2026, tri des doublons UVSQ / Paris Cité, journal `state/tri_uvsq_*.yaml`) : pour chaque
@@ -671,21 +671,21 @@ def transferer(dry_run: bool, racine=RACINE) -> int:
 
 
 def vertes() -> int:
-    """Compte les « Vertes du jour » ; code 1 si des cartes vertes de L3 n'y sont pas (module absent ou pas encore passé)."""
-    base = '"deck:tg::Maths::L3 Paris Cité" is:due -is:learn -is:suspended'
-    dans = appel("cardsInfo", cards=appel("findCards", query=base + ' "deck:Vertes du jour"'))
-    dehors = len(appel("findCards", query=base + ' -"deck:Vertes du jour"'))
-    par = {}
-    for c in dans:
-        m, chapitre = c["deckName"].split("::")[1:3]
-        par.setdefault(m, {}).setdefault(chapitre, []).append(c)
-    print(f"Vertes du jour : {len(dans)} cartes")
-    for m, chapitres in sorted(par.items()):
-        print(f"- {m} : {sum(map(len, chapitres.values()))} ("
-              + ", ".join(f"{ch.split(' - ')[0]} : {len(cs)}" for ch, cs in sorted(chapitres.items())) + ")")
+    """Compte les paquets du jour ; code 1 si une carte de L3 qui devrait y être n'y est pas (module absent ou pas passé)."""
+    racines = ("Vertes du jour", "Exercices du jour", "Cours en apprentissage")
+    dedans = "(" + " or ".join(f'"deck:{r}"' for r in racines) + ")"
+    cartes = '"deck:tg::Maths::L3 Paris Cité" -is:suspended (is:due or (is:new tag:exercice))'
+    par = defaultdict(Counter)
+    for c in appel("cardsInfo", cards=appel("findCards", query=dedans)):
+        racine, *reste = c["deckName"].split("::")
+        cle = reste[0] if racine != "Exercices du jour" else " ".join(reste[:1]).lower()
+        par[racine][cle] += 1
+    for r in racines:
+        print(f"{r} : {sum(par[r].values())} (" + ", ".join(f"{k} : {n}" for k, n in sorted(par[r].items())) + ")")
+    dehors = len(appel("findCards", query=f"{cartes} -{dedans}"))
     if dehors:
-        print(f"PAS À JOUR : {dehors} cartes vertes en dehors. Dans Anki, sur la liste des paquets, le module les range en "
-              "2 minutes (ou Outils → Refaire les paquets verts du jour). Menu absent : installer-module, puis relancer Anki.")
+        print(f"{dehors} cartes de L3 pas encore dans ces paquets (devenues dues ou importées depuis). Dans Anki : Outils → "
+              "Refaire les paquets du jour. Menu absent : installer-module, puis relancer Anki.")
     return 1 if dehors else 0
 
 
