@@ -2,10 +2,12 @@
 suite et garde ce qui a été prouvé au fur et à mesure (rien n'est perdu si la conversation est longue).
 
   reprise.py suite [--nb 5] [--sauf id1,id2] [--matiere M]
-      notions suivantes : une ancienne pas encore tenue, une nouvelle, et ainsi de suite ; puis celles ratées aujourd'hui ;
+      notions suivantes : jamais vues et vues pas encore tenues, au prorata de ce qui reste ; puis celles ratées aujourd'hui ;
       puis, quand tout est tenu, les plus anciennes. --sauf : déjà vues dans la conversation, pas encore notées
   reprise.py noter <id> <inconnue|recitee|fragile|tenue|reliee> --vu "ce qu'il a dit ou fait"
       [--confusion "..."] [--reparee] [--vision "ses mots"] [--exercice <id>]
+      [--couvre id1,id2]     les morceaux de la même question qu'il a aussi montrés ; `tenue` : la question ne l'est que si
+      tous ses morceaux le sont, le script dit ceux qui manquent
       preuve datée du jour dans state/comprehension.yaml ; --reparee : ses confusions ouvertes sont réparées (à froid) ;
       --exercice : c'est un exercice qui l'a montré ; avec --confusion, la notion passe en premier à la séance suivante
 
@@ -48,10 +50,12 @@ def lignes_suite(ctx, d, nb=5, sauf=(), matiere=None) -> list[str]:
     if not q:
         return ["Pas de reprise de cours réglée (state/dispo.yaml, `reprise_cours`)."]
     L = [f"Tenues : {q['tenues']}/{q['total']}. Suite :"]
+    tenus = {h for h, s in q["statuts"].items() if s == "tenue, à rafraîchir"}
     for n in ns:
         c = P._comp(ctx).get(n["id"]) or {}
         L.append(f"- {n['id']} · {q['statuts'][n['id']]} · {P.NOMS[n['matiere']]} · {n['titre']} · {P._ref(n)}"
-                 + (" · (démo)" if n["id"] in q["avec_demo"] else "") + (f" · niveau {c['niveau']}" if c.get("niveau") else ""))
+                 + (" · (démo)" if n["id"] in q["avec_demo"] else "") + (f" · niveau {c['niveau']}" if c.get("niveau") else "")
+                 + (" · déjà tenue, poser seulement la suite" if c.get("niveau") in ("tenue", "reliee") and n["id"] not in tenus else ""))
         for i in q["groupes"][n["id"]]:
             if i != n["id"]:
                 niveau = (P._comp(ctx).get(i) or {}).get("niveau")
@@ -95,6 +99,23 @@ def noter(chemin: Path, notions, i, niveau, vu, d: dt.date, confusion=None, repa
     chemin.write_text(texte[:pos] + yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=1000),
                       encoding="utf-8", newline="\n")
     return c
+
+
+def noter_groupe(chemin: Path, ctx, i, niveau, vu, d: dt.date, confusion=None, reparee=False, vision=None, exercice=None,
+                 couvre=()) -> list[str]:
+    """`noter`, plus les morceaux de la même question vraiment vérifiés (`couvre`). Renvoie les morceaux encore à vérifier."""
+    ms = next((g for g in P.groupes_notions(ctx["notions"], list(ctx["notions"])).values() if i in g), [i])
+    if mauvais := [j for j in couvre if j not in ms]:
+        raise ValueError(f"--couvre : pas dans la même question que {i} : {', '.join(mauvais)}")
+    noter(chemin, ctx["notions"], i, niveau, vu, d, confusion, reparee, vision, exercice)
+    for j in couvre:
+        if j != i:
+            noter(chemin, ctx["notions"], j, niveau, vu, d, reparee=reparee, exercice=exercice)
+    comp = P._comp({**ctx, "comprehension": E.charger_yaml(chemin, {})})
+    return [] if niveau not in ("tenue", "reliee") else [
+        j for j in ms if not P.est_prerequis(ctx["notions"][j]) and ctx["notions"][j].get("chapitre")
+        and P._dans_limite(P._sc_notion(ctx["notions"][j]), (ctx.get("avancement") or {}).get(ctx["notions"][j]["matiere"]))
+        and (comp.get(j) or {}).get("niveau") not in ("tenue", "reliee")]
 
 
 def ajouter_point(chemin: Path, exos, exercice, texte, d: dt.date, question=None) -> dict:
@@ -171,6 +192,7 @@ def main():
     n.add_argument("--reparee", action="store_true")
     n.add_argument("--vision")
     n.add_argument("--exercice")
+    n.add_argument("--couvre", default="")
     t = sp.add_parser("points")
     t.add_argument("--tous", action="store_true")
     t.add_argument("--suite", action="store_true")
@@ -208,11 +230,15 @@ def main():
     if a.exercice and a.exercice not in {e["id"] for e in E.charger_exercices(E.RACINE)}:
         sys.exit(f"Rien d'écrit : exercice inconnu : {a.exercice}")
     try:
-        noter(E.RACINE / "state" / "comprehension.yaml", E.charger_notions(E.RACINE), a.id, a.niveau, a.vu, d,
-              a.confusion, a.reparee, a.vision, a.exercice)
+        ctx = P.contexte()
+        manque = noter_groupe(E.RACINE / "state" / "comprehension.yaml", ctx, a.id, a.niveau, a.vu, d, a.confusion, a.reparee,
+                              a.vision, a.exercice, [x for x in a.couvre.split(",") if x])
     except ValueError as ex:
         sys.exit(f"Rien d'écrit : {ex}")
     print(f"{a.id} : {a.niveau}")
+    if manque:
+        print("La question n'est pas encore tenue, à vérifier aussi (puis --couvre) : "
+              + " ; ".join(f"{j} {ctx['notions'][j]['titre']}" for j in manque))
 
 
 if __name__ == "__main__":

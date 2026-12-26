@@ -74,7 +74,7 @@ def questions(comp=None, d=D(2026, 11, 30), n=6):
 
 def test_questions_reparties_jusqu_a_la_cible_programme_seulement():
     q = questions()
-    assert [n["id"] for n in q["notions"]] == ["n0", "n1", "n2"] and q["demos"] == {"n0"}      # 6 notions / 2 jours
+    assert len(q["notions"]) == 6 and q["demos"] == {"n0"}      # 6 notions, 1 réussie sur 2 faute de recul, 2 jours
     assert questions(d=D(2026, 11, 23)) == {}
 
 
@@ -83,8 +83,36 @@ def test_question_tenue_seulement_sur_preuve_recente_et_ancienne_alternee():
         return {"niveau": niveau, "maj": jour, "preuves": [{"date": jour, "source": "cours", "verdict": "juste"}]}
     q = questions({"n0": e("tenue", "2026-11-25"), "n1": e("tenue", "2026-11-10"), "n2": e("fragile", "2026-11-26")})
     assert q["tenues"] == 1 and q["reste"] == 5 and q["vues"] == 3
-    assert [n["id"] for n in q["ordre"]] == ["n1", "n3", "n2", "n4", "n5", "n0"]      # deux nouvelles, une ancienne, …, tenue en dernier
-    assert [n["id"] for n in q["notions"]] == ["n1", "n2", "n3"]
+    assert [n["id"] for n in q["ordre"]] == ["n3", "n1", "n4", "n2", "n5", "n0"]      # 3 jamais vues, 2 à retenir : au prorata ; tenue en dernier
+    assert {n["id"] for n in q["notions"]} == {"n1", "n2", "n3", "n4", "n5"}
+
+
+def test_nombre_du_jour_suit_le_taux_de_reussite_et_les_jours_manques():
+    """26/12/2026 (demande de l'utilisateur) : tout tenu à l'échéance, même avec des ratés ou un jour sans rien."""
+    p = lambda i, j, v: {i: {"niveau": "tenue", "preuves": [{"date": j, "source": "cours", "verdict": v}]}}  # noqa: E731
+    seuls = {f"n{k}": [f"n{k}"] for k in range(40)}
+    justes, faux = ({k: x for i in seuls for k, x in p(i, "2026-11-25", v).items()} for v in ("juste", "partiel"))
+    assert P.taux_tenue({}, seuls, "2026-11-24") == 0.5
+    assert P.taux_tenue(justes, seuls, "2026-11-24") == 0.9 and P.taux_tenue(faux, seuls, "2026-11-24") == 0.4
+    assert P.taux_tenue(justes, seuls, "2026-11-26") == 0.5                       # d'avant la reprise : pas compté
+    tot, tard = (len(questions(d=D(2026, 11, j), n=40)["notions"]) for j in (26, 28))
+    assert tot < tard                                                              # deux jours sans rien : le reste monte
+    fait = {k: x for i in ("n0", "n1", "n2") for k, x in p(i, "2026-11-26", "juste").items()}
+    assert len(questions(fait, d=D(2026, 11, 26), n=40)["notions"]) < tot          # déjà fait aujourd'hui : déduit
+
+
+def test_groupe_note_tenu_dit_les_morceaux_qui_manquent(tmp_path):
+    f = tmp_path / "comprehension.yaml"
+    f.write_text("style: []\nnotions:\n  z: {niveau: fragile, preuves: []}\n", encoding="utf-8")
+    c = monde()
+    c["notions"] = {i: notion(i) for i in ("a", "a-demo", "b")}
+    c["notions"]["a-demo"]["avec"] = "a"
+    jour = D(2026, 11, 30)
+    assert R.noter_groupe(f, c, "a", "tenue", "énoncé et sens", jour) == ["a-demo"]
+    with pytest.raises(ValueError, match="même question"):
+        R.noter_groupe(f, c, "a", "tenue", "x", jour, couvre=["b"])
+    assert R.noter_groupe(f, c, "a", "tenue", "avec la démo", jour, couvre=["a-demo"]) == []
+    assert yaml.safe_load(f.read_text(encoding="utf-8"))["notions"]["a-demo"]["niveau"] == "tenue"
 
 
 def test_meme_notion_sous_deux_noms_posee_une_fois_et_fragile_d_hier_attend():
@@ -99,7 +127,10 @@ def test_meme_notion_sous_deux_noms_posee_une_fois_et_fragile_d_hier_attend():
     c["notions"], c["comprehension"] = ns, {"notions": {"a": e("tenue", "2026-11-28"), "c": e("fragile", "2026-11-29")}}
     d = D(2026, 11, 30)
     q = P.reprise_cours(c, {"date": d, "info": P.info_seance(c["dispo"], d)})
-    assert (q["total"], q["tenues"]) == (5, 1) and "a" in q["avec_demo"]
+    assert (q["total"], q["tenues"]) == (5, 0) and "a" in q["avec_demo"]      # la démo n'est pas tenue : le groupe non plus
+    c["comprehension"]["notions"]["a-demo"] = e("tenue", "2026-11-28")
+    q = P.reprise_cours(c, {"date": d, "info": P.info_seance(c["dispo"], d)})
+    assert q["tenues"] == 1 and q["jamais"] == 3
     assert [n["id"] for n in q["ordre"]] == ["b", "d", "e", "c", "a"]      # fragile de la veille après les nouvelles
 
 

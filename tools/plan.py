@@ -943,6 +943,20 @@ def cours_du_jour(ctx, plan) -> list[dict]:
     return [ctx["notions"][n] for n in vues if n in ctx["notions"]][:n_max]
 
 
+def taux_tenue(comp, groupes, debut, n=40) -> float:
+    """26/12/2026 (demande de l'utilisateur : tout tenu à temps) : part des notions posées qui sortent tenues, sur les `n`
+    dernières (une notion et un jour = un passage), lissée vers 1/2 et jamais sous 0,4. Une notion ratée revient : pour
+    en tenir 100, il faut en poser 100 / taux."""
+    passages = {}
+    for h, ms in groupes.items():
+        for p in sorted((p for i in ms for p in (comp.get(i) or {}).get("preuves") or [] if p.get("source") == "cours"),
+                        key=lambda p: str(p["date"])):
+            if str(p["date"]) >= str(debut):
+                passages[str(p["date"]), h] = p.get("verdict") == "juste"
+    recents = [ok for _, ok in sorted(passages.items())[-n:]]
+    return max(0.4, (sum(recents) + 5) / (len(recents) + 10))
+
+
 REPOS_FRAGILE = 2          # jours avant de reposer une notion pas tenue (26/12/2026) ; un cours raté en exercice passe avant
 
 
@@ -978,10 +992,10 @@ def groupes_notions(notions, au_programme) -> dict:
 def reprise_cours(ctx, plan) -> dict:
     """23/12/2026 (`dispo.reprise_cours: {debut, apres}`, demande de l'utilisateur) : notions du programme reprises
     chaque jour, pour toutes les tenir à la date de `fin_programme`. À faire : les notions pas encore `tenue` ou `reliee`
-    sur une preuve datée de `debut` ou après. Quota = reste / jours jusqu'à cette date ; ensuite `apres` notions par
-    jour. Un groupe (`groupes_notions`) compte pour une notion : seule sa tête est posée, et tenue elle vaut pour tout le
-    groupe. Ordre (26/12/2026) : deux nouvelles (matières mélangées en proportion de ce qui reste, ordre du poly), puis
-    une ancienne pas encore tenue, la plus ancienne d'abord et jamais avant `REPOS_FRAGILE` jours ; ensuite celles vues
+    sur une preuve datée de `debut` ou après. Quota = reste / taux de réussite récent (`taux_tenue`) / jours jusqu'à cette
+    date, moins ce qui est déjà fait aujourd'hui ; ensuite `apres` notions par jour. Un groupe (`groupes_notions`) compte pour une notion, posée d'un coup, et n'est tenu que si TOUS ses morceaux le sont.
+    Ordre (26/12/2026) : les jamais vues (matières mélangées, ordre du poly) et les vues pas encore tenues (la plus
+    ancienne d'abord, jamais avant `REPOS_FRAGILE` jours), au prorata de ce qui reste de chaque sorte ; puis celles vues
     hier, celles ratées le jour même, puis les tenues les plus anciennes. `ordre` donne toute la suite (`tools/reprise.py suite`), `notions` la part du jour. Veille d'examen : la matière examinée seulement. `demo` : la notion a une
     démonstration au poly (jamais en mesure : questions de cours sans preuve)."""
     regle = ctx["dispo"].get("reprise_cours")
@@ -1002,12 +1016,16 @@ def reprise_cours(ctx, plan) -> dict:
                and E.examen_matiere(ctx["dispo"], n["matiere"]) > d and (not veille or n["matiere"] in veille)]
     groupes = groupes_notions(ctx["notions"], [n["id"] for n in notions])
     notions = [n for n in notions if n["id"] in groupes]
-    tenues = {n["id"] for n in notions if (comp.get(n["id"]) or {}).get("niveau") in ("tenue", "reliee")
-              and derniere(n["id"]) >= debut}
+    vue = {h: max(derniere(i) for i in ms) for h, ms in groupes.items()}
+    tenues = {h for h, ms in groupes.items() if vue[h] >= debut
+              and all((comp.get(i) or {}).get("niveau") in ("tenue", "reliee") for i in ms)}
     reste = [n for n in notions if n["id"] not in tenues]
     cible = cible_programme(ctx["dispo"], d)
-    nb = math.ceil(len(reste) / max(1, jours_travail(ctx["dispo"], d, cible))) if cible and not veille else \
-        max(regle.get("apres") or 0, 0)
+    taux = taux_tenue(comp, groupes, debut)
+    nb = max(regle.get("apres") or 0, 0)
+    if cible and not veille:
+        faites = sum(v >= str(d) for v in vue.values())         # plan refait en cours de journée : ce qui reste à faire
+        nb = max(0, math.ceil(len(reste) / taux / max(1, jours_travail(ctx["dispo"], d, cible))) - faites)
 
     def melange(ns):
         res = []
@@ -1016,32 +1034,31 @@ def reprise_cours(ctx, plan) -> dict:
             res += [((k + 0.5) / len(du_m), E.MATIERES.index(m), n) for k, n in enumerate(du_m)]
         return [n for *_, n in sorted(res, key=lambda t: t[:2])]
     def par_date(ns):
-        return sorted(ns, key=lambda n: derniere(n["id"]))
-    nouvelles = melange([n for n in reste if derniere(n["id"]) < debut])
+        return sorted(ns, key=lambda n: vue[n["id"]])
+    nouvelles = melange([n for n in reste if not vue[n["id"]]])
     repos = str(d - dt.timedelta(days=REPOS_FRAGILE))
-    anciennes = par_date(n for n in reste if debut <= derniere(n["id"]) <= repos)
-    hier = par_date(n for n in reste if max(debut, repos) <= derniere(n["id"]) < str(d) and derniere(n["id"]) > repos)
-    ratees = par_date(n for n in reste if derniere(n["id"]) >= max(debut, str(d)))
-    ordre, a, b = [], list(anciennes), list(nouvelles)
-    while a or b:
-        ordre += b[:2] + a[:1]
-        a, b = a[1:], b[2:]
-    ordre += hier
+    anciennes = par_date(n for n in reste if "" < vue[n["id"]] <= repos)
+    hier = par_date(n for n in reste if repos < vue[n["id"]] < str(d))
+    ratees = par_date(n for n in reste if vue[n["id"]] >= str(d))
+    # 26/12/2026 (idée de l'utilisateur) : même proportion jamais vues / pas encore tenues chaque jour que dans ce qui reste.
+    vues = len(anciennes) + len(hier)
+    ordre = [n for *_, n in sorted([((k + 0.5) / len(nouvelles), 0, k, n) for k, n in enumerate(nouvelles)]
+                                   + [((k + 0.5) / vues, 1, k, n) for k, n in enumerate(anciennes)], key=lambda t: t[:3])] + hier
     # 25/12/2026 (demande de l'utilisateur) : cours mal compris révélé par un exercice, pas encore reposé : en premier.
-    urgentes = {n["id"] for n in ordre if any(cours_rate_en_exercice(comp.get(i), debut) and derniere(i) >= derniere(n["id"])
+    urgentes = {n["id"] for n in ordre if any(cours_rate_en_exercice(comp.get(i), debut) and derniere(i) >= vue[n["id"]]
                                               for i in groupes[n["id"]])}
     ordre.sort(key=lambda n: n["id"] not in urgentes)
     if cible and not veille:
         nb = min(nb, len(ordre))          # la part du jour ne redonne pas ce qui a déjà été vu aujourd'hui
     ordre += ratees + par_date(n for n in notions if n["id"] in tenues)
-    statuts = {n["id"]: s for s, ns in (("nouvelle", nouvelles), ("ancienne pas tenue", anciennes), ("vue hier, pas tenue", hier),
+    statuts = {n["id"]: s for s, ns in (("jamais vue", nouvelles), ("vue, pas encore tenue", anciennes), ("vue hier, pas tenue", hier),
                                         ("ratée aujourd'hui", ratees)) for n in ns}
     statuts.update({i: "à poser en premier : cours raté dans un exercice" for i in urgentes})
     avec_demo = {n["id"] for n in notions if n["matiere"] != "mesure"
                  and any(i in preuves or ctx["notions"][i].get("type") == "demonstration" for i in groupes[n["id"]])}
     choix = sorted(ordre[:nb], key=lambda n: (E.MATIERES.index(n["matiere"]), E.cle_sc(_sc_notion(n)), n["id"]))
-    return {"notions": choix, "total": len(notions), "tenues": len(tenues), "reste": len(reste), "cible": cible,
-            "vues": sum(any(derniere(i) for i in groupes[n["id"]]) for n in notions), "groupes": groupes,
+    return {"notions": choix, "total": len(notions), "tenues": len(tenues), "reste": len(reste), "cible": cible, "taux": taux,
+            "vues": sum(map(bool, vue.values())), "jamais": len(nouvelles), "groupes": groupes,
             "urgentes": [n["id"] for n in choix if n["id"] in urgentes],
             "demos": {n["id"] for n in choix} & avec_demo, "avec_demo": avec_demo, "ordre": ordre,
             "statuts": {n["id"]: statuts.get(n["id"], "tenue, à rafraîchir") for n in notions}}
@@ -1053,7 +1070,9 @@ def lignes_reprise_cours(ctx, plan) -> list[str]:
         return []
     L = [f"## Reprise du cours au programme ({len(q['notions'])} notions, dont {len(q['demos'])} avec démo)",
          f"Déjà travaillées avec Claude : {q['vues']}/{q['total']}, dont {q['tenues']} tenues sur preuve ; il en reste {q['reste']}"
-         + (f", à tenir le {q['cible']}." if q["cible"] else ".")]
+         + (f", à tenir le {q['cible']}" if q["cible"] else "")
+         + f" ({q['jamais']} jamais vues, {q['reste'] - q['jamais']} vues mais pas encore tenues ; même proportion dans la part du jour)"
+         f". Réussite récente : {100 * q['taux']:.0f} % des notions posées, le nombre du jour en tient compte."]
     if q["urgentes"]:
         L.append("- **En premier**, cours raté dans un exercice : " + " ; ".join(f"`{i}`" for i in q["urgentes"]))
     for m in E.MATIERES:
