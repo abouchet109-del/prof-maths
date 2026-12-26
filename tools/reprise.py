@@ -39,9 +39,13 @@ ENTETE_POINTS = """# Points de méthode ratés en exercice et absents du cours, 
 # Écrit par `tools/reprise.py point-ajouter` et `point-noter`, jamais à la main. Une incompréhension du cours n'est pas
 # ici : elle va dans `confusions` de state/comprehension.yaml. Format : docs/FORMATS.md, « Points de méthode ».
 """
-# 26/12/2026 (demande de l'utilisateur, « que ce soit là tout le temps ») : rappelé par `suite`, donc à chaque lot de 5.
+# 26/12/2026 (demande de l'utilisateur, « que ce soit là tout le temps ») : rappelé par `suite`, donc à chaque lot de 5 (la méthode
+# s'oublie dans une longue conversation : constaté le 26/12).
 RELECTURE = ["Avant de continuer : relire ses 5 dernières réponses et noter les AUTRES notions qu'il y a utilisées ou ratées : "
-             "tools/reprise.py annexe <id> <juste|partiel|faux> --vu \"…\""]
+             "tools/reprise.py annexe <id> <juste|partiel|faux> --vu \"…\"",
+             "Méthode (skill seance, §3) : à froid, puis un cas nouveau. Erreur, même petite : il réexplique en une phrase "
+             "pourquoi c'était faux avant de passer. Erreur de fond : une étape à la fois et une question qui applique, "
+             "jamais la réponse entière puis la question suivante."]
 VERDICTS = {"inconnue": "faux", "recitee": "partiel", "fragile": "partiel", "tenue": "juste", "reliee": "juste"}
 
 

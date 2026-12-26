@@ -2,11 +2,11 @@
 
 ## Ce que fait le système
 - **Exercices :** 667 exercices (TD, DM et annales de Paris Cité, complétés par l'UVSQ), classés par sous-chapitre en vital, important, secondaire et exotique.
-  - Le plan te fait voir une fois chaque exercice vital et important, puis les annales de Paris Cité. Un exercice déjà vu ne revient pas dans le plan : tes reprises sont à ta main, avec les cartes d'exercices.
+  - Le plan te fait voir une fois chaque exercice des TD de Paris Cité au programme, puis les annales, tout fini le 06/01. Un exercice déjà vu ne revient pas dans le plan : tes reprises sont à ta main, avec les cartes d'exercices.
   - L'annale la plus récente de chaque matière est gardée pour un examen blanc chronométré, 4 à 2 jours avant l'examen.
 - **Suivi :** chaque résultat est enregistré (`reussi`, `aide`, `presque`, `non_fait`) et le calcul est automatique. Le profil est suivi par matière, par sous-chapitre et par méthode.
 - **Cours et Anki :** les cartes suivent les polys de Paris Cité, prérequis de L1-L2 compris. Elles sont rangées dans `tg::Maths::L3 Paris Cité::<matière>::<chapitre>::Cours`. Tes paquets ECG ne sont pas modifiés.
-- **Planning :** topologie le 07/01, modélisation le 11/01, mesure le 12/01, proba le 13/01. La durée d'exercices de chaque séance est recalculée pour finir chaque matière avant la veille de son examen, plus 30 min de cours.
+- **Planning :** topologie le 07/01, modélisation le 11/01, mesure le 12/01, proba le 13/01. La durée d'exercices de chaque séance est recalculée pour finir chaque matière avant la veille de son examen. Le cours s'ajoute : chaque notion du programme doit être tenue avant l'examen de sa matière, topologie d'abord.
   - Veille d'un examen : pas d'exercice nouveau dans cette matière, relecture des erreurs et des méthodes.
   - Jour d'examen : 3 h de travail, sur les autres matières le 07/01, en révision de l'examen du lendemain le 11 et le 12/01.
 
@@ -14,12 +14,11 @@
 1. **Garde Anki ouvert**, avec AnkiConnect, et synchronisé. Le plan lit dans Anki les cartes que tu as vraiment apprises.
 2. **Dis « on commence »** dans une nouvelle conversation Claude, ouverte dans le dossier `prof-maths`, avec Sonnet, effort high (Opus, effort high, le jour d'un examen blanc). Garde le même modèle jusqu'au debrief. Claude écrit `NOW.md` pour maintenant. Un jour `off` du calendrier ne bloque rien, et ce que tu n'as pas fait revient tout seul.
 3. **Anki** (hors du temps de travail) : rien à trier, trois paquets se refont seuls chaque jour. Les recherches de `NOW.md` ne servent plus que pour des cartes de cours jamais vues.
-   - « d'abord : le cours des exercices du jour », puis « cours, à apprendre ensuite » ;
-   - « exercices à revoir » : le recto donne l'énoncé, cherche par où l'attaquer avant de retourner la carte ;
+   - Carte d'exercice : le recto donne l'énoncé, cherche par où l'attaquer avant de retourner la carte.
    - « Vertes du jour » (révisions de cours, par matière puis par chapitre), « Exercices du jour » (verts, en apprentissage, bleus) et « Cours en apprentissage » ; clique sur une matière pour tout faire, ou sur un chapitre. Une carte qui y est n'entre pas dans un autre paquet filtré. À la main : Outils → Refaire les paquets du jour. Première fois sur un PC : `.venv/Scripts/python.exe tools/anki_connect.py installer-module`, puis relancer Anki.
-4. **Cours (30 min) :** les notions indiquées. Claude te demande d'abord ce que tu en comprends, puis reprend à partir de là.
+4. **Cours :** sans fin, c'est toi qui dis stop. Pour chaque notion : tu expliques avec tes mots, puis une question sur un exemple nouveau. Si ça casse, Claude reprend une étape à la fois. Une erreur, même petite : tu réexpliques en une phrase pourquoi c'était faux, puis on avance. « Mets-la en tenue » est respecté. Les points de méthode de tes exercices viennent après, annoncés.
 5. **Exercices :** dans l'ordre de la liste ; le PDF et la page sont indiqués. Tu travailles seul. Bloqué, tu lis le corrigé, ou tu demandes une aide graduée (dès le premier indice, l'exercice compte comme `aide`). À la fin, tu envoies toute ta rédaction en une fois : Claude pointe chaque erreur et propose un résultat ; entre `reussi` et `presque`, c'est toi qui tranches.
-6. **Pour finir (15-20 min) :** dis « debrief » (ou « log rapide : … » les soirs de fatigue, 2 fois par semaine au plus), dans la même conversation. Claude enregistre les résultats, met à jour ta compréhension, crée une carte par exercice nouveau, écrit le bilan réel dans le journal et fait le commit.
+6. **Pour finir (15-20 min) :** dis « debrief » (ou « log rapide : … », sans questions), dans la même conversation. Claude enregistre les résultats, met à jour ta compréhension, crée une carte par exercice nouveau, écrit le bilan réel dans le journal et fait le commit.
 7. **Synchronise Anki** avant de fermer.
 
 ## Réglages Anki à faire une fois
