@@ -50,7 +50,7 @@ notions:
       verdict: faux
     maj: 2026-11-09
   topo-n-0008:
-    niveau: fragile
+    niveau: tenue
     vision: distance = application de X dans R+ avec positivité, séparation, symétrie, inégalité triangulaire ; la triangulaire, il la voit comme une « égalité des pentes »
     liens:
     - vers: topo-n-0011
@@ -59,15 +59,11 @@ notions:
     confusions:
     - date: 2026-11-08
       texte: ne sait pas dire ce que garantit l'inégalité triangulaire ni ce qui casse sans elle (parle de pentes)
-      statut: ouverte
+      statut: reparee
     - date: 2026-11-08
       texte: 'séparation : ne pense qu''à d=0 => x=y (oublie d(x,x)=0) ; et prouve f=0 => N(f)=0 au lieu de N(f)=0 => f=0'
-      statut: ouverte
+      statut: reparee
     preuves:
-    - date: 2026-11-08
-      source: question
-      extrait: 'd(x,y)=|x-y|^2 : calcule d(0,2)=4 > 2=d(0,1)+d(1,2), conclut que ce n''est pas une distance'
-      verdict: juste
     - date: 2026-11-08
       source: exercice
       exercice: topo-td1-ex08
@@ -83,9 +79,21 @@ notions:
       extrait: 'separation ecrite dans le bon sens : N(f)=0 => f=0 ; suffisance (g!=0 dense) juste, reciproque non vue'
       verdict: partiel
       exercice: topo-uvsq-td1-ex03q1
-    maj: 2026-11-09
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'à froid : d de X×X dans R+, symétrie, séparation, triangulaire ; unicité de la limite prouvée avec ε=d(x,y)/3, sans supposer x≠y d''abord'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'séparation d''une distance : répond d''abord « espace séparé », puis « x=y ssi d=0 » après qu''on la lui a écrite'
+    - date: '2026-12-25'
+      source: cours
+      verdict: juste
+      extrait: 'tranché par l''utilisateur : définition, séparation utilisée dans le bon sens et unicité de la limite prouvée à froid ; détail écrit après rappel'
+    maj: '2026-12-25'
   topo-n-0011:
-    niveau: fragile
+    niveau: tenue
     vision: boule ouverte = disque sans le bord ; sphère = le contour ; pense en cercle euclidien
     liens:
     - vers: topo-n-0010
@@ -121,7 +129,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'en passant : boule ouverte = points y avec d(x,y)<r, juste ; fermée et sphère non dites'
-    maj: '2026-12-24'
+    - date: '2026-12-25'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : boule ouverte <r, fermée ≤r, sphère =r ; métrique discrète r=1 : {a}, X, X privé de a, sans erreur'
+    maj: '2026-12-25'
   topo-n-0012:
     niveau: fragile
     vision: les ouverts d'une distance = les boules ouvertes ({a}, X, vide pour la distance discrète)
@@ -132,17 +144,14 @@ notions:
     confusions:
     - date: 2026-11-08
       texte: 'confond ouvert et boule ouverte : écrit que les ouverts de la métrique discrète sont {{a},{X},vide} au lieu de toutes les parties'
+      statut: reparee
+    - date: '2026-12-25'
+      texte: dit d'abord que la topologie d'une métrique est l'ensemble des boules ouvertes, avant de donner la bonne définition des ouverts
+      statut: reparee
+    - date: '2026-12-25'
+      texte: 'cas infini : ne dit pas qu''un rayon doit être strictement positif, donc inf = 0 ne donne aucune boule'
       statut: ouverte
     preuves:
-    - date: 2026-11-08
-      source: exercice
-      exercice: topo-td1-ex08
-      extrait: 'ouverts de (X, d discrète) : liste fausse ; fermés non traités'
-      verdict: faux
-    - date: 2026-11-08
-      source: question
-      extrait: 'à froid : décrit les boules au lieu des ouverts, puis redit « les ouverts sont les boules ouvertes »'
-      verdict: faux
     - date: 2026-11-09
       source: question
       extrait: 'ouverts de la metrique discrete : retrouve {x}=B(x,1) ouvert puis toute partie ouverte, apres relance (non ecrit dans la reprise)'
@@ -156,7 +165,19 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'en passant : ouvert = tout point a une boule incluse (dit incluse dans X au lieu de O)'
-    maj: '2026-12-24'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'ouvert métrique : tout x a une boule incluse, juste après avoir dit « l''ensemble des boules ouvertes »'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: s'était repris seul ; R ouvert mais pas une boule (non borné), à froid. Reste la démo que les ouverts métriques forment une topologie
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'démo orale : X, vide, réunion justes ; rayon = max puis corrige en min ; infini : inf = 0, mais conclut à une « distance négative »'
+    maj: '2026-12-25'
   topo-n-0015:
     niveau: fragile
     vision: d(A,B) = inf des d(a,b) ; pense qu'il faut calculer l'inf exactement, pas qu'il suffit d'une suite de couples
@@ -252,17 +273,10 @@ notions:
     - date: 2026-12-12
       texte: énonce la caractérisation séquentielle des fermés de façon circulaire
       statut: ouverte
+    - date: '2026-12-25'
+      texte: 'démo de l''adhérence : n''exige pas u_n dans A, et demande un élément différent de x (c''est le point d''accumulation)'
+      statut: ouverte
     preuves:
-    - date: 2026-11-09
-      source: exercice
-      extrait: f nulle sur {g!=0} dense + f continue + caracterisation sequentielle => f=0 sur son adherence
-      verdict: juste
-      exercice: topo-uvsq-td1-ex03q1
-    - date: 2026-11-21
-      source: exercice
-      exercice: topo-uvsq-td1-ex09q2
-      extrait: 'ex09q2 : 1/n -> 0 et 0 dans K donc K fermé (oral) ; produit de fermés fermé utilisé sans preuve (hors poly)'
-      verdict: partiel
     - date: 2026-12-08
       source: exercice
       exercice: topo-td2-ex05
@@ -281,7 +295,15 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'en passant : A fermé ssi toute suite convergente de A converge dans A ; « espace métrique » non précisé'
-    maj: '2026-12-24'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'à froid : adhérence = limite d''une suite de A ; fermé : toute suite convergente de F « converge dans F » ; non circulaire, sens juste'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'démo adhérence→suite : u_n dans B(x,1/n), convergence par la définition ; idée juste mais oublie u_n dans A, ajoute « différent de x »'
+    maj: '2026-12-25'
   topo-n-0028:
     niveau: fragile
     vision: 'dense = adhérence égale à tout l''espace ; il a l''intuition du « mince filet » du bord qui se rattrape par l''adhérence ; a retrouvé seul : dense dans X <=> int(complémentaire) vide, à condition de préciser l''espace ambiant X ; dense <=> rencontre tout ouvert non vide'
@@ -350,7 +372,7 @@ notions:
       verdict: juste
     maj: 2026-12-08
   topo-n-0003:
-    niveau: fragile
+    niveau: tenue
     vision: stabilité par intersection finie seulement ; l'intersection des ]-1/n,1/n[ vaut {0}, qui n'est pas ouvert
     liens: []
     liens_manquants: []
@@ -360,7 +382,7 @@ notions:
       texte: 'justifie par la stabilite par intersection qu''une intersection INFINIE d''ouverts est ouverte (ex05 Q3) : seule l''intersection finie est stable'
     - date: '2026-12-24'
       texte: 'dit topologie stable par intersection dénombrable : seulement finie (la confusion du 09/11 revient)'
-      statut: ouverte
+      statut: reparee
     preuves:
     - date: 2026-11-09
       source: question
@@ -379,20 +401,35 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'à froid : dit stable par intersection DÉNOMBRABLE et union quelconque, contient vide ; oublie X dans la topologie ; ouverts = éléments'
-    maj: '2026-12-24'
+    - date: '2026-12-25'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : vide, X, intersection finie, union quelconque ; inter des ]0,1+1/n[ = ]0,1] non ouvert : stabilité finie seulement ; fermés par De Morgan'
+    maj: '2026-12-25'
   topo-n-0007:
     niveau: fragile
     vision: 'metrique discrete : boules {a} et X ; toute partie est ouverte et fermee (retrouve apres relance)'
     liens: []
     liens_manquants: []
-    confusions: []
+    confusions:
+    - date: '2026-12-25'
+      texte: 'séparation : prend U = vide, en oubliant que x doit être dans U et y dans V ; ne sait plus les noms grossière/discrète'
+      statut: ouverte
     preuves:
     - date: 2026-11-09
       source: exercice
       extrait: boules de la distance discrete justes ; ouverts/fermes (toutes les parties) non ecrits
       verdict: partiel
       exercice: topo-td1-ex08
-    maj: 2026-11-09
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'à froid : a oublié les noms grossière/discrète ; croit {vide, X} séparé car vide et X sont disjoints'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'après aide : discrète séparée ({x},{y}) juste ; grossière non séparée car le seul ouvert contenant x ou y est X'
+    maj: '2026-12-25'
   mesure-n-0005:
     niveau: fragile
     vision: limsup = infiniment souvent (inter des unions), liminf = a partir d'un rang (union des inter) ; retrouve en depliant les quantificateurs, avait d'abord inverse
@@ -429,7 +466,11 @@ notions:
       extrait: 'Borel-Cantelli : preuve trouvée avant indice (queue de série) ; hésite sur le rôle de N dans l''intersection et le passage à la limite'
       verdict: partiel
       exercice: mes-td4-ex04
-    maj: 2026-12-09
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'définitions et sens justes, liminf={0} juste ; limsup : dit R puis se ravise (« -1 ») ; pause avant d''avoir conclu'
+    maj: '2026-12-25'
   mesure-n-0003:
     niveau: fragile
     vision: 'indicatrice = 0 ou 1 ; 1_{A^c}=1-1_A, 1_{A inter B}=produit ; reunion : a dit min puis corrige en max ; formule 1_A+1_B-1_AB retrouvee'
@@ -480,20 +521,10 @@ notions:
     - date: '2026-12-11'
       statut: ouverte
       texte: écrit « x inclus dans Y » pour ∈, « f(x) inclus dans l'union » (encore à l'oral le 11/12) ; dit « ensemble d'éléments » au lieu de ensemble de parties
+    - date: '2026-12-25'
+      texte: 'à froid : intervertit ∈ et ⊂ entre {1}, X et T'
+      statut: ouverte
     preuves:
-    - date: 2026-11-23
-      source: cours
-      extrait: axiomes dits justes avant l'enseignement ; ne sait pas dire pourquoi pas P(X) (Vitali, admis) ; X ∈ T et ∩ dénombrable par De Morgan écrits seul
-      verdict: partiel
-    - date: 2026-11-23
-      source: cours
-      extrait: 'A∪B ∈ T : « dénombrable donc fini » dit sans l''écrire ; trouve seul la suite A,B,A,B,… (ou ∅ à partir de 3) après relance'
-      verdict: partiel
-    - date: 2026-11-23
-      source: exercice
-      extrait: contre-exemple X=ℕ, A_n={n} faux (ℕ ∈ 𝒜, complémentaire vide fini) ; A_n={2n} trouvé après un indice
-      verdict: partiel
-      exercice: mes-cc1-2526-ex01
     - date: '2026-12-11'
       source: cours
       verdict: juste
@@ -507,7 +538,19 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'en passant : définition d''une tribu juste (vide et Omega, complémentaire, réunion dénombrable, partie de P(Omega))'
-    maj: '2026-12-24'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: définition et {2}∉T justes, sous-partie pas forcément dans T ; T ⊂ P(X) juste, puis « {1} appartient à X », « {1} inclus dans T »
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'après la règle des étages : {2,3} inclus dans X, {2,3} appartient à T, 3 appartient à {2,3}, les trois justes'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'tribu engendrée par {1},{2} sur {1,2,3,4} : bons critères, liste 7 parties (dictée « {2,3},{1,3} »), oublie {3,4}'
+    maj: '2026-12-25'
   mesure-n-0026:
     niveau: fragile
     vision: 'mesure : T → [0,+∞], σ-additive sur des suites disjointes ; μ(∅)=0 permet de passer à l''additivité finie en complétant par ∅'
@@ -2081,6 +2124,9 @@ notions:
     - date: 2026-12-08
       texte: croit qu'il faut une régularité (un même schéma) à partir d'un rang pour avoir une valeur d'adhérence
       statut: ouverte
+    - date: '2026-12-26'
+      texte: 'valeur d''adhérence unique donc suite convergente : faux sans compacité (0, 1, 0, 2, 0, 3, …)'
+      statut: ouverte
     preuves:
     - date: 2026-12-08
       source: cours
@@ -2098,7 +2144,12 @@ notions:
       source: cours
       extrait: suite à une seule valeur d'adhérence non convergente (1 si pair, n si impair), après un indice
       verdict: juste
-    maj: 2026-12-08
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-uvsq-td1-ex16q2
+      verdict: partiel
+      extrait: croit qu'une valeur d'adhérence unique suffit pour converger
+    maj: '2026-12-26'
   topo-n-0040:
     niveau: fragile
     vision: 'converger : la distance à la limite tend vers 0, et cela dépend de la distance choisie (X^n pour d_1 et d_inf)'
@@ -2391,7 +2442,16 @@ notions:
       source: cours
       extrait: '[0,1[ ouvert de [0,2[ avec O = ]-1,1[ : trouvé seul'
       verdict: juste
-    maj: 2026-12-12
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-td2-ex10
+      verdict: partiel
+      extrait: prend un ouvert de A_i pour un ouvert de X sans dire que A_i est ouvert
+    maj: '2026-12-26'
+    confusions:
+    - date: '2026-12-26'
+      texte: 'ouvert de A_i et ouvert de X : le passage demande que A_i soit ouvert dans X'
+      statut: ouverte
   topo-n-0048:
     niveau: fragile
     vision: 'ε-α : α dépend de ε et du point, contrairement à l''uniforme.'
@@ -2447,7 +2507,16 @@ notions:
       source: cours
       extrait: 'Cauchy non convergente : 1/n dans R privé de 0, après un coup de pouce sur l''espace'
       verdict: partiel
-    maj: 2026-12-12
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-uvsq-td3-ex01q1
+      verdict: partiel
+      extrait: conclut « convergente donc de Cauchy » avec une limite qui n'est pas dans C([-1,1])
+    maj: '2026-12-26'
+    confusions:
+    - date: '2026-12-26'
+      texte: « convergente donc de Cauchy » demande une limite dans l'espace ; sinon revenir à la définition de Cauchy
+      statut: ouverte
   topo-n-0056:
     niveau: fragile
     vision: Cauchy est bornée ; un fermé d'un complet est complet.
@@ -2616,7 +2685,7 @@ notions:
       extrait: 'après correction : card(A)/2 sur {1,2,3} rejeté car P(Omega)=3/2, P(vide)=0 et sigma-additivité vraies'
     maj: '2026-12-24'
   topo-n-0002:
-    niveau: fragile
+    niveau: tenue
     vision: 'à froid : ne retrouve pas (inter A_i) U (inter B_j) = inter sur (i,j) de (A_i U B_j) ; part d''une union d''intersections'
     liens: []
     liens_manquants: []
@@ -2630,7 +2699,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: après le cas à un seul ensemble enseigné, reconstruit les deux formules en l'appliquant deux fois (double union et double intersection)
-    maj: '2026-12-24'
+    - date: '2026-12-25'
+      source: cours
+      verdict: juste
+      extrait: 'à froid, sans aide : les deux formules générales justes, double intersection des (A_i U B_j) et double union des (A_i inter B_j)'
+    maj: '2026-12-25'
   proba-n-0003:
     niveau: fragile
     vision: 'à froid : (Omega, tribu) sans P, et croit que l''espace probabilisé est autre chose ; définition d''une tribu juste'
@@ -2639,6 +2712,9 @@ notions:
     confusions:
     - date: '2026-12-24'
       texte: 'appelle (Omega, tribu) un espace de probabilité : c''est l''espace probabilisable ; avec P, espace de probabilité = probabilisé'
+      statut: ouverte
+    - date: '2026-12-25'
+      texte: prend l'univers d'un seul lancer pour celui de toute l'expérience (issue = partie entière)
       statut: ouverte
     preuves:
     - date: '2026-12-24'
@@ -2649,7 +2725,16 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'dé : Omega={1..6}, masses 1/6 (passe par la loi d''une variable) ; la tribu P(Omega) et P(A)=card(A)/6 non données'
-    maj: '2026-12-24'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'dé jusqu''au 1er 6 : Ω={1..6} d''abord ; après étapes, Ω^3 à 216, puis 25 feuilles (a,b,6) et P=25/216'
+    - date: '2026-12-25'
+      source: exercice
+      exercice: pro-td1-ex03
+      verdict: partiel
+      extrait: 'Q3 ratée le 24 (univers faux) ; le 25, repris sur le dé jusqu''au 1er 6 : fragile, à reposer à froid'
+    maj: '2026-12-25'
   proba-n-0011:
     niveau: tenue
     vision: 'en passant, à froid : partie de P(Omega) contenant vide et Omega, stable par complémentaire et réunion dénombrable'
@@ -2695,6 +2780,9 @@ notions:
     - date: '2026-12-24'
       texte: dit qu'un fermé est l'ensemble des points isolés et d'accumulation (c'est l'adhérence) ; oublie x dans A pour un point isolé
       statut: ouverte
+    - date: '2026-12-25'
+      texte: 'à froid : redéfinit un fermé comme ses points isolés et d''accumulation (c''est l''adhérence) ; point isolé sans x dans A (dit 0 et 1 isolés)'
+      statut: ouverte
     preuves:
     - date: '2026-12-24'
       source: cours
@@ -2704,19 +2792,42 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'après relance, corrige seul : points isolés et d''accumulation = l''adhérence'
-    maj: '2026-12-24'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'A=]0,1]∪{2} : dit 0 et 1 isolés, oublie 2 ; définit encore « fermé » par isolés + accumulation ; conclut juste (0 manque) sans le complémentaire'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'après aide : complémentaire ]-∞,0] U ]1,+∞[ sans 2, 0 sans boule, adhérence [0,1] U {2} ≠ A donc non fermé ; fermé ssi égal à son adhérence'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: '{1/n} non fermé (suite vers 0) juste ; avec 0 : écrit seul après indication le complémentaire comme union d''intervalles ouverts'
+    maj: '2026-12-25'
   topo-n-0027:
     niveau: fragile
     vision: 'en passant : boules épointées justes en métrique ; en topologique dit « il existe un voisinage » pour l''accumulation (c''est « tout »)'
     liens: []
     liens_manquants: []
-    confusions: []
+    confusions:
+    - date: '2026-12-25'
+      texte: 'point d''accumulation : oublie qu''il peut être hors de A (0 pour ]0,1])'
+      statut: ouverte
     preuves:
     - date: '2026-12-24'
       source: cours
       verdict: partiel
       extrait: 'en passant : boules épointées justes en métrique ; en topologique dit « il existe un voisinage » pour l''accumulation (c''est « tout »)'
-    maj: '2026-12-24'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'A=]0,1]∪{2} : isolés 0 et 1 puis, après test, seulement 2 ; croit d''abord les points d''accumulation = points de A'
+    - date: '2026-12-25'
+      source: cours
+      verdict: partiel
+      extrait: 'A={2} : adhérent par la suite constante (juste) ; dit d''abord point d''accumulation, puis corrige seul : point isolé'
+    maj: '2026-12-25'
   topo-n-0005:
     niveau: tenue
     vision: 'à froid : intersection quelconque et union finie de fermés, par De Morgan ; contre-exemple union des {x}, x dans ]0,1['
@@ -2769,6 +2880,30 @@ notions:
       verdict: juste
       extrait: 'à froid : M_n=sup des u_k, k>=n, décroît (sup sur un ensemble plus petit), m_n croît, donc limites (éventuellement infinies)'
     maj: '2026-12-24'
+  topo-n-0006:
+    niveau: tenue
+    vision: 'à froid : définition exacte (x≠y, deux ouverts disjoints), ne confond pas avec séparable ; métrique : boules de rayon d(x,y)/2'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-25'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : définition exacte (x≠y, deux ouverts disjoints), ne confond pas avec séparable ; métrique : boules de rayon d(x,y)/2'
+    maj: '2026-12-25'
+  topo-n-0009:
+    niveau: tenue
+    vision: 'à froid : |d(x,y)−d(y,z)| ≤ d(x,z), lapsus d(x,y) à droite corrigé ; la tire de l''inégalité triangulaire dans les deux sens'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-25'
+      source: cours
+      verdict: juste
+      extrait: 'à froid : |d(x,y)−d(y,z)| ≤ d(x,z), lapsus d(x,y) à droite corrigé ; la tire de l''inégalité triangulaire dans les deux sens'
+    maj: '2026-12-25'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'

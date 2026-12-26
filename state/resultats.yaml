@@ -1158,3 +1158,32 @@
     Q2: moments pairs trouvés par Gamma ; passage de Γ(p+1/2) à (2p)!/(2^p p!) expliqué
     Q3: 'pensait gamma : c''est une log-normale ; densité à refaire'
     Q4: correction demandée directement
+- date: 2026-12-25
+  exercice: topo-td2-ex04
+  resultat: aide
+  palier_aide: 4
+  note: 2 indices puis corrigé lu ; raisonnait sur un seul u_n au lieu du trajet entre deux rangs
+- date: 2026-12-26
+  exercice: topo-td2-ex10
+  resultat: aide
+  palier_aide: 4
+  note: (i) rédigé seul, un argument manquant ; (ii) corrigé lu ; contre-exemple trouvé avec un coup de pouce
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: aide
+  complet: true
+  points:
+    Q1: pourquoi un ouvert de A_i est un ouvert de X (A_i ouvert) pas écrit
+    Q2: même passage avec les fermés, non rédigé
+    Q3: singletons trouvés après un coup de pouce, puis indicatrice d'un singleton
+- date: 2026-12-26
+  exercice: topo-uvsq-td1-ex16q2
+  resultat: aide
+  palier_aide: 4
+  note: 'début juste ; réciproque : 2 indices puis corrigé ; ne pensait pas à choisir A dans une suite extraite ; sens direct dit trivial, pas rédigé'
+- date: 2026-12-26
+  exercice: topo-uvsq-td3-ex01q1
+  resultat: aide
+  palier_aide: 3
+  note: limite prise hors de l'espace et calcul faux d'abord ; majoration par 1/n trouvée après guidage, corrigé lu ensuite

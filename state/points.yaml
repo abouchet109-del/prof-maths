@@ -91,3 +91,24 @@
   cree: '2026-12-25'
   statut: ouvert
   essais: []
+- id: pt-012
+  exercice: topo-td2-ex04
+  matiere: topologie
+  point: 'Pas qui tendent vers 0 : fixer d''abord le rang où les pas sont < ε, puis prendre le premier indice où la suite dépasse c'
+  cree: '2026-12-26'
+  statut: ouvert
+  essais: []
+- id: pt-013
+  exercice: topo-uvsq-td1-ex16q2
+  matiere: topologie
+  point: 'Prouver une continuité par l''absurde : extraire les u_n dont l''image reste à ε de f(x), et prendre pour A ces seuls points'
+  cree: '2026-12-26'
+  statut: ouvert
+  essais: []
+- id: pt-014
+  exercice: topo-uvsq-td3-ex01q1
+  matiere: topologie
+  point: 'Majorer une norme 1 : repérer l''intervalle où les fonctions diffèrent, puis borne du module × longueur, sans calculer'
+  cree: '2026-12-26'
+  statut: ouvert
+  essais: []
