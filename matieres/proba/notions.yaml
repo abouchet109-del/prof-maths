@@ -58,6 +58,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 8}
   essentiel: true
 - id: proba-n-0008
+  avec: proba-n-0013
   titre: 'Variable aléatoire'
   type: definition
   chapitre: 'Chapitre 1 - Rappels sur le modèle probabiliste'
@@ -109,6 +110,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 10}
   essentiel: false
 - id: proba-n-0014
+  avec: proba-n-0015
   titre: 'Les masses strictement positives forment un ensemble au plus dénombrable'
   type: propriete
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -125,6 +127,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 12}
   essentiel: true
 - id: proba-n-0016
+  avec: proba-n-0017
   titre: 'Loi de Dirac'
   type: definition
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -141,6 +144,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 13}
   essentiel: true
 - id: proba-n-0018
+  avec: proba-n-0017
   titre: 'Loi binomiale'
   type: definition
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -149,6 +153,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 13}
   essentiel: true
 - id: proba-n-0019
+  avec: proba-n-0017
   titre: 'Loi de Poisson'
   type: definition
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -157,6 +162,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 14}
   essentiel: true
 - id: proba-n-0020
+  avec: proba-n-0017
   titre: 'Loi géométrique'
   type: definition
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -165,6 +171,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 14}
   essentiel: true
 - id: proba-n-0021
+  avec: proba-n-0022
   titre: 'Espérance d''une variable discrète positive'
   type: definition
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -197,6 +204,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 16}
   essentiel: true
 - id: proba-n-0025
+  avec: proba-n-0024
   titre: 'Singletons de probabilité nulle pour une loi à densité'
   type: propriete
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -229,6 +237,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 18}
   essentiel: true
 - id: proba-n-0029
+  avec: proba-n-0023
   titre: 'Formule de transfert (cas à densité)'
   type: theoreme
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -262,6 +271,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 19}
   essentiel: false
 - id: proba-n-0033
+  avec: proba-n-0032
   meme_que: [mesure-n-0025]
   titre: 'Espérance d''une variable positive (approximation par des étagées)'
   type: definition
@@ -271,6 +281,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 20}
   essentiel: false
 - id: proba-n-0034
+  avec: proba-n-0032
   titre: 'Variable intégrable, espérance générale'
   type: definition
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -279,6 +290,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 20}
   essentiel: true
 - id: proba-n-0035
+  avec: proba-n-0028
   titre: 'Linéarité de l''espérance (cas général)'
   type: theoreme
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -320,6 +332,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 23}
   essentiel: true
 - id: proba-n-0040
+  avec: proba-n-0039
   titre: 'Démonstration de Markov : encadrement des fonctions indicatrices'
   type: demonstration
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -352,6 +365,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 24}
   essentiel: true
 - id: proba-n-0044
+  avec: proba-n-0015
   titre: 'Caractérisation d''une loi discrète par les masses ponctuelles'
   type: propriete
   chapitre: 'Chapitre 3 - Caractériser une loi'
@@ -368,6 +382,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 26}
   essentiel: true
 - id: proba-n-0046
+  avec: proba-n-0045
   titre: 'Critère de loi distincte par deux densités continues'
   type: propriete
   chapitre: 'Chapitre 3 - Caractériser une loi'
@@ -400,6 +415,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 27}
   essentiel: true
 - id: proba-n-0050
+  avec: proba-n-0048
   titre: 'Probabilité des intervalles à partir de $F_X$'
   type: propriete
   chapitre: 'Chapitre 3 - Caractériser une loi'
@@ -424,6 +440,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 29}
   essentiel: true
 - id: proba-n-0053
+  avec: proba-n-0049
   titre: 'Caractérisation des fonctions de répartition'
   type: theoreme
   chapitre: 'Chapitre 3 - Caractériser une loi'
@@ -448,6 +465,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 31}
   essentiel: true
 - id: proba-n-0056
+  avec: proba-n-0055
   titre: 'Exemple : loi de Pareto, moments d''ordre $<3$ seulement'
   type: exemple
   chapitre: 'Chapitre 3 - Caractériser une loi'
@@ -456,6 +474,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 31}
   essentiel: false
 - id: proba-n-0057
+  avec: proba-n-0055
   titre: 'Un moment d''ordre $q$ implique les moments d''ordre $p<q$'
   type: propriete
   chapitre: 'Chapitre 3 - Caractériser une loi'
@@ -472,6 +491,7 @@
   source: {etab: paris-cite, fichier: proba/cours/poly-probabilites-5.pdf, page: 32}
   essentiel: true
 - id: proba-n-0059
+  avec: proba-n-0058
   titre: 'Variance d''une transformation affine ; variance nulle'
   type: propriete
   chapitre: 'Chapitre 3 - Caractériser une loi'
@@ -1242,6 +1262,7 @@
     page: 2
   essentiel: true
 - id: proba-n-0146
+  avec: proba-n-0145
   titre: Loi exponentielle
   type: definition
   chapitre: Chapitre 2 - Variables aléatoires réelles

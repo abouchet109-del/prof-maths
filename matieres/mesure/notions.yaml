@@ -67,6 +67,7 @@
   source: {etab: paris-cite, fichier: mesure/cours/poly-mesure-integration.pdf, page: 5}
   essentiel: true
 - id: mesure-n-0009
+  avec: mesure-n-0008
   titre: 'Exemples de tribus'
   type: exemple
   chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
@@ -399,6 +400,7 @@
   source: {etab: uvsq, fichier: 'uvsq/mesure/Théorie de la mesure/Cours_complet_MA523.pdf', page: 1}
   essentiel: false
 - id: mesure-n-0070
+  avec: mesure-n-0011
   titre: 'Tribu engendrée : propriétés de monotonie'
   type: propriete
   chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
@@ -410,6 +412,7 @@
     page: 9
   essentiel: true
 - id: mesure-n-0071
+  avec: mesure-n-0013
   titre: Familles génératrices de $\mathcal B(\mathbb R^d)$ et de $\mathcal B(\mathbb R)$
   type: propriete
   chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'

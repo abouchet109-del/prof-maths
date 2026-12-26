@@ -96,6 +96,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 4}
   essentiel: true
 - id: topo-n-0013
+  avec: topo-n-0012
   titre: 'Démonstration que la topologie d''une distance est séparée'
   type: demonstration
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -128,6 +129,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 5}
   essentiel: true
 - id: topo-n-0017
+  avec: topo-n-0016
   titre: 'Propriétés des voisinages'
   type: propriete
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -144,6 +146,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 6}
   essentiel: true
 - id: topo-n-0019
+  avec: topo-n-0018
   titre: 'Intérieur : plus grand ouvert inclus dans $A$'
   type: propriete
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -160,6 +163,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 6}
   essentiel: true
 - id: topo-n-0021
+  avec: topo-n-0020
   titre: 'Contre-exemple : intérieur d''une union'
   type: exemple
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -200,6 +204,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 7}
   essentiel: true
 - id: topo-n-0026
+  avec: topo-n-0025
   titre: 'Frontière de $A$ et de son complémentaire ; partition de $X$'
   type: propriete
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -224,6 +229,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 8}
   essentiel: true
 - id: topo-n-0029
+  avec: topo-n-0028
   titre: 'Espace séparable'
   type: definition
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -240,6 +246,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 8}
   essentiel: true
 - id: topo-n-0031
+  avec: topo-n-0030
   titre: 'Distance induite, sous-espace métrique'
   type: definition
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -248,6 +255,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 9}
   essentiel: true
 - id: topo-n-0032
+  avec: topo-n-0030
   titre: 'La topologie de la distance induite est la topologie induite'
   type: propriete
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -280,6 +288,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 11}
   essentiel: true
 - id: topo-n-0036
+  avec: topo-n-0034
   titre: 'Hiérarchie des équivalences de distances'
   type: propriete
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -296,6 +305,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 12}
   essentiel: true
 - id: topo-n-0038
+  avec: topo-n-0033
   titre: 'Distance sur un produit dénombrable'
   type: propriete
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -312,6 +322,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 13}
   essentiel: true
 - id: topo-n-0040
+  avec: topo-n-0039
   titre: 'Convergence en espace métrique'
   type: propriete
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -320,6 +331,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 13}
   essentiel: true
 - id: topo-n-0041
+  avec: topo-n-0042
   titre: 'Suite extraite'
   type: definition
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -352,6 +364,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 14}
   essentiel: true
 - id: topo-n-0045
+  avec: topo-n-0044
   titre: 'Valeur d''adhérence et suite extraite convergente'
   type: propriete
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -368,6 +381,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 15}
   essentiel: true
 - id: topo-n-0047
+  avec: topo-n-0048
   titre: 'Continuité en un point (espaces topologiques)'
   type: definition
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -400,6 +414,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 17}
   essentiel: true
 - id: topo-n-0051
+  avec: topo-n-0050
   titre: 'Hiérarchie isométrie / lipschitzienne / uniformément continue / continue'
   type: propriete
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -408,6 +423,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap1-espaces-metriques.pdf, page: 18}
   essentiel: true
 - id: topo-n-0052
+  avec: topo-n-0034
   titre: 'Équivalence de distances et applications identité'
   type: propriete
   chapitre: 'Chapitre 1 - Espace métrique'
@@ -424,6 +440,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap2-espaces-complets.pdf, page: 1}
   essentiel: true
 - id: topo-n-0054
+  avec: topo-n-0053
   titre: 'Toute suite convergente est de Cauchy'
   type: propriete
   chapitre: 'Chapitre 2 - Espace complet'
@@ -448,6 +465,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap2-espaces-complets.pdf, page: 2}
   essentiel: true
 - id: topo-n-0057
+  avec: topo-n-0056
   titre: 'Exemples d''espaces complets ou non'
   type: exemple
   chapitre: 'Chapitre 2 - Espace complet'
@@ -488,6 +506,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap2-espaces-complets.pdf, page: 3}
   essentiel: true
 - id: topo-n-0062
+  avec: topo-n-0058
   titre: 'Application bornée'
   type: definition
   chapitre: 'Chapitre 2 - Espace complet'
@@ -512,6 +531,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap2-espaces-complets.pdf, page: 5}
   essentiel: true
 - id: topo-n-0065
+  avec: topo-n-0067
   titre: 'Point fixe, application contractante'
   type: definition
   chapitre: 'Chapitre 2 - Espace complet'
@@ -537,6 +557,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap2-espaces-complets.pdf, page: 7}
   essentiel: true
 - id: topo-n-0068
+  avec: topo-n-0067
   titre: 'Méthode de point fixe (suite itérée $u_{n+1}=f(u_n)$)'
   type: methode
   chapitre: 'Chapitre 2 - Espace complet'
@@ -545,6 +566,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap2-espaces-complets.pdf, page: 7}
   essentiel: true
 - id: topo-n-0069
+  avec: topo-n-0066
   titre: 'Contre-exemple : $|f(x)-f(y)|<|x-y|$ ne suffit pas'
   type: exemple
   chapitre: 'Chapitre 2 - Espace complet'
@@ -561,6 +583,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap2-espaces-complets.pdf, page: 8}
   essentiel: true
 - id: topo-n-0071
+  avec: topo-n-0070
   titre: 'Démonstration du théorème de Baire (boules fermées emboîtées)'
   type: demonstration
   chapitre: 'Chapitre 2 - Espace complet'
@@ -577,6 +600,7 @@
   source: {etab: paris-cite, fichier: topologie/cours/chap2-espaces-complets.pdf, page: 9}
   essentiel: true
 - id: topo-n-0073
+  avec: topo-n-0072
   titre: 'Baire : recouvrement dénombrable par des fermés'
   type: propriete
   chapitre: 'Chapitre 2 - Espace complet'

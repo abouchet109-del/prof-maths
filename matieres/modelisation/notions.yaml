@@ -39,6 +39,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap1-galton-watson.pdf, page: 3}
   essentiel: true
 - id: mod-n-0006
+  avec: mod-n-0005
   titre: 'Démonstration de l''équivalence moment / régularité de G'
   type: demonstration
   chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
@@ -47,6 +48,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap1-galton-watson.pdf, page: 4}
   essentiel: false
 - id: mod-n-0007
+  avec: mod-n-0002
   titre: 'Moments des lois usuelles via la fonction génératrice'
   type: exemple
   chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
@@ -71,6 +73,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap1-galton-watson.pdf, page: 7}
   essentiel: true
 - id: mod-n-0010
+  avec: mod-n-0009
   titre: 'Calcul de E[Z_{n+1}] et de E[Z_{n+1}^2] par conditionnement sur Z_n'
   type: demonstration
   chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
@@ -87,6 +90,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap1-galton-watson.pdf, page: 8}
   essentiel: true
 - id: mod-n-0012
+  avec: mod-n-0011
   titre: 'Cas Z_0 = N déterministe'
   type: propriete
   chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
@@ -119,6 +123,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap1-galton-watson.pdf, page: 10}
   essentiel: true
 - id: mod-n-0016
+  avec: mod-n-0015
   titre: 'Étude de h(s) = g(s) - s sur [0,1] (convexité)'
   type: methode
   chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
@@ -135,6 +140,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap1-galton-watson.pdf, page: 12}
   essentiel: true
 - id: mod-n-0018
+  avec: mod-n-0017
   titre: 'Temps d''extinction, cas critique'
   type: theoreme
   chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
@@ -159,6 +165,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 1}
   essentiel: true
 - id: mod-n-0021
+  avec: mod-n-0020
   titre: 'Produit et puissances de matrices markoviennes'
   type: propriete
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -191,6 +198,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 3}
   essentiel: true
 - id: mod-n-0025
+  avec: mod-n-0024
   titre: 'Probabilité d''une trajectoire'
   type: theoreme
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -207,6 +215,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 4}
   essentiel: true
 - id: mod-n-0027
+  avec: mod-n-0026
   titre: 'Construction d''une chaîne de matrice P donnée'
   type: methode
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -223,6 +232,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 5}
   essentiel: true
 - id: mod-n-0029
+  avec: mod-n-0028
   titre: 'Notation P_{x_0}'
   type: definition
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -239,6 +249,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 6}
   essentiel: true
 - id: mod-n-0031
+  avec: mod-n-0030
   titre: 'Caractérisation matricielle de l''accessibilité'
   type: propriete
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -263,6 +274,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 7}
   essentiel: true
 - id: mod-n-0034
+  avec: mod-n-0033
   titre: 'Définition générale de la récurrence'
   type: definition
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -295,6 +307,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 8}
   essentiel: true
 - id: mod-n-0038
+  avec: mod-n-0037
   titre: 'Condition suffisante d''apériodicité'
   type: propriete
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -311,6 +324,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 9}
   essentiel: true
 - id: mod-n-0040
+  avec: mod-n-0039
   titre: 'Stationnarité sous une loi invariante'
   type: propriete
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -327,6 +341,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 10}
   essentiel: true
 - id: mod-n-0042
+  avec: mod-n-0041
   titre: 'Preuve d''existence par moyennes de Cesàro et compacité'
   type: demonstration
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -343,6 +358,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 10}
   essentiel: true
 - id: mod-n-0044
+  avec: mod-n-0043
   titre: 'Preuve de l''unicité par principe du maximum'
   type: demonstration
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -383,6 +399,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 13}
   essentiel: true
 - id: mod-n-0049
+  avec: mod-n-0047
   titre: 'Deux moyens de calculer la loi limite'
   type: methode
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -391,6 +408,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 13}
   essentiel: false
 - id: mod-n-0050
+  avec: mod-n-0051
   titre: 'Temps de retour'
   type: definition
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -415,6 +433,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 16}
   essentiel: true
 - id: mod-n-0053
+  avec: mod-n-0055
   titre: 'État absorbant'
   type: definition
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -423,6 +442,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 17}
   essentiel: true
 - id: mod-n-0054
+  avec: mod-n-0055
   titre: 'Probabilité d''absorption'
   type: definition
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -447,6 +467,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 18}
   essentiel: true
 - id: mod-n-0057
+  avec: mod-n-0056
   titre: 'Mesure invariante de l''urne d''Ehrenfest'
   type: theoreme
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -471,6 +492,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap2-markov.pdf, page: 21}
   essentiel: true
 - id: mod-n-0060
+  avec: mod-n-0059
   titre: 'PageRank : matrice de transition modifiée'
   type: methode
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
@@ -487,6 +509,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap3-poisson.pdf, page: 1}
   essentiel: true
 - id: mod-n-0062
+  avec: mod-n-0061
   titre: 'Processus de renouvellement'
   type: definition
   chapitre: 'Chapitre 3 - Processus de Poisson et files d''attente'
@@ -503,6 +526,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap3-poisson.pdf, page: 2}
   essentiel: true
 - id: mod-n-0064
+  avec: mod-n-0065
   titre: 'Processus de Poisson'
   type: definition
   chapitre: 'Chapitre 3 - Processus de Poisson et files d''attente'
@@ -543,6 +567,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap3-poisson.pdf, page: 6}
   essentiel: true
 - id: mod-n-0069
+  avec: mod-n-0068
   titre: 'Preuve des accroissements indépendants via multinomiale'
   type: demonstration
   chapitre: 'Chapitre 3 - Processus de Poisson et files d''attente'
@@ -559,6 +584,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap3-poisson.pdf, page: 7}
   essentiel: true
 - id: mod-n-0071
+  avec: mod-n-0070
   titre: 'Propriété de Markov du processus de Poisson'
   type: propriete
   chapitre: 'Chapitre 3 - Processus de Poisson et files d''attente'
@@ -567,6 +593,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap3-poisson.pdf, page: 7}
   essentiel: true
 - id: mod-n-0072
+  avec: mod-n-0073
   titre: 'File d''attente M/M/infini : modèle'
   type: definition
   chapitre: 'Chapitre 3 - Processus de Poisson et files d''attente'
@@ -583,6 +610,7 @@
   source: {etab: paris-cite, fichier: modelisation/cours/chap3-poisson.pdf, page: 9}
   essentiel: true
 - id: mod-n-0074
+  avec: mod-n-0073
   titre: 'Preuve : loi de Y_t par conditionnement et uniformes'
   type: demonstration
   chapitre: 'Chapitre 3 - Processus de Poisson et files d''attente'

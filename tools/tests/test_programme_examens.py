@@ -83,8 +83,24 @@ def test_question_tenue_seulement_sur_preuve_recente_et_ancienne_alternee():
         return {"niveau": niveau, "maj": jour, "preuves": [{"date": jour, "source": "cours", "verdict": "juste"}]}
     q = questions({"n0": e("tenue", "2026-11-25"), "n1": e("tenue", "2026-11-10"), "n2": e("fragile", "2026-11-26")})
     assert q["tenues"] == 1 and q["reste"] == 5 and q["vues"] == 3
-    assert [n["id"] for n in q["ordre"]] == ["n2", "n1", "n3", "n4", "n5", "n0"]      # ancienne, nouvelle, …, tenue en dernier
+    assert [n["id"] for n in q["ordre"]] == ["n1", "n3", "n2", "n4", "n5", "n0"]      # deux nouvelles, une ancienne, …, tenue en dernier
     assert [n["id"] for n in q["notions"]] == ["n1", "n2", "n3"]
+
+
+def test_meme_notion_sous_deux_noms_posee_une_fois_et_fragile_d_hier_attend():
+    """26/12/2026 : la séance avait redemandé la séparation (démo à part) et la tribu (mesure et proba)."""
+    ns = {i: notion(i) for i in ("a", "a-demo", "b", "b-jumelle", "c", "d", "e")}
+    ns["a-demo"].update(avec="a", type="demonstration")
+    ns["b"]["meme_que"], ns["b-jumelle"]["meme_que"] = ["b-jumelle"], ["b"]
+    assert P.groupes_notions(ns, list(ns)) == {"a": ["a", "a-demo"], "b": ["b", "b-jumelle"], "c": ["c"], "d": ["d"], "e": ["e"]}
+    assert P.groupes_notions(ns, ["b-jumelle"]) == {"b-jumelle": ["b-jumelle"]}       # l'autre matière n'est plus au programme
+    c = monde(reprise_cours={"debut": "2026-11-24", "apres": 2})
+    e = lambda niveau, jour: {"niveau": niveau, "maj": jour, "preuves": [{"date": jour, "source": "cours"}]}  # noqa: E731
+    c["notions"], c["comprehension"] = ns, {"notions": {"a": e("tenue", "2026-11-28"), "c": e("fragile", "2026-11-29")}}
+    d = D(2026, 11, 30)
+    q = P.reprise_cours(c, {"date": d, "info": P.info_seance(c["dispo"], d)})
+    assert (q["total"], q["tenues"]) == (5, 1) and "a" in q["avec_demo"]
+    assert [n["id"] for n in q["ordre"]] == ["b", "d", "e", "c", "a"]      # fragile de la veille après les nouvelles
 
 
 def test_ratee_aujourd_hui_revient_apres_le_reste_pas_dans_la_part_du_jour():

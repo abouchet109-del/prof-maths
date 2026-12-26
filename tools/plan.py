@@ -943,6 +943,9 @@ def cours_du_jour(ctx, plan) -> list[dict]:
     return [ctx["notions"][n] for n in vues if n in ctx["notions"]][:n_max]
 
 
+REPOS_FRAGILE = 2          # jours avant de reposer une notion pas tenue (26/12/2026) ; un cours raté en exercice passe avant
+
+
 def cours_rate_en_exercice(c, debut) -> bool:
     """Une confusion ouverte depuis `debut`, montrée par un exercice, et rien de prouvé sur la notion après ce jour-là."""
     preuves = (c or {}).get("preuves") or []
@@ -951,13 +954,35 @@ def cours_rate_en_exercice(c, debut) -> bool:
                                                               for p in preuves) for x in _ouvertes(c or {}))
 
 
+def groupes_notions(notions, au_programme) -> dict:
+    """26/12/2026 (demande de l'utilisateur : ne plus refaire la même chose sous un autre nom) : {tête: [membres]}. Un
+    groupe = une seule question : les jumelles (`meme_que`, deux matières) et les morceaux d'une même notion (`avec: <id>`,
+    la démo, l'exemple ou le cas particulier posé avec sa notion). Tête : sans `avec`, la plus reliée, puis l'ordre des ids."""
+    parent = {i: i for i in notions}
+
+    def racine(i):
+        while parent[i] != i:
+            i = parent[i]
+        return i
+    for i, n in notions.items():
+        for j in (n.get("meme_que") or []) + ([n["avec"]] if n.get("avec") else []):
+            if j in parent:
+                parent[racine(i)] = racine(j)
+    par = {}
+    for i in au_programme:
+        par.setdefault(racine(i), []).append(i)
+    return {min(ms, key=lambda i: (bool(notions[i].get("avec")), -len(notions[i].get("meme_que") or []), i)): ms
+            for ms in par.values()}
+
+
 def reprise_cours(ctx, plan) -> dict:
     """23/12/2026 (`dispo.reprise_cours: {debut, apres}`, demande de l'utilisateur) : notions du programme reprises
     chaque jour, pour toutes les tenir à la date de `fin_programme`. À faire : les notions pas encore `tenue` ou `reliee`
     sur une preuve datée de `debut` ou après. Quota = reste / jours jusqu'à cette date ; ensuite `apres` notions par
-    jour. Ordre : en alternance une ancienne pas encore tenue (la plus ancienne d'abord) et une nouvelle (matières
-    mélangées en proportion de ce qui reste, ordre du poly), puis celles ratées le jour même, puis les tenues les plus
-    anciennes. `ordre` donne toute la suite (`tools/reprise.py suite`), `notions` la part du jour. Veille d'examen : la matière examinée seulement. `demo` : la notion a une
+    jour. Un groupe (`groupes_notions`) compte pour une notion : seule sa tête est posée, et tenue elle vaut pour tout le
+    groupe. Ordre (26/12/2026) : deux nouvelles (matières mélangées en proportion de ce qui reste, ordre du poly), puis
+    une ancienne pas encore tenue, la plus ancienne d'abord et jamais avant `REPOS_FRAGILE` jours ; ensuite celles vues
+    hier, celles ratées le jour même, puis les tenues les plus anciennes. `ordre` donne toute la suite (`tools/reprise.py suite`), `notions` la part du jour. Veille d'examen : la matière examinée seulement. `demo` : la notion a une
     démonstration au poly (jamais en mesure : questions de cours sans preuve)."""
     regle = ctx["dispo"].get("reprise_cours")
     d = plan["date"]
@@ -975,6 +1000,8 @@ def reprise_cours(ctx, plan) -> dict:
                if n.get("sous_chapitre") and n.get("chapitre") and not est_prerequis(n)
                and _dans_limite(_sc_notion(n), lim.get(n["matiere"]))
                and E.examen_matiere(ctx["dispo"], n["matiere"]) > d and (not veille or n["matiere"] in veille)]
+    groupes = groupes_notions(ctx["notions"], [n["id"] for n in notions])
+    notions = [n for n in notions if n["id"] in groupes]
     tenues = {n["id"] for n in notions if (comp.get(n["id"]) or {}).get("niveau") in ("tenue", "reliee")
               and derniere(n["id"]) >= debut}
     reste = [n for n in notions if n["id"] not in tenues]
@@ -991,24 +1018,30 @@ def reprise_cours(ctx, plan) -> dict:
     def par_date(ns):
         return sorted(ns, key=lambda n: derniere(n["id"]))
     nouvelles = melange([n for n in reste if derniere(n["id"]) < debut])
-    anciennes = par_date(n for n in reste if debut <= derniere(n["id"]) < str(d))
+    repos = str(d - dt.timedelta(days=REPOS_FRAGILE))
+    anciennes = par_date(n for n in reste if debut <= derniere(n["id"]) <= repos)
+    hier = par_date(n for n in reste if max(debut, repos) <= derniere(n["id"]) < str(d) and derniere(n["id"]) > repos)
     ratees = par_date(n for n in reste if derniere(n["id"]) >= max(debut, str(d)))
-    k = min(len(anciennes), len(nouvelles))
-    ordre = [n for paire in zip(anciennes, nouvelles) for n in paire] + anciennes[k:] + nouvelles[k:]
+    ordre, a, b = [], list(anciennes), list(nouvelles)
+    while a or b:
+        ordre += b[:2] + a[:1]
+        a, b = a[1:], b[2:]
+    ordre += hier
     # 25/12/2026 (demande de l'utilisateur) : cours mal compris révélé par un exercice, pas encore reposé : en premier.
-    urgentes = {n["id"] for n in ordre if cours_rate_en_exercice(comp.get(n["id"]), debut)}
+    urgentes = {n["id"] for n in ordre if any(cours_rate_en_exercice(comp.get(i), debut) and derniere(i) >= derniere(n["id"])
+                                              for i in groupes[n["id"]])}
     ordre.sort(key=lambda n: n["id"] not in urgentes)
     if cible and not veille:
         nb = min(nb, len(ordre))          # la part du jour ne redonne pas ce qui a déjà été vu aujourd'hui
     ordre += ratees + par_date(n for n in notions if n["id"] in tenues)
-    statuts = {n["id"]: s for s, ns in (("nouvelle", nouvelles), ("ancienne pas tenue", anciennes),
+    statuts = {n["id"]: s for s, ns in (("nouvelle", nouvelles), ("ancienne pas tenue", anciennes), ("vue hier, pas tenue", hier),
                                         ("ratée aujourd'hui", ratees)) for n in ns}
     statuts.update({i: "à poser en premier : cours raté dans un exercice" for i in urgentes})
     avec_demo = {n["id"] for n in notions if n["matiere"] != "mesure"
-                 and (n["id"] in preuves or n.get("type") == "demonstration")}
+                 and any(i in preuves or ctx["notions"][i].get("type") == "demonstration" for i in groupes[n["id"]])}
     choix = sorted(ordre[:nb], key=lambda n: (E.MATIERES.index(n["matiere"]), E.cle_sc(_sc_notion(n)), n["id"]))
     return {"notions": choix, "total": len(notions), "tenues": len(tenues), "reste": len(reste), "cible": cible,
-            "vues": sum(bool(derniere(n["id"])) for n in notions),
+            "vues": sum(any(derniere(i) for i in groupes[n["id"]]) for n in notions), "groupes": groupes,
             "urgentes": [n["id"] for n in choix if n["id"] in urgentes],
             "demos": {n["id"] for n in choix} & avec_demo, "avec_demo": avec_demo, "ordre": ordre,
             "statuts": {n["id"]: statuts.get(n["id"], "tenue, à rafraîchir") for n in notions}}
@@ -1027,6 +1060,7 @@ def lignes_reprise_cours(ctx, plan) -> list[str]:
         ns = [n for n in q["notions"] if n["matiere"] == m]
         if ns:
             L.append(f"- {NOMS[m]} : " + " ; ".join(f"`{n['id']}` {_court(n['titre'], 45)}"
+                                                    + (f" (+{len(q['groupes'][n['id']]) - 1})" if len(q["groupes"][n["id"]]) > 1 else "")
                                                     + (" **(démo)**" if n["id"] in q["demos"] else "") for n in ns))
     return L
 

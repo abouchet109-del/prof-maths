@@ -52,7 +52,12 @@ def lignes_suite(ctx, d, nb=5, sauf=(), matiere=None) -> list[str]:
         c = P._comp(ctx).get(n["id"]) or {}
         L.append(f"- {n['id']} · {q['statuts'][n['id']]} · {P.NOMS[n['matiere']]} · {n['titre']} · {P._ref(n)}"
                  + (" · (démo)" if n["id"] in q["avec_demo"] else "") + (f" · niveau {c['niveau']}" if c.get("niveau") else ""))
-        L += [f"    confusion ouverte : {x['texte']}" for x in P._ouvertes(c)]
+        for i in q["groupes"][n["id"]]:
+            if i != n["id"]:
+                niveau = (P._comp(ctx).get(i) or {}).get("niveau")
+                L.append(f"    même question : {i} {ctx['notions'][i]['titre']}"
+                         + (" · déjà tenue, ne pas la redemander" if niveau in ("tenue", "reliee") else ""))
+        L += [f"    confusion ouverte : {x['texte']}" for i in q["groupes"][n["id"]] for x in P._ouvertes(P._comp(ctx).get(i) or {})]
     return L + ([] if ns else ["- (aucune notion)"])
 
 

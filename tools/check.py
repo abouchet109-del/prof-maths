@@ -352,6 +352,10 @@ def verifier(racine=E.RACINE) -> list[str]:
                 erreurs.append(f"notion {i} : meme_que inconnu ({j})")
             elif i not in (notions[j].get("meme_que") or []):
                 erreurs.append(f"notion {i} : meme_que {j} sans le lien inverse")
+    for i, n in notions.items():                 # `avec` : posée avec sa notion, un seul étage, même matière
+        a = n.get("avec")
+        if a is not None and (a not in notions or a == i or notions[a].get("avec") or notions[a]["matiere"] != n["matiere"]):
+            erreurs.append(f"notion {i} : avec invalide ({a})")
     for n in notions.values():
         if n.get("type") != "prerequis":
             continue
