@@ -35,6 +35,7 @@ Système de révision du S5 de L3 à Paris Cité (topologie, mesure, modélisati
 - **Cartes d'erreurs :** on n'en crée pas (les existantes restent) : une confusion va dans `state/comprehension.yaml`, et les cartes de la notion repassent.
 - **Cartes d'exercices :** une par exercice **nouveau, réussi ou pas**, plus une pour toute reprise ratée qui n'en a pas ; tag `exercice`, champ `exercice`, créée à la fin de la séance, **même sans debrief ou en log rapide**, à partir du corrigé officiel, avec la section « Coquilles / points d'attention ». Détail : `docs/FORMATS.md`.
 - **Corriger une carte déjà importée :** la modifier dans `cartes.yaml`, puis lancer `python -I tools/anki.py --reexporter <ids>`. Même GUID, donc Anki met la note à jour sans toucher à la progression.
+- **« Vertes du jour »** (26/12/2026) : les cartes dues de L3, en paquets filtrés par matière puis chapitre (exercices à part), refaites seules chaque jour par le module Anki `anki/module_vertes/`. Contrôle en début de séance : `python tools/anki_connect.py vertes`. Ne pas les refaire à la main.
 - **Deux PC, un seul import** : un paquet `.apkg` s'importe dans Anki sur **un seul** PC, puis la synchro AnkiWeb l'amène sur l'autre. Ne jamais importer le même paquet sur les deux PC : une synchro normale garde alors les deux exemplaires (doublons et paquets suffixés « + »). Une session sur l'autre PC qui crée des cartes les commite et laisse l'import au PC qui fait référence, ou importe elle-même et le dit pour que l'autre PC ne le refasse pas.
 
 ## Données et sécurité
@@ -54,7 +55,7 @@ Système de révision du S5 de L3 à Paris Cité (topologie, mesure, modélisati
 - Voir la feuille : `python tools/regarde.py [--lister | --camera N]` (une image, chemin affiché, gardée 7 jours).
 - Cohérence : `python tools/check.py` (avant chaque commit).
 - Cartes : `python tools/anki.py [--dry-run]`.
-- Anki en ligne (AnkiConnect) : `python tools/anki_connect.py importer|fusionner [--dry-run]|ranger [--dry-run]|annuler`. Chaque chapitre a ses sous-paquets `::Cours` et `::Exercices`.
+- Anki en ligne (AnkiConnect) : `python tools/anki_connect.py importer|fusionner [--dry-run]|ranger [--dry-run]|annuler|vertes|installer-module`. Chaque chapitre a ses sous-paquets `::Cours` et `::Exercices`.
 - Tests : `python -m pytest -q`.
 
 ## Modèles

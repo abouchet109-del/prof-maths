@@ -6,6 +6,12 @@ Usage (depuis la racine du projet, Anki ouvert avec AnkiConnect pour tout sauf -
     python tools/anki_connect.py ranger [--dry-run]
     python tools/anki_connect.py annuler anki/export/fusion-AAAA-MM-JJ.csv
     python tools/anki_connect.py transferer [--dry-run]
+    python tools/anki_connect.py vertes
+    python tools/anki_connect.py installer-module
+
+`vertes` (26/12/2026) : lit les paquets « Vertes du jour » (cartes dues, par matière et chapitre) et dit s'ils sont à
+jour. Ils sont refaits une fois par jour par le module Anki `anki/module_vertes/`, pas par ce script : AnkiConnect ne
+sait pas créer un paquet filtré. `installer-module` copie ce module dans Anki ; relancer Anki ensuite.
 
 `transferer` (09/12/2026, tri des doublons UVSQ / Paris Cité, journal `state/tri_uvsq_*.yaml`) : pour chaque
 carte UVSQ de verdict `doublon` pas encore traitée, recopie son état sur la carte du poly qui dit la même chose,
@@ -52,7 +58,9 @@ import csv
 import datetime as dt
 import html
 import json
+import os
 import re
+import shutil
 import sys
 import urllib.request
 from collections import Counter, defaultdict
@@ -662,6 +670,37 @@ def transferer(dry_run: bool, racine=RACINE) -> int:
     return 0
 
 
+def vertes() -> int:
+    """Compte les « Vertes du jour » ; code 1 si des cartes vertes de L3 n'y sont pas (module absent ou pas encore passé)."""
+    base = '"deck:tg::Maths::L3 Paris Cité" is:due -is:learn -is:suspended'
+    dans = appel("cardsInfo", cards=appel("findCards", query=base + ' "deck:Vertes du jour"'))
+    dehors = len(appel("findCards", query=base + ' -"deck:Vertes du jour"'))
+    par = {}
+    for c in dans:
+        m, chapitre = c["deckName"].split("::")[1:3]
+        par.setdefault(m, {}).setdefault(chapitre, []).append(c)
+    print(f"Vertes du jour : {len(dans)} cartes")
+    for m, chapitres in sorted(par.items()):
+        print(f"- {m} : {sum(map(len, chapitres.values()))} ("
+              + ", ".join(f"{ch.split(' - ')[0]} : {len(cs)}" for ch, cs in sorted(chapitres.items())) + ")")
+    if dehors:
+        print(f"PAS À JOUR : {dehors} cartes vertes en dehors. Dans Anki, sur la liste des paquets, le module les range en "
+              "2 minutes (ou Outils → Refaire les paquets verts du jour). Menu absent : installer-module, puis relancer Anki.")
+    return 1 if dehors else 0
+
+
+def installer_module(racine=RACINE) -> int:
+    base = Path(os.environ["APPDATA"]) / "Anki2" / "addons21"
+    if not base.is_dir():
+        raise SystemExit(f"Dossier des modules Anki introuvable : {base}")
+    cible_module = base / "prof_maths_vertes"
+    cible_module.mkdir(exist_ok=True)
+    for f in ("__init__.py", "vertes.py"):
+        shutil.copyfile(racine / "anki" / "module_vertes" / f, cible_module / f)
+    print(f"Module installé : {cible_module}. Relancer Anki.")
+    return 0
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -674,8 +713,14 @@ def main() -> int:
     sp.add_parser("ranger").add_argument("--dry-run", action="store_true")
     sp.add_parser("annuler").add_argument("fichier")
     sp.add_parser("transferer").add_argument("--dry-run", action="store_true")
+    sp.add_parser("vertes")
+    sp.add_parser("installer-module")
     a = p.parse_args()
     try:
+        if a.cmd == "vertes":
+            return vertes()
+        if a.cmd == "installer-module":
+            return installer_module()
         if a.cmd == "importer":
             return importer(a.paquets)
         if a.cmd == "fusionner":

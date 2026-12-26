@@ -14,6 +14,7 @@ description: "Début de séance de maths (L3). Calcule le plan de maintenant d'a
 
 0. `git pull --ff-only` : l'autre PC a peut-être poussé des résultats ou des cartes.
 1. Anki doit être ouvert (AnkiConnect lit les cartes déjà apprises). S'il est fermé, le plan estime les cartes et le dit sur une ligne de `NOW.md` : « Anki fermé : cartes estimées ».
+   Puis `.venv/Scripts/python.exe tools/anki_connect.py vertes` : donner en une ligne le nombre de cartes vertes par matière, déjà rangées dans « Vertes du jour ». S'il répond « PAS À JOUR », suivre ce qu'il dit.
 2. `.venv/Scripts/python.exe tools/plan.py seance`. Il écrit `NOW.md` et mémorise la séance dans `state/seance.yaml`. Il ne modifie jamais Anki.
 3. Lire `NOW.md` avec `cut -c1-320 NOW.md` : les lignes coupées sont les recherches Anki, que l'utilisateur copie lui-même. Ne rien recalculer de tête, ne jamais l'éditer à la main.
 4. **Pousser tout de suite sur GitHub** (demande du 24/11/2026), avant de présenter le plan : `git add NOW.md state/` (chemins explicites), `git commit -m "seance: plan du AAAA-MM-JJ"`, puis `git push`. Ça pousse aussi les commits locaux pas encore partis. Un autre fichier modifié qui n'est pas de la séance : ne pas le commiter, le signaler en une ligne. Si le push échoue (l'autre PC a poussé entre-temps) : `git pull --rebase`, puis `git push`. En cas de conflit, s'arrêter et le dire.
