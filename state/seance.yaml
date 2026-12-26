@@ -2277,6 +2277,15 @@
   - mod-td2-ex08
   - mod-td2-ex03
   - mod-td2-ex07
+  - topo-td3-ex02
+  - topo-uvsq-td3-ex01q2
+  - topo-td3-ex01
+  - topo-td3-ex03
+  - topo-td3-ex04
+  - topo-td3-ex06
+  - topo-td3-ex07
+  - topo-uvsq-cc2-2025-ex02q0
+  - topo-uvsq-cc2-2025-ex02q2
   cartes:
   - mod-a-050-1
   - mod-a-051-1
@@ -2330,6 +2339,19 @@
   - ex-topo-uvsq-cc1-2024-ex03q2
   - ex-topo-uvsq-cc1-2025-ex03q1
   - ex-topo-uvsq-td1-ex12
+  - topo-a-063-2
+  - topo-a-072-2
+  - topo-a-073-2
+  - topo-a-073-3
+  - topo-a-073-4
+  - topo-a-079-4
+  - topo-a-080-3
+  - topo-a-018-2
+  - topo-a-081-4
+  - topo-a-081-5
+  - topo-a-292-1
+  - topo-a-020-2
+  - topo-a-082-2
   anciennes: []
   anki: true
   marge_debut: 2
