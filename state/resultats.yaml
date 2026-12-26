@@ -1187,3 +1187,8 @@
   resultat: aide
   palier_aide: 3
   note: limite prise hors de l'espace et calcul faux d'abord ; majoration par 1/n trouvée après guidage, corrigé lu ensuite
+- date: 2026-12-25
+  exercice: topo-td2-ex08
+  resultat: reussi
+  palier_aide: 0
+  note: verdict de l'utilisateur après lecture du corrigé ; rédaction non vue
