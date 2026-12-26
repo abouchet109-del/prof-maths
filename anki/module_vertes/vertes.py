@@ -4,11 +4,19 @@
 - « Exercices du jour » : verts, en apprentissage, bleus, par matière ;
 - « Cours en apprentissage » : par matière.
 
+27/12/2026 (demandes de l'utilisateur : 40 min par jour, sans les démos, travaillées pendant le cours) : les cartes
+« Preuve » restent dans leur chapitre ; les matières sont numérotées par date d'examen ; ce qui ne tombe pas à l'examen,
+ou dont l'examen est passé, est rangé à la fin sous « Après les examens ». Le programme vient de `programme.json`, écrit
+par `anki_connect.py installer-module` ; sans lui, toutes les cartes restent par matière, dans l'ordre ci-dessous.
+
 Demande de l'utilisateur (26/12/2026) : refaits chaque jour, sans rien trier à la main, par matière puis par chapitre.
 Ce fichier n'importe pas l'interface d'Anki : il se teste sur une copie de la collection.
 Il ne crée et ne supprime que des paquets FILTRÉS : les cartes gardent leur paquet d'origine et leur planning.
 """
+import datetime as dt
+import json
 import re
+from pathlib import Path
 
 VERTES, EXERCICES, ROUGES = "Vertes du jour", "Exercices du jour", "Cours en apprentissage"
 RACINES = (VERTES, EXERCICES, ROUGES)
@@ -24,22 +32,45 @@ VERTE = f"is:due -is:learn {LIBRE}"
 ROUGE = f"is:due is:learn {LIBRE}"           # pas celles dont la prochaine étape est un autre jour
 BLEUE = f"is:new {LIBRE}"
 EXO = '(tag:exercice or "deck:*::Exercices" or "deck:*::Exercices::*")'
+DEMO = r'(tag:preuve or tag:demonstration or "Recto:re:^(<[^>]+>|\s)*(Preuve|Démo)")'
+APRES = "Après les examens"
 
 
 def _q(nom):
     return '"deck:' + re.sub(r'([\\"*_])', r"\\\1", nom) + '"'
 
 
-def voulus(noms):
-    """{nom du paquet filtré: recherche}, d'après les paquets de chapitre existants."""
-    res = {}
-    for m, court in MATIERES.items():
-        prefixe = f"{BASE}::{m}::"
+def programme():
+    """{"examens": {matière: "AAAA-MM-JJ"}, "hors": {"matière::chapitre": "tout" ou [ids de notes]}}, vide sans le fichier."""
+    f = Path(__file__).with_name("programme.json")
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def voulus(noms, prog=None, jour=None):
+    """{nom du paquet filtré: recherche}, d'après les paquets de chapitre existants. Jamais une carte dans deux paquets."""
+    prog, jour, res = prog or {}, str(jour or dt.date.today()), {}
+    examens, hors = prog.get("examens") or {}, prog.get("hors") or {}
+    passees = {m for m in MATIERES if examens.get(m, "9999") <= jour}         # le jour de l'examen : déjà la suivante
+    ordre = sorted(MATIERES, key=lambda m: (m in passees, examens.get(m, "9999")))
+    rouges_apres = []
+    for rang, m in enumerate(ordre, 1):
+        court, prefixe, dehors = MATIERES[m], f"{BASE}::{m}::", []
+        nom = f"{rang} {court}" if examens else court
         for chap in sorted({n[len(prefixe):].split("::")[0] for n in noms if n.startswith(prefixe)}):
-            res[f"{VERTES}::{court}::{chap}"] = f"{_q(prefixe + chap)} {VERTE} -{EXO}"
+            ici, h = _q(prefixe + chap), "tout" if m in passees else hors.get(f"{m}::{chap}")
+            cours = f"{ici} {VERTE} -{EXO} -{DEMO}"
+            notes = f"nid:{','.join(map(str, h))}" if h and h != "tout" else ""
+            if h != "tout":
+                res[f"{VERTES}::{nom}::{chap}"] = cours + (f" -{notes}" if notes else "")
+            if h:
+                res[f"{VERTES}::{APRES}::{court}::{chap}"] = cours + (f" {notes}" if notes else "")
+                dehors.append(f"({ici} {notes})" if notes else ici)
         for couleur, etat in (("Verts", VERTE), ("En apprentissage", ROUGE), ("Bleus", BLEUE)):
-            res[f"{EXERCICES}::{couleur}::{court}"] = f"{_q(f'{BASE}::{m}')} {etat} {EXO}"
-        res[f"{ROUGES}::{court}"] = f"{_q(f'{BASE}::{m}')} {ROUGE} -{EXO}"
+            res[f"{EXERCICES}::{couleur}::{nom}"] = f"{_q(f'{BASE}::{m}')} {etat} {EXO}"
+        cours, dehors = f"{_q(f'{BASE}::{m}')} {ROUGE} -{EXO} -{DEMO}", " or ".join(dehors)
+        res[f"{ROUGES}::{nom}"] = cours + (f" -({dehors})" if dehors else "")
+        if dehors:
+            res[f"{ROUGES}::{APRES}::{court}"] = f"{cours} ({dehors})"
     return res
 
 
@@ -52,7 +83,7 @@ def construire(col):
         if n in miens or ANCIENS.fullmatch(n):
             col.sched.empty_filtered_deck(i)
     faits = {}
-    for nom, recherche in voulus(decks).items():
+    for nom, recherche in voulus(decks, programme()).items():
         nb = len(col.find_cards(recherche))
         if not nb:
             continue

@@ -424,6 +424,10 @@ def verifier(racine=E.RACINE) -> list[str]:
             dates = [E.en_date(x) for x in dispo.get("fin_programme") or []]
             if dates != sorted(set(dates)):
                 erreurs.append("state/dispo.yaml : fin_programme : dates croissantes attendues")
+            if j := dispo.get("journee"):
+                E.en_date(j["des"])
+                if not all(isinstance(j[k], int) and j[k] >= 0 for k in ("anki", "cours", "exercices", "reprises")):
+                    erreurs.append("state/dispo.yaml : journee : minutes entières attendues")
             q = dispo.get("reprise_cours")
             if q is not None:
                 E.en_date(q["debut"])
@@ -432,7 +436,7 @@ def verifier(racine=E.RACINE) -> list[str]:
                 if not isinstance(q.get("par_examen", False), bool):
                     erreurs.append("state/dispo.yaml : reprise_cours : `par_examen` : true ou false attendu")
         except (KeyError, TypeError, ValueError) as ex:
-            erreurs.append(f"state/dispo.yaml : fin_programme ou reprise_cours invalide ({ex})")
+            erreurs.append(f"state/dispo.yaml : fin_programme, journee ou reprise_cours invalide ({ex})")
         for r in dispo.get("exercices_en_plus") or []:
             try:
                 m, liste = r["matiere"], r["ids"]

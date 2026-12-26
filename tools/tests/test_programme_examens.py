@@ -140,6 +140,22 @@ def test_notion_utilisee_en_passant_notee_a_part(tmp_path):
         R.noter_annexe(f, c, "t", "juste", "x", jour, confusion="y")
 
 
+def test_bord_compte_ce_qui_a_ete_pose_et_pas_la_liste_du_matin():
+    """26/12/2026 (demande de l'utilisateur) : la séance annonçait 9 notions restantes au lieu de 4."""
+    d = D(2026, 11, 30)
+    c = monde([{"exercice": "exo", "resultat": "reussi", "date": d}], reprise_cours={"debut": "2026-11-24", "apres": 2},
+              journee={"des": "2026-11-30", "anki": 40, "cours": 75, "exercices": 150, "reprises": 90})
+    c["notions"] = {x["id"]: x for x in [notion(f"n{k}") for k in range(6)]}
+    p = [{"date": str(d), "source": "cours", "verdict": "juste", "extrait": "x"}]
+    c["comprehension"] = {"notions": {"n5": {"niveau": "tenue", "preuves": p}, "n4": {"niveau": "fragile", "preuves": p}}}
+    c["now"] = f"# NOW — séance lun. {d}\n- [ ] `exo` Titre\n- [ ] `vital` Titre\n"
+    t = "\n".join(R.lignes_bord(c, d))
+    assert "2 notions posées" in t and "Anki 40 min" in t and "exercices 2 h 30" in t
+    assert "1 enregistrés aujourd'hui, 1 du plan" in t and "`vital`" in t and "`exo`" not in t
+    assert "Règles, à appliquer" in t
+    assert P.journee_type(c["dispo"], D(2026, 11, 29)) == ""                    # pas avant la date demandée
+
+
 def test_groupe_note_tenu_dit_les_morceaux_qui_manquent(tmp_path):
     f = tmp_path / "comprehension.yaml"
     f.write_text("style: []\nnotions:\n  z: {niveau: fragile, preuves: []}\n", encoding="utf-8")

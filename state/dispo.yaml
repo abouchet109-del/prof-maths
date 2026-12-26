@@ -32,6 +32,10 @@ exceptions:
   - {type: "off", du: 2026-12-19, au: 2026-12-22}   # 15/12/2026 : l'utilisateur ne peut pas travailler du 19 au 22 inclus
   - {type: quota, du: 2026-12-21, au: 2026-12-22, minutes_exercices_jour: 240}   # 23/12/2026 : fin du quota avancée du 03/01 au 22/12 (programme fini le 06/01, environ 6 exercices par jour, le temps se calibre seul)
   - {type: quota, du: 2026-12-23, au: 2026-12-23, minutes_exercices_jour: 100, plafond: true}   # 23/12/2026 : demande de l’utilisateur (11 exercices, trop pour la fin de journée) ; le reste s’étale sur les jours suivants
+  # 26/12/2026 (demande de l'utilisateur) : 2 h 30 d'exercices par jour à partir du 27/12, jamais relevées par le calibrage
+  # (simulé : topologie, modélisation et toutes les annales vues ; au pire 5 ou 6 TD secondaires de mesure et proba en moins).
+  - {type: quota, du: 2026-12-26, au: 2026-12-26, minutes_exercices_jour: 180, plafond: true, raison: ""}
+  - {type: quota, du: 2026-12-27, au: 2027-01-10, minutes_exercices_jour: 150, plafond: true, raison: "journée type"}
   # 15/12/2026 : veille d'examen = aucun exercice nouveau pour ces matières ; si toutes les matières encore actives
   # ce jour-là y sont, capacité 0 (comme un jour off pour les exercices). Section « Veille d'examen » de NOW.md.
   - {type: veille, date: 2027-01-06, matieres: [topologie]}          # les autres matières continuent
@@ -62,13 +66,17 @@ cartes_apres_fin:
 # annales au programme ; 2. ensuite seulement, en bonus, les vitaux hors programme, autant que possible.
 tous_les_td: true
 bonus_vitaux: true               # le bonus et les cartes hors programme (cartes_apres_fin) attendent que tout le programme soit vu
-# 23/12/2026 (demande de l'utilisateur) : tout le programme fini (exercices hors examens blancs, cours tenu) le 06/01
-# (choisi plutôt que le 02/01 : garder du temps pour refaire les anciens exercices) ; topologie le 05/01, rien de nouveau la veille.
-fin_programme: [2027-01-06]
+# Échéance commune de tout le programme (23/12/2026). Vide depuis le 26/12/2026 (demande de l'utilisateur) : chaque matière va
+# jusqu'à la veille de son examen (`fin_par_matiere`) ; avant : [2027-01-06].
+fin_programme: []
+# 26/12/2026 : sa journée type, en minutes, affichée dans NOW.md et par `reprise.py bord` (Anki sans les démos, travaillées dans le
+# cours ; reprises d'exercices : à sa charge, avec les cartes d'exercices).
+paquets_du_jour: true            # 26/12/2026 : le module Anki trie seul (anki/module_vertes) : NOW.md ne donne plus de recherche à copier
+journee: {des: 2026-12-27, anki: 40, cours: 75, exercices: 150, reprises: 90}
 # 23/12/2026 : reprise de cours allongée chaque jour (à la place des 30 min, même méthode : skill seance), sur le programme seulement ;
-# `apres` : notions par jour une fois `fin_programme` passé.
+# `apres` : notions par jour quand il n'y a pas d'échéance (ni `par_examen`, ni `fin_programme`).
 # 26/12/2026 (demande de l'utilisateur) : `par_examen` : le cours de chaque matière est étalé jusqu'à son examen, la veille
-# pour rattraper (topologie le 06/01, modélisation le 10, mesure le 11, proba le 12) ; `fin_programme` ne vaut plus que pour les exercices.
+# pour rattraper (topologie le 06/01, modélisation le 10, mesure le 11, proba le 12) ; les exercices aussi.
 reprise_cours: {debut: 2026-12-23, apres: 15, par_examen: true}
 # 16/12/2026 : au-delà de la limite de cours, seuls ces exercices vitaux d'application de topologie (hors annales,
 # 260 min) entrent dans l'objectif ; pas avant `des` (leurs cartes arrivent ci-dessus), répartis jusqu'au 05/01.

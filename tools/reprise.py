@@ -4,6 +4,9 @@ suite et garde ce qui a été prouvé au fur et à mesure (rien n'est perdu si l
   reprise.py suite [--nb 5] [--sauf id1,id2] [--matiere M]
       notions suivantes : jamais vues et vues pas encore tenues, au prorata de ce qui reste ; puis celles ratées aujourd'hui ;
       puis, quand tout est tenu, les plus anciennes. --sauf : déjà vues dans la conversation, pas encore notées
+  reprise.py bord
+      où en est la journée (cours posé et restant, points, exercices) et les règles de la séance : à relire au début, après un
+      résumé de la conversation, et quand il demande où il en est
   reprise.py noter <id> <inconnue|recitee|fragile|tenue|reliee> --vu "ce qu'il a dit ou fait"
       [--confusion "..."] [--reparee] [--vision "ses mots"] [--exercice <id>]
       [--couvre id1,id2]     les morceaux de la même question qu'il a aussi montrés ; `tenue` : la question ne l'est que si
@@ -27,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import re
 import sys
 from pathlib import Path
 
@@ -39,13 +43,20 @@ ENTETE_POINTS = """# Points de méthode ratés en exercice et absents du cours, 
 # Écrit par `tools/reprise.py point-ajouter` et `point-noter`, jamais à la main. Une incompréhension du cours n'est pas
 # ici : elle va dans `confusions` de state/comprehension.yaml. Format : docs/FORMATS.md, « Points de méthode ».
 """
-# 26/12/2026 (demande de l'utilisateur, « que ce soit là tout le temps ») : rappelé par `suite`, donc à chaque lot de 5 (la méthode
-# s'oublie dans une longue conversation : constaté le 26/12).
-RELECTURE = ["Avant de continuer : relire ses 5 dernières réponses et noter les AUTRES notions qu'il y a utilisées ou ratées : "
-             "tools/reprise.py annexe <id> <juste|partiel|faux> --vu \"…\"",
-             "Méthode (skill seance, §3) : à froid, puis un cas nouveau. Erreur, même petite : il réexplique en une phrase "
-             "pourquoi c'était faux avant de passer. Erreur de fond : une étape à la fois et une question qui applique, "
-             "jamais la réponse entière puis la question suivante."]
+# 26/12/2026 (demandes de l'utilisateur, « que ce soit là tout le temps ») : le mémo des règles de la séance, affiché par `suite`
+# (à chaque lot de 5) et par `bord`, car elles s'oublient dans une longue conversation. Le détail : skill seance, §3.
+MEMO = [
+    "Règles, à appliquer à chaque lot de 5 réponses :",
+    "1. Relire ses 5 dernières réponses. `noter` les notions posées ; `annexe <id> <juste|partiel|faux> --vu \"…\"` pour toutes les "
+    "autres dont il a parlé, même hors du plan du jour, avec ce qu'il en a compris.",
+    "2. Chaque notion : il explique à froid, puis un cas nouveau (sur sa confusion ouverte s'il y en a une ; juste : --reparee).",
+    "3. Petite erreur ou lapsus à l'oral, notion posée ou en passant, cours ou correction d'exercice : « tu as dit ça : pourquoi ça, "
+    "et pas ça ? », sans dire lequel est juste. Sa réponse tranche : bien réexpliqué, `tenue` (`fragile` s'il préfère), sans "
+    "confusion ; mal réexpliqué, règle 4.",
+    "4. Erreur de fond ou « je ne sais pas » : une étape à la fois, avec une question qui applique ; à la fin il réexplique son erreur "
+    "(`fragile` ce jour-là). Jamais la réponse entière puis la question suivante.",
+    "5. « Mets-la en tenue » : le faire (la question 3 d'abord, s'il y a eu une erreur). Continuer sans fin, même au-delà de la part du "
+    "jour, jusqu'à ce qu'il dise stop ou « exos »."]
 VERDICTS = {"inconnue": "faux", "recitee": "partiel", "fragile": "partiel", "tenue": "juste", "reliee": "juste"}
 
 
@@ -56,11 +67,34 @@ def suite(ctx, d: dt.date, nb=5, sauf=(), matiere=None) -> tuple[list[dict], dic
     return ns[:nb], q
 
 
+def ligne_cours(q) -> str:
+    """Le seul compte à donner : ce qui a été posé aujourd'hui, prévu ou non, et ce qui reste de la part du jour."""
+    reste = len(q["notions"])
+    return (f"Cours du jour : {q['faites']} notions posées, " + (f"{reste} encore prévues" if reste else
+            "part du jour finie (le lui dire une fois, en une ligne, puis continuer)") + f". Tenues : {q['tenues']}/{q['total']}.")
+
+
+def lignes_bord(ctx, d) -> list[str]:
+    """26/12/2026 (demande de l'utilisateur) : la séance avait compté d'après la liste du matin (9 au lieu de 4)."""
+    _, q = suite(ctx, d, 0)
+    L = [x for x in (P.journee_type(ctx["dispo"], d), ligne_cours(q) if q else "") if x]
+    L.append(f"Points de méthode, après le cours : {len(P.points_du_jour(ctx, d))} prévus.")
+    now = ctx.get("now") or ""                      # le dernier plan écrit (state/seance.yaml garde ceux remplacés dans la journée)
+    prevus = re.findall(r"^- \[.\] `([\w-]+)`", now, re.M) if str(d) in now.split("\n", 1)[0] else []
+    faits = {r["exercice"] for r in ctx["resultats"] if str(r["date"]) >= str(d)}
+    exos = {e["id"]: e for e in ctx["exercices"]}
+    reste = [exos[i] for i in prevus if i not in faits and i in exos]
+    L.append(f"Exercices : {len(faits)} enregistrés aujourd'hui, {len(reste)} du plan à faire ({sum(e['temps_min'] for e in reste)} min)"
+             + (" : " + ", ".join(f"`{e['id']}`" for e in reste) if reste else "") + "."
+             if prevus else "Exercices : pas encore de plan pour aujourd'hui (`plan.py seance`).")
+    return L + MEMO
+
+
 def lignes_suite(ctx, d, nb=5, sauf=(), matiere=None) -> list[str]:
     ns, q = suite(ctx, d, nb, sauf, matiere)
     if not q:
         return ["Pas de reprise de cours réglée (state/dispo.yaml, `reprise_cours`)."]
-    L = [f"Tenues : {q['tenues']}/{q['total']}. Suite :"]
+    L = [ligne_cours(q), "Suite :"]
     tenus = {h for h, s in q["statuts"].items() if s == "tenue, à rafraîchir"}
     for n in ns:
         c = P._comp(ctx).get(n["id"]) or {}
@@ -75,7 +109,7 @@ def lignes_suite(ctx, d, nb=5, sauf=(), matiere=None) -> list[str]:
         L += [f"    confusion ouverte : {x['texte']}" for i in q["groupes"][n["id"]] for x in P._ouvertes(P._comp(ctx).get(i) or {})]
         L += [f"    en passant le {p['date']} ({p['verdict']}) : {p['extrait']}" for i in q["groupes"][n["id"]]
               for p in (P._comp(ctx).get(i) or {}).get("preuves") or [] if p.get("source") == "annexe"]
-    return L + (RELECTURE if ns else ["- (aucune notion)"])
+    return L + (MEMO if ns else ["- (aucune notion)"])
 
 
 def _six_dernieres(preuves) -> list[dict]:
@@ -230,6 +264,7 @@ def main():
     s.add_argument("--nb", type=int, default=5)
     s.add_argument("--sauf", default="")
     s.add_argument("--matiere", choices=E.MATIERES)
+    sp.add_parser("bord")
     n = sp.add_parser("noter")
     n.add_argument("id")
     n.add_argument("niveau", choices=list(VERDICTS))
@@ -281,6 +316,9 @@ def main():
         except ValueError as ex:
             sys.exit(f"Rien d'écrit : {ex}")
         print(f"{c['id']} : {a.verdict} en passant, niveau {c['niveau']}")
+        return
+    if a.cmd == "bord":
+        print("\n".join(lignes_bord({**P.contexte(), "now": (E.RACINE / "NOW.md").read_text(encoding="utf-8")}, d)))
         return
     if a.cmd == "suite":
         print("\n".join(lignes_suite(P.contexte(), d, a.nb, [x for x in a.sauf.split(",") if x], a.matiere)))

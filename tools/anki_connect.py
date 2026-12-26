@@ -57,6 +57,7 @@ import argparse
 import csv
 import datetime as dt
 import html
+import importlib.util
 import json
 import os
 import re
@@ -670,11 +671,38 @@ def transferer(dry_run: bool, racine=RACINE) -> int:
     return 0
 
 
+def module_vertes(racine=RACINE):
+    spec = importlib.util.spec_from_file_location("module_vertes", racine / "anki" / "module_vertes" / "vertes.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def programme_anki(ctx, infos) -> dict:
+    """27/12/2026 : ce que le module Anki doit savoir du programme (`programme.json`) : la date de chaque examen, et par
+    chapitre les notes de cours hors programme (« tout » si aucune carte du chapitre n'y est)."""
+    import plan as P
+    V, notions, lim = module_vertes(), ctx["notions"], ctx.get("avancement") or {}
+    par_id = {c["id"]: c.get("notion") for c in ctx["cartes"]}
+    par_nid = {int(n): i for i, v in (ctx.get("couverture") or {}).items() for n in v.get("notes") or []}
+    dedans, hors = defaultdict(set), defaultdict(set)
+    for c in infos:
+        chapitre = c["chapitre"]
+        n = notions.get(par_id.get((c["fields"].get("Id") or {}).get("value", "").strip()) or par_nid.get(c["note"]))
+        ok = bool(n and n.get("chapitre") and n.get("sous_chapitre")
+                  and P._dans_limite(P._sc_notion(n), lim.get(n["matiere"])))
+        (dedans if ok else hors)[chapitre].add((c["note"], n is not None))
+    res = {ch: sorted(i for i, connue in hors[ch] if connue) if dedans[ch] else "tout" for ch in sorted(hors)}
+    courts = {"Topologie": "topologie", "Modélisation": "modelisation", "Mesure": "mesure", "Probabilités": "proba"}
+    return {"examens": {m: str(E.examen_matiere(ctx["dispo"], courts[c])) for m, c in V.MATIERES.items()},
+            "hors": {k: v for k, v in res.items() if v}}
+
+
 def vertes() -> int:
     """Compte les paquets du jour ; code 1 si une carte de L3 qui devrait y être n'y est pas (module absent ou pas passé)."""
     racines = ("Vertes du jour", "Exercices du jour", "Cours en apprentissage")
     dedans = "(" + " or ".join(f'"deck:{r}"' for r in racines) + ")"
-    cartes = '"deck:tg::Maths::L3 Paris Cité" -is:suspended (is:due or (is:new tag:exercice))'
+    cartes = f'"deck:tg::Maths::L3 Paris Cité" -is:suspended ((is:due -({module_vertes().DEMO} -tag:exercice)) or (is:new tag:exercice))'
     par = defaultdict(Counter)
     for c in appel("cardsInfo", cards=appel("findCards", query=dedans)):
         racine, *reste = c["deckName"].split("::")
@@ -682,6 +710,8 @@ def vertes() -> int:
         par[racine][cle] += 1
     for r in racines:
         print(f"{r} : {sum(par[r].values())} (" + ", ".join(f"{k} : {n}" for k, n in sorted(par[r].items())) + ")")
+    if any(k in ("Topologie", "Mesure") for r in ("Vertes du jour", "Cours en apprentissage") for k in par[r]):
+        print("Paquets faits par l'ancien module (démos comprises, matières sans numéro) : relancer Anki, il les refait le lendemain.")
     dehors = len(appel("findCards", query=f"{cartes} -{dedans}"))
     if dehors:
         print(f"{dehors} cartes de L3 pas encore dans ces paquets (devenues dues ou importées depuis). Dans Anki : Outils → "
@@ -697,6 +727,15 @@ def installer_module(racine=RACINE) -> int:
     cible_module.mkdir(exist_ok=True)
     for f in ("__init__.py", "vertes.py"):
         shutil.copyfile(racine / "anki" / "module_vertes" / f, cible_module / f)
+    import plan as P
+    infos = []
+    for ch in sorted({"::".join(d.split("::")[3:5]) for d in appel("deckNames")          # `deck:` trouve aussi les cartes
+                      if d.startswith("tg::Maths::L3 Paris Cité::") and d.count("::") >= 4}):      # prêtées à un paquet du jour
+        ids = appel("findCards", query=f'"deck:tg::Maths::L3 Paris Cité::{ch}" -tag:exercice')
+        infos += [{**c, "chapitre": ch} for c in appel("cardsInfo", cards=ids)]
+    data = programme_anki(P.contexte(), infos)
+    (cible_module / "programme.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    print("Programme :", data["examens"], "; chapitres hors examen :", len(data["hors"]))
     print(f"Module installé : {cible_module}. Relancer Anki.")
     return 0
 

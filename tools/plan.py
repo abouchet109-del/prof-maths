@@ -99,6 +99,16 @@ def cible_programme(dispo, d: dt.date) -> dt.date | None:
     return next((j for j in map(E.en_date, dispo.get("fin_programme") or []) if j >= d), None)
 
 
+def journee_type(dispo, d: dt.date) -> str:
+    """26/12/2026 (demande de l'utilisateur) : `dispo.journee`, en une ligne ; vide avant `des` ou un jour d'examen."""
+    j = dispo.get("journee") or {}
+    if not j or d < E.en_date(j["des"]) or E.matieres_en_examen(dispo, d):
+        return ""
+    h = lambda m: f"{m // 60} h {m % 60:02d}" if m >= 60 else f"{m} min"  # noqa: E731
+    return (f"Journée type : Anki {h(j['anki'])} (sans les démos, l'examen le plus proche d'abord) · cours {h(j['cours'])} · "
+            f"exercices {h(j['exercices'])} · tes reprises {h(j['reprises'])}")
+
+
 def bonus_restants(ctx, exos, etats, d: dt.date) -> list[dict]:
     """23/12/2026 (`dispo.bonus_vitaux: true`) : exercices `vital` hors programme (au-delà de la limite de cours,
     annales comprises) jamais vus, des matières pas encore examinées. Hors objectif et charge. Ordre : les matières
@@ -823,7 +833,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         # 23/12/2026 : avec `fin_programme`, les annales à venir comptent aussi (elles attendent la fin du bloc de la
         # matière : la topologie doit finir ses TD assez tôt pour avoir le temps de ses annales).
         an = collections.Counter()
-        if cible_programme(ctx["dispo"], d):
+        if cible_programme(ctx["dispo"], d) or ctx["dispo"].get("tous_les_td"):      # 26/12/2026 : aussi quand chaque matière va jusqu'à son examen
             for e in exos_p:
                 if e.get("annale_prioritaire") and etats[e["id"]]["etat"] == "jamais" and courants.get(e["matiere"]):
                     an[e["matiere"]] += e["temps_min"]
@@ -1044,6 +1054,7 @@ def reprise_cours(ctx, plan) -> dict:
     cible = cible_programme(ctx["dispo"], d)
     taux = taux_tenue(comp, groupes, debut)
     nb = max(regle.get("apres") or 0, 0)
+    faites = sum(v >= str(d) for v in vue.values())             # plan refait en cours de journée : ce qui reste à faire
     du_m = {m: [n for n in reste if n["matiere"] == m] for m in E.MATIERES}
     parts = {m: len(ns) for m, ns in du_m.items()}
     if regle.get("par_examen"):
@@ -1051,9 +1062,8 @@ def reprise_cours(ctx, plan) -> dict:
         nb, parts = max(nb, len(reste)) if veille else 0, parts
         if not veille:
             nb, parts = parts_du_jour(ctx["dispo"], d, {m: len(ns) / taux for m, ns in du_m.items()})
-            nb = max(0, nb - sum(v >= str(d) for v in vue.values()))
+            nb = max(0, nb - faites)
     elif cible and not veille:
-        faites = sum(v >= str(d) for v in vue.values())         # plan refait en cours de journée : ce qui reste à faire
         nb = max(0, math.ceil(len(reste) / taux / max(1, jours_travail(ctx["dispo"], d, cible))) - faites)
 
     def par_date(ns):
@@ -1091,7 +1101,7 @@ def reprise_cours(ctx, plan) -> dict:
     choix = sorted(ordre[:nb], key=lambda n: (E.MATIERES.index(n["matiere"]), E.cle_sc(_sc_notion(n)), n["id"]))
     return {"notions": choix, "total": len(notions), "tenues": len(tenues), "reste": len(reste), "cible": cible, "taux": taux,
             "echeances": {m: (len(ns), E.fin_matiere(ctx["dispo"], m)) for m, ns in du_m.items() if ns} if regle.get("par_examen") else {},
-            "vues": sum(map(bool, vue.values())), "jamais": len(nouvelles), "groupes": groupes,
+            "faites": faites, "vues": sum(map(bool, vue.values())), "jamais": len(nouvelles), "groupes": groupes,
             "urgentes": [n["id"] for n in choix if n["id"] in urgentes],
             "demos": {n["id"] for n in choix} & avec_demo, "avec_demo": avec_demo, "ordre": ordre,
             "statuts": {n["id"]: statuts.get(n["id"], "tenue, à rafraîchir") for n in notions}}
@@ -1105,7 +1115,7 @@ def lignes_reprise_cours(ctx, plan) -> list[str]:
          f"Déjà travaillées avec Claude : {q['vues']}/{q['total']}, dont {q['tenues']} tenues sur preuve ; il en reste {q['reste']}"
          + (f", à tenir le {q['cible']}" if q["cible"] else "")
          + f" ({q['jamais']} jamais vues, {q['reste'] - q['jamais']} vues mais pas encore tenues ; même proportion dans la part du jour)"
-         f". Réussite récente : {100 * q['taux']:.0f} % des notions posées, le nombre du jour en tient compte."]
+         f". Réussite récente : {100 * q['taux']:.0f} % des notions posées, le nombre du jour en tient compte. Liste de départ : l'ordre et le compte à jour viennent de `tools/reprise.py suite`."]
     if q["echeances"]:
         L.append("- À tenir avant chaque examen : " + " ; ".join(f"{NOMS[m]} {k} d'ici le {f:%d/%m}" for m, (k, f) in
                                                                 sorted(q["echeances"].items(), key=lambda x: x[1][1])))
@@ -1616,6 +1626,7 @@ def anki(ctx, plan, client=None) -> dict:
         "avance": [i for i in avance if not i.startswith("nid:")],               # 16/12/2026 : cours en avance
         "avance_anciennes": [int(i[4:]) for i in avance if i.startswith("nid:")],
         "avance_infos": avance_infos,
+        "jamais_vues": [i for i in choisis + avance if i in neuves],      # 26/12/2026 : bleues, absentes des paquets du jour
         "revoir": revoir,
         "plafond": plafond,           # en notions : {plafond, restantes, jours, fin, base, notions_jour, notions_requises}
         "source": "anki" if client else "estimee",
@@ -1964,16 +1975,38 @@ def reprises_en_plus(ctx, plan) -> list[dict]:
     return [reprise_partielle(e, qmap.get(e["id"]), pmap.get(e["id"])) for e in es]
 
 
+def lignes_anki(ctx, cartes=None) -> list[str]:
+    """26/12/2026 (`dispo.paquets_du_jour`, demandes de l'utilisateur : ne plus trier à la main, 40 min par jour) : Anki en trois
+    lignes, sans recherche à copier, sauf pour des cartes de cours jamais vues, que les paquets du jour ne prennent pas."""
+    j = ctx["dispo"].get("journee") or {}
+    L = ["", f"## Anki{f' ({j['anki']} min)' if j.get('anki') else ''}" + ("" if (cartes or {}).get("jamais_vues") else " : rien à copier"),
+         "- « Vertes du jour » et « Cours en apprentissage », refaits seuls chaque jour. Dans l'ordre des numéros (l'examen le plus "
+         "proche d'abord), « Après les examens » en dernier. Les démos se font pendant le cours.",
+         "- « Exercices du jour » : pour tes reprises, en plus de ce temps."]
+    if ids := (cartes or {}).get("jamais_vues"):
+        nids = [i[4:] for i in ids if i.startswith("nid:")]
+        req = " or ".join(([_requete([i for i in ids if not i.startswith("nid:")])] if len(nids) < len(ids) else [])
+                          + ([f"nid:{','.join(nids)}"] if nids else []))
+        L += [f"- En plus, {len(ids)} cartes de cours jamais vues, à apprendre (paquet filtré, “replanifier” **coché**) :",
+              "```", f"({req}) is:new -is:suspended", "```"]
+    if (cartes or {}).get("source") == "estimee":
+        L.append("Anki fermé : cartes estimées.")
+    if (cartes or {}).get("non_exportees"):
+        L.append(f"{cartes['non_exportees']} cartes pas encore exportées vers Anki (`python tools/anki.py`).")
+    return L
+
+
 def rediger(ctx, plan, cartes) -> list[str]:
     d, info = plan["date"], plan["info"]
+    paquets = ctx["dispo"].get("paquets_du_jour")
+    a_reviser = lignes_anki(ctx) if paquets else ["", "## Anki — à réviser", "- Toutes les cartes dues : `is:due`"]
     if info.get("examen_jour") and not info.get("fixe"):          # 17/12/2026 : rien de nouveau
         noms = " ; ".join(NOMS[m].lower() for m in info["examen_jour"])
         if info.get("minutes_revision"):     # 22/12/2026 : un autre examen le lendemain
             return [f"# NOW — {JOURS[d.weekday()]} {d} (jour d'examen : {noms})", "",
                     f"Après l'examen : {heures(info['minutes_revision'])} de révision pour celui de demain, rien de nouveau.",
-                    ""] + lignes_veille(ctx, plan) + [""] + lignes_reprise_cours(ctx, plan) + ["", "## Anki — à réviser", "- Toutes les cartes dues : `is:due`"]
-        return [f"# NOW — {JOURS[d.weekday()]} {d} (jour d'examen : {noms})", "", "Jour d'examen : rien de nouveau.",
-                "", "## Anki — à réviser", "- Toutes les cartes dues : `is:due`"]
+                    ""] + lignes_veille(ctx, plan) + [""] + lignes_reprise_cours(ctx, plan) + a_reviser
+        return [f"# NOW — {JOURS[d.weekday()]} {d} (jour d'examen : {noms})", "", "Jour d'examen : rien de nouveau."] + a_reviser
     nature = info["raison"] if info["off"] or info.get("fixe") else ("veille d'examen" if info.get("veille_jour")
                                                  else "quota" if info["quota"] else "normal")
     if plan.get("seance"):
@@ -1996,6 +2029,8 @@ def rediger(ctx, plan, cartes) -> list[str]:
             L.append("Bloc du jour : aucun (rien à planifier)")
         dj = plan.get("dernier_jour")
         L.append(f"Dernier jour travaillé : {dj} ({JOURS[dj.weekday()]})" if dj else "Dernier jour travaillé : aucun")
+        if jt := journee_type(ctx["dispo"], d):
+            L.append(jt)
         L += ["", f"## Exercices ({plan['minutes']}/{info['minutes_exercices']} min)"]
         # Ordre de travail : annale, bloc, puis les reprises en fin de séance (seul, sur papier ; demande du 08/11/2026).
         # Le choix des exercices ne change pas : les reprises dues restent réservées en premier dans le temps.
@@ -2050,7 +2085,7 @@ def rediger(ctx, plan, cartes) -> list[str]:
         # 12/11/2026 : paquet filtré de TOUTES les cartes d'exercices réussis ou presque ; Anki décide quand les revoir
         ids_seul = {i for i, st in plan["etats"].items() if st.get("dernier") and st["dernier"][1] in SEUL}
         ce = [k["id"] for k in ctx["cartes"] if k.get("exercice") in ids_seul and "exercice" in (k.get("tags") or [])]
-        if ce:
+        if ce and not paquets:
             L += [f"Paquet filtré « Exercices seul » ({len(ce)} cartes d'exercices réussis ou presque ; "
                   "“replanifier” **coché** : Anki décide quand les revoir) :", "```", f"({_requete(ce)}) (is:due or is:new)", "```"]
         if info.get("veille"):                   # veille d'une matière seulement : les autres travaillent
@@ -2080,11 +2115,15 @@ def rediger(ctx, plan, cartes) -> list[str]:
                             + " ; ".join(f"`{n['id']}` {_court(n['titre'], 35)}" for n in sans_exo[:4])
                             + (f" ; + {len(sans_exo) - 4}" if len(sans_exo) > 4 else ""), 300))
         L += lignes_points(ctx, plan)
+        if paquets:
+            return L + lignes_anki(ctx, cartes) + ["", "## Échéance"] + echeance(ctx, plan)
         rech = recherche_sujet(sujet, ctx.get("couverture"), ctx["cartes"])
         L += ["", "## Anki — tout le sujet du jour"]
         L += ["```", rech, "```"] if rech else ["- (aucune carte pour ces notions)"]
         L.append("Outils → Créer un paquet filtré, coller, décocher “replanifier les cartes selon mes réponses” "
                  "pour réviser sans perturber le planning Anki.")
+    if paquets:
+        return L + lignes_anki(ctx, cartes) + ["", "## Échéance"] + echeance(ctx, plan)
     anciennes = cartes.get("anciennes") or []
     req = cartes.get("requises") or []
     nrev = (cartes.get("plafond") or {}).get("cartes_revues", 0)
