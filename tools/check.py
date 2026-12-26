@@ -79,7 +79,7 @@ def verifier_comprehension(data, notions, exos, aujourdhui=None) -> list[str]:
                 erreurs.append(f"{ou} confusion : statut invalide ({x.get('statut')})")
         for x in preuves:
             date(x.get("date"), f"{ou} preuve")
-            if x.get("source") not in ("cours", "exercice", "question"):
+            if x.get("source") not in ("cours", "exercice", "question", "annexe"):
                 erreurs.append(f"{ou} preuve : source invalide ({x.get('source')})")
             if x.get("verdict") not in ("juste", "partiel", "faux"):
                 erreurs.append(f"{ou} preuve : verdict invalide ({x.get('verdict')})")

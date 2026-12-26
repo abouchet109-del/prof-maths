@@ -236,7 +236,7 @@ notions:
       - {date: 2026-11-08, texte: 'croit fermé borné ⇒ compact dans tout espace métrique', statut: ouverte}   # ouverte|reparee
     preuves:                       # 6 au plus, les plus récentes
       - {date: 2026-11-08, source: cours, extrait: 'a expliqué B-W sans les hypothèses', verdict: partiel}
-      # source : cours|exercice|question (question du debrief) ; verdict : juste|partiel|faux
+      # source : cours|exercice|question (question du debrief)|annexe (utilisée ou ratée en passant, voir règles) ; verdict : juste|partiel|faux
       # source exercice : ajouter `exercice: <id>`
     maj: 2026-11-08
 style:                             # sa façon de raisonner, ce qui marche pour lui : 6 lignes au plus
@@ -255,6 +255,7 @@ Règles :
 - **Un niveau ne monte que sur preuve**, comme un exercice. Une explication juste donnée juste après qu'on la lui a enseignée prouve au plus `fragile` : `tenue` exige une preuve **à froid** (explication donnée avant l'enseignement, exercice `reussi` où il l'a mobilisée seul, question du debrief, séance ultérieure).
 - **Un niveau descend dès qu'une preuve le contredit** : une confusion révélée met la notion au plus à `fragile`.
 - Confusion `reparee` seulement sur preuve à froid qu'il raisonne juste sur ce point ; on la garde (historique), 8 confusions au plus par notion (supprimer d'abord les plus anciennes réparées).
+- **Notion annexe** (`source: annexe`, 26/12/2026, `tools/reprise.py annexe`) : utilisée ou ratée en passant dans une réponse sur une autre notion. Elle reste à poser : ni la part du jour, ni le taux de réussite, ni le repos de 2 jours ne la comptent. `juste` ne monte jamais un niveau ; `partiel` ou `faux` remet une notion `tenue` à `fragile`. `reprise.py suite` la rappelle quand vient son tour.
 - `vision` : ses mots, pas ceux du poly. `extrait` : une ligne, 160 caractères au plus.
 - Les ids de `liens` et `liens_manquants` (`vers`) sont des notions connues, autres que la notion elle-même.
 
@@ -276,7 +277,7 @@ Ensembles : **à consolider** = niveau `inconnue`, `recitee` ou `fragile`, ou au
 
 **(d) Prérequis multi-matières.** `requis_par` contient des ids d'exercices ou de notions, de n'importe quelle matière. Rattachements d'un prérequis P : son propre sous-chapitre, et, pour chaque matière où figure un élément de `requis_par`, le **premier** sous-chapitre (min `cle_sc`) qui contient l'un de ces éléments. Partout où le code sert les prérequis d'un sous-chapitre (`notions_sc`, `ordre_cartes`, `anciennes_notes`), il sert P à chacun de ses rattachements, avant les notions du poly ; les doublons de cartes restent éliminés. `notions_des_exercices` ajoute aussi P quand une notion de son `requis_par` figure au cours du jour ou parmi les notions des exercices du jour.
 
-**(e) `check.py`** refuse : un fichier dont la racine n'a pas exactement `notions` (dict) et `style` (liste de 6 chaînes au plus) ; un id de notion inconnu (clé ou `vers`), ou `vers` égal à la clé ; un `niveau` hors des cinq ; un `statut` hors `ouverte|reparee` ; une `source` hors `cours|exercice|question`, un `verdict` hors `juste|partiel|faux` ; un `exercice` inconnu ; une date (`maj`, confusions, preuves) qui n'est pas AAAA-MM-JJ valide ou qui est postérieure à aujourd'hui ; plus de 6 preuves ou 8 confusions ; un `extrait` de plus de 160 caractères ; `tenue` ou `reliee` avec une confusion ouverte ; `reliee` sans `liens`. Le fichier absent ou `notions: {}` est valide.
+**(e) `check.py`** refuse : un fichier dont la racine n'a pas exactement `notions` (dict) et `style` (liste de 6 chaînes au plus) ; un id de notion inconnu (clé ou `vers`), ou `vers` égal à la clé ; un `niveau` hors des cinq ; un `statut` hors `ouverte|reparee` ; une `source` hors `cours|exercice|question|annexe`, un `verdict` hors `juste|partiel|faux` ; un `exercice` inconnu ; une date (`maj`, confusions, preuves) qui n'est pas AAAA-MM-JJ valide ou qui est postérieure à aujourd'hui ; plus de 6 preuves ou 8 confusions ; un `extrait` de plus de 160 caractères ; `tenue` ou `reliee` avec une confusion ouverte ; `reliee` sans `liens`. Le fichier absent ou `notions: {}` est valide.
 
 ## Points de méthode (`state/points.yaml`, 25/12/2026)
 Ce qu'il a raté en exercice, qui est réutilisable et qui n'est pas dans le poly. Une incompréhension du cours va dans `confusions` de `comprehension.yaml`, pas ici. Écrit seulement par `tools/reprise.py`.

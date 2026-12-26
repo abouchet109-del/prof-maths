@@ -116,6 +116,30 @@ def test_cours_etale_jusqu_a_l_examen_de_chaque_matiere():
     assert P.parts_du_jour(dispo, D(2026, 12, 7), {"topologie": 0, "mesure": 6})[1] == {"mesure": 2.0}
 
 
+def test_notion_utilisee_en_passant_notee_a_part(tmp_path):
+    """26/12/2026 (demande de l'utilisateur) : relecture toutes les 5 réponses, sans fausser le plan."""
+    f, jour, c = tmp_path / "comprehension.yaml", D(2026, 11, 30), monde(reprise_cours={"debut": "2026-11-24", "apres": 2})
+    f.write_text("style: []\nnotions:\n  t:\n    niveau: tenue\n    maj: '2026-11-28'\n    preuves:\n"
+                 "    - {date: '2026-11-28', source: cours, verdict: juste, extrait: x}\n", encoding="utf-8")
+    c["notions"] = {i: notion(i) for i in ("t", "neuve", "jumelle")}
+    c["notions"]["jumelle"]["meme_que"], c["notions"]["t"]["meme_que"] = ["t"], ["jumelle"]
+    lu = lambda: yaml.safe_load(f.read_text(encoding="utf-8"))["notions"]  # noqa: E731
+    for k in range(8):                                          # la vraie question n'est jamais chassée par les annexes
+        assert R.noter_annexe(f, c, "jumelle", "juste", f"en passant {k}", jour)["id"] == "t"
+    assert lu()["t"]["niveau"] == "tenue" and len(lu()["t"]["preuves"]) == 6 and lu()["t"]["preuves"][0]["source"] == "cours"
+    R.noter_annexe(f, c, "neuve", "juste", "s'en sert bien", jour)
+    c["comprehension"] = {"notions": lu()}
+    q = P.reprise_cours(c, {"date": jour, "info": P.info_seance(c["dispo"], jour)})
+    assert q["statuts"]["neuve"] == "jamais vue" and q["tenues"] == 1                    # elle reste à poser
+    assert P.taux_tenue(lu(), {"t": ["t"], "neuve": ["neuve"]}, "2026-11-24") == 6 / 11  # une seule question posée, réussie
+    texte = "\n".join(R.lignes_suite(c, jour))
+    assert "en passant le 2026-11-30 (juste) : s'en sert bien" in texte and "5 dernières réponses" in texte
+    R.noter_annexe(f, c, "t", "faux", "l'énonce à l'envers", jour, confusion="sens inversé")
+    assert lu()["t"]["niveau"] == "fragile" and lu()["t"]["confusions"][0]["statut"] == "ouverte"
+    with pytest.raises(ValueError, match="confusion"):
+        R.noter_annexe(f, c, "t", "juste", "x", jour, confusion="y")
+
+
 def test_groupe_note_tenu_dit_les_morceaux_qui_manquent(tmp_path):
     f = tmp_path / "comprehension.yaml"
     f.write_text("style: []\nnotions:\n  z: {niveau: fragile, preuves: []}\n", encoding="utf-8")

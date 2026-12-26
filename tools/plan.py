@@ -981,7 +981,7 @@ REPOS_FRAGILE = 2          # jours avant de reposer une notion pas tenue (26/12/
 
 def cours_rate_en_exercice(c, debut) -> bool:
     """Une confusion ouverte depuis `debut`, montrée par un exercice, et rien de prouvé sur la notion après ce jour-là."""
-    preuves = (c or {}).get("preuves") or []
+    preuves = [p for p in (c or {}).get("preuves") or [] if p.get("source") != "annexe"]
     dernier = max((str(p["date"]) for p in preuves), default="")
     return any(str(x["date"]) == dernier >= str(debut) and any(str(p["date"]) == dernier and p.get("source") == "exercice"
                                                               for p in preuves) for x in _ouvertes(c or {}))
@@ -1028,7 +1028,8 @@ def reprise_cours(ctx, plan) -> dict:
                and ({"preuve", "demonstration"} & set(c.get("tags") or []) or str(c.get("recto") or "").startswith("Preuve"))}
 
     def derniere(i):
-        return max((str(p.get("date")) for p in (comp.get(i) or {}).get("preuves") or []), default="")
+        """Dernier jour où elle a été travaillée ; une notion seulement utilisée en passant (`annexe`) reste à poser."""
+        return max((str(p.get("date")) for p in (comp.get(i) or {}).get("preuves") or [] if p.get("source") != "annexe"), default="")
 
     notions = [n for n in ctx["notions"].values()
                if n.get("sous_chapitre") and n.get("chapitre") and not est_prerequis(n)

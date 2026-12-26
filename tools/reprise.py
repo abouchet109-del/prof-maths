@@ -10,6 +10,10 @@ suite et garde ce qui a été prouvé au fur et à mesure (rien n'est perdu si l
       tous ses morceaux le sont, le script dit ceux qui manquent
       preuve datée du jour dans state/comprehension.yaml ; --reparee : ses confusions ouvertes sont réparées (à froid) ;
       --exercice : c'est un exercice qui l'a montré ; avec --confusion, la notion passe en premier à la séance suivante
+  reprise.py annexe <id> <juste|partiel|faux> --vu "..." [--confusion "..."]
+      notion utilisée ou ratée en passant, dans une réponse sur une autre (26/12/2026, toutes les 5 réponses) : elle reste
+      à poser, ne compte ni dans la part du jour ni dans le taux de réussite ; `juste` ne monte jamais un niveau, un raté
+      fait redescendre une notion tenue à `fragile`
 
 Points de méthode ratés en exercice, qui ne sont pas dans le cours (state/points.yaml, 25/12/2026), après le cours :
   reprise.py points [--tous]                  ceux à poser aujourd'hui ; --tous : la liste entière avec l'avancement
@@ -35,6 +39,9 @@ ENTETE_POINTS = """# Points de méthode ratés en exercice et absents du cours, 
 # Écrit par `tools/reprise.py point-ajouter` et `point-noter`, jamais à la main. Une incompréhension du cours n'est pas
 # ici : elle va dans `confusions` de state/comprehension.yaml. Format : docs/FORMATS.md, « Points de méthode ».
 """
+# 26/12/2026 (demande de l'utilisateur, « que ce soit là tout le temps ») : rappelé par `suite`, donc à chaque lot de 5.
+RELECTURE = ["Avant de continuer : relire ses 5 dernières réponses et noter les AUTRES notions qu'il y a utilisées ou ratées : "
+             "tools/reprise.py annexe <id> <juste|partiel|faux> --vu \"…\""]
 VERDICTS = {"inconnue": "faux", "recitee": "partiel", "fragile": "partiel", "tenue": "juste", "reliee": "juste"}
 
 
@@ -62,7 +69,42 @@ def lignes_suite(ctx, d, nb=5, sauf=(), matiere=None) -> list[str]:
                 L.append(f"    même question : {i} {ctx['notions'][i]['titre']}"
                          + (" · déjà tenue, ne pas la redemander" if niveau in ("tenue", "reliee") else ""))
         L += [f"    confusion ouverte : {x['texte']}" for i in q["groupes"][n["id"]] for x in P._ouvertes(P._comp(ctx).get(i) or {})]
-    return L + ([] if ns else ["- (aucune notion)"])
+        L += [f"    en passant le {p['date']} ({p['verdict']}) : {p['extrait']}" for i in q["groupes"][n["id"]]
+              for p in (P._comp(ctx).get(i) or {}).get("preuves") or [] if p.get("source") == "annexe"]
+    return L + (RELECTURE if ns else ["- (aucune notion)"])
+
+
+def _six_dernieres(preuves) -> list[dict]:
+    """Six preuves au plus ; les plus anciennes notées en passant partent d'abord, jamais une vraie question avant elles."""
+    preuves = list(preuves)
+    while len(preuves) > 6:
+        preuves.remove(next((p for p in preuves if p.get("source") == "annexe"), preuves[0]))
+    return preuves
+
+
+def noter_annexe(chemin: Path, ctx, i, verdict, vu, d: dt.date, confusion=None) -> dict:
+    """26/12/2026 (demande de l'utilisateur) : notion utilisée ou ratée en passant. Écrite sur la jumelle déjà suivie."""
+    if i not in ctx["notions"]:
+        raise ValueError(f"notion inconnue : {i}")
+    if not vu.strip() or len(vu) > 160:
+        raise ValueError("--vu : une ligne, 160 caractères au plus")
+    if confusion and verdict == "juste":
+        raise ValueError("une confusion : verdict partiel ou faux")
+    texte = chemin.read_text(encoding="utf-8")
+    pos = texte.index("notions:\n")
+    data = yaml.safe_load(texte[pos:])
+    i = (P._comp({**ctx, "comprehension": data}).get(i) or {}).get("via", i)
+    c = data["notions"].setdefault(i, {"niveau": "inconnue" if verdict == "faux" else "fragile", "vision": vu, "liens": [],
+                                       "liens_manquants": [], "confusions": [], "preuves": []})
+    if verdict != "juste" and c["niveau"] in ("tenue", "reliee"):
+        c["niveau"] = "fragile"
+    if confusion:
+        c["confusions"] = ((c.get("confusions") or []) + [{"date": str(d), "texte": confusion, "statut": "ouverte"}])[-8:]
+    c["preuves"] = _six_dernieres((c.get("preuves") or []) + [{"date": str(d), "source": "annexe", "verdict": verdict, "extrait": vu}])
+    c["maj"] = str(d)
+    chemin.write_text(texte[:pos] + yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=1000),
+                      encoding="utf-8", newline="\n")
+    return {**c, "id": i}
 
 
 def noter(chemin: Path, notions, i, niveau, vu, d: dt.date, confusion=None, reparee=False, vision=None,
@@ -90,9 +132,9 @@ def noter(chemin: Path, notions, i, niveau, vu, d: dt.date, confusion=None, repa
         raise ValueError(f"{niveau} impossible, confusion ouverte (--reparee si elle l'est) : " + " ; ".join(ouvertes))
     if niveau == "reliee" and not c.get("liens"):
         raise ValueError("reliee : il faut un lien (`liens`), à écrire au debrief ; noter `tenue`")
-    c["preuves"] = ((c.get("preuves") or []) + [{"date": str(d), "source": "exercice" if exercice else "cours",
+    c["preuves"] = _six_dernieres((c.get("preuves") or []) + [{"date": str(d), "source": "exercice" if exercice else "cours",
                                                  **({"exercice": exercice} if exercice else {}),
-                                                 "verdict": VERDICTS[niveau], "extrait": vu}])[-6:]
+                                                 "verdict": VERDICTS[niveau], "extrait": vu}])
     c.update(niveau=niveau, maj=str(d))
     if vision:
         c["vision"] = vision
@@ -193,6 +235,11 @@ def main():
     n.add_argument("--vision")
     n.add_argument("--exercice")
     n.add_argument("--couvre", default="")
+    an = sp.add_parser("annexe")
+    an.add_argument("id")
+    an.add_argument("verdict", choices=["juste", "partiel", "faux"])
+    an.add_argument("--vu", required=True)
+    an.add_argument("--confusion")
     t = sp.add_parser("points")
     t.add_argument("--tous", action="store_true")
     t.add_argument("--suite", action="store_true")
@@ -223,6 +270,13 @@ def main():
         except ValueError as ex:
             sys.exit(f"Rien d'écrit : {ex}")
         print(f"{pt['id']} : {pt['statut']}")
+        return
+    if a.cmd == "annexe":
+        try:
+            c = noter_annexe(E.RACINE / "state" / "comprehension.yaml", P.contexte(), a.id, a.verdict, a.vu, d, a.confusion)
+        except ValueError as ex:
+            sys.exit(f"Rien d'écrit : {ex}")
+        print(f"{c['id']} : {a.verdict} en passant, niveau {c['niveau']}")
         return
     if a.cmd == "suite":
         print("\n".join(lignes_suite(P.contexte(), d, a.nb, [x for x in a.sauf.split(",") if x], a.matiere)))
