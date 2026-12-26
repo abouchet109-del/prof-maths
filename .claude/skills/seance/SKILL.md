@@ -53,7 +53,7 @@ description: "Début de séance de maths (L3). Calcule le plan de maintenant d'a
    - **Bloqué ou pas compris** seulement : 5 min au plus, l'étape exacte du blocage et comment l'idée se trouvait. Rien pour un exercice réussi ou presque.
    - Noter pour le debrief : catégorie, temps, coquilles et points d'attention de chaque rédaction (ils vont sur la carte).
    - **Reprises faites de son côté** : s'il dit « X réussi, Y raté », l'enregistrer au debrief.
-4. **Fin de séance** : proposer le debrief (« debrief » ou « log rapide : … »), dans cette même conversation.
+4. **Fin de séance** : proposer le debrief (« debrief » ou « log rapide : … »), dans cette même conversation. S'il n'en veut pas ou passe à la séance suivante : faire le log rapide sans rien lui demander, **cartes d'exercices créées et importées dans Anki comprises**.
 
 ## 4. Cas particuliers
 

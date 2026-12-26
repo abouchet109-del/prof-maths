@@ -13,7 +13,7 @@ description: "Fin de séance de maths (L3) : enregistre le résultat de chaque e
 
 ## 0. Log rapide (pas de questions)
 
-Au plus 2 par semaine. Enregistrer seulement les résultats déclarés (§2), sans cartes ni questions. Si la séance a eu lieu dans cette conversation, mettre à jour `comprehension.yaml` d'après les échanges (§3, sans question) ; sinon, n'y rien changer. Puis le bilan réel (§5) et le commit. Commit `debrief: <date> (log rapide)`.
+Au plus 2 par semaine. Enregistrer les résultats déclarés (§2) et **créer quand même les cartes d'exercices** (§4, règle du 26/12/2026 : jamais remises au debrief suivant), sans poser de question. Même chose s'il finit la séance sans vouloir de debrief. Si la séance a eu lieu dans cette conversation, mettre à jour `comprehension.yaml` d'après les échanges (§3, sans question) ; sinon, n'y rien changer. Puis les cartes dans Anki, le bilan réel et le commit (§5). Commit `debrief: <date> (log rapide)`.
 
 ## 1. Rassembler (lecture minimale)
 

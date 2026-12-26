@@ -190,7 +190,7 @@ Paquet Anki : `tg::Maths::L3 Paris Cité::<Matière>::<chapitre>::Cours` (les ca
 
 ### Cartes d'exercices (`tags: [exercice]`)
 
-Une carte par exercice **nouveau** (première tentative), réussi ou pas (règle du 12/11/2026), et pour une reprise ratée sans carte ; créée au debrief. Le recto est l'énoncé, le verso la correction complète : le lendemain, on retrouve par où attaquer. Elle ne remplace pas la reprise sur papier. L'idée clé du verso est comparée à ce que l'utilisateur a dit retenir à l'étape « blocage » de la séance (skill `seance`, §3.3) ; sa formulation peut être reprise si elle est juste, mais la justesse vient toujours du corrigé.
+Une carte par exercice **nouveau** (première tentative), réussi ou pas (règle du 12/11/2026), et pour une reprise ratée sans carte ; créée à la fin de la séance, même sans debrief ou en log rapide (26/12/2026). Le recto est l'énoncé, le verso la correction complète : le lendemain, on retrouve par où attaquer. Elle ne remplace pas la reprise sur papier. L'idée clé du verso est comparée à ce que l'utilisateur a dit retenir à l'étape « blocage » de la séance (skill `seance`, §3.3) ; sa formulation peut être reprise si elle est juste, mais la justesse vient toujours du corrigé.
 
 ```yaml
 - id: ex-topo-td1-ex06             # `ex-` + id de l'exercice ; ne change jamais
