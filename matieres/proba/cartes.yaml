@@ -4278,3 +4278,155 @@
   priorite: 1
   tags:
   - exercice
+- id: ex-pro-td1-ex01
+  exercice: pro-td1-ex01
+  notion: proba-n-0004
+  recto: |-
+    <b>Exo pro-td1-ex01 : Bornes sur P(A∩B) (TD1)</b><br>
+    Soit \((\Omega,\mathbb P)\) un espace de probabilité, \(A,B\) des événements avec \(\mathbb P(A)=\frac34\) et \(\mathbb P(B)=\frac13\).<br>
+    1. Montrer que \(\frac1{12}\le\mathbb P(A\cap B)\le\frac13\).<br>
+    2. Avec \(\Omega=\{1,\dots,12\}\) et \(\mathbb P\) uniforme, donner des exemples où chaque borne est atteinte.<br>
+    3. Donner les bornes correspondantes pour \(\mathbb P(A\cup B)\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> monotonie pour majorer ; \(\mathbb P(A\cap B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cup B)\) avec \(\mathbb P(A\cup B)\le1\) pour minorer.<br>
+    <br>
+    <b>Correction :</b><br>
+    <i>1.</i> \(A\cap B\subset B\), donc \(\mathbb P(A\cap B)\le\mathbb P(B)=\frac13\) (monotonie).<br>
+    \(\mathbb P(A\cap B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cup B)\) (formule de la réunion) \(\ge\frac34+\frac13-1=\frac1{12}\) (car \(\mathbb P(A\cup B)\le1\)).<br>
+    <i>2.</i> \(A=\{1,\dots,9\}\), \(B=\{1,2,3,4\}\) : \(\mathbb P(A\cap B)=\frac4{12}=\frac13\) (probabilité uniforme).<br>
+    \(A=\{1,\dots,9\}\), \(B=\{9,10,11,12\}\) : \(\mathbb P(A\cap B)=\frac1{12}\) (probabilité uniforme).<br>
+    <i>3.</i> \(\mathbb P(A\cup B)\ge\mathbb P(A)=\frac34\) (monotonie) et \(\mathbb P(A\cup B)\le1\). On ne peut pas faire mieux : \(B\subset A\) donne \(\frac34\), le second exemple donne \(1\) <i>(ajout)</i>.<br>
+    <br>
+    <b>Piège :</b> « atteindre les bornes » demande un exemple pour chacune.<br>
+    <b>Coquilles / points d'attention :</b> en Q1, pas besoin de raisonner par l'absurde.
+  source: 'proba/td/td1-corrige.pdf p.1 (Ex 1), corrigé officiel'
+  chapitre: 'Chapitre 1 - Rappels sur le modèle probabiliste'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-td1-ex02
+  exercice: pro-td1-ex02
+  notion: proba-n-0001
+  recto: |-
+    <b>Exo pro-td1-ex02 : Existence d'une probabilité sur {a,b,c} (TD1)</b><br>
+    À quelle(s) condition(s) sur \(x,y\in\mathbb R\) existe-t-il une probabilité \(\mathbb P\) sur \(\Omega=\{a,b,c\}\) vérifiant \(\mathbb P(\{a,b\})=x\) et \(\mathbb P(\{b,c\})=y\) ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> analyse-synthèse : exprimer \(\mathbb P(\{a\}),\mathbb P(\{b\}),\mathbb P(\{c\})\) avec \(x,y\), puis imposer qu'elles soient positives et de somme 1.<br>
+    <br>
+    <b>Correction :</b><br>
+    <i>Analyse.</i> \(1=\mathbb P(\{a,b\}\cup\{b,c\})=x+y-\mathbb P(\{b\})\) (formule de la réunion, \(\{a,b\}\cap\{b,c\}=\{b\}\)), donc \(q=\mathbb P(\{b\})=x+y-1\).<br>
+    Nécessairement \(x,y,q\in[0,1]\) (ce sont des probabilités), ce qui équivaut à \(x\le1\), \(y\le1\), \(x+y\ge1\).<br>
+    <i>Synthèse.</i> Supposons ces trois conditions. Posons \(q=x+y-1\), \(p=x-q=1-y\), \(r=y-q=1-x\). Alors \(p,q,r\ge0\) (conditions) et \(p+q+r=1\) (calcul).<br>
+    \(\mathbb P(\{a\})=p\), \(\mathbb P(\{b\})=q\), \(\mathbb P(\{c\})=r\) définit donc une probabilité sur \(\Omega\) fini (masses positives de somme 1), et \(\mathbb P(\{a,b\})=p+q=x\), \(\mathbb P(\{b,c\})=q+r=y\).<br>
+    <b>Conclusion :</b> elle existe si et seulement si \(x\le1\), \(y\le1\) et \(x+y\ge1\).<br>
+    <br>
+    <b>Piège :</b> oublier la synthèse (les conditions trouvées doivent être suffisantes).<br>
+    <b>Coquilles / points d'attention :</b> exprimer d'abord les trois probabilités des singletons en fonction de \(x\) et \(y\).
+  source: 'proba/td/td1-corrige.pdf p.1 (Ex 2), corrigé officiel'
+  chapitre: 'Chapitre 1 - Rappels sur le modèle probabiliste'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-td1-ex03
+  exercice: pro-td1-ex03
+  notion: proba-n-0004
+  recto: |-
+    <b>Exo pro-td1-ex03 : Inégalité de Bonferroni et pénalités (TD1)</b><br>
+    1. Pour deux événements \(A,B\), montrer \(\mathbb P(A\cap B)\ge\mathbb P(A)+\mathbb P(B)-1\).<br>
+    2. Pour \(A_1,\dots,A_n\), montrer \(\mathbb P(A_1\cap\dots\cap A_n)\ge\mathbb P(A_1)+\dots+\mathbb P(A_n)-n+1\) (récurrence).<br>
+    3. Chaque joueur de rugby a deux tentatives de pénalité : \(72\%\) marquent à la première, \(65\%\) à la seconde. Montrer que la probabilité d'avoir marqué aux deux est supérieure à \(37\%\). Déterminer d'abord l'espace des épreuves.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(\mathbb P(A\cup B)\le1\) donne le cas \(n=2\) ; la récurrence l'applique à \(A_1\cap\dots\cap A_n\) et \(A_{n+1}\).<br>
+    <br>
+    <b>Correction :</b><br>
+    <i>1.</i> \(\mathbb P(A\cap B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cup B)\) (formule de la réunion) et \(\mathbb P(A\cup B)\le1\).<br>
+    <i>2.</i> \(H_n\) : l'inégalité est vraie pour tous événements \(A_1,\dots,A_n\). \(H_1\) est évidente, \(H_2\) est la question 1.<br>
+    Supposons \(H_n\), \(n\ge2\). Par \(H_2\) appliquée à \(A_1\cap\dots\cap A_n\) et \(A_{n+1}\) :<br>
+    \[\mathbb P(A_1\cap\dots\cap A_{n+1})\ge\mathbb P(A_1\cap\dots\cap A_n)+\mathbb P(A_{n+1})-1.\]<br>
+    Par \(H_n\), le membre de droite est au moins \(\sum_{i=1}^{n+1}\mathbb P(A_i)-n\), ce qui est \(H_{n+1}\).<br>
+    <i>3.</i> \(\Omega\) = l'ensemble des <b>joueurs</b>, avec la probabilité uniforme. \(A_1\) = joueurs ayant marqué à la 1re tentative, \(A_2\) = à la 2de. Alors (question 1) \(\mathbb P(A_1\cap A_2)\ge0{,}72+0{,}65-1=0{,}37\).<br>
+    <br>
+    <b>Piège :</b> les tentatives ne sont pas les issues : une issue est un joueur, « marquer à la 1re » est un événement.<br>
+    <b>Coquilles / points d'attention :</b> univers faux à la Q3 (confusion tentative, événements, issues) ; rédiger la récurrence de la Q2 et ne pas sauter la Q1.
+  source: 'proba/td/td1-corrige.pdf p.1-2 (Ex 3), corrigé officiel'
+  chapitre: 'Chapitre 1 - Rappels sur le modèle probabiliste'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-td1-ex04
+  exercice: pro-td1-ex04
+  notion: proba-n-0005
+  recto: |-
+    <b>Exo pro-td1-ex04 : Inégalités de Bonferroni pour une réunion (TD1)</b><br>
+    Soit \(A_1,\dots,A_n\) des événements. Montrer que<br>
+    \[\mathbb P\Big(\bigcup_{i=1}^nA_i\Big)\ge\sum_i\mathbb P(A_i)-\sum_{i\lt j}\mathbb P(A_i\cap A_j)\]<br>
+    \[\mathbb P\Big(\bigcup_{i=1}^nA_i\Big)\le\sum_i\mathbb P(A_i)-\sum_{i\lt j}\mathbb P(A_i\cap A_j)+\sum_{i\lt j\lt k}\mathbb P(A_i\cap A_j\cap A_k)\]<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> récurrence avec \(\mathbb P(U\cup A_{n+1})=\mathbb P(U)+\mathbb P(A_{n+1})-\mathbb P\big(\bigcup_{i\le n}(A_i\cap A_{n+1})\big)\), \(U=\bigcup_{i\le n}A_i\) ; la 2e inégalité utilise la 1re.<br>
+    <br>
+    <b>Correction :</b><br>
+    <i>Égalité de départ.</i> \(\mathbb P(U\cup A_{n+1})=\mathbb P(U)+\mathbb P(A_{n+1})-\mathbb P(U\cap A_{n+1})\) (formule de la réunion) et \(U\cap A_{n+1}=\bigcup_{i\le n}(A_i\cap A_{n+1})\) (distributivité).<br>
+    <i>1re inégalité.</i> Pour \(n=2\) c'est une égalité. Supposons-la au rang \(n\). On a \(\mathbb P\big(\bigcup_{i\le n}(A_i\cap A_{n+1})\big)\le\sum_{i\le n}\mathbb P(A_i\cap A_{n+1})\) (sous-additivité). Donc<br>
+    \[\mathbb P\Big(\bigcup_{i\le n+1}A_i\Big)\ge\mathbb P(U)+\mathbb P(A_{n+1})-\sum_{i\le n}\mathbb P(A_i\cap A_{n+1}),\]<br>
+    et l'hypothèse de récurrence minore \(\mathbb P(U)\) : c'est le rang \(n+1\).<br>
+    <i>2e inégalité.</i> Pour \(n=2\) la somme triple est vide : égalité. Supposons-la au rang \(n\). La <b>1re inégalité</b>, appliquée aux \(A_i\cap A_{n+1}\), donne<br>
+    \[\mathbb P\Big(\bigcup_{i\le n}(A_i\cap A_{n+1})\Big)\ge\sum_{i\le n}\mathbb P(A_i\cap A_{n+1})-\sum_{i\lt j\le n}\mathbb P(A_i\cap A_j\cap A_{n+1}).\]<br>
+    On reporte dans l'égalité de départ (signe moins : l'inégalité se retourne), puis on majore \(\mathbb P(U)\) par l'hypothèse de récurrence.<br>
+    <br>
+    <b>Piège :</b> pour la majoration, il faut <b>minorer</b> le terme soustrait.<br>
+    <b>Coquilles / points d'attention :</b> aucune relevée (rédaction non vue).
+  source: 'proba/td/td1-corrige.pdf p.2-3 (Ex 4), corrigé officiel'
+  chapitre: 'Chapitre 1 - Rappels sur le modèle probabiliste'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-td1-ex09
+  exercice: pro-td1-ex09
+  notion: proba-n-0019
+  recto: |-
+    <b>Exo pro-td1-ex09 : Anniversaires et approximation de Poisson (TD1)</b><br>
+    Un étudiant fête ses vingt ans ; les présents sont \(324\). Soit \(X\) le nombre de personnes qui ont leur anniversaire le même jour que leur hôte.<br>
+    1. Par quelle loi approcher la loi de \(X\) ?<br>
+    2. Probabilité qu'aucun invité ne soit né le même jour que l'étudiant ? qu'il y en ait un autre ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> binomiale \(\mathcal B(324,\frac1{365})\), \(n\) grand et \(p\) petit : Poisson de paramètre \(np\).<br>
+    <br>
+    <b>Correction :</b><br>
+    <i>1.</i> On suppose les anniversaires indépendants et uniformes sur 365 jours (hypothèses de modélisation). Alors \(X\) suit \(\mathcal B(324,\frac1{365})\) (nombre de succès). On l'approche par \(\mathcal P(\lambda)\) avec \(\lambda=\frac{324}{365}\simeq0{,}888\) (approximation de la binomiale par la Poisson).<br>
+    <i>2.</i> \(\mathbb P(X=0)\approx e^{-\lambda}\simeq0{,}41\) (loi de Poisson). « Il y en a un autre » : \(\mathbb P(X\ge1)\approx1-0{,}41=0{,}59\) <i>(ajout)</i>.<br>
+    <br>
+    <b>Piège :</b> ne pas confondre avec le paradoxe des anniversaires (deux personnes quelconques). Le corrigé juge l'approximation contestable ; en fait \((\frac{364}{365})^{324}\simeq0{,}411\), elle est bonne <i>(ajout)</i>.<br>
+    <b>Coquilles / points d'attention :</b> aucune relevée (rédaction non vue).
+  source: 'proba/td/td1-corrige.pdf p.5-6 (Ex 9), corrigé officiel'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]
+- id: ex-pro-td2-ex04
+  exercice: pro-td2-ex04
+  notion: proba-n-0104
+  recto: |-
+    <b>Exo pro-td2-ex04 : Loi normale centrée réduite, transformations et moments (TD2)</b><br>
+    Soit \(X\sim\mathcal N(0,1)\).<br>
+    1. Loi de \(aX+b\), \(a,b\in\mathbb R\) ?<br>
+    2. Calculer par récurrence \(\mathbb E[X^n]\), \(n\ge1\).<br>
+    3. \(Y=e^{X+1}\) : densité et espérance.<br>
+    4. \(Z=X^2+2X\) : loi.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> fonction test \(\mathbb E(f(\cdot))\) et changement de variable, branche par branche ; intégration par parties pour les moments.<br>
+    <br>
+    <b>Correction :</b> \(f\) désigne une fonction régulière bornée.<br>
+    <i>1.</i> \(a=0\) : la variable vaut \(b\). \(a\ne0\) : \(y=ax+b\) est une bijection de \(\mathbb R\) (croissante si \(a\gt0\), décroissante si \(a\lt0\) : les bornes s'inversent, d'où \(|a|\)). Donc \(\mathbb E f(aX+b)=\int_{\mathbb R}f(y)\,\frac{e^{-(y-b)^2/(2a^2)}}{\sqrt{2\pi a^2}}dy\) (transfert et changement de variable) : loi \(\mathcal N(b,a^2)\).<br>
+    <i>2.</i> Tous les moments existent (\(|x|^ke^{-x^2/2}\) intégrable). \(\mathbb E X=0\), \(\mathbb E X^2=1\), et par parties \(\mathbb E X^{n+1}=n\,\mathbb E X^{n-1}\). Donc les moments impairs sont nuls et \(\mathbb E X^{2p}=(2p-1)(2p-3)\cdots1=\frac{(2p)!}{2^pp!}\) (on divise \((2p)!\) par les pairs \(2^pp!\)).<br>
+    <i>3.</i> \(y=e^{x+1}\) est une bijection de \(\mathbb R\) sur \(]0,+\infty[\), \(x=\ln y-1\), \(dx=\frac{dy}y\). Densité (loi <b>log-normale</b>) : \(\frac{1}{y\sqrt{2\pi}}e^{-(\ln y-1)^2/2}\mathbf 1_{y\gt0}\).<br>
+    \(\mathbb E Y=\frac1{\sqrt{2\pi}}\int e^{x+1-x^2/2}dx=e^{3/2}\frac1{\sqrt{2\pi}}\int e^{-(x-1)^2/2}dx=e^{3/2}\) (forme canonique ; le corrigé écrit \((x-2)^2\), coquille).<br>
+    <i>4.</i> \(x\mapsto x^2+2x\) décroît strictement de \(]-\infty,-1]\) sur \([-1,+\infty[\) (réciproque \(-\sqrt{y+1}-1\)) et croît strictement sur \([-1,+\infty[\) (réciproque \(\sqrt{y+1}-1\)). On coupe l'intégrale en \(-1\) et on change de variable sur chaque morceau, \(|x'(y)|=\frac1{2\sqrt{y+1}}\). Densité :<br>
+    \[\frac{e^{-(\sqrt{y+1}+1)^2/2}+e^{-(\sqrt{y+1}-1)^2/2}}{2\sqrt{2\pi}\sqrt{y+1}}\,\mathbf 1_{]-1,+\infty[}(y).\]<br>
+    <br>
+    <b>Piège :</b> \(e^{\text{normale}}\) est log-normale, pas gamma ; en Q4 deux antécédents, donc deux termes.<br>
+    <b>Coquilles / points d'attention :</b> valeur absolue \(|a|\) quand \(a\lt0\) ; passer des moments à \(\frac{(2p)!}{2^pp!}\).
+  source: 'proba/td/td2-corrige.pdf p.3-4 (Ex 4), corrigé officiel (coquille (x-2)^2 corrigée en (x-1)^2)'
+  chapitre: 'Chapitre 2 - Variables aléatoires réelles'
+  priorite: 1
+  tags: [exercice]

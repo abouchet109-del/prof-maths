@@ -5176,3 +5176,116 @@
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
   tags: [exercice]
+- id: ex-topo-td2-ex04
+  exercice: topo-td2-ex04
+  notion: topo-n-0046
+  recto: |-
+    <b>Exo topo-td2-ex04 : Valeurs d'adhérence quand u(n+1) − u(n) tend vers 0 (TD2)</b><br>
+    Soit \((u_n)\) une suite réelle avec \(u_{n+1}-u_n\to0\). Montrer que l'ensemble de ses valeurs d'adhérence est un intervalle.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> pour aller d'un voisinage de \(a\) à un voisinage de \(b\) à petits pas, la suite passe tout près de chaque \(c\) entre les deux.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    Soit \(V\) l'ensemble des valeurs d'adhérence, \(a\lt c\lt b\) avec \(a,b\in V\) ; il suffit de montrer \(c\in V\) (caractérisation des intervalles de \(\mathbb R\)). Soient \(\varepsilon\gt0\) et \(N\).<br>
+    1. Il existe \(N_1\ge N\) tel que \(|u_{n+1}-u_n|\lt\varepsilon\) pour \(n\ge N_1\) (hypothèse).<br>
+    2. Il existe \(p\ge N_1\) avec \(u_p\lt c\) (\(a\) valeur d'adhérence, \(c-a\gt0\)).<br>
+    3. Il existe \(q\gt p\) avec \(u_q\gt c\) (\(b\) valeur d'adhérence, \(b-c\gt0\)).<br>
+    4. Soit \(n\) le plus petit entier \(\gt p\) avec \(u_n\ge c\) (il existe car \(q\) convient). Alors \(u_{n-1}\lt c\) (étape 2 ou minimalité).<br>
+    5. \(n-1\ge N_1\), donc \(c\le u_n=u_{n-1}+(u_n-u_{n-1})\lt c+\varepsilon\) (étapes 1 et 4).<br>
+    Donc \(n\ge N\) et \(|u_n-c|\lt\varepsilon\) : \(c\in V\).<br>
+    <br>
+    <b>Piège :</b> choisir \(N_1\) <b>avant</b> \(p\) et \(q\).<br>
+    <b>Coquilles / points d'attention :</b> regarder le trajet entre deux rangs, pas un seul \(u_n\).
+  source: 'matieres/topologie/corriges.pdf p.10. Pas de corrigé officiel : vérifiée par Claude, à confirmer'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td2-ex08
+  exercice: topo-td2-ex08
+  notion: topo-n-0049
+  recto: |-
+    <b>Exo topo-td2-ex08 : Continuité depuis un espace discret (TD2)</b><br>
+    Montrer qu'une application \(f\) d'un espace métrique discret \((X,d)\) dans un espace métrique \((Y,\delta)\) est continue.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> dans un espace discret, un point assez proche de \(x\) est égal à \(x\).<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    Soient \(x\in X\), \(\varepsilon\gt0\) ; \(d\) est la distance discrète. On prend \(\alpha=1\) : si \(d(x,x')\lt1\), alors \(x'=x\) (distance discrète), donc \(\delta(f(x),f(x'))=0\lt\varepsilon\). Donc \(f\) est continue en \(x\) (définition), pour tout \(x\).<br>
+    <b>Autre méthode :</b> toute partie de \(X\) est ouverte, donc l'image réciproque de tout ouvert de \(Y\) est ouverte (caractérisation de la continuité).<br>
+    Si « discret » veut seulement dire singletons ouverts : \(B(x,r_x)=\{x\}\), on prend \(\alpha=r_x\).<br>
+    <br>
+    <b>Piège :</b> avec la distance discrète, \(\alpha=1\) vaut partout : \(f\) est même uniformément continue.<br>
+    <b>Coquilles / points d'attention :</b> aucune relevée (rédaction non vue).
+  source: 'matieres/topologie/corriges.pdf p.11. Pas de corrigé officiel : vérifiée par Claude, à confirmer'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td2-ex10
+  exercice: topo-td2-ex10
+  notion: topo-n-0049
+  recto: |-
+    <b>Exo topo-td2-ex10 : Continuité par restrictions sur un recouvrement (TD2)</b><br>
+    \((X,d)\), \((Y,\delta)\) métriques, \(f:X\to Y\), \(\bigcup_{i\in I}A_i=X\) et chaque \(f_{|A_i}\) continue. Montrer que \(f\) est continue<br>
+    (i) si tous les \(A_i\) sont ouverts ; (ii) si tous les \(A_i\) sont fermés et \(I\) fini.<br>
+    Montrer que \(f\) peut être discontinue si les \(A_i\) sont fermés et \(I\) infini.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> avec des ouverts la continuité est locale ; avec des fermés on prend l'image réciproque d'un fermé, et il faut une réunion finie.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    <i>(i)</i> Soient \(x\in X\), \(\varepsilon\gt0\), et \(i\) avec \(x\in A_i\) (recouvrement). Il existe \(\alpha_1\) tel que pour \(x'\in A_i\), \(d(x,x')\lt\alpha_1\Rightarrow\delta(f(x),f(x'))\lt\varepsilon\) (\(f_{|A_i}\) continue). Il existe \(r\) avec \(B(x,r)\subset A_i\) (\(A_i\) ouvert). \(\alpha=\min(\alpha_1,r)\) convient.<br>
+    <i>(ii)</i> Soit \(F\) fermé de \(Y\). \(f^{-1}(F)=\bigcup_{i\in I}(f_{|A_i})^{-1}(F)\) (recouvrement). Chaque terme est un fermé de \(A_i\) (continuité), donc \(B_i\cap A_i\) avec \(B_i\) fermé de \(X\) (fermés d'un sous-espace), donc fermé de \(X\) (\(A_i\) fermé). Réunion <b>finie</b> de fermés : fermée. Donc \(f\) continue.<br>
+    <i>Contre-exemple.</i> \(X=Y=\mathbb R\), \(A_x=\{x\}\) (fermés), \(f(0)=1\) et \(f=0\) ailleurs. Chaque restriction est continue (un seul point), mais \(f(\frac1n)=0\not\to f(0)=1\).<br>
+    <b>Autre méthode pour (i) :</b> pour \(O\) ouvert de \(Y\), \(f^{-1}(O)=\bigcup_i(f_{|A_i})^{-1}(O)\) ; chaque terme est un ouvert de \(A_i\), donc \(U_i\cap A_i\) avec \(U_i\) ouvert de \(X\), ouvert de \(X\) car \(A_i\) l'est.<br>
+    <br>
+    <b>Piège :</b> un ouvert (fermé) de \(A_i\) n'est ouvert (fermé) de \(X\) que parce que \(A_i\) l'est.<br>
+    <b>Coquilles / points d'attention :</b> écrire pourquoi un ouvert (fermé) de \(A_i\) est un ouvert (fermé) de \(X\).
+  source: 'matieres/topologie/corriges.pdf p.13. Pas de corrigé officiel : vérifiée par Claude, à confirmer'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-td1-ex16q2
+  exercice: topo-uvsq-td1-ex16q2
+  notion: topo-n-0049
+  recto: |-
+    <b>Exo topo-uvsq-td1-ex16q2 : Continuité et adhérence de l'image (UVSQ TD1)</b><br>
+    \(X\) espace normé, \(f:X\to X\). Montrer : \(f\) continue \(\iff\) pour tout \(A\subset X\), \(f(\overline A)\subset\overline{f(A)}\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> sens direct par les suites ; réciproque : si \(f\) n'est pas continue en \(x\), la suite qui le montre fournit la partie \(A\) qui contredit l'inclusion.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    <i>\(\Rightarrow\)</i> Soient \(A\subset X\), \(x\in\overline A\). Il existe \((a_n)\) dans \(A\) avec \(a_n\to x\) (caractérisation séquentielle de l'adhérence). Alors \(f(a_n)\to f(x)\) (\(f\) continue) et \(f(a_n)\in f(A)\), donc \(f(x)\in\overline{f(A)}\).<br>
+    <i>\(\Leftarrow\)</i> Par l'absurde, \(f\) non continue en \(x\). Il existe \(\varepsilon\gt0\) et, pour tout \(n\ge1\), \(x_n\) avec \(\|x_n-x\|\lt\frac1n\) et \(\|f(x_n)-f(x)\|\ge\varepsilon\) (négation avec \(\alpha=\frac1n\)). Posons \(A=\{x_n:n\ge1\}\).<br>
+    \(x_n\to x\), donc \(x\in\overline A\), donc \(f(x)\in\overline{f(A)}\) (hypothèse). Il existe alors \(n\) avec \(\|f(x_n)-f(x)\|\lt\varepsilon\) (point adhérent) : contradiction.<br>
+    <b>Autre méthode pour \(\Leftarrow\) :</b> \(F\) fermé, \(A=f^{-1}(F)\) : \(f(\overline A)\subset\overline{f(A)}\subset F\), donc \(\overline A\subset A\) : \(A\) fermé.<br>
+    <br>
+    <b>Piège :</b> l'hypothèse vaut pour toutes les parties : c'est à toi de choisir \(A\).<br>
+    <b>Coquilles / points d'attention :</b> rédiger le sens direct, même s'il paraît trivial ; penser à prendre pour \(A\) les points de la suite.
+  source: 'matieres/topologie/corriges.pdf p.33. Pas de corrigé officiel : vérifiée par Claude, à confirmer'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-td3-ex01q1
+  exercice: topo-uvsq-td3-ex01q1
+  notion: topo-n-0053
+  recto: |-
+    <b>Exo topo-uvsq-td3-ex01q1 : Suite de Cauchy pour la norme L1 (UVSQ TD3)</b><br>
+    Dans \(\mathcal C([-1,1])\) avec \(\|f\|_1=\int_{-1}^1|f(t)|\,dt\), on pose \(f_n(x)=0\) si \(x\le0\), \(nx\) si \(0\le x\le\frac1n\), \(1\) sinon. Montrer que \((f_n)\) est de Cauchy.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(f_p\) et \(f_q\) ne diffèrent que sur un petit intervalle, avec un écart d'au plus 1.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    Soient \(q\ge p\ge1\). Si \(x\le0\), \(f_p(x)=f_q(x)=0\) ; si \(x\ge\frac1p\), \(f_p(x)=f_q(x)=1\) (définition, \(\frac1p\ge\frac1q\)). Sur \([0,\frac1p]\), \(|f_p-f_q|\le1\) (valeurs dans \([0,1]\)). Donc \(\|f_p-f_q\|_1\le\frac1p\) (croissance de l'intégrale).<br>
+    Soit \(\varepsilon\gt0\) et \(N\gt\frac1\varepsilon\). Pour \(q\ge p\ge N\), \(\|f_p-f_q\|_1\le\frac1N\lt\varepsilon\) : suite de Cauchy (définition).<br>
+    Valeur exacte : \(\frac1{2p}-\frac1{2q}\).<br>
+    <br>
+    <b>Piège :</b> majorer pour <b>tous</b> \(p,q\ge N\), pas seulement \(\|f_{n+1}-f_n\|_1\).<br>
+    <b>Coquilles / points d'attention :</b> pour « Cauchy », aucune limite à chercher (ici elle sort de l'espace).
+  source: 'matieres/topologie/corriges.pdf p.34. Pas de corrigé officiel : vérifiée par Claude, à confirmer'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]

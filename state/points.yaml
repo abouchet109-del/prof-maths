@@ -41,8 +41,11 @@
   question: Q1
   point: '|d(x,z) − d(x,y)| ≤ d(y,z) : écrire l''inégalité triangulaire dans les deux sens, puis passer à la valeur absolue'
   cree: '2026-12-25'
-  statut: ouvert
-  essais: []
+  statut: acquis
+  essais:
+  - date: '2026-12-26'
+    verdict: juste
+    extrait: 'cas de la norme : d(x,y)=‖x−y‖ est une distance, seconde inégalité triangulaire avec z=0 ; les deux sens cités, non réécrits'
 - id: pt-006
   exercice: topo-td2-ex07
   matiere: topologie
@@ -50,7 +53,10 @@
   point: 'Majorer un inf : écrire l''inégalité pour a quelconque dans A, puis passer à l''inf'
   cree: '2026-12-25'
   statut: ouvert
-  essais: []
+  essais:
+  - date: '2026-12-26'
+    verdict: partiel
+    extrait: 'f≤g+2 : inf existe (justifié), bloque en passant par inf(g+2) ; après « inf = plus grand minorant, isole g(a) », conclut seul'
 - id: pt-007
   exercice: topo-td1-ex10
   matiere: topologie
@@ -58,7 +64,10 @@
   point: 'Inf pas forcément atteint : prendre un point à moins de ε de l''inf, puis faire tendre ε vers 0'
   cree: '2026-12-25'
   statut: ouvert
-  essais: []
+  essais:
+  - date: '2026-12-26'
+    verdict: partiel
+    extrait: 'inf(A+B) : a<L1+ε, b<L2+ε justes après indication ; a+b donne ≤ L1+L2+2ε ; ne sait pas faire tendre ε vers 0'
 - id: pt-008
   exercice: topo-td1-ex01
   matiere: topologie

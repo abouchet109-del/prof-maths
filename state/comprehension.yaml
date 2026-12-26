@@ -441,13 +441,9 @@ notions:
       texte: 'limsup des indicatrices = indicatrice du limsup : n''a pas vu le lien seul, refait avec les etapes'
     confusions:
     - date: 2026-11-09
-      statut: ouverte
+      statut: reparee
       texte: 'ex06 Q1 : ecrit limsup=F inter G (resultat du liminf reporte sans recalcul) ; au cours associait d''abord limsup a ''a partir d''un rang'''
     preuves:
-    - date: 2026-11-09
-      source: cours
-      extrait: depliage forall n exists k>=n et exists n forall k>=n ; conclut d abord a l envers, corrige avec le tableau
-      verdict: partiel
     - date: 2026-11-09
       source: cours
       extrait: liminf inclus dans limsup par max(n,N) retrouve seul
@@ -470,7 +466,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'définitions et sens justes, liminf={0} juste ; limsup : dit R puis se ravise (« -1 ») ; pause avant d''avoir conclu'
-    maj: '2026-12-25'
+    - date: '2026-12-26'
+      source: cours
+      verdict: partiel
+      extrait: '26/12 : limsup=R trouvé après le test « infinité de A_n » : union à partir de N = R pour tout N, puis intersection ; définitions justes la veille'
+    maj: '2026-12-26'
   mesure-n-0003:
     niveau: fragile
     vision: 'indicatrice = 0 ou 1 ; 1_{A^c}=1-1_A, 1_{A inter B}=produit ; reunion : a dit min puis corrige en max ; formule 1_A+1_B-1_AB retrouvee'
@@ -2322,7 +2322,7 @@ notions:
       exercice: pro-td4-ex02
     maj: '2026-12-10'
   proba-n-0006:
-    niveau: fragile
+    niveau: tenue
     vision: A partie de Omega négligeable s’il existe B dans la tribu, A inclus dans B, P(B)=0
     confusions: []
     liens: []
@@ -2336,7 +2336,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'X uniforme p.s. irrationnelle : détour par la densité de Q avant « dénombrable »'
-    maj: '2026-12-10'
+    - date: '2026-12-26'
+      source: cours
+      verdict: juste
+      extrait: '26/12 à froid : P(A)=0 et P(A^c)=0 ; X uniforme p.s. irrationnelle car Q dénombrable et σ-additivité sur les singletons, sans détour'
+    maj: '2026-12-26'
   proba-n-0060:
     niveau: fragile
     vision: centrer l’intervalle sur l’espérance puis complémentaire
@@ -2904,6 +2908,18 @@ notions:
       verdict: juste
       extrait: 'à froid : |d(x,y)−d(y,z)| ≤ d(x,z), lapsus d(x,y) à droite corrigé ; la tire de l''inégalité triangulaire dans les deux sens'
     maj: '2026-12-25'
+  proba-n-0007:
+    niveau: tenue
+    vision: '26/12 démo orale juste : sous-σ-additivité, somme de zéros donc P=0 ; presque sûrs par De Morgan sur les complémentaires'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-26'
+      source: cours
+      verdict: juste
+      extrait: '26/12 démo orale juste : sous-σ-additivité, somme de zéros donc P=0 ; presque sûrs par De Morgan sur les complémentaires'
+    maj: '2026-12-26'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
