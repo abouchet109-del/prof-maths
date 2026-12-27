@@ -5289,3 +5289,200 @@
   chapitre: 'Chapitre 2 - Espace complet'
   priorite: 1
   tags: [exercice]
+- id: ex-topo-td3-ex02
+  exercice: topo-td3-ex02
+  notion: topo-n-0056
+  recto: |-
+    <b>Exo topo-td3-ex02 : Deux distances sur N* (TD3)</b><br>
+    Pour \(m,n\in\mathbb N^*\) : \(d(m,n)=|m-n|\) et \(\delta(m,n)=\frac{|m-n|}{mn}\).<br>
+    1. Montrer que ce sont des distances.<br>
+    2. Montrer qu'elles sont topologiquement équivalentes.<br>
+    3. La suite \((n)_{n\ge1}\) est-elle de Cauchy pour \(d\) ? pour \(\delta\) ?<br>
+    4. \((\mathbb N^*,d)\) et \((\mathbb N^*,\delta)\) sont-ils complets ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(\delta(m,n)=\left|\frac1m-\frac1n\right|\), et pour les deux distances une boule assez petite est réduite à son centre.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> \(\delta\) est la distance entre les inverses ; un rayon qui ne dépend que du centre ; la définition de Cauchy sans parler de limite ; pour « non complet », aucun \(a\in\mathbb N^*\) n'est limite.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    <i>1.</i> \(d\) est la distance usuelle de \(\mathbb R\) restreinte à \(\mathbb N^*\) (distance induite).<br>
+    \(\delta(m,n)=\left|\frac1m-\frac1n\right|\) (on coupe la fraction). Elle est positive et symétrique (valeur absolue).<br>
+    \(\delta(m,n)=0\iff\frac1m=\frac1n\iff m=n\) (séparation).<br>
+    \(\left|\frac1m-\frac1n\right|\le\left|\frac1m-\frac1k\right|+\left|\frac1k-\frac1n\right|\) (inégalité triangulaire dans \(\mathbb R\)).<br>
+    <i>2.</i> Pour \(d\) : si \(n\ne m\), \(d(m,n)\ge1\) (entiers), donc \(B_d(m,1)=\{m\}\).<br>
+    Pour \(\delta\) : le plus proche de \(\frac1m\) parmi les autres inverses est \(\frac1{m+1}\). Si \(n\ge m+1\), \(\delta(m,n)\ge\frac1m-\frac1{m+1}=\frac1{m(m+1)}\). Si \(n\le m-1\), \(\delta(m,n)\ge\frac1{m-1}-\frac1m=\frac1{m(m-1)}\gt\frac1{m(m+1)}\).<br>
+    Donc \(B_\delta\left(m,\frac1{m(m+1)}\right)=\{m\}\).<br>
+    Dans les deux cas les singletons sont ouverts, donc toute partie l'est (réunion d'ouverts). Même topologie : \(d\) et \(\delta\) sont topologiquement équivalentes.<br>
+    <i>3.</i> Pour \(d\) : non, \(d(n,n+1)=1\) pour tout \(n\) (la définition échoue avec \(\varepsilon=1\)).<br>
+    Pour \(\delta\) : oui. Si \(p,q\ge N\), \(\frac1p\) et \(\frac1q\) sont dans \(]0,\frac1N]\), donc \(\delta(p,q)\le\frac1N\), aussi petit qu'on veut.<br>
+    <i>4.</i> \((\mathbb N^*,d)\) est complet : soit \((u_n)\) de Cauchy ; avec \(\varepsilon=\frac12\), il existe \(N\) tel que \(d(u_p,u_q)\le\frac12\) pour \(p,q\ge N\), donc \(u_p=u_q\) (deux entiers différents sont à distance au moins 1). La suite est constante à partir de \(N\), donc elle converge vers cette constante, qui est dans \(\mathbb N^*\).<br>
+    \((\mathbb N^*,\delta)\) n'est pas complet : la suite \((n)\) est de Cauchy (question 3). Si elle convergeait vers \(a\in\mathbb N^*\), la suite <b>de réels</b> \(\delta(n,a)\) tendrait vers 0 (définition de la convergence). Or \(\delta(n,a)=\left|\frac1n-\frac1a\right|\to\frac1a\ne0\) : contradiction (unicité de la limite dans \(\mathbb R\)).<br>
+    <b>Autre méthode pour 2 (avec \(\varepsilon\) et \(\alpha\)) :</b> \(m\) et \(\varepsilon\) fixés, prendre \(\alpha\lt\frac1{m(m+1)}\) : \(\delta(m,n)\lt\alpha\Rightarrow n=m\Rightarrow d(m,n)=0\lt\varepsilon\). Dans l'autre sens, \(\delta\le d\), donc \(\alpha=\varepsilon\) convient.<br>
+    <br>
+    <b>Piège :</b> deux distances topologiquement équivalentes n'ont ni les mêmes suites de Cauchy, ni la même complétude.<br>
+    <b>Coquilles / points d'attention :</b> le rayon \(\alpha\) dépend du centre et de \(\varepsilon\), jamais de l'autre point de la boule ; 1 est le minimum de \(|m-n|\), pas de \(\delta\) ; « la suite converge vers 0 » n'a pas de sens ici (\(0\notin\mathbb N^*\)) : dire qu'elle ne converge vers aucun entier non nul.
+  source: 'Énoncé : topologie/td/td3.pdf p.1 (Ex 2). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.15).'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-td3-ex01q2
+  exercice: topo-uvsq-td3-ex01q2
+  notion: topo-n-0056
+  recto: |-
+    <b>Exo topo-uvsq-td3-ex01q2 : Les fonctions continues avec la norme 1 ne forment pas un espace complet (UVSQ TD3)</b><br>
+    \(\mathcal C([-1,1])\) est muni de \(\|f\|_1=\int_{-1}^1|f(t)|\,dt\). On pose \(f_n(x)=0\) si \(x\le0\), \(nx\) si \(0\le x\le\frac1n\), \(1\) sinon ; on sait que \((f_n)\) est de Cauchy. En déduire que l'espace n'est pas complet.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> si une limite continue existait, elle vaudrait 0 avant 0 et 1 après : impossible en 0.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> on suppose une limite \(f\) <b>dans l'espace</b> ; intégrale nulle d'une fonction continue positive, donc fonction nulle ; la contradiction en 0.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    1. Par l'absurde, l'espace est complet : la suite de Cauchy \((f_n)\) converge vers une fonction continue \(f\) pour \(\|\cdot\|_1\) (définition de complet).<br>
+    2. Sur \([-1,0]\), \(f_n=0\), donc \(\int_{-1}^0|f|=\int_{-1}^0|f-f_n|\le\|f-f_n\|_1\to0\). Donc \(\int_{-1}^0|f|=0\) (elle ne dépend pas de \(n\)).<br>
+    3. \(|f|\) est continue ✓ et positive ✓, d'intégrale nulle, donc \(f=0\) sur \([-1,0]\).<br>
+    4. Soit \(a\in\,]0,1[\). Pour \(n\ge\frac1a\), \(f_n=1\) sur \([a,1]\), donc \(\int_a^1|f-1|\le\|f-f_n\|_1\to0\). Donc \(f=1\) sur \([a,1]\) (même argument), pour tout \(a\) : \(f=1\) sur \(]0,1]\).<br>
+    5. \(f(0)=0\) mais \(f(x)\to1\) quand \(x\to0^+\) : \(f\) n'est pas continue en 0. Contradiction.<br>
+    <b>Autre méthode (avec la limite devinée) :</b> \(g=0\) sur \([-1,0]\), \(g=1\) sur \(]0,1]\). \(\int_{-1}^1|g-f_n|=\int_0^{1/n}(1-nt)\,dt=\frac1{2n}\to0\). Si \(f_n\to h\) continue, \(\int_{-1}^1|g-h|\le\int_{-1}^1|g-f_n|+\|f_n-h\|_1\to0\) (inégalité triangulaire), donc cette intégrale est nulle. Les deux morceaux, sur \([-1,0]\) et \([0,1]\), sont positifs et de somme nulle, donc nuls. Par continuité de \(h\), \(h=0\) sur \([-1,0]\) et \(h=1\) sur \(]0,1]\) : \(h(0)\) vaudrait 0 et 1.<br>
+    <br>
+    <b>Piège :</b> « la limite \(g\) n'est pas continue » ne suffit pas : il faut montrer qu'aucune fonction continue \(h\) n'est limite.<br>
+    <b>Coquilles / points d'attention :</b> \(g\) n'est pas dans l'espace, donc on ne peut invoquer ni l'unicité de la limite, ni « norme nulle donc \(g=h\) ».
+  source: 'Énoncé : uvsq/topologie/Topologie/TD3_Topologie.pdf p.1 (Ex 1.2). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.35).'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td3-ex01
+  exercice: topo-td3-ex01
+  notion: topo-n-0056
+  recto: |-
+    <b>Exo topo-td3-ex01 : Intersection et réunion de parties complètes (TD3)</b><br>
+    \(A\) et \(B\) sont deux parties complètes d'un espace métrique \((X,d)\). Que peut-on dire de \(A\cap B\) et de \(A\cup B\) ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> les deux sont complètes. Pour la réunion, l'une des deux parties contient une infinité de termes de la suite.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> unicité de la limite pour \(A\cap B\) ; suite extraite à valeurs dans une seule partie pour \(A\cup B\) ; une suite de Cauchy qui a une suite extraite convergente converge.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    <i>\(A\cap B\).</i> Soit \((u_n)\) une suite de Cauchy de \(A\cap B\). Elle est de Cauchy dans \(A\), complet, donc \(u_n\to a\in A\). De même \(u_n\to b\in B\). Donc \(a=b\) (unicité de la limite dans un espace métrique), et la limite est dans \(A\cap B\).<br>
+    <i>\(A\cup B\).</i> Soit \((u_n)\) une suite de Cauchy de \(A\cup B\).<br>
+    1. \(\{n:u_n\in A\}\) ou \(\{n:u_n\in B\}\) est infini (leur réunion est \(\mathbb N\)). Disons le premier.<br>
+    2. On en tire une suite extraite \((u_{\varphi(n)})\) à valeurs dans \(A\). Elle est de Cauchy (\(\varphi(n)\ge n\)), donc \(u_{\varphi(n)}\to a\in A\) (\(A\) complet).<br>
+    3. Toute la suite converge vers \(a\) : soit \(\varepsilon\gt0\). Il existe \(N\) tel que \(d(u_p,u_q)\lt\frac\varepsilon2\) pour \(p,q\ge N\) (Cauchy), et \(k\ge N\) tel que \(d(u_{\varphi(k)},a)\lt\frac\varepsilon2\) (convergence de l'extraite). Comme \(\varphi(k)\ge k\ge N\), pour \(n\ge N\) : \(d(u_n,a)\le d(u_n,u_{\varphi(k)})+d(u_{\varphi(k)},a)\lt\varepsilon\) (inégalité triangulaire).<br>
+    4. \(a\in A\subset A\cup B\) : \(A\cup B\) est complet.<br>
+    L'étape 3 est dans le cours : une suite de Cauchy qui a une valeur d'adhérence converge vers elle. On peut la citer.<br>
+    <br>
+    <b>Piège :</b> une réunion <b>infinie</b> de parties complètes peut ne pas être complète : \(\mathbb Q=\bigcup_{q\in\mathbb Q}\{q\}\).<br>
+    <b>Coquilles / points d'attention :</b> « la suite est de Cauchy de \(A\) ou de Cauchy de \(B\) » est faux : ses termes peuvent alterner entre \(A\) et \(B\).
+  source: 'Énoncé : topologie/td/td3.pdf p.1 (Ex 1). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.14).'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td3-ex03
+  exercice: topo-td3-ex03
+  notion: topo-n-0050
+  recto: |-
+    <b>Exo topo-td3-ex03 : Homéomorphisme uniformément continu et complétude (TD3)</b><br>
+    \((X,d)\) et \((Y,\delta)\) sont métriques, et \(f:X\to Y\) est un homéomorphisme uniformément continu.<br>
+    1. Montrer que si \(Y\) est complet, alors \(X\) l'est aussi.<br>
+    2. Si \(X\) est complet, \(Y\) l'est-il également ?<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> à l'aller, l'uniforme continuité de \(f\) garde les suites de Cauchy ; au retour, la continuité de \(f^{-1}\) ramène la limite.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> l'ordre des quantificateurs (\(\varepsilon\), puis \(\alpha\) donné par \(f\), puis \(N\) donné par Cauchy avec cet \(\alpha\)) ; \(Y\) complet ; \(f^{-1}\) continue.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    <i>1.</i> \(Y\) complet. Soit \((x_n)\) une suite de Cauchy de \(X\).<br>
+    a) \((f(x_n))\) est de Cauchy : soit \(\varepsilon\gt0\). Il existe \(\alpha\gt0\) tel que, pour <b>tous</b> \(x,x'\), \(d(x,x')\lt\alpha\Rightarrow\delta(f(x),f(x'))\lt\varepsilon\) (\(f\) uniformément continue). Il existe \(N\) tel que \(d(x_p,x_q)\lt\alpha\) pour \(p,q\ge N\) (définition de Cauchy, avec \(\alpha\) à la place de \(\varepsilon\)). Donc \(\delta(f(x_p),f(x_q))\lt\varepsilon\) pour \(p,q\ge N\).<br>
+    b) \(f(x_n)\to y\in Y\) (\(Y\) complet).<br>
+    c) \(x_n=f^{-1}(f(x_n))\to f^{-1}(y)\in X\) (\(f^{-1}\) continue, car \(f\) est un homéomorphisme). Donc \(X\) est complet.<br>
+    <i>2.</i> <b>Non.</b> \(X=(\mathbb N^*,d)\), \(Y=(\mathbb N^*,\delta)\) avec \(d(m,n)=|m-n|\), \(\delta(m,n)=\frac{|m-n|}{mn}\) (exercice 2 du TD3), et \(f=\mathrm{id}\).<br>
+    \(f\) est un homéomorphisme (\(d\) et \(\delta\) sont topologiquement équivalentes). Elle est uniformément continue : \(\delta\le d\), donc \(f\) est 1-lipschitzienne. \(X\) est complet, \(Y\) ne l'est pas.<br>
+    <b>Autre contre-exemple :</b> \(\arctan:\mathbb R\to\,]-\frac\pi2,\frac\pi2[\), homéomorphisme 1-lipschitzien ; \(\mathbb R\) est complet, l'intervalle ouvert non (pas fermé dans \(\mathbb R\)).<br>
+    <br>
+    <b>Piège :</b> la continuité simple de \(f\) ne garde pas les suites de Cauchy.<br>
+    <b>Coquilles / points d'attention :</b> pour 2, refaire la preuve à l'envers montre ce qui manque : \(f^{-1}\) n'a aucune raison d'être uniformément continue. D'où le contre-exemple : même ensemble, même topologie, seule la distance change.
+  source: 'Énoncé : topologie/td/td3.pdf p.1 (Ex 3). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.16).'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td3-ex04
+  exercice: topo-td3-ex04
+  notion: topo-n-0059
+  recto: |-
+    <b>Exo topo-td3-ex04 : Image d'une intersection décroissante de fermés (TD3)</b><br>
+    \((X,d)\) est un espace métrique complet, \((Y,\delta)\) un espace métrique, \(f:X\to Y\) est continue, et \((F_n)\) est une suite décroissante de fermés de \(X\) dont le diamètre tend vers 0. Montrer que \(f\left(\bigcap_nF_n\right)=\bigcap_nf(F_n)\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> les antécédents \(x_n\in F_n\) d'un même \(y\) forment une suite de Cauchy ; sa limite est dans tous les \(F_n\).<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> \(x_n\) dépend de \(n\) ; décroissance puis diamètre pour « de Cauchy » ; \(X\) complet ; à \(N\) fixé, \(F_N\) fermé ; \(f\) continue.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    <i>Inclusion \(\subset\).</i> Soit \(x\in\bigcap_nF_n\). Pour tout \(n\), \(x\in F_n\), donc \(f(x)\in f(F_n)\). Donc \(f(x)\in\bigcap_nf(F_n)\) (aucune hypothèse n'est utilisée).<br>
+    <i>Inclusion \(\supset\).</i> Soit \(y\in\bigcap_nf(F_n)\).<br>
+    1. Pour tout \(n\), il existe \(x_n\in F_n\) avec \(f(x_n)=y\) (définition de l'image).<br>
+    2. <b>\((x_n)\) est de Cauchy.</b> Rappel : \(\operatorname{diam}(F)=\sup\{d(x,x'):x,x'\in F\}\), et l'hypothèse dit : pour tout \(\varepsilon\gt0\), il existe \(N\) tel que \(\operatorname{diam}(F_n)\lt\varepsilon\) pour tout \(n\ge N\).<br>
+    Soit \(\varepsilon\gt0\) et ce \(N\). Soient \(p,q\ge N\). Alors \(x_p\in F_p\subset F_N\) et \(x_q\in F_q\subset F_N\) (suite décroissante). Les deux points sont dans le même \(F_N\), donc \(d(x_p,x_q)\le\operatorname{diam}(F_N)\lt\varepsilon\).<br>
+    3. \(x_n\to L\in X\) (\(X\) complet).<br>
+    4. <b>\(L\) est dans chaque \(F_N\).</b> On fixe \(N\). Pour \(k\ge N\), \(x_k\in F_k\subset F_N\) (décroissance). Donc \((x_k)_{k\ge N}\) est une suite de \(F_N\) qui converge vers \(L\), et \(L\in F_N\) (\(F_N\) fermé, caractérisation séquentielle). C'est vrai pour tout \(N\) : \(L\in\bigcap_nF_n\).<br>
+    5. \(f(x_n)\to f(L)\) (\(f\) continue). Or \(f(x_n)=y\) pour tout \(n\), donc \(f(L)=y\) (unicité de la limite). Donc \(y\in f\left(\bigcap_nF_n\right)\).<br>
+    <b>Autre méthode :</b> si un \(F_n\) est vide, les deux membres sont vides. Sinon \(\bigcap_nF_n=\{a\}\) (théorème des fermés emboîtés : \(X\) complet ✓, fermés ✓, non vides ✓, décroissants ✓, diamètre vers 0 ✓). Comme \(x_n\) et \(a\) sont dans \(F_n\), \(d(x_n,a)\le\operatorname{diam}(F_n)\to0\), donc \(y=f(x_n)\to f(a)\) et \(y=f(a)\).<br>
+    <br>
+    <b>Piège :</b> \(x_n\) change avec \(n\) : on ne peut pas prendre le même antécédent pour tous les \(F_n\).<br>
+    <b>Coquilles / points d'attention :</b> « l'intersection est fermée, donc \(L\) est dedans » est faux : les \(x_n\) ne sont pas dans l'intersection. On fixe \(N\) et on ne garde que la fin de la suite.
+  source: 'Énoncé : topologie/td/td3.pdf p.1 (Ex 4). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (autre méthode : matieres/topologie/corriges.pdf p.17).'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-cc2-2025-ex02q0
+  exercice: topo-uvsq-cc2-2025-ex02q0
+  notion: topo-n-0067
+  recto: |-
+    <b>Exo topo-uvsq-cc2-2025-ex02q0 : Énoncer rigoureusement le théorème du point fixe (UVSQ, CC2 2025)</b><br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> l'espace (métrique, complet, non vide), l'application (de l'espace dans lui-même, contractante), la conclusion (un point fixe, unique).<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> complet ; non vide ; \(f:X\to X\) ; \(C\lt1\) qui ne dépend pas de \(x,y\) ; unique.<br>
+    <br>
+    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    Soient \((X,d)\) un espace métrique <b>complet non vide</b> et \(f:X\to X\) une application <b>contractante</b> : il existe \(C\in[0,1[\) tel que<br>
+    \[\forall x,y\in X,\quad d(f(x),f(y))\le C\,d(x,y).\]
+    Alors \(f\) possède un <b>unique</b> point fixe : il existe un unique \(a\in X\) tel que \(f(a)=a\).<br>
+    Complément : pour tout \(u_0\in X\), la suite \(u_{n+1}=f(u_n)\) converge vers \(a\), et \(d(u_n,a)\le C^nd(u_0,a)\).<br>
+    <br>
+    <b>Piège :</b> \(d(f(x),f(y))\lt d(x,y)\) ne suffit pas : il faut une constante \(C\lt1\) commune à tous les points.<br>
+    <b>Coquilles / points d'attention :</b> « complet », pas « compact » ; ne pas oublier « non vide » ni « unique ».
+  source: 'Énoncé : uvsq/topologie/Topologie/CC2_Topologie_corrige_succinct.pdf p.1 (Ex 2.0). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.36).'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-cc2-2025-ex02q2
+  exercice: topo-uvsq-cc2-2025-ex02q2
+  notion: topo-n-0050
+  recto: |-
+    <b>Exo topo-uvsq-cc2-2025-ex02q2 : La réciproque est lipschitzienne (UVSQ, CC2 2025)</b><br>
+    \(T:\mathbb R^N\to\mathbb R^N\), \(T(x)=x+\Phi(x)\), où \(\Phi:\mathbb R^N\to\mathbb R^N\) est \(\frac12\)-lipschitzienne pour la distance euclidienne. On sait que \(T\) est bijective (question 1). Montrer que \(T^{-1}\) est lipschitzienne.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> écrire \(x=T(x)-\Phi(x)\), soustraire, puis faire passer le terme en \(\|x-x'\|\) à gauche.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> \(T\) bijective, donc \(x=T^{-1}(y)\) a un sens ; inégalité triangulaire ; \(\Phi\) \(\frac12\)-lipschitzienne ; \(1-\frac12\gt0\).<br>
+    <br>
+    <b>Correction :</b> (corrigé officiel non relu : solution vérifiée par Claude, à confirmer)<br>
+    Soient \(y,y'\in\mathbb R^N\), \(x=T^{-1}(y)\) et \(x'=T^{-1}(y')\) (\(T\) bijective).<br>
+    1. \(y=x+\Phi(x)\) et \(y'=x'+\Phi(x')\) (définition de \(T\)), donc \(x-x'=(y-y')-(\Phi(x)-\Phi(x'))\). C'est une <b>égalité de vecteurs</b>.<br>
+    2. On prend la norme des deux côtés, puis on majore : \(\|x-x'\|\le\|y-y'\|+\|\Phi(x)-\Phi(x')\|\) (inégalité triangulaire \(\|a-b\|\le\|a\|+\|b\|\), car \(\|-b\|=\|b\|\)).<br>
+    3. \(\|\Phi(x)-\Phi(x')\|\le\frac12\|x-x'\|\) (hypothèse sur \(\Phi\)), donc \(\|x-x'\|\le\|y-y'\|+\frac12\|x-x'\|\).<br>
+    4. On passe à gauche : \(\frac12\|x-x'\|\le\|y-y'\|\), donc \(\|T^{-1}(y)-T^{-1}(y')\|\le2\|y-y'\|\).<br>
+    \(T^{-1}\) est <b>2-lipschitzienne</b>, donc continue.<br>
+    <br>
+    <b>Piège :</b> on majore \(\|x-x'\|\) par \(\|y-y'\|\), pas l'inverse (l'inverse donne seulement que \(T\) est lipschitzienne).<br>
+    <b>Coquilles / points d'attention :</b> d'abord l'égalité entre vecteurs, ensuite la norme, et seulement là l'inégalité triangulaire.
+  source: 'Énoncé : uvsq/topologie/Topologie/CC2_Topologie_corrige_succinct.pdf p.1 (Ex 2.2). Corrigé officiel : même fichier p.3, absent de ce PC ; solution vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]

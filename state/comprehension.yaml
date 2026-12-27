@@ -162,7 +162,7 @@ notions:
       extrait: '{a,b} ouvert en discrète : passe par X privé d''un point (ne vaut qu''à 3 points), dit ne pas être sûr ; « est-ce une boule » non traité'
       verdict: partiel
     - date: '2026-12-24'
-      source: cours
+      source: annexe
       verdict: partiel
       extrait: 'en passant : ouvert = tout point a une boule incluse (dit incluse dans X au lieu de O)'
     - date: '2026-12-25'
@@ -255,7 +255,11 @@ notions:
       exercice: topo-uvsq-td1-ex15q2
       extrait: 'ex15q2 : {f>=0} fermé par suites et contient P (juste) ; manque f+1/n et P ouvert (paliers 1-2)'
       verdict: partiel
-    maj: 2026-11-23
+    - date: '2026-12-26'
+      source: cours
+      verdict: partiel
+      extrait: 'Adhérence : caractérisation séquentielle, voisinages et adh(Q)=R justes ; ne sait pas l''adhérence de R privée des 1/n.'
+    maj: '2026-12-26'
   topo-n-0043:
     niveau: fragile
     vision: x est dans l'adhérence de U s'il est limite d'éléments de U ; avec f continue nulle sur U, f est nulle sur l'adhérence
@@ -279,11 +283,6 @@ notions:
     preuves:
     - date: 2026-12-08
       source: exercice
-      exercice: topo-td2-ex05
-      extrait: '« bornée croissante converge, donc toute Cauchy converge » : confond u^k et son terme u^k_n'
-      verdict: faux
-    - date: 2026-12-08
-      source: exercice
       exercice: topo-uvsq-cc1-2025-ex00q1
       extrait: preuve du cours (fermé ssi limites dedans) pas retrouvée après deux indices
       verdict: faux
@@ -291,10 +290,6 @@ notions:
       source: cours
       extrait: dans « fermé d'un complet est complet », caractérisation séquentielle énoncée de façon circulaire ; reformulée
       verdict: partiel
-    - date: '2026-12-24'
-      source: cours
-      verdict: partiel
-      extrait: 'en passant : A fermé ssi toute suite convergente de A converge dans A ; « espace métrique » non précisé'
     - date: '2026-12-25'
       source: cours
       verdict: partiel
@@ -303,7 +298,16 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'démo adhérence→suite : u_n dans B(x,1/n), convergence par la définition ; idée juste mais oublie u_n dans A, ajoute « différent de x »'
-    maj: '2026-12-25'
+    - date: '2026-12-26'
+      source: annexe
+      verdict: partiel
+      extrait: 'En passant : donne sans aide la caractérisation séquentielle de l''adhérence.'
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-td3-ex04
+      verdict: partiel
+      extrait: 'L dans F_N : invoque l''intersection fermée alors que x_n n''y est pas ; après corrigé, réexplique juste avec N fixé'
+    maj: '2026-12-26'
   topo-n-0028:
     niveau: fragile
     vision: 'dense = adhérence égale à tout l''espace ; il a l''intuition du « mince filet » du bord qui se rattrape par l''adhérence ; a retrouvé seul : dense dans X <=> int(complémentaire) vide, à condition de préciser l''espace ambiant X ; dense <=> rencontre tout ouvert non vide'
@@ -592,7 +596,7 @@ notions:
       verdict: partiel
       extrait: 'proba : continuité décroissante automatique (après reprise) ; σ-finie : non, sans contre-exemple'
     - date: '2026-12-24'
-      source: cours
+      source: annexe
       verdict: partiel
       extrait: 'en passant : mesure = vide de mesure nulle + sigma-additivité ; A_1 fini requis pour la continuité décroissante ; [0,+inf] non dit'
     maj: '2026-12-24'
@@ -994,7 +998,7 @@ notions:
       verdict: partiel
     maj: '2026-12-07'
   mod-n-0011:
-    niveau: fragile
+    niveau: recitee
     vision: 'G_{n+1}=G_n∘phi (hésite sur l''ordre puis se corrige) ; pas de produit direct car nombre aléatoire de termes : système complet ; arguments clés retrouvés après enseignement'
     liens: []
     liens_manquants:
@@ -1018,7 +1022,11 @@ notions:
       source: cours
       extrait: 'après enseignement : coalitions, indépendance, interversion E/somme identifiées'
       verdict: juste
-    maj: '2026-12-03'
+    - date: '2026-12-26'
+      source: cours
+      verdict: partiel
+      extrait: Composée n fois donnée seule ; étapes inconnues, puis restituées après explication (découpage, indépendance, récurrence).
+    maj: '2026-12-26'
   topo-p-0006:
     niveau: inconnue
     vision: dit n'avoir jamais vu les applications linéaires continues ni la norme d'opérateur (ni en ECG ni dans ses paquets)
@@ -1207,7 +1215,11 @@ notions:
       source: cours
       extrait: les trois caractérisations globales énoncées justes à froid ; ni démontrées ni utilisées
       verdict: juste
-    maj: 2026-12-12
+    - date: '2026-12-26'
+      source: annexe
+      verdict: partiel
+      extrait: 'En passant : distance continue, donc complémentaire de la boule fermée ouvert ; idée juste, sans détail.'
+    maj: '2026-12-26'
   topo-n-0090:
     niveau: recitee
     vision: dans R^2, compact = fermé borné ; la diagonale n'est pas bornée donc pas compacte
@@ -2051,6 +2063,9 @@ notions:
     - date: 2026-12-08
       texte: cherche un alpha fonction de d_1(x,y) et d_inf(x,y) au lieu de eps seul
       statut: ouverte
+    - date: '2026-12-26'
+      texte: 'rayon α qui dépend du point m de la boule : il ne dépend que du centre et de ε'
+      statut: ouverte
     preuves:
     - date: 2026-12-08
       source: cours
@@ -2069,7 +2084,12 @@ notions:
       exercice: topo-td2-ex02
       extrait: 'Q5 : non équivalentes car les limites diffèrent (juste) ; manquait « mêmes voisinages, donc mêmes limites »'
       verdict: partiel
-    maj: 2026-12-08
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-td3-ex02
+      verdict: partiel
+      extrait: 'Q2 : prend α = ε/(nm), qui dépend de m ; dit ensuite que α ne dépend que du centre n et de ε, sans trouver lequel'
+    maj: '2026-12-26'
   topo-n-0035:
     niveau: fragile
     vision: même topologie = tout ouvert de l'une est ouvert de l'autre ; ce ne sont pas les mêmes boules
@@ -2483,6 +2503,9 @@ notions:
     - date: 2026-12-12
       texte: 'justifie l''injectivité d''une isométrie par « 1-lipschitzienne » (faux : application constante)'
       statut: ouverte
+    - date: '2026-12-26'
+      texte: 'f uniformément continue garde les suites de Cauchy : prendre le η de f, puis « de Cauchy » avec ce η ; non trouvé'
+      statut: ouverte
     preuves:
     - date: 2026-12-12
       source: cours
@@ -2492,7 +2515,12 @@ notions:
       source: cours
       extrait: 'isométrie surjective ⇒ homéomorphisme : idée apportée par lui, injectivité d''abord mal justifiée'
       verdict: partiel
-    maj: 2026-12-12
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-td3-ex03
+      verdict: partiel
+      extrait: pense à composer ; ne sait pas montrer que l'image d'une suite de Cauchy est de Cauchy ; croit que f garde la complétude
+    maj: '2026-12-26'
   topo-n-0051:
     niveau: fragile
     vision: Lipschitzienne ⇒ uniformément continue avec α = ε/C.
@@ -2519,6 +2547,11 @@ notions:
       exercice: topo-uvsq-td3-ex01q1
       verdict: partiel
       extrait: conclut « convergente donc de Cauchy » avec une limite qui n'est pas dans C([-1,1])
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-td3-ex02
+      verdict: partiel
+      extrait: 'Q3 : cherche une limite 0 pour prouver « de Cauchy », puis voit seul que 0 n''est pas dans N*'
     maj: '2026-12-26'
     confusions:
     - date: '2026-12-26'
@@ -2532,7 +2565,16 @@ notions:
       source: cours
       extrait: cite « Cauchy ⇒ bornée » et « fermé d'un complet complet », hésite sur l'hypothèse X complet
       verdict: partiel
-    maj: 2026-12-12
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-uvsq-td3-ex01q2
+      verdict: partiel
+      extrait: 'non complet : « la suite tend vers un point hors de l''espace » ; n''exclut pas une limite dans l''espace (deux exercices)'
+    maj: '2026-12-26'
+    confusions:
+    - date: '2026-12-26'
+      texte: 'non complet : il faut montrer que la suite de Cauchy ne converge vers aucun point de l''espace, pas qu''elle tend vers un point du dehors'
+      statut: ouverte
   topo-n-0060:
     niveau: fragile
     vision: 'Suite de Cauchy de F : converge dans X complet, limite dans F car F fermé.'
@@ -2572,7 +2614,16 @@ notions:
       source: cours
       extrait: 'énoncé à froid : manquent « non vide » et « unique »'
       verdict: partiel
-    maj: 2026-12-12
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-uvsq-cc2-2025-ex02q0
+      verdict: partiel
+      extrait: 'point fixe : dit « compact » avant « complet » ; « non vide » et « unique » seulement après relance'
+    maj: '2026-12-26'
+    confusions:
+    - date: '2026-12-26'
+      texte: 'énoncé de Picard : complet (pas compact), non vide, et point fixe unique ; déjà oublié le 12/12'
+      statut: ouverte
   topo-n-0068:
     niveau: fragile
     vision: Suite itérée ; deux termes consécutifs qui se rapprochent ne suffisent pas pour Cauchy.
@@ -2786,7 +2837,7 @@ notions:
     confusions: []
     preuves:
     - date: '2026-12-24'
-      source: cours
+      source: annexe
       verdict: partiel
       extrait: 'en passant : E de s^X par transfert, existence par convergence absolue ; formule générale non énoncée'
     maj: '2026-12-24'
@@ -2798,10 +2849,18 @@ notions:
     confusions: []
     preuves:
     - date: '2026-12-24'
-      source: cours
+      source: annexe
       verdict: partiel
       extrait: 'en passant : la mesurabilité de X sert à définir la loi (préimages dans la tribu)'
-    maj: '2026-12-24'
+    - date: '2026-12-26'
+      source: annexe
+      verdict: partiel
+      extrait: 'Dans la loi : application mesurable de l''univers dans E ; croyait que E devait être un espace vectoriel.'
+    - date: '2026-12-26'
+      source: annexe
+      verdict: juste
+      extrait: Dit que la mesurabilité est ce qui fait que l'image réciproque de A est un événement, donc que la loi est définie.
+    maj: '2026-12-26'
   topo-n-0004:
     niveau: tenue
     vision: 'à froid : complémentaire ouvert, vide et X ouverts et fermés, ]0,1] ni l''un ni l''autre ; puis « fermé = points isolés et d''accumulation »'
@@ -2851,7 +2910,7 @@ notions:
       statut: ouverte
     preuves:
     - date: '2026-12-24'
-      source: cours
+      source: annexe
       verdict: partiel
       extrait: 'en passant : boules épointées justes en métrique ; en topologique dit « il existe un voisinage » pour l''accumulation (c''est « tout »)'
     - date: '2026-12-25'
@@ -2862,7 +2921,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'A={2} : adhérent par la suite constante (juste) ; dit d''abord point d''accumulation, puis corrige seul : point isolé'
-    maj: '2026-12-25'
+    - date: '2026-12-26'
+      source: annexe
+      verdict: partiel
+      extrait: 'En passant : accumulation et adhérence = accumulation + isolés, justes ; ne savait pas si Q a des points isolés.'
+    maj: '2026-12-26'
   topo-n-0005:
     niveau: tenue
     vision: 'à froid : intersection quelconque et union finie de fermés, par De Morgan ; contre-exemple union des {x}, x dans ]0,1['
@@ -2978,6 +3041,86 @@ notions:
       source: cours
       verdict: juste
       extrait: 'à froid : suite 0,1,2 répétée, valeurs d''adhérence 0,1,2 ; limsup = la plus grande (2), liminf = la plus petite (0) ; preuve demandée ensuite'
+    maj: '2026-12-26'
+  mod-n-0013:
+    niveau: recitee
+    vision: 'Extinction m<1 : aucune idée d''abord ; après explication, restitue Markov, réunion croissante et limite, sans justifier la croissance.'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-26'
+      source: cours
+      verdict: partiel
+      extrait: 'Extinction m<1 : aucune idée d''abord ; après explication, restitue Markov, réunion croissante et limite, sans justifier la croissance.'
+    maj: '2026-12-26'
+  topo-n-0014:
+    niveau: fragile
+    vision: 'Boule ouverte : propose un rayon eps/2. Fermée : sait qu''il faut le complémentaire ouvert, ne trouve pas le rayon.'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-26'
+      texte: 'croit qu''un rayon eps/2 marche en tout point d''une boule ouverte : il faut r - d(x,y)'
+      statut: ouverte
+    preuves:
+    - date: '2026-12-26'
+      source: cours
+      verdict: partiel
+      extrait: 'Boule ouverte : propose un rayon eps/2. Fermée : sait qu''il faut le complémentaire ouvert, ne trouve pas le rayon.'
+    maj: '2026-12-26'
+  proba-n-0039:
+    niveau: recitee
+    vision: 'En passant : applique Markov à P(Z_n>=1) <= E[Z_n] dans l''extinction, juste après explication.'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-26'
+      source: annexe
+      verdict: partiel
+      extrait: 'En passant : applique Markov à P(Z_n>=1) <= E[Z_n] dans l''extinction, juste après explication.'
+    maj: '2026-12-26'
+  proba-n-0009:
+    niveau: fragile
+    vision: 'Loi : A -> P(X^-1(A)), rôle de la mesurabilité compris après correction ; prenait A dans la tribu de départ.'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-26'
+      texte: prend A dans la tribu de l'univers au lieu de celle de l'espace d'arrivée
+      statut: ouverte
+    preuves:
+    - date: '2026-12-26'
+      source: cours
+      verdict: partiel
+      extrait: 'Loi : A -> P(X^-1(A)), rôle de la mesurabilité compris après correction ; prenait A dans la tribu de départ.'
+    maj: '2026-12-26'
+  topo-n-0055:
+    niveau: fragile
+    vision: après l'étape « une infinité de termes dans A », prouve lui-même en ε/2 + ε/2 que toute la suite converge
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-td3-ex01
+      verdict: partiel
+      extrait: après l'étape « une infinité de termes dans A », prouve lui-même en ε/2 + ε/2 que toute la suite converge
+    maj: '2026-12-26'
+  topo-n-0059:
+    niveau: fragile
+    vision: 'diamètre vers 0 et décroissance : en tire que x_n est de Cauchy ; preuve entière redite juste après le corrigé'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-26'
+      source: exercice
+      exercice: topo-td3-ex04
+      verdict: partiel
+      extrait: 'diamètre vers 0 et décroissance : en tire que x_n est de Cauchy ; preuve entière redite juste après le corrigé'
     maj: '2026-12-26'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'

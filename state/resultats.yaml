@@ -1192,3 +1192,56 @@
   resultat: reussi
   palier_aide: 0
   note: verdict de l'utilisateur après lecture du corrigé ; rédaction non vue
+- date: 2026-12-26
+  exercice: topo-td3-ex02
+  resultat: aide
+  palier_aide: 4
+  note: fait en discussion latérale ; un indice en Q1, corrigés lus en Q2, Q3 et Q4
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: aide
+    Q4: aide
+  complet: true
+  points:
+    Q1: voir δ comme la distance entre 1/m et 1/n (indice)
+    Q2: rayon α pris dépendant de m ; les boules réduites au centre non trouvées
+    Q3: cherche la limite 0, hors de N*, au lieu de la définition de Cauchy
+    Q4: 'non complet : dire qu''aucun entier non nul n''est limite, calcul de δ(n,a)'
+- date: 2026-12-26
+  exercice: topo-uvsq-td3-ex01q2
+  resultat: aide
+  palier_aide: 4
+  note: 'limite g trouvée seul ; pourquoi aucune limite continue h : 1 indice puis corrigé lu'
+- date: 2026-12-26
+  exercice: topo-td3-ex01
+  resultat: aide
+  palier_aide: 3
+  note: 'intersection trouvée (unicité de la limite après relance) ; réunion : disait « de Cauchy de A ou de B », infinité de termes donnée, puis fin en ε/2 juste'
+- date: 2026-12-26
+  exercice: topo-td3-ex03
+  resultat: aide
+  palier_aide: 4
+  note: réflexe de composer juste ; corrigés lus pour les deux questions
+  questions:
+    Q1: aide
+    Q2: aide
+  complet: true
+  points:
+    Q1: montrer que f uniformément continue garde les suites de Cauchy
+    Q2: 'croyait que Y est complet aussi ; contre-exemple : identité de (N*,d) vers (N*,δ)'
+- date: 2026-12-26
+  exercice: topo-td3-ex04
+  resultat: aide
+  palier_aide: 4
+  note: 'suite x_n de Cauchy et f(L)=y trouvés après relance ; L dans chaque F_n : corrigé lu, puis preuve complète redite à l''oral, juste'
+- date: 2026-12-26
+  exercice: topo-uvsq-cc2-2025-ex02q0
+  resultat: presque
+  palier_aide: 0
+  note: tranché par l'utilisateur ; dit « compact » avant « complet » ; « non vide » et « unique » après relance
+- date: 2026-12-26
+  exercice: topo-uvsq-cc2-2025-ex02q2
+  resultat: aide
+  palier_aide: 4
+  note: 1 indice puis corrigé lu ; inégalité triangulaire sur la norme d'une égalité à éclaircir ; corrigé officiel absent de ce PC

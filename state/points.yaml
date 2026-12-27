@@ -121,3 +121,24 @@
   cree: '2026-12-26'
   statut: ouvert
   essais: []
+- id: pt-015
+  exercice: topo-uvsq-td3-ex01q2
+  matiere: topologie
+  point: 'Espace de fonctions non complet : supposer une limite h dans l''espace, puis trouver h avec ∫|g−h| = 0 sur chaque intervalle'
+  cree: '2026-12-26'
+  statut: ouvert
+  essais: []
+- id: pt-016
+  exercice: topo-td3-ex01
+  matiere: topologie
+  point: 'Suite à valeurs dans A ∪ B : l''une des deux parties contient une infinité de termes ; extraire, puis revenir à toute la suite'
+  cree: '2026-12-26'
+  statut: ouvert
+  essais: []
+- id: pt-017
+  exercice: topo-uvsq-cc2-2025-ex02q2
+  matiere: topologie
+  point: 'Réciproque lipschitzienne : x = T(x) − Φ(x), soustraire, prendre la norme, puis passer le terme en ‖x−x''‖ à gauche'
+  cree: '2026-12-26'
+  statut: ouvert
+  essais: []
