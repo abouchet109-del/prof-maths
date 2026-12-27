@@ -4432,6 +4432,7 @@
   tags: [exercice]
 - id: ex-pro-td2-ex01
   exercice: pro-td2-ex01
+  relue: '2026-12-27'
   notion: proba-n-0026
   recto: |-
     <b>Exo pro-td2-ex01 : Supports de lois dérivées d'une exponentielle (TD2)</b><br>
@@ -4444,9 +4445,9 @@
     <b>Arguments à écrire absolument :</b> \(\mathbb P(X=0)=0\) pour définir \(\frac1X\) ; le support d'une loi à densité est fermé ; celui d'une loi discrète est la liste des valeurs prises avec probabilité positive.<br>
     <br>
     <b>Correction :</b><br>
-    <i>1.</i> La densité \(\lambda e^{-\lambda x}\mathbf 1_{x\gt0}\) est strictement positive sur \(]0,+\infty[\) et nulle avant. Support \([0,+\infty[\) (Prop. 2.18 : support fermé).<br>
-    <i>2.</i> \(\mathbb P(X=0)=0\) (Prop. 2.15), donc \(\frac1X\) est définie p.s. L'image de \(]0,+\infty[\) par \(x\mapsto\frac1x\) est \(]0,+\infty[\). Support \([0,+\infty[\) (Prop. 2.18 : fermé).<br>
-    <i>3.</i> \(x\mapsto\frac1{1+x}\) est une bijection décroissante de \([0,+\infty[\) sur \(]0,1]\). Support \([0,1]\) (Prop. 2.18 : fermé).<br>
+    <i>1.</i> La densité \(\lambda e^{-\lambda x}\mathbf 1_{x\gt0}\) est continue et strictement positive sur \(]0,+\infty[\), nulle avant. Donc \(]0,+\infty[\) est dans le support (Prop. 2.18 (3)), \(0\) aussi (support fermé, Prop. 2.18 (1)), aucun \(x\lt0\) n'y est (Déf. 2.17). Support \([0,+\infty[\).<br>
+    <i>2.</i> \(\mathbb P(X=0)=0\) (Prop. 2.15), donc \(\frac1X\) est définie p.s. L'image de \(]0,+\infty[\) par \(x\mapsto\frac1x\) est \(]0,+\infty[\). Pour \(0\lt a\lt b\), \(\mathbb P(a\lt\frac1X\lt b)=\mathbb P(\frac1b\lt X\lt\frac1a)\gt0\) : tout point de \(]0,+\infty[\) est dans le support (Déf. 2.17) <i>(ajout)</i>. On ferme : support \([0,+\infty[\) (Prop. 2.18 (1)).<br>
+    <i>3.</i> \(x\mapsto\frac1{1+x}\) est une bijection décroissante de \([0,+\infty[\) sur \(]0,1]\). Même raison qu'en 2 pour les points de \(]0,1]\), puis on ferme : support \([0,1]\) (Prop. 2.18 (1)).<br>
     <i>4.</i> \(\mathbb P(\lfloor X\rfloor=n)=\mathbb P(n\le X\lt n+1)\gt0\) pour tout \(n\in\mathbb N\) <i>(ajout)</i>. Support \(\mathbb N\) (Déf. 2.2 : masses positives).<br>
     <i>5.</i> La variable est discrète, de valeurs \(\frac1{1+k}\) avec la probabilité \(\mathbb P(\lfloor X\rfloor=k)\gt0\). Support \(\{\frac1{1+k},\ k\in\mathbb N\}\) (Déf. 2.2).<br>
     <br>
@@ -4458,6 +4459,7 @@
   tags: [exercice]
 - id: ex-pro-td2-ex05
   exercice: pro-td2-ex05
+  relue: '2026-12-27'
   notion: proba-n-0026
   recto: |-
     <b>Exo pro-td2-ex05 : Supports de lois dérivées d'une gaussienne (TD2)</b><br>
@@ -4471,8 +4473,8 @@
     <br>
     <b>Correction</b> <i>(le corrigé donne seulement les réponses ; justifications ajoutées)</i> :<br>
     <i>1.</i> La densité gaussienne est strictement positive sur \(\mathbb R\). \(S=\mathbb R\) (Prop. 2.18 (3)).<br>
-    <i>2.</i> \(\mathbb P(X=0)=0\) (Prop. 2.15). \(\frac1{X^2}\) a une densité strictement positive sur \(]0,+\infty[\), nulle ailleurs. \(S=[0,+\infty[\) (Prop. 2.18 : \(0\) entre par fermeture).<br>
-    <i>3.</i> \(\arctan\) est une bijection de \(\mathbb R\) sur \(]-\frac\pi2,\frac\pi2[\). \(S=[-\frac\pi2,\frac\pi2]\) (Prop. 2.18 : fermé).<br>
+    <i>2.</i> \(\mathbb P(X=0)=0\) (Prop. 2.15). \(\frac1{X^2}\gt0\) p.s. et, pour \(0\lt a\lt b\), \(\mathbb P(a\lt\frac1{X^2}\lt b)\ge\mathbb P(\frac1{\sqrt b}\lt X\lt\frac1{\sqrt a})\gt0\) : tout point de \(]0,+\infty[\) est dans \(S\) (Déf. 2.17). \(S=[0,+\infty[\) (Prop. 2.18 (1) : \(0\) entre par fermeture).<br>
+    <i>3.</i> \(\arctan\) est une bijection croissante de \(\mathbb R\) sur \(]-\frac\pi2,\frac\pi2[\), donc \(\mathbb P(a\lt\arctan X\lt b)=\mathbb P(\tan a\lt X\lt\tan b)\gt0\) pour \(-\frac\pi2\lt a\lt b\lt\frac\pi2\) (Déf. 2.17). On ferme : \(S=[-\frac\pi2,\frac\pi2]\) (Prop. 2.18 (1)).<br>
     <i>4.</i> \(\mathbb P(\lfloor X\rfloor=n)=\mathbb P(n\le X\lt n+1)\gt0\) pour tout \(n\in\mathbb Z\). \(S=\mathbb Z\) (Déf. 2.2).<br>
     <i>5.</i> La variable prend la valeur \(\arctan n\) avec la même probabilité (\(\arctan\) injective). \(S=\arctan(\mathbb Z)\) (Déf. 2.2).<br>
     <br>
@@ -4484,6 +4486,7 @@
   tags: [exercice]
 - id: ex-pro-td2-ex08
   exercice: pro-td2-ex08
+  relue: '2026-12-27'
   notion: proba-n-0030
   recto: |-
     <b>Exo pro-td2-ex08 : Transformations d'une loi de Cauchy (TD2)</b><br>
@@ -4498,26 +4501,27 @@
     <br>
     <b>Correction :</b> \(f\) continue bornée.<br>
     <i>1a.</i> \(Y=\frac1X\), définie p.s. car \(\mathbb P(X=0)=0\) (Prop. 2.15). \(u=\frac1x\) est une bijection décroissante de \(]-\infty,0[\) sur lui-même et de \(]0,+\infty[\) sur lui-même, avec \(|dx|=\frac{du}{u^2}\) et \(\frac1{\pi(1+1/u^2)}=\frac{u^2}{\pi(1+u^2)}\). Donc \(\mathbb E f(Y)=\int_{\mathbb R}f(u)\frac{du}{\pi(1+u^2)}\) (transfert Prop. 2.21). \(Y\) est de Cauchy (Prop. 2.22).<br>
-    <i>1b.</i> \(Z=\frac{1+X}{1-X}\) (\(\mathbb P(X=1)=0\)). \(u=\frac{1+x}{1-x}\) envoie \(]-\infty,1[\) sur \(]-1,+\infty[\) et \(]1,+\infty[\) sur \(]-\infty,-1[\), en croissant ; \(x=\frac{u-1}{u+1}\), \(dx=\frac{2\,du}{(u+1)^2}\). Or \(1+x^2=\frac{2(1+u^2)}{(u+1)^2}\) <i>(ajout)</i>, donc \(\frac{dx}{\pi(1+x^2)}=\frac{du}{\pi(1+u^2)}\). \(Z\) est de Cauchy (Prop. 2.22).<br>
+    <i>1b.</i> \(Z=\frac{1+X}{1-X}\) (\(\mathbb P(X=1)=0\)). \(u=\frac{1+x}{1-x}\) envoie \(]-\infty,1[\) sur \(]-1,+\infty[\) et \(]1,+\infty[\) sur \(]-\infty,-1[\), en croissant ; \(x=\frac{u-1}{u+1}\), \(dx=\frac{2\,du}{(u+1)^2}\). Or \(1+x^2=\frac{2(1+u^2)}{(u+1)^2}\) <i>(ajout)</i>, donc \(\frac{dx}{\pi(1+x^2)}=\frac{(u+1)^2}{2\pi(1+u^2)}\cdot\frac{2\,du}{(u+1)^2}=\frac{du}{\pi(1+u^2)}\). Les deux morceaux recouvrent \(\mathbb R\) (sauf \(-1\)) : \(\mathbb E f(Z)=\int_{\mathbb R}f(u)\frac{du}{\pi(1+u^2)}\). \(Z\) est de Cauchy (Prop. 2.22).<br>
     <i>1c.</i> \(T=X^2\). Parité : \(\mathbb E f(T)=2\int_0^{+\infty}f(x^2)\frac{dx}{\pi(1+x^2)}\). Avec \(u=x^2\), \(dx=\frac{du}{2\sqrt u}\) :<br>
     \[\mathbb E f(T)=\int_0^{+\infty}f(u)\,\frac{du}{\pi(1+u)\sqrt u}.\]<br>
     Densité \(\frac1{\pi(1+u)\sqrt u}\mathbf 1_{u\gt0}\) (Prop. 2.22).<br>
     <i>1d.</i> \(S=\frac{1-X^2}{1+X^2}\). Parité : intégrale sur \(\mathbb R_+\), doublée. \(u=\frac{1-x^2}{1+x^2}\) décroît de \(1\) à \(-1\) ; \(x=\sqrt{\frac{1-u}{1+u}}\), \(1+x^2=\frac2{1+u}\), \(|dx|=\sqrt{\frac{1+u}{1-u}}\frac{du}{(1+u)^2}\) <i>(ajout)</i>. Donc<br>
-    \[\mathbb E f(S)=\int_{-1}^1f(u)\,\frac{du}{\pi\sqrt{(1-u)(1+u)}}.\]<br>
+    \[\mathbb E f(S)=2\int_{-1}^1f(u)\,\frac{1+u}{2\pi}\sqrt{\frac{1+u}{1-u}}\,\frac{du}{(1+u)^2}=\int_{-1}^1f(u)\,\frac{du}{\pi\sqrt{(1-u)(1+u)}}.\]<br>
     Loi de l'arcsinus sur \([-1,1]\) (Prop. 2.22).<br>
     <i>2.</i> <i>(Non traitée par le corrigé : vérifiée par Claude, à confirmer.)</i><br>
-    \(\frac1X\) et \(Z\) : loi de Cauchy, \(\frac{|u|}{\pi(1+u^2)}\sim\frac1{\pi|u|}\) non intégrable (Riemann), donc <b>pas d'espérance</b>.<br>
+    \(\frac1X\) et \(Z\) : loi de Cauchy, \(\frac{|u|}{\pi(1+u^2)}\sim\frac1{\pi|u|}\) non intégrable en \(\pm\infty\) (Riemann). Ni variable positive, ni \(\mathbb E|\cdot|\lt+\infty\) : <b>pas d'espérance</b>, ni finie ni infinie (Déf. 2.20).<br>
     \(T\ge0\) : \(\mathbb E T=\int_0^{+\infty}\frac{\sqrt u}{\pi(1+u)}du=+\infty\) (équivalent \(\frac1{\pi\sqrt u}\), Riemann).<br>
-    \(S\) : \(|S|\le1\), donc espérance finie (variable bornée) ; elle vaut \(0\) (densité paire).<br>
+    \(S\) : \(|S|\le1\), donc \(\mathbb E|S|\le1\) et l'espérance est finie (Déf. 2.20) ; elle vaut \(0\) (densité paire).<br>
     <br>
     <b>Piège :</b> « pas d'espérance » (Cauchy, variable de signe quelconque) n'est pas « espérance \(+\infty\) » (variable positive).<br>
-    <b>Coquilles / points d'attention :</b> en 1b le facteur \(\frac2{(u+1)^2}\) dépend de \(u\), ce n'est pas \(2\) ; en 1c deux antécédents \(\pm\sqrt u\) qui s'ajoutent ; en 1d, quand \(x\to\infty\), \(S\to-1\) et non \(0\).
+    <b>Coquilles / points d'attention :</b> en 1b le facteur \(\frac2{(u+1)^2}\) dépend de \(u\), ce n'est pas \(2\) ; en 1c deux antécédents \(\pm\sqrt u\) qui s'ajoutent, d'où le facteur \(2\) devant \(\frac{du}{2\sqrt u}\) ; en 1d, quand \(x\to\infty\), \(S\to-1\) et non \(0\).
   source: 'Corrigé officiel : proba/td/td2-corrige.pdf p.5-6 (Ex 8). Question 2 absente du corrigé : vérifiée par Claude, à confirmer.'
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
   priorite: 1
   tags: [exercice]
 - id: ex-pro-td2-ex09
   exercice: pro-td2-ex09
+  relue: '2026-12-27'
   notion: proba-n-0030
   recto: |-
     <b>Exo pro-td2-ex09 : Invariance de la loi de Gauss (TD2)</b><br>
@@ -4536,12 +4540,12 @@
     <i>3.</i> \(u=\frac1x-k\), \(x=\frac1{u+k}\), \(dx=-\frac{du}{(u+k)^2}\), \(u\) va de \(1\) à \(0\), et \(\frac1{1+x}=\frac{u+k}{u+k+1}\). Le terme vaut<br>
     \[\frac1{\ln2}\int_0^1\frac{f(u)\,du}{(u+k)(u+k+1)}.\]<br>
     <i>(corrigé officiel : le facteur \(f(u)\) est oublié sur cette ligne)</i><br>
-    <i>4.</i> \(\frac1{(u+k)(u+k+1)}=\frac1{u+k}-\frac1{u+k+1}\), donc la somme est télescopique et vaut \(\frac1{u+1}\). Échange somme et intégrale permis : \(\sup|f|\sum_k\frac1{(u+k)(u+k+1)}\le\sup|f|\) (Thm 2.31) <i>(ajout)</i>.<br>
+    <i>4.</i> \(\frac1{(u+k)(u+k+1)}=\frac1{u+k}-\frac1{u+k+1}\), donc la somme est télescopique et vaut \(\frac1{u+1}\). Échange somme et intégrale permis : \(\sup|f|\sum_k\frac1{(u+k)(u+k+1)}\le\sup|f|\), donc intégrable sur \([0,1]\) (Thm 2.31, avec une variable uniforme sur \([0,1]\)) <i>(ajout)</i>.<br>
     <i>5.</i> \(\mathbb E f(Y)=\int_0^1f(u)\frac{du}{\ln2\,(1+u)}\) : \(Y\) a la densité de \(X\) (Prop. 2.22).<br>
     <br>
-    <b>Autre méthode :</b> \(T=\frac1X\), \(F_T(t)=1-\frac{\ln(1+1/t)}{\ln2}\) pour \(t\ge1\). Pour \(x\in[0,1]\), \(\mathbb P(Y\le x)=\sum_{k\ge1}\mathbb P(k\le T\le k+x)=\sum_{k\ge1}\big(F_T(k+x)-F_T(k)\big)\) ; la somme télescope vers \(\frac{\ln(1+x)}{\ln2}=F_X(x)\) (Thm 3.13).<br>
+    <b>Autre méthode (fonction de répartition) :</b> \(F_X(x)=\frac{\ln(1+x)}{\ln2}\) sur \([0,1]\). \(T=\frac1X\) : \(F_T(t)=\mathbb P(X\ge\frac1t)=1-\frac{\ln(1+1/t)}{\ln2}\) pour \(t\ge1\). Pour \(x\in[0,1[\), on découpe selon \(\lfloor T\rfloor=k\) (probabilités totales) :<br>\[\mathbb P(Y\le x)=\sum_{k\ge1}\mathbb P(k\le T\le k+x)=\sum_{k\ge1}\big(F_T(k+x)-F_T(k)\big).\]<br>Chaque terme vaut \(\frac1{\ln2}\Big(\ln\frac{k+1}k-\ln\frac{k+x+1}{k+x}\Big)\). La somme jusqu'à \(N\) télescope :<br>\[\frac1{\ln2}\ln\frac{(N+1)(1+x)}{N+1+x}\xrightarrow[N\to+\infty]{}\frac{\ln(1+x)}{\ln2}=F_X(x).\]<br>Même fonction de répartition, donc même loi (Thm 3.13).<br>
     <br>
-    <b>Piège :</b> dans les probabilités totales, \(\mathbb P(Y\le x\mid\lfloor T\rfloor=k)\,\mathbb P(\lfloor T\rfloor=k)\) est la probabilité de l'<b>intersection</b> ; le conditionnement ne disparaît pas.<br>
+    <b>Piège :</b> le terme \(k\) des probabilités totales est la probabilité de l'<b>intersection</b> : \(\mathbb P(Y\le x,\lfloor T\rfloor=k)=\mathbb P(k\le T\le k+x)\), et non \(\mathbb P(T\le k+x)\,\mathbb P(\lfloor T\rfloor=k)\) (ces événements ne sont pas indépendants).<br>
     <b>Coquilles / points d'attention :</b> \(Y\) est la partie fractionnaire ; le support de \(\frac1X\) est \([1,+\infty[\) ; \(F_X(1/t)\) fait apparaître \(\ln(1+1/t)\), pas \(\ln(1+t)\) ; la borne est \(k+x\), pas \(x+1\).
   source: 'Corrigé officiel : proba/td/td2-corrige.pdf p.6 (Ex 9).'
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -4549,6 +4553,7 @@
   tags: [exercice]
 - id: ex-pro-td4-ex04
   exercice: pro-td4-ex04
+  relue: '2026-12-27'
   notion: proba-n-0037
   recto: |-
     <b>Exo pro-td4-ex04 : Espérance et fonction de répartition d'une v.a. entière (TD4)</b><br>
@@ -4559,24 +4564,25 @@
   verso: |-
     <b>Idée clé :</b> écrire la quantité comme une somme d'indicatrices, puis échanger somme et espérance.<br>
     <br>
-    <b>Arguments à écrire absolument :</b> termes <b>positifs</b>, donc échange permis (Thm 2.31).<br>
+    <b>Arguments à écrire absolument :</b> termes <b>positifs</b>, donc échange permis (Thm 2.31 ; le corrigé dit « convergence monotone », c'est le même théorème).<br>
     <br>
     <b>Correction :</b><br>
     <i>1a.</i> \(X=\sum_{k=1}^{X}1=\sum_{k\ge1}\mathbf 1_{X\ge k}\) p.s. (\(X\) entier). Espérance et échange (Thm 2.31 : positif) : \(\mathbb E[X]=\sum_{k\ge1}\mathbb P(X\ge k)\).<br>
-    <i>1b.</i> Depuis la droite : \(\sum_{n\ge1}2n\,\mathbb P(X\gt n)=\mathbb E\big[\sum_{n\ge1}2n\,\mathbf 1_{X\gt n}\big]\) (Thm 2.31 : positif) \(=\mathbb E\big[2\sum_{n=1}^{X-1}n\big]=\mathbb E[X(X-1)]\) (somme des entiers).<br>
-    Si \(\mathbb E[X]\lt+\infty\), c'est \(\mathbb E[X^2]-\mathbb E[X]\) (linéarité) <i>(ajout)</i>.<br>
-    <i>2.</i> \(\sum_{n\ge0}e^{-n}F_X(n)=\mathbb E\big[\sum_{n\ge0}e^{-n}\mathbf 1_{X\le n}\big]\) (Thm 2.31 : positif) \(=\mathbb E\big[\sum_{n\ge X}e^{-n}\big]=\mathbb E\Big[\frac{e^{-X}}{1-e^{-1}}\Big]\) (série géométrique). Donc \(\varphi(x)=\frac{e^{-x}}{1-1/e}\).<br>
+    <i>1b.</i> Depuis la droite : \(\sum_{n\ge1}2n\,\mathbb P(X\gt n)=\mathbb E\big[\sum_{n\ge1}2n\,\mathbf 1_{X\gt n}\big]\) (Thm 2.31 : positif) \(=\mathbb E\big[2\sum_{n=1}^{X-1}n\big]=\mathbb E[X(X-1)]\) (somme des entiers de \(1\) à \(X-1\) ; pour \(X=0\) ou \(1\), les deux membres sont nuls).<br>
+    Si \(\mathbb E[X]\lt+\infty\), c'est \(\mathbb E[X^2]-\mathbb E[X]\) (linéarité) ; sinon cette différence n'a pas de sens <i>(ajout)</i>.<br>
+    <i>2.</i> \(F_X(n)=\mathbb E[\mathbf 1_{X\le n}]\), donc \(\sum_{n\ge0}e^{-n}F_X(n)=\mathbb E\big[\sum_{n\ge0}e^{-n}\mathbf 1_{X\le n}\big]\) (Thm 2.31 : positif) \(=\mathbb E\big[\sum_{n\ge X}e^{-n}\big]=\mathbb E\Big[\frac{e^{-X}}{1-e^{-1}}\Big]\) (série géométrique de raison \(e^{-1}\lt1\), qui commence à \(n=X\)). Donc \(\varphi(x)=\frac{e^{-x}}{1-1/e}\).<br>
     <br>
     <b>Autre méthode :</b> \(\sum_{n\ge1}\sum_{k\ge n}p_k\) porte sur les couples \(1\le n\le k\) ; à \(k\) fixé, \(n\) va de \(1\) à \(k\) : \(\sum_kk\,p_k\), avec \(p_k=\mathbb P(X=k)\).<br>
     <br>
     <b>Piège :</b> \(X\ge n\) dans la première somme, \(X\gt n\) (donc \(n\le X-1\)) dans la seconde.<br>
-    <b>Coquilles / points d'attention :</b> intervertir une double somme en relisant le domaine dans l'autre sens ; la borne fixée ne contient jamais la variable de sommation ; ne pas oublier le facteur \(2\).
+    <b>Coquilles / points d'attention :</b> intervertir une double somme en relisant le domaine dans l'autre sens ; les bornes de la somme extérieure ne dépendent jamais de l'indice de la somme intérieure ; ne pas oublier le facteur \(2\).
   source: 'Corrigé officiel : proba/td/td4-corrige.pdf p.2 (Exercice 3 du corrigé).'
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
   priorite: 1
   tags: [exercice]
 - id: ex-pro-td4-ex05
   exercice: pro-td4-ex05
+  relue: '2026-12-27'
   notion: proba-n-0033
   recto: |-
     <b>Exo pro-td4-ex05 : Espérance par la queue de distribution (TD4)</b><br>
@@ -4591,9 +4597,9 @@
     <b>Arguments à écrire absolument :</b> la <b>fonction</b> intégrée est positive, donc Fubini permet l'échange.<br>
     <br>
     <b>Correction :</b><br>
-    <i>1.</i> \(X\ge0\), donc \(X=\int_0^X1\,dt=\int_0^{+\infty}\mathbf 1_{X\gt t}\,dt\). Espérance et échange (Fubini, fonction positive : outil du ch. 4, admis par le corrigé) : \(\mathbb E[X]=\int_0^{+\infty}\mathbb E[\mathbf 1_{X\gt t}]\,dt=\int_0^{+\infty}\mathbb P(X\gt t)\,dt\).<br>
-    <i>2.</i> On applique 1 à \(X^p\ge0\) : \(\mathbb E[X^p]=\int_0^{+\infty}\mathbb P(X^p\gt t)\,dt\). Changement de variable \(t=u^p\) (croissant), \(dt=pu^{p-1}du\), et \(\mathbb P(X^p\gt u^p)=\mathbb P(X\gt u)\) (stricte croissance).<br>
-    <i>3.</i> \(\int_0^{+\infty}\frac{\mathbb E[\mathbf 1_{X\le t}]}{1+t^2}dt=\mathbb E\Big[\int_X^{+\infty}\frac{dt}{1+t^2}\Big]\) (Fubini, fonction positive) \(=\frac\pi2-\mathbb E[\arctan X]\). Donc \(\varphi(x)=\frac\pi2-\arctan x\), continue et bornée.<br>
+    <i>1.</i> \(X\ge0\), donc \(X=\int_0^X1\,dt=\int_0^{+\infty}\mathbf 1_{X\gt t}\,dt\). Espérance et échange (Fubini, fonction positive : théorème cité au ch. 4 du poly, utilisé tel quel par le corrigé) : \(\mathbb E[X]=\int_0^{+\infty}\mathbb E[\mathbf 1_{X\gt t}]\,dt=\int_0^{+\infty}\mathbb P(X\gt t)\,dt\).<br>
+    <i>2.</i> On applique 1 à \(X^p\ge0\) : \(\mathbb E[X^p]=\int_0^{+\infty}\mathbb P(X^p\gt t)\,dt\). Changement de variable \(t=u^p\) (croissant), \(dt=pu^{p-1}du\), et \(\mathbb P(X^p\gt u^p)=\mathbb P(X\gt u)\) (stricte croissance de \(u\mapsto u^p\)). Donc \(\mathbb E[X^p]=\int_0^{+\infty}pu^{p-1}\mathbb P(X\gt u)\,du\).<br>
+    <i>3.</i> \(F_X(t)=\mathbb E[\mathbf 1_{X\le t}]\) et \(\mathbf 1_{X\le t}=1\) quand \(t\ge X\) : \(\int_0^{+\infty}\frac{\mathbb E[\mathbf 1_{X\le t}]}{1+t^2}dt=\mathbb E\Big[\int_X^{+\infty}\frac{dt}{1+t^2}\Big]\) (Fubini, fonction positive) \(=\frac\pi2-\mathbb E[\arctan X]\). Donc \(\varphi(x)=\frac\pi2-\arctan x\), continue et bornée.<br>
     <br>
     <b>Autre méthode pour 2 :</b> \(X^p=\int_0^{+\infty}pt^{p-1}\mathbf 1_{X\gt t}\,dt\), puis comme en 1.<br>
     <br>
