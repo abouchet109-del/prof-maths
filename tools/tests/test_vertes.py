@@ -38,3 +38,17 @@ def test_examen_le_plus_proche_d_abord_hors_programme_a_la_fin_sans_demos():
 def test_anciens_paquets_verts_seulement():
     assert all(V.ANCIENS.fullmatch(n) for n in ("23-12 - vertes proba", "23-12 - exos verts"))
     assert not any(V.ANCIENS.fullmatch(n) for n in ("23-12 - 2 cours", "23-12 - 3 en apprentissage", "23-12 - exos bleus"))
+
+
+def test_carte_de_plusieurs_notions_au_programme_des_qu_une_y_est():
+    """27/12/2026 : la formule de transfert (ch. 2 et ch. 4 de proba) était rangée « Après les examens »."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import anki_connect as AC
+    ch = "Chapitre 2 - V"
+    notions = {"p-1": {"matiere": "proba", "chapitre": ch, "sous_chapitre": "2.1 A"},
+               "p-2": {"matiere": "proba", "chapitre": "Chapitre 4 - W", "sous_chapitre": "4.1 B"}}
+    dispo = {"examens_par_matiere": dict.fromkeys(("topologie", "modelisation", "mesure", "proba"), "2027-01-13")}
+    ctx = {"notions": notions, "avancement": {"proba": f"{ch} > 2.1 A"}, "cartes": [], "dispo": dispo,
+           "couverture": {"p-1": {"notes": [10, 11]}, "p-2": {"notes": [11, 12]}}}
+    infos = [{"note": n, "fields": {}, "chapitre": f"Probabilités 5::{ch}"} for n in (10, 11, 12, 13)]
+    assert AC.programme_anki(ctx, infos)["hors"] == {f"Probabilités 5::{ch}": [12]}

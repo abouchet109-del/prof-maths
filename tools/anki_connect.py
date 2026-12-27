@@ -680,18 +680,25 @@ def module_vertes(racine=RACINE):
 
 def programme_anki(ctx, infos) -> dict:
     """27/12/2026 : ce que le module Anki doit savoir du programme (`programme.json`) : la date de chaque examen, et par
-    chapitre les notes de cours hors programme (« tout » si aucune carte du chapitre n'y est)."""
+    chapitre les notes de cours hors programme (« tout » si aucune carte du chapitre n'y est). Une ancienne carte peut servir
+    à plusieurs notions : une seule au programme suffit."""
     import plan as P
     V, notions, lim = module_vertes(), ctx["notions"], ctx.get("avancement") or {}
     par_id = {c["id"]: c.get("notion") for c in ctx["cartes"]}
-    par_nid = {int(n): i for i, v in (ctx.get("couverture") or {}).items() for n in v.get("notes") or []}
+    par_nid = defaultdict(list)
+    for i, v in (ctx.get("couverture") or {}).items():
+        for n in v.get("notes") or []:
+            par_nid[int(n)].append(i)
+
+    def au_programme(n):
+        return bool(n.get("chapitre") and n.get("sous_chapitre")
+                    and P._dans_limite(P._sc_notion(n), lim.get(n["matiere"])))
     dedans, hors = defaultdict(set), defaultdict(set)
     for c in infos:
         chapitre = c["chapitre"]
-        n = notions.get(par_id.get((c["fields"].get("Id") or {}).get("value", "").strip()) or par_nid.get(c["note"]))
-        ok = bool(n and n.get("chapitre") and n.get("sous_chapitre")
-                  and P._dans_limite(P._sc_notion(n), lim.get(n["matiere"])))
-        (dedans if ok else hors)[chapitre].add((c["note"], n is not None))
+        i = par_id.get((c["fields"].get("Id") or {}).get("value", "").strip())
+        ns = [notions[j] for j in ([i] if i else par_nid.get(c["note"], [])) if j in notions]
+        (dedans if any(map(au_programme, ns)) else hors)[chapitre].add((c["note"], bool(ns)))
     res = {ch: sorted(i for i, connue in hors[ch] if connue) if dedans[ch] else "tout" for ch in sorted(hors)}
     courts = {"Topologie": "topologie", "Modélisation": "modelisation", "Mesure": "mesure", "Probabilités": "proba"}
     return {"examens": {m: str(E.examen_matiere(ctx["dispo"], courts[c])) for m, c in V.MATIERES.items()},
