@@ -49,12 +49,14 @@ MEMO = [
     "Règles, à appliquer à chaque lot de 5 réponses :",
     "1. Relire ses 5 dernières réponses. `noter` les notions posées ; `annexe <id> <juste|partiel|faux> --vu \"…\"` pour toutes les "
     "autres dont il a parlé, même hors du plan du jour, avec ce qu'il en a compris.",
-    "2. Chaque notion : il explique à froid, puis un cas nouveau (sur sa confusion ouverte s'il y en a une ; juste : --reparee).",
+    "2. Trois réponses de lui au plus par notion, démo comprise, puis la suivante. Une seule question à froid : la notion avec ses mots "
+    "et le piège (sa confusion ouverte s'il y en a une ; juste : --reparee). Pas tous les morceaux, seulement ce qui montre s'il a "
+    "compris. Démo : l'idée clé et le plan.",
     "3. Petite erreur ou lapsus à l'oral, notion posée ou en passant, cours ou correction d'exercice : « tu as dit ça : pourquoi ça, "
     "et pas ça ? », sans dire lequel est juste. Sa réponse tranche : bien réexpliqué, `tenue` (`fragile` s'il préfère), sans "
     "confusion ; mal réexpliqué, règle 4.",
-    "4. Erreur de fond ou « je ne sais pas » : une étape à la fois, avec une question qui applique ; à la fin il réexplique son erreur "
-    "(`fragile` ce jour-là). Jamais la réponse entière puis la question suivante.",
+    "4. Erreur de fond ou « je ne sais pas » : l'idée clé en 2 à 4 lignes, une seule question de contrôle (pourquoi sa réponse ne marchait "
+    "pas, ou un cas minuscule), `fragile` avec sa confusion, notion suivante. Pas de deuxième relance, sauf s'il demande de creuser.",
     "5. « Mets-la en tenue » : le faire (la question 3 d'abord, s'il y a eu une erreur). Continuer sans fin, même au-delà de la part du "
     "jour, jusqu'à ce qu'il dise stop ou « exos »."]
 VERDICTS = {"inconnue": "faux", "recitee": "partiel", "fragile": "partiel", "tenue": "juste", "reliee": "juste"}
