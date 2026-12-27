@@ -2356,3 +2356,30 @@
   anki: true
   marge_debut: 2
   restant_debut: 2475
+'2026-12-27':
+  heure: '11:00'
+  exercices:
+  - pro-td2-ex08
+  - pro-td2-ex09
+  - pro-td2-ex01
+  - pro-td2-ex05
+  - pro-td4-ex04
+  - pro-td4-ex05
+  cartes:
+  - proba-a-126-2
+  - proba-a-102-2
+  - proba-a-103-1
+  - ex-topo-td1-ex14
+  - ex-topo-dm2020-21-ex01
+  - ex-topo-uvsq-td1-ex15q1
+  - ex-topo-uvsq-td1-ex08
+  - ex-topo-uvsq-td1-ex09q2
+  - ex-topo-uvsq-td1-ex15q2
+  - ex-topo-uvsq-cc1-2024-ex03q3
+  - ex-topo-uvsq-cc1-2024-ex03q2
+  - ex-topo-uvsq-cc1-2025-ex03q1
+  - ex-topo-uvsq-td1-ex12
+  anciennes: []
+  anki: true
+  marge_debut: -100
+  restant_debut: 2350
