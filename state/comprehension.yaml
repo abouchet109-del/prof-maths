@@ -133,7 +133,7 @@ notions:
       source: cours
       verdict: juste
       extrait: 'à froid : boule ouverte <r, fermée ≤r, sphère =r ; métrique discrète r=1 : {a}, X, X privé de a, sans erreur'
-    maj: '2026-12-25'
+    maj: '2026-12-27'
   topo-n-0012:
     niveau: fragile
     vision: les ouverts d'une distance = les boules ouvertes ({a}, X, vide pour la distance discrète)
@@ -161,10 +161,6 @@ notions:
       source: cours
       extrait: '{a,b} ouvert en discrète : passe par X privé d''un point (ne vaut qu''à 3 points), dit ne pas être sûr ; « est-ce une boule » non traité'
       verdict: partiel
-    - date: '2026-12-24'
-      source: annexe
-      verdict: partiel
-      extrait: 'en passant : ouvert = tout point a une boule incluse (dit incluse dans X au lieu de O)'
     - date: '2026-12-25'
       source: cours
       verdict: partiel
@@ -177,7 +173,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'démo orale : X, vide, réunion justes ; rayon = max puis corrige en min ; infini : inf = 0, mais conclut à une « distance négative »'
-    maj: '2026-12-25'
+    - date: '2026-12-27'
+      source: annexe
+      verdict: juste
+      extrait: 'Ouvert d''une distance : en tout point une boule incluse ; l''ouvert est la réunion de ces boules'
+    maj: '2026-12-27'
   topo-n-0015:
     niveau: fragile
     vision: d(A,B) = inf des d(a,b) ; pense qu'il faut calculer l'inf exactement, pas qu'il suffit d'une suite de couples
@@ -351,7 +351,11 @@ notions:
       source: cours
       extrait: conjecture fausse sur la densité et l'intérieur ; corrigée par le contre-exemple R ; bon usage de Prop. 9 pour int(R\Q)
       verdict: partiel
-    maj: 2026-12-03
+    - date: '2026-12-27'
+      source: annexe
+      verdict: juste
+      extrait: Q et les irrationnels sont denses dans R
+    maj: '2026-12-27'
   topo-n-0023:
     niveau: fragile
     vision: 'int(A^c) = X \ adhérence(A) : complémentaire de l''adhérence = intérieur du complémentaire'
@@ -374,7 +378,11 @@ notions:
       source: cours
       extrait: 'à froid : int(R\Q) = R \ adh(Q) = vide, puis int(Q) vide par densité des irrationnels ; chemin confus à l''oral'
       verdict: juste
-    maj: 2026-12-08
+    - date: '2026-12-27'
+      source: annexe
+      verdict: juste
+      extrait: int(Q) = R privé de l'adhérence des irrationnels = vide
+    maj: '2026-12-27'
   topo-n-0003:
     niveau: tenue
     vision: stabilité par intersection finie seulement ; l'intersection des ]-1/n,1/n[ vaut {0}, qui n'est pas ouvert
@@ -409,7 +417,11 @@ notions:
       source: cours
       verdict: juste
       extrait: 'à froid : vide, X, intersection finie, union quelconque ; inter des ]0,1+1/n[ = ]0,1] non ouvert : stabilité finie seulement ; fermés par De Morgan'
-    maj: '2026-12-25'
+    - date: '2026-12-27'
+      source: annexe
+      verdict: juste
+      extrait: 'Intersection d''ouverts : précise seul qu''elle doit être finie ; réunion quelconque dans la démo'
+    maj: '2026-12-27'
   topo-n-0007:
     niveau: fragile
     vision: 'metrique discrete : boules {a} et X ; toute partie est ouverte et fermee (retrouve apres relance)'
@@ -949,7 +961,7 @@ notions:
       extrait: 'à froid : E[X]=G''(1-) et Var=G''''(1-)+G''(1-)-G''(1-)^2 avec moment d''ordre 1 ou 2 ; raison du 1- (R peut valoir 1) non donnée'
     maj: '2026-12-24'
   mod-n-0008:
-    niveau: fragile
+    niveau: tenue
     vision: Z_n = taille de la génération n, X_{n,j} = nombre d'enfants de l'individu j ; Z_{n+1} = somme jusqu'à Z_n (borne aléatoire) ; si Z_n=0 la suite reste nulle (extinction)
     liens: []
     liens_manquants: []
@@ -967,7 +979,11 @@ notions:
       exercice: mod-td1-ex08
       extrait: modélise la population de baleines en Galton-Watson (déclaré réussi, rédaction non reçue)
       verdict: juste
-    maj: '2026-12-07'
+    - date: '2026-12-27'
+      source: cours
+      verdict: juste
+      extrait: Z_{n+1} = somme pour i de 1 à Z_n des X_{n,i} iid ; cas 0 ou 2 enfants par probabilités totales, terme Z1=0 corrigé après question (lapsus)
+    maj: '2026-12-27'
   mod-n-0010:
     niveau: fragile
     vision: 'E[Z_{n+1}] = m E[Z_n] : système complet {Z_n=k}, interversion par positivité, indépendance de Z_n et des X_{n,j}'
@@ -1083,7 +1099,7 @@ notions:
       verdict: faux
     maj: 2026-12-03
   topo-n-0018:
-    niveau: fragile
+    niveau: tenue
     vision: intérieur = plus grand ouvert contenu dans A = réunion des boules ouvertes contenues dans A ; x intérieur si une boule ENTIERE autour de x est dans A
     liens: []
     liens_manquants: []
@@ -1105,7 +1121,11 @@ notions:
       source: question
       extrait: int([0,1[ U {2}) = ]0,1[ ; boule autour de 2 déborde ; 0 et 1 non intérieurs (boule à gauche de 0)
       verdict: juste
-    maj: 2026-11-23
+    - date: '2026-12-27'
+      source: cours
+      verdict: juste
+      extrait: 'Intérieur : dit intersection des ouverts, corrige seul en réunion (lapsus) avec un contre-exemple ; boules justes ; int(Q) vide par dualité'
+    maj: '2026-12-27'
   topo-n-0020:
     niveau: fragile
     vision: 'intérieur = plus grand ouvert inclus dans A = réunion des ouverts inclus ; int[0,1]=]0,1[, int Q=vide (boule contient un irrationnel) ; int(A inter B)=int A inter int B ; int A U int B inclus dans int(A U B) mais inclusion stricte possible : [0,1] et [1,2] trouvé seul'
@@ -1335,7 +1355,7 @@ notions:
     liens_manquants:
     - texte: ne voit pas que phi bornee rend E[phi(Y)] toujours definie, sans condition sur E[X]
       vers: proba-n-0027
-    maj: '2026-12-10'
+    maj: '2026-12-27'
     niveau: fragile
     preuves:
     - date: 2026-11-24
@@ -1355,6 +1375,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'Y=X^2 : phi mesurable bornée et changement de variable cités, densité non calculée'
+    - date: '2026-12-27'
+      source: exercice
+      exercice: pro-td2-ex08
+      verdict: partiel
+      extrait: méthode choisie seul (muette, répartition) ; facteur dépendant de k et facteur 2 oubliés ; 4e loi non calculée
     vision: 'ecrit E[phi(g(X))] par transfert, change de variable pour lire la densite h devant phi(y)dy ; Y=2X : dx=dy/2, bornes [0,2], h=indicatrice/2 (apres guidage)'
   proba-n-0048:
     confusions:
@@ -2089,7 +2114,11 @@ notions:
       exercice: topo-td3-ex02
       verdict: partiel
       extrait: 'Q2 : prend α = ε/(nm), qui dépend de m ; dit ensuite que α ne dépend que du centre n et de ε, sans trouver lequel'
-    maj: '2026-12-26'
+    - date: '2026-12-27'
+      source: cours
+      verdict: partiel
+      extrait: 'Déf. topo/uniforme justes, Lipschitz par identités ; min(d,1) : sens d vers delta juste, retour bloqué (alpha cherché dans les d(x,y))'
+    maj: '2026-12-27'
   topo-n-0035:
     niveau: fragile
     vision: même topologie = tout ouvert de l'une est ouvert de l'autre ; ce ne sont pas les mêmes boules
@@ -2132,9 +2161,13 @@ notions:
       source: cours
       extrait: 'à froid : (-1)^n diverge par les extractions 2n et 2n+1 ; énonce le bon sens de l''implication après hésitation'
       verdict: juste
-    maj: 2026-12-08
+    - date: '2026-12-27'
+      source: annexe
+      verdict: juste
+      extrait: Une suite extraite qui diverge prouve que la suite ne converge pas
+    maj: '2026-12-27'
   topo-n-0044:
-    niveau: fragile
+    niveau: tenue
     vision: des « étages » où la suite revient tout le temps ; on extrait la partie qui intéresse
     liens:
     - vers: topo-n-0042
@@ -2143,13 +2176,13 @@ notions:
     confusions:
     - date: 2026-12-08
       texte: 'mêle la définition à celle de la convergence : met « pour tout n >= N » au lieu de « il existe n >= N »'
-      statut: ouverte
+      statut: reparee
     - date: 2026-12-08
       texte: croit qu'il faut une régularité (un même schéma) à partir d'un rang pour avoir une valeur d'adhérence
-      statut: ouverte
+      statut: reparee
     - date: '2026-12-26'
       texte: 'valeur d''adhérence unique donc suite convergente : faux sans compacité (0, 1, 0, 2, 0, 3, …)'
-      statut: ouverte
+      statut: reparee
     preuves:
     - date: 2026-12-08
       source: cours
@@ -2172,7 +2205,11 @@ notions:
       exercice: topo-uvsq-td1-ex16q2
       verdict: partiel
       extrait: croit qu'une valeur d'adhérence unique suffit pour converger
-    maj: '2026-12-26'
+    - date: '2026-12-27'
+      source: cours
+      verdict: juste
+      extrait: 'Déf. avec quantificateurs (n1>=N précisé après une question) ; 5,1,5,2,5,3 : 5 seule valeur d''adhérence et pas de convergence'
+    maj: '2026-12-27'
   topo-n-0040:
     niveau: fragile
     vision: 'converger : la distance à la limite tend vers 0, et cela dépend de la distance choisie (X^n pour d_1 et d_inf)'
@@ -2474,7 +2511,11 @@ notions:
       exercice: topo-td2-ex10
       verdict: partiel
       extrait: prend un ouvert de A_i pour un ouvert de X sans dire que A_i est ouvert
-    maj: '2026-12-26'
+    - date: '2026-12-27'
+      source: cours
+      verdict: partiel
+      extrait: 'Traces ouverts/fermés et démo justes ; ouvert de Y ouvert dans X : dit oui puis non avec exemple ; Y ouvert trouvé après relance ; Y fermé juste'
+    maj: '2026-12-27'
     confusions:
     - date: '2026-12-26'
       texte: 'ouvert de A_i et ouvert de X : le passage demande que A_i soit ouvert dans X'
@@ -2520,7 +2561,11 @@ notions:
       exercice: topo-td3-ex03
       verdict: partiel
       extrait: pense à composer ; ne sait pas montrer que l'image d'une suite de Cauchy est de Cauchy ; croit que f garde la complétude
-    maj: '2026-12-26'
+    - date: '2026-12-27'
+      source: cours
+      verdict: partiel
+      extrait: 'Déf. UC juste ; Cauchy conservé : brouillé puis juste (alpha vient de f, Cauchy appliqué avec alpha) ; isométrie non testée'
+    maj: '2026-12-27'
   topo-n-0051:
     niveau: fragile
     vision: Lipschitzienne ⇒ uniformément continue avec α = ε/C.
@@ -2552,10 +2597,17 @@ notions:
       exercice: topo-td3-ex02
       verdict: partiel
       extrait: 'Q3 : cherche une limite 0 pour prouver « de Cauchy », puis voit seul que 0 n''est pas dans N*'
-    maj: '2026-12-26'
+    - date: '2026-12-27'
+      source: cours
+      verdict: partiel
+      extrait: 'Convergente donc de Cauchy : juste (inégalité triangulaire) ; 1/n dans ]0,1[ : dit pas de Cauchy car limite hors de l''espace'
+    maj: '2026-12-27'
     confusions:
     - date: '2026-12-26'
       texte: « convergente donc de Cauchy » demande une limite dans l'espace ; sinon revenir à la définition de Cauchy
+      statut: ouverte
+    - date: '2026-12-27'
+      texte: 'croit qu''être de Cauchy dépend de l''espace : 1/n non Cauchy dans ]0,1[ car sa limite est dehors'
       statut: ouverte
   topo-n-0056:
     niveau: fragile
@@ -2570,7 +2622,11 @@ notions:
       exercice: topo-uvsq-td3-ex01q2
       verdict: partiel
       extrait: 'non complet : « la suite tend vers un point hors de l''espace » ; n''exclut pas une limite dans l''espace (deux exercices)'
-    maj: '2026-12-26'
+    - date: '2026-12-27'
+      source: cours
+      verdict: partiel
+      extrait: 'Déf. juste ; R privé de 1 : suite et Cauchy justes, unicité de la limite oubliée ; argument complet ensuite juste sur ]0,1] avec 1/n'
+    maj: '2026-12-27'
     confusions:
     - date: '2026-12-26'
       texte: 'non complet : il faut montrer que la suite de Cauchy ne converge vers aucun point de l''espace, pas qu''elle tend vers un point du dehors'
@@ -2619,7 +2675,11 @@ notions:
       exercice: topo-uvsq-cc2-2025-ex02q0
       verdict: partiel
       extrait: 'point fixe : dit « compact » avant « complet » ; « non vide » et « unique » seulement après relance'
-    maj: '2026-12-26'
+    - date: '2026-12-27'
+      source: cours
+      verdict: partiel
+      extrait: 'Énoncé juste à froid (complet non vide, contractante, unique) ; preuve : partait du point fixe ; après l''idée clé, refait triangle, somme, limite, unicité'
+    maj: '2026-12-27'
     confusions:
     - date: '2026-12-26'
       texte: 'énoncé de Picard : complet (pas compact), non vide, et point fixe unique ; déjà oublié le 12/12'
@@ -2640,7 +2700,11 @@ notions:
       source: cours
       extrait: propose d(u_p,u_q) ≤ k^n d(u1,u0) ; somme géométrique et facteur 1−k non compris
       verdict: faux
-    maj: 2026-12-12
+    - date: '2026-12-27'
+      source: cours
+      verdict: partiel
+      extrait: 'Énoncé juste à froid (complet non vide, contractante, unique) ; preuve : partait du point fixe ; après l''idée clé, refait triangle, somme, limite, unicité'
+    maj: '2026-12-27'
   mesure-n-0029:
     niveau: fragile
     vision: 'mesure trace : μ(A∩B), ne voit que B ; on divise par μ(B) pour une probabilité'
@@ -2773,7 +2837,11 @@ notions:
       source: cours
       verdict: juste
       extrait: 'à froid, sans aide : les deux formules générales justes, double intersection des (A_i U B_j) et double union des (A_i inter B_j)'
-    maj: '2026-12-25'
+    - date: '2026-12-27'
+      source: annexe
+      verdict: juste
+      extrait: Sort Y d'une intersection finie et d'une réunion quelconque de traces
+    maj: '2026-12-27'
   proba-n-0003:
     niveau: tenue
     vision: 'à froid : (Omega, tribu) sans P, et croit que l''espace probabilisé est autre chose ; définition d''une tribu juste'
@@ -2898,7 +2966,7 @@ notions:
       source: cours
       verdict: juste
       extrait: 'à froid : fermé = complémentaire ouvert ; [0,1] U {3} fermé par le complémentaire, ou union finie de fermés (De Morgan)'
-    maj: '2026-12-26'
+    maj: '2026-12-27'
   topo-n-0027:
     niveau: fragile
     vision: 'en passant : boules épointées justes en métrique ; en topologique dit « il existe un voisinage » pour l''accumulation (c''est « tout »)'
@@ -2937,7 +3005,11 @@ notions:
       source: cours
       verdict: juste
       extrait: 'à froid : intersection quelconque et union finie de fermés, par De Morgan ; contre-exemple union des {x}, x dans ]0,1['
-    maj: '2026-12-24'
+    - date: '2026-12-27'
+      source: annexe
+      verdict: juste
+      extrait: Fermés stables par intersection quelconque, sans besoin de finitude
+    maj: '2026-12-27'
   proba-n-0004:
     niveau: fragile
     vision: 'à froid : P(A^c), monotonie démontrée par B = A union (B inter A^c), sous-additivité ; strict « si A inter B non vide » (faux : P(A inter B)>0)'
@@ -3122,6 +3194,114 @@ notions:
       verdict: partiel
       extrait: 'diamètre vers 0 et décroissance : en tire que x_n est de Cauchy ; preuve entière redite juste après le corrigé'
     maj: '2026-12-26'
+  topo-n-0032:
+    niveau: fragile
+    vision: 'Boule de Y = boule de X inter Y à froid ; ouvert métrique = trace : d''abord supposé, puis juste après relance (réunion de boules) ; réciproque juste'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-27'
+      source: cours
+      verdict: partiel
+      extrait: 'Boule de Y = boule de X inter Y à froid ; ouvert métrique = trace : d''abord supposé, puis juste après relance (réunion de boules) ; réciproque juste'
+    maj: '2026-12-27'
+  topo-n-0052:
+    niveau: fragile
+    vision: Lipschitz équivalentes ssi les deux applications identité sont lipschitziennes
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-27'
+      source: annexe
+      verdict: juste
+      extrait: Lipschitz équivalentes ssi les deux applications identité sont lipschitziennes
+    maj: '2026-12-27'
+  topo-n-0054:
+    niveau: fragile
+    vision: 'Convergente donc de Cauchy : juste (inégalité triangulaire) ; 1/n dans ]0,1[ : dit pas de Cauchy car limite hors de l''espace'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-27'
+      source: cours
+      verdict: partiel
+      extrait: 'Convergente donc de Cauchy : juste (inégalité triangulaire) ; 1/n dans ]0,1[ : dit pas de Cauchy car limite hors de l''espace'
+    maj: '2026-12-27'
+  topo-n-0057:
+    niveau: fragile
+    vision: 'Déf. juste ; R privé de 1 : suite et Cauchy justes, unicité de la limite oubliée ; argument complet ensuite juste sur ]0,1] avec 1/n'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-27'
+      source: cours
+      verdict: partiel
+      extrait: 'Déf. juste ; R privé de 1 : suite et Cauchy justes, unicité de la limite oubliée ; argument complet ensuite juste sur ]0,1] avec 1/n'
+    maj: '2026-12-27'
+  topo-n-0019:
+    niveau: tenue
+    vision: 'Intérieur : dit intersection des ouverts, corrige seul en réunion (lapsus) avec un contre-exemple ; boules justes ; int(Q) vide par dualité'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-27'
+      source: cours
+      verdict: juste
+      extrait: 'Intérieur : dit intersection des ouverts, corrige seul en réunion (lapsus) avec un contre-exemple ; boules justes ; int(Q) vide par dualité'
+    maj: '2026-12-27'
+  proba-n-0017:
+    niveau: fragile
+    vision: Écrit la loi à valeurs 0 ou 2 comme 2 fois une Bernoulli de paramètre 1/2
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-27'
+      source: annexe
+      verdict: juste
+      extrait: Écrit la loi à valeurs 0 ou 2 comme 2 fois une Bernoulli de paramètre 1/2
+    maj: '2026-12-27'
+  proba-n-0026:
+    niveau: fragile
+    vision: éléments x tels que P(]x-e,x+e[) > 0 pour tout e > 0 ; support discret pas forcément fermé
+    confusions:
+    - date: '2026-12-27'
+      statut: ouverte
+      texte: 'exclut les bornes d''un support de loi à densité (0 pour 1/X²) : un tel support est fermé'
+    preuves:
+    - date: '2026-12-27'
+      source: exercice
+      exercice: pro-td2-ex05
+      verdict: partiel
+      extrait: valeurs des supports justes, mais 0 exclu pour 1/X² et bornes ouvertes ; 1/(1+X) donné ]1,+inf[ ; redit la définition juste après explication
+    maj: '2026-12-27'
+  proba-n-0034:
+    niveau: fragile
+    preuves:
+    - date: '2026-12-27'
+      source: exercice
+      exercice: pro-td2-ex08
+      verdict: partiel
+      extrait: 'X² : diverge par équivalent et Riemann ; 4e variable bornée donc espérance finie (limite -1 après question)'
+    maj: '2026-12-27'
+  proba-n-0037:
+    niveau: fragile
+    confusions:
+    - date: '2026-12-27'
+      statut: ouverte
+      texte: n'arrive pas à intervertir une double somme à domaine triangulaire (bornes de la somme intérieure)
+    preuves:
+    - date: '2026-12-27'
+      source: exercice
+      exercice: pro-td4-ex04
+      verdict: faux
+      extrait: bloqué sur l'interversion de la double somme 1 ≤ n ≤ k, deux fois ; corrigé lu
+    maj: '2026-12-27'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'

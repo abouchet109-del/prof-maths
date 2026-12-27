@@ -1245,3 +1245,73 @@
   resultat: aide
   palier_aide: 4
   note: 1 indice puis corrigé lu ; inégalité triangulaire sur la norme d'une égalité à éclaircir ; corrigé officiel absent de ce PC
+- date: 2026-12-27
+  exercice: pro-td2-ex08
+  resultat: aide
+  palier_aide: 4
+  note: discussion latérale ; lois vérifiées ou montrées après essais
+  questions:
+    Q1: aide
+    Q2: aide
+  points:
+    Q1: facteurs de (1+X)/(1-X) et X² oubliés ; 4e loi non calculée
+    Q2: 'léger : bornes du support de (1-X²)/(1+X²) après questions'
+- date: 2026-12-27
+  exercice: pro-td2-ex09
+  resultat: aide
+  palier_aide: 3
+  note: méthode trouvée seul ; support de 1/X faux, conditionnement perdu (produit au lieu de l'intersection)
+- date: 2026-12-27
+  exercice: pro-td2-ex01
+  resultat: aide
+  palier_aide: 1
+  note: null
+  questions:
+    Q1: reussi
+    Q2: reussi
+    Q3: aide
+    Q4: aide
+    Q5: aide
+  points:
+    Q3: support de 1/(1+X) donné ]1,+inf[ au lieu de [0,1]
+    Q4: 'léger : N* au lieu de N'
+    Q5: support discret donné comme un intervalle
+- date: 2026-12-27
+  exercice: pro-td4-ex05
+  resultat: aide
+  palier_aide: 4
+  note: null
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: reussi
+  points:
+    Q1: 'écrire X comme intégrale d''indicatrice puis intervertir : corrigé lu'
+    Q2: 'écrire x^p comme intégrale de p t^(p-1) : après indices'
+- date: 2026-12-27
+  exercice: pro-td2-ex05
+  resultat: presque
+  palier_aide: 0
+  note: tranché par l'utilisateur ; valeurs justes, bornes fermées manquantes
+  questions:
+    Q1: reussi
+    Q2: presque
+    Q3: presque
+    Q4: reussi
+    Q5: reussi
+  points:
+    Q2: 'léger : 0 exclu du support de 1/X² (un support est fermé)'
+    Q3: 'léger : bornes ±π/2 à inclure dans le support de arctan X'
+- date: 2026-12-27
+  exercice: pro-td4-ex04
+  resultat: aide
+  palier_aide: 4
+  note: discussion latérale
+  questions:
+    Q1a: aide
+    Q1b: aide
+    Q2: aide
+  points:
+    Q1a: 'intervertir la double somme (1 ≤ n ≤ k) : corrigé lu'
+    Q1b: 'somme double sur 1 ≤ i < k : corrigé lu'
+    Q2: indices ; φ(x)=e^(-x)/(1-1/e), pas redonnée exactement

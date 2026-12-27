@@ -142,3 +142,17 @@
   cree: '2026-12-26'
   statut: ouvert
   essais: []
+- id: pt-018
+  exercice: pro-td4-ex04
+  matiere: proba
+  point: 'Intervertir une double somme ou intégrale à termes positifs : relire le domaine (1 ≤ n ≤ k, 0 ≤ t ≤ x) dans l''autre sens'
+  cree: '2026-12-27'
+  statut: ouvert
+  essais: []
+- id: pt-019
+  exercice: pro-td4-ex05
+  matiere: proba
+  point: Écrire X ou X^p comme somme ou intégrale d'indicatrices, puis prendre l'espérance pour faire sortir P(X > t)
+  cree: '2026-12-27'
+  statut: ouvert
+  essais: []
