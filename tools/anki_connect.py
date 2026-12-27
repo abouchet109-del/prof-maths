@@ -9,7 +9,7 @@ Usage (depuis la racine du projet, Anki ouvert avec AnkiConnect pour tout sauf -
     python tools/anki_connect.py vertes
     python tools/anki_connect.py installer-module
 
-`vertes` (26/12/2026) : lit les paquets du jour (« Vertes du jour », « Exercices du jour », « Cours en apprentissage »)
+`vertes` (26/12/2026) : lit les paquets du jour (« Vertes du jour », « Exercices du jour »)
 et dit s'ils sont à jour. Ils sont refaits une fois par jour par le module Anki `anki/module_vertes/`, pas par ce script : AnkiConnect ne
 sait pas créer un paquet filtré. `installer-module` copie ce module dans Anki ; relancer Anki ensuite.
 
@@ -707,7 +707,7 @@ def programme_anki(ctx, infos) -> dict:
 
 def vertes() -> int:
     """Compte les paquets du jour ; code 1 si une carte de L3 qui devrait y être n'y est pas (module absent ou pas passé)."""
-    racines = ("Vertes du jour", "Exercices du jour", "Cours en apprentissage")
+    racines = ("Vertes du jour", "Exercices du jour")
     dedans = "(" + " or ".join(f'"deck:{r}"' for r in racines) + ")"
     cartes = f'"deck:tg::Maths::L3 Paris Cité" -is:suspended ((is:due -({module_vertes().DEMO} -tag:exercice)) or (is:new tag:exercice))'
     par = defaultdict(Counter)
@@ -717,8 +717,8 @@ def vertes() -> int:
         par[racine][cle] += 1
     for r in racines:
         print(f"{r} : {sum(par[r].values())} (" + ", ".join(f"{k} : {n}" for k, n in sorted(par[r].items())) + ")")
-    if any(k in ("Topologie", "Mesure") for r in ("Vertes du jour", "Cours en apprentissage") for k in par[r]):
-        print("Paquets faits par l'ancien module (démos comprises, matières sans numéro) : relancer Anki, il les refait le lendemain.")
+    if appel("findCards", query='"deck:Cours en apprentissage"'):
+        print("Paquets faits par l'ancien module (cartes en apprentissage à part) : installer-module, puis relancer Anki.")
     dehors = len(appel("findCards", query=f"{cartes} -{dedans}"))
     if dehors:
         print(f"{dehors} cartes de L3 pas encore dans ces paquets (devenues dues ou importées depuis). Dans Anki : Outils → "

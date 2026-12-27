@@ -1976,12 +1976,12 @@ def reprises_en_plus(ctx, plan) -> list[dict]:
 
 
 def lignes_anki(ctx, cartes=None) -> list[str]:
-    """26/12/2026 (`dispo.paquets_du_jour`, demandes de l'utilisateur : ne plus trier à la main, 40 min par jour) : Anki en trois
+    """26/12/2026 (`dispo.paquets_du_jour`, demandes de l'utilisateur : ne plus trier à la main, temps fixé par jour) : Anki en trois
     lignes, sans recherche à copier, sauf pour des cartes de cours jamais vues, que les paquets du jour ne prennent pas."""
     j = ctx["dispo"].get("journee") or {}
     L = ["", f"## Anki{f' ({j['anki']} min)' if j.get('anki') else ''}" + ("" if (cartes or {}).get("jamais_vues") else " : rien à copier"),
-         "- « Vertes du jour » et « Cours en apprentissage », refaits seuls chaque jour. Dans l'ordre des numéros (l'examen le plus "
-         "proche d'abord), « Après les examens » en dernier. Les démos se font pendant le cours.",
+         "- « Vertes du jour » (cartes en apprentissage comprises), refait seul chaque jour. Dans l'ordre des numéros (l'examen le "
+         "plus proche d'abord), « Après les examens » en dernier. Les démos se font pendant le cours.",
          "- « Exercices du jour » : pour tes reprises, en plus de ce temps."]
     if ids := (cartes or {}).get("jamais_vues"):
         nids = [i[4:] for i in ids if i.startswith("nid:")]

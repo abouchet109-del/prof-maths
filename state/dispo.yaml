@@ -72,7 +72,7 @@ fin_programme: []
 # 26/12/2026 : sa journée type, en minutes, affichée dans NOW.md et par `reprise.py bord` (Anki sans les démos, travaillées dans le
 # cours ; reprises d'exercices : à sa charge, avec les cartes d'exercices).
 paquets_du_jour: true            # 26/12/2026 : le module Anki trie seul (anki/module_vertes) : NOW.md ne donne plus de recherche à copier
-journee: {des: 2026-12-27, anki: 40, cours: 75, exercices: 150, reprises: 90}
+journee: {des: 2026-12-27, anki: 45, cours: 75, exercices: 150, reprises: 90}
 # 23/12/2026 : reprise de cours allongée chaque jour (à la place des 30 min, même méthode : skill seance), sur le programme seulement ;
 # `apres` : notions par jour quand il n'y a pas d'échéance (ni `par_examen`, ni `fin_programme`).
 # 26/12/2026 (demande de l'utilisateur) : `par_examen` : le cours de chaque matière est étalé jusqu'à son examen, la veille
