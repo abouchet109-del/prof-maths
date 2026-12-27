@@ -35,6 +35,7 @@
 ## Fiabilité
 - **Corrigés :** le corrigé officiel passe d'abord. Sinon, la solution porte la mention « vérifiée par Claude, à confirmer ». Un corrigé officiel peut lui-même être faux.
 - **Énoncés :** les annales de Paris Cité ont été vérifiées sur les pages du PDF. Les autres énoncés le sont quand ils sont planifiés.
+- **Cartes d'exercices :** la séance les écrit, la session de suivi (Opus) les relit et les corrige, puis les met dans Anki. Rien à faire de ton côté.
 - **Cartes :** elles sont tirées des polys. Une partie a été relue contre la source ; si une carte te semble fausse, signale-la au debrief.
 
 ## Commandes utiles

@@ -74,7 +74,7 @@ S'il y a une ligne « Journée type », la rappeler telle quelle.
    - **Bloqué ou pas compris** seulement : 5 min au plus, l'étape exacte du blocage et comment l'idée se trouvait. Rien pour un exercice réussi ou presque.
    - Noter pour le debrief : catégorie, temps, coquilles et points d'attention de chaque rédaction (ils vont sur la carte).
    - **Reprises faites de son côté** (environ 1 h 30 par jour, avec « Exercices du jour ») : s'il dit « X réussi, Y raté », l'enregistrer au debrief ; s'il explique sa correction, la juger comme ci-dessus.
-4. **Fin de séance** : proposer le debrief (« debrief » ou « log rapide : … »), dans cette même conversation. S'il n'en veut pas ou passe à la séance suivante : faire le log rapide sans rien lui demander, **cartes d'exercices créées et importées dans Anki comprises**.
+4. **Fin de séance** : proposer le debrief (« debrief » ou « log rapide : … »), dans cette même conversation. S'il n'en veut pas ou passe à la séance suivante : faire le log rapide sans rien lui demander, **cartes d'exercices créées et envoyées à la relecture comprises** (skill `debrief`, §5 : elles n'entrent dans Anki que relues par la session de suivi).
 
 ## 4. Cas particuliers
 

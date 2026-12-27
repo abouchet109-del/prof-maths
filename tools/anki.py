@@ -1,12 +1,16 @@
 """Construit le paquet Anki des cartes jamais exportées (inspiré de l'archi ML, adapté ici).
 
 Usage (depuis la racine du projet) :
-    python -I tools/anki.py [--dry-run] [--priorite-max N] [--reexporter ID,ID]
+    python -I tools/anki.py [--dry-run] [--priorite-max N] [--reexporter ID,ID] [--relues ID,ID]
 
 Circuit à sens unique : les cartes sources sont dans `matieres/*/cartes.yaml`. Seules celles
 absentes de `anki/registre.csv` sont exportées, dans `anki/paquets/prof-maths-AAAA-MM-JJ.apkg`
 (non versionné). Le registre est ensuite complété. Une carte déjà importée n'est jamais
 réécrasée : Anki est maître des cartes importées.
+
+Relecture (demande de l'utilisateur, 27/12/2026) : une nouvelle carte d'exercice ne part que relue par la session de
+suivi (Opus). Sans le champ `relue`, elle est mise en attente et signalée ; `--relues` l'écrit, puis exporte. Procédure :
+skill `debrief`, « Relire les cartes d'exercices ».
 
 Règles figées (ne jamais les modifier, sinon Anki ignore les mises à jour) :
   - type de note `Prof-maths (v1)`, identifiant 1830000001, champs Id/Recto/Verso/Source ;
@@ -106,19 +110,47 @@ def exportees() -> set[str]:
     return {l.split(";")[0] for l in lignes if l.strip()}
 
 
+def en_attente(cartes, deja) -> list[str]:
+    """Nouvelles cartes d'exercices pas encore relues : elles ne partent pas vers Anki."""
+    return [c["id"] for c in cartes if "exercice" in (c.get("tags") or []) and c["id"] not in deja and not c.get("relue")]
+
+
+def marquer_relues(ids, racine=RACINE, jour=None) -> None:
+    """Écrit `relue: <date>` sous le champ `exercice` de chaque carte ; SystemExit si une carte n'est pas trouvée."""
+    reste = set(ids)
+    for chemin in sorted((racine / "matieres").glob("*/cartes.yaml")):
+        texte = chemin.read_bytes().decode("utf-8")
+        for i in sorted(reste):
+            neuf, n = re.subn(rf"(?m)^(- id: {re.escape(i)}\r?\n  exercice: [^\r\n]+)(\r?\n)(?:  relue: [^\r\n]*\r?\n)?",
+                              rf"\g<1>\g<2>  relue: '{jour or dt.date.today()}'\g<2>", texte)
+            if n:
+                texte = neuf
+                reste.discard(i)
+        if texte.encode("utf-8") != chemin.read_bytes():
+            chemin.write_bytes(texte.encode("utf-8"))
+    if reste:
+        raise SystemExit(f"cartes d'exercices introuvables : {', '.join(sorted(reste))}")
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser()
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--priorite-max", type=int, default=3)
     p.add_argument("--reexporter", default="")
+    p.add_argument("--relues", default="", help="cartes d'exercices relues : à marquer, puis à exporter")
     a = p.parse_args()
 
-    deja = exportees()
+    if a.relues and not a.dry_run:
+        marquer_relues([i for i in a.relues.split(",") if i])
+    deja, cartes = exportees(), charger()
     redemandees = {i for i in a.reexporter.split(",") if i}
-    selection = [c for c in charger()
-                 if (c["id"] not in deja and int(c.get("priorite") or 3) <= a.priorite_max)
-                 or c["id"] in redemandees]
+    attente = set(en_attente(cartes, deja))
+    if attente:
+        print(f"{len(attente)} cartes d'exercices attendent la relecture, pas exportées : {', '.join(sorted(attente))}")
+        print("  Les envoyer à la session de suivi (skill debrief, « Relire les cartes d'exercices »).")
+    selection = [c for c in cartes if c["id"] not in attente
+                 and ((c["id"] not in deja and int(c.get("priorite") or 3) <= a.priorite_max) or c["id"] in redemandees)]
     if not selection:
         print("Aucune carte à exporter.")
         return 0

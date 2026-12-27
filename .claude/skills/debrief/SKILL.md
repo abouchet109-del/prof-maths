@@ -98,7 +98,7 @@ Demander, en un seul message, pour chaque exercice du plan : le niveau, le temps
 
 Le debrief ne régénère aucun plan. Il écrit ce qui s'est réellement passé.
 
-1. Cartes nouvelles (prérequis et cartes d'exercices, s'il y en a) : `.venv/Scripts/python.exe tools/anki.py` (pour une carte déjà exportée et corrigée : `.venv/Scripts/python.exe -I tools/anki.py --reexporter <ids>`), puis importer le paquet indiqué par la sortie, sur ce PC seulement : `.venv/Scripts/python.exe tools/anki_connect.py importer anki/paquets/<fichier>.apkg` (Anki ouvert). Demander à l'utilisateur de synchroniser Anki (pour que le bilan lise les cartes apprises).
+1. Cartes nouvelles (prérequis et cartes d'exercices, s'il y en a) : `.venv/Scripts/python.exe tools/anki.py` (pour une carte déjà exportée et corrigée : `.venv/Scripts/python.exe -I tools/anki.py --reexporter <ids>`), puis importer le paquet indiqué par la sortie, sur ce PC seulement : `.venv/Scripts/python.exe tools/anki_connect.py importer anki/paquets/<fichier>.apkg` (Anki ouvert). **Les nouvelles cartes d'exercices ne partent pas** (demande du 27/12/2026) : le script les garde en attente, la session de suivi les relit puis les importe (§5, point 6). Ne jamais utiliser `--relues` ni écrire `relue` soi-même. Demander à l'utilisateur de synchroniser Anki (pour que le bilan lise les cartes apprises).
 2. Bilan réel : `.venv/Scripts/python.exe tools/plan.py bilan`. **Recopier la sortie telle quelle** dans `journal/<date>.md`, sous `## Bilan réel` (ne rien recalculer de tête). Elle donne :
    - les exercices prévus contre faits (les non faits sont reportés automatiquement : ils reviennent au prochain plan) ;
    - les cartes apprises dans la séance, lues dans Anki (ou « Anki fermé » : non relevées) ;
@@ -106,6 +106,7 @@ Le debrief ne régénère aucun plan. Il écrit ce qui s'est réellement passé.
 3. `.venv/Scripts/python.exe tools/check.py`. **Pas de commit tant qu'il échoue.**
 4. `git add` avec des chemins explicites : `journal/<date>.md`, `state/comprehension.yaml`, `state/` (dont `a_revoir.yaml`, `points.yaml`, `seance.yaml`), `matieres/*/cartes.yaml` et `notions.yaml` touchés, `anki/registre.csv`, `NOW.md`.
 5. `git commit -m "debrief: <date>"`, un seul commit, puis `git push`.
+6. **Envoyer les cartes d'exercices à la relecture**, après le push : `SendMessage` à la session de suivi, celle qui a lancé cette séance (sur ce PC : « Cloner repo GitHub prof math », trouvée avec `list_sessions`). Donner les ids des cartes en attente (`.venv/Scripts/python.exe tools/anki.py --dry-run`), et pour chaque exercice ce qu'il a vraiment dit ou écrit et ses erreurs : elle n'a pas vu la conversation. Dire à l'utilisateur, en une ligne, que N cartes sont en relecture. Pas de session de suivi (autre PC) : le lui dire, les cartes attendent qu'une session Opus fasse « Relire les cartes d'exercices ».
 
 ## 6. Clore (3 à 5 lignes)
 
@@ -113,3 +114,16 @@ Le debrief ne régénère aucun plan. Il écrit ce qui s'est réellement passé.
 - Ce qui est passé `acquis` ou `maitrise`, et la catégorie qui s'est ouverte, s'il y en a une.
 - Le bilan réel : exercices reportés, cartes apprises, marge.
 - Rappel : synchroniser Anki (et importer le paquet, si Anki était fermé). La prochaine séance commence par « on commence » : le plan se calcule à ce moment-là.
+
+## 7. Relire les cartes d'exercices (session de suivi, Opus ; pas la séance)
+
+Demande du 27/12/2026 : aucune nouvelle carte d'exercice n'arrive dans Anki sans cette relecture. `git pull --ff-only`, puis `.venv/Scripts/python.exe tools/anki.py --dry-run` donne celles qui attendent. Pour chaque carte :
+
+1. **Refaire l'exercice** à partir de l'énoncé (`exercices.yaml`, et le PDF s'il est sur ce PC) avant de lire le verso. Un calcul (intégrale, loi, constante, espérance) : le contrôler aussi par un petit script.
+2. **Le corrigé** : ouvrir la page de `corrige.ref` (`tools/rendre_page.py`), ou la section de `corriges.md`. La carte suit sa méthode, dans son ordre. Un corrigé officiel faux est corrigé à l'endroit précis, et dit.
+3. **Le recto** : même énoncé, toutes les hypothèses, tous les symboles définis.
+4. **Le verso, étape par étape** : juste, sans étape sautée, chacune avec sa raison ; hypothèses des théorèmes vérifiées ; cas limites (division par zéro, bornes, ensemble vide, inégalité stricte ou large) ; piège vrai ; points d'attention qui correspondent à ses erreurs du jour.
+5. **La forme** : `docs/FORMATS.md`, « Cartes d'exercices » ; pas de `<` ni `>` dans une formule (`\lt`, `\gt`).
+6. Corriger dans `cartes.yaml` (et dans `corriges.md`, puis `tools/corriges.py`, si l'erreur en vient).
+
+Ensuite : `.venv/Scripts/python.exe tools/anki.py --relues <ids>` (seulement celles vraiment relues), importer le paquet, `check.py`, commit `cartes: relecture du <date>`, push. Dire à l'utilisateur combien de cartes sont parties et, en une ligne chacune, celles qui étaient fausses.

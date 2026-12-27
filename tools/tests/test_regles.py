@@ -709,6 +709,24 @@ def test_paquet_anki_des_cartes_d_exercices():
     assert A.nom_paquet("topologie", "Chapitre 1 - Espace métrique", exercice=True) == chapitre + "::Exercices"
 
 
+def test_une_nouvelle_carte_d_exercice_attend_la_relecture(tmp_path):
+    """27/12/2026 (demande de l'utilisateur) : la session de suivi relit chaque nouvelle carte d'exercice avant Anki."""
+    import anki as A
+    import yaml
+    f = tmp_path / "matieres" / "proba" / "cartes.yaml"
+    f.parent.mkdir(parents=True)
+    f.write_bytes(("- id: ex-a\r\n  exercice: a\r\n  tags: [exercice]\r\n- id: ex-ab\r\n  exercice: ab\r\n  tags: [exercice]\r\n"
+                   "- id: p-1\r\n  tags: [prerequis-l1l2]\r\n").encode())
+    lire = lambda: yaml.safe_load(f.read_bytes())
+    assert A.en_attente(lire(), set()) == ["ex-a", "ex-ab"]                    # une carte de prérequis part tout de suite
+    assert A.en_attente(lire(), {"ex-ab"}) == ["ex-a"]                         # déjà dans Anki : rien à relire
+    A.marquer_relues(["ex-a"], tmp_path, "2026-12-27")
+    A.marquer_relues(["ex-a"], tmp_path, "2026-12-28")                         # relue deux fois : un seul champ
+    assert A.en_attente(lire(), set()) == ["ex-ab"] and f.read_bytes().count(b"relue:") == 1 and b"28'\r\n" in f.read_bytes()
+    with pytest.raises(SystemExit):
+        A.marquer_relues(["ex-z"], tmp_path)
+
+
 # ------------------------------------------- fusion AoutLicenceMath (anki_connect, sans réseau)
 def test_cible_fusion_aoutlicence():
     import anki_connect as AC
