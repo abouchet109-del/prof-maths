@@ -1315,3 +1315,60 @@
     Q1a: 'intervertir la double somme (1 ≤ n ≤ k) : corrigé lu'
     Q1b: 'somme double sur 1 ≤ i < k : corrigé lu'
     Q2: indices ; φ(x)=e^(-x)/(1-1/e), pas redonnée exactement
+- date: 2026-12-28
+  exercice: mod-td1-ex04
+  resultat: aide
+  palier_aide: 3
+  note: 'Seul : absurde, G_{X+Y}=G_X G_Y, coefficients. Donné : convolution, indices 2, 12, 7, puis la minoration de P(S=7)'
+- date: 2026-12-28
+  exercice: mod-td1-ex09
+  resultat: aide
+  palier_aide: 3
+  note: Q1 presque tranché par l'utilisateur. Formule du DL, réduction au même dénominateur et Cesàro donnés
+  questions:
+    Q1: presque
+    Q2: aide
+    Q3: aide
+    Q4: aide
+    Q5: aide
+    Q6: reussi
+  points:
+    Q1: manquait l'hypothèse P(Z1=1)<1
+    Q2: 'léger : écrivait 1-φ(u_{n-1}), corrigé après une question'
+    Q3: DL de φ en 1 à l'ordre 2, avec les signes
+    Q4: réduire 1/u_{n+1}-1/u_n au même dénominateur
+    Q5: Cesàro non connu ; o(1) sommés confondus avec o(n)
+- date: 2026-12-28
+  exercice: mod-td2-ex10
+  resultat: aide
+  palier_aide: 4
+  note: 'Q1 réussi tranché par l''utilisateur (Claude : presque) ; appelait (a_n,b_n) la chaîne, c''est sa loi'
+  questions:
+    Q1: reussi
+    Q2: aide
+  points:
+    Q2: point fixe, limite et π=πP lus dans la correction
+- date: 2026-12-28
+  exercice: mod-td2-ex08
+  resultat: aide
+  palier_aide: 3
+  note: Probabilités composées et choix μ0=π donnés
+  questions:
+    Q1: aide
+    Q2: aide
+  points:
+    Q1: p=N (pas N+1), conditionner par X_n=x, probabilités composées
+    Q2: prendre μ0=π, puis appliquer Q1 ; Cesàro donne seulement ≥0
+- date: 2026-12-28
+  exercice: mod-td2-ex03
+  resultat: aide
+  palier_aide: 4
+  note: Méthode de la limite trouvée seul ; calcul de Q2 lu
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: aide
+  points:
+    Q1: 'léger : matrice non écrite par toi, lue dans la correction'
+    Q2: 'calcul n=3 et n=100 lu : terme général avec a0=1'
+    Q3: a_n-ℓ tend vers 0 (pas a_n), a0 quelconque

@@ -179,7 +179,7 @@ notions:
       extrait: 'Ouvert d''une distance : en tout point une boule incluse ; l''ouvert est la réunion de ces boules'
     maj: '2026-12-27'
   topo-n-0015:
-    niveau: fragile
+    niveau: tenue
     vision: d(A,B) = inf des d(a,b) ; pense qu'il faut calculer l'inf exactement, pas qu'il suffit d'une suite de couples
     liens: []
     liens_manquants:
@@ -196,7 +196,7 @@ notions:
       statut: reparee
     - date: 2026-11-21
       texte: 'ex08 : U_n décrit comme une boule centrée en x de rayon 1/n ; c''est {x : d(x,F)<1/n}, réunion des boules B(y,1/n), y dans F'
-      statut: ouverte
+      statut: reparee
     preuves:
     - date: 2026-11-08
       source: exercice
@@ -222,7 +222,11 @@ notions:
       exercice: topo-td2-ex07
       extrait: Q2 et Q3 lues en correction ; Q1 dit faite avec les suites, rédaction non vue
       verdict: partiel
-    maj: 2026-12-08
+    - date: '2026-12-28'
+      source: cours
+      verdict: juste
+      extrait: d(x,F) et d(A,B) par inf ; U_n = réunion des B(y,1/n), y dans F, ouvert par réunion quelconque
+    maj: '2026-12-28'
   topo-n-0022:
     niveau: fragile
     vision: adhérence = plus petit fermé ; il connaît 5 caractérisations mais ne sait pas laquelle utiliser
@@ -351,11 +355,11 @@ notions:
       source: cours
       extrait: conjecture fausse sur la densité et l'intérieur ; corrigée par le contre-exemple R ; bon usage de Prop. 9 pour int(R\Q)
       verdict: partiel
-    - date: '2026-12-27'
-      source: annexe
-      verdict: juste
-      extrait: Q et les irrationnels sont denses dans R
-    maj: '2026-12-27'
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: 'boules et séparable justes ; A dense : dit int A vide puis int(X\A), bien réexpliqué ; g non nulle : conclut que g ne s''annule jamais'
+    maj: '2026-12-28'
   topo-n-0023:
     niveau: fragile
     vision: 'int(A^c) = X \ adhérence(A) : complémentaire de l''adhérence = intérieur du complémentaire'
@@ -363,7 +367,10 @@ notions:
     - vers: topo-n-0028
       texte: l'identité sert à montrer que A union int(A^c) est dense
     liens_manquants: []
-    confusions: []
+    confusions:
+    - date: '2026-12-28'
+      texte: 'passage au complémentaire d''une inclusion : ne la renverse pas (A inclus dans F équivaut à X\F inclus dans X\A) ; écrit les ouverts contenant A au lieu des ouverts inclus dans X\A'
+      statut: ouverte
     preuves:
     - date: 2026-11-08
       source: exercice
@@ -382,7 +389,15 @@ notions:
       source: annexe
       verdict: juste
       extrait: int(Q) = R privé de l'adhérence des irrationnels = vide
-    maj: '2026-12-27'
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: int(R\Q) = R privé de l'adhérence de Q = vide
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: deux formules (après reprise) ; preuve par intersection des fermés et De Morgan juste ; bloque sur A inclus dans F => F^c inclus dans A^c
+    maj: '2026-12-28'
   topo-n-0003:
     niveau: tenue
     vision: stabilité par intersection finie seulement ; l'intersection des ]-1/n,1/n[ vaut {0}, qui n'est pas ouvert
@@ -933,7 +948,11 @@ notions:
       source: cours
       verdict: juste
       extrait: 'à froid : indépendance, s^(X+Y)=s^X s^Y, lemme des coalitions puis E du produit = produit des E ; cite aussi la convolution'
-    maj: '2026-12-24'
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: 'Ex4 : G_{X+Y}=G_X G_Y posé seul (parlait de séries : ce sont des polynômes)'
+    maj: '2026-12-28'
   mod-n-0005:
     niveau: fragile
     vision: E[X]=phi'(1) et Var = phi''(1)+phi'(1)-phi'(1)^2 ; moment d'ordre k fini <=> phi de classe C^k sur [0,1]
@@ -1141,6 +1160,9 @@ notions:
     - date: 2026-12-03
       texte: 'preuve de int A U int B inclus dans int(A U B) : raisonne sur les points et conclut dans A U B au lieu de int(A U B) (deux fois) ; la croissance int A inclus dans int(A U B) n''est trouvée qu''après indication'
       statut: ouverte
+    - date: '2026-12-28'
+      texte: 'preuve de int A U int B dans int(A U B) : bloque à froid sur les points ; comprend après « int F contient tout ouvert inclus dans F »'
+      statut: ouverte
     preuves:
     - date: 2026-11-19
       source: cours
@@ -1158,9 +1180,13 @@ notions:
       source: cours
       extrait: contre-exemple [0,1] et [1,2] seul, calcule les trois ensembles ; ouverts ]0,1[,]1,2[ donnent l'égalité (expliqué)
       verdict: juste
-    maj: 2026-12-03
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: int = réunion des ouverts inclus ; croissance prouvée après l'idée ; inclusion de l'union bloquée à froid
+    maj: '2026-12-28'
   topo-n-0025:
-    niveau: fragile
+    niveau: tenue
     vision: frontière = adhérence privée de l'intérieur ; adh(A) = int A U frontière (union disjointe)
     liens: []
     liens_manquants: []
@@ -1178,7 +1204,15 @@ notions:
       source: cours
       extrait: 'à froid : Fr(Q) = adh \ int = R \ vide = R ; avait d''abord dit « vide » puis recalculé par la définition'
       verdict: juste
-    maj: 2026-12-08
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: 'fermé d''intérieur vide : ses points sont sur la frontière'
+    - date: '2026-12-28'
+      source: cours
+      verdict: juste
+      extrait: 'adhérence privée de l''intérieur ; frontière de [0,1[ = {0,1}, de Q = R (après un Q) ; A et son complémentaire : tout voisinage rencontre les deux'
+    maj: '2026-12-28'
   topo-n-0047:
     niveau: fragile
     vision: 'Voisinages : sent que sa formulation cloche, sans la retrouver.'
@@ -1239,7 +1273,11 @@ notions:
       source: annexe
       verdict: partiel
       extrait: 'En passant : distance continue, donc complémentaire de la boule fermée ouvert ; idée juste, sans détail.'
-    maj: '2026-12-26'
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: 'g continue : {g=0} image réciproque du fermé {0} donc fermé, {g!=0} image réciproque d''un ouvert donc ouvert (après un premier ''fermé'')'
+    maj: '2026-12-28'
   topo-n-0090:
     niveau: recitee
     vision: dans R^2, compact = fermé borné ; la diagonale n'est pas bornée donc pas compacte
@@ -1507,6 +1545,9 @@ notions:
     - date: '2026-12-03'
       texte: 'dit « m>1 : extinction strictement positive » (faux si P(X=0)=0) et oublie m=1 avec X=1 p.s.'
       statut: ouverte
+    - date: '2026-12-28'
+      texte: conclut à l'extinction quand m=1 sans l'hypothèse P(Z1=1)<1
+      statut: ouverte
     preuves:
     - date: '2026-12-03'
       source: cours
@@ -1529,7 +1570,12 @@ notions:
       source: cours
       extrait: théorème et preuve par la limite justes à froid, sens des inégalités corrigés seul
       verdict: juste
-    maj: '2026-12-07'
+    - date: '2026-12-28'
+      source: exercice
+      exercice: mod-td1-ex09
+      verdict: partiel
+      extrait: 'Ex9 Q1 : bonne idée (extinction p.s. si m=1), sans vérifier P(Z1=1)<1'
+    maj: '2026-12-28'
   mod-n-0006:
     niveau: inconnue
     vision: 'G''(1)=E[X] : dérivation terme à terme dans le rayon ; voit seul que s=1 est au bord (R=1) ; sait qu''il faut la convergence uniforme de la série des dérivées sur [0,1]'
@@ -1687,7 +1733,7 @@ notions:
       verdict: juste
     maj: 2026-12-03
   topo-n-0024:
-    niveau: fragile
+    niveau: tenue
     vision: 'adh(A U B)=adh A U adh B (égalité) et adh(A inter B) inclus dans adh A inter adh B (inclusion), dualité avec l''intérieur par complémentaire (Prop. 9) ; contre-exemple : deux ouverts qui se touchent ]0,1[ et ]1,2['
     liens:
     - vers: topo-n-0020
@@ -1698,7 +1744,7 @@ notions:
     confusions:
     - date: 2026-12-03
       texte: 'contre-exemple de adh(A inter B) strictement inclus dans adh A inter adh B : propose ]0,1[ et ]1/2,2[ (égalité) avant d''avoir deux ensembles qui se touchent sans point commun'
-      statut: ouverte
+      statut: reparee
     preuves:
     - date: 2026-12-03
       source: cours
@@ -1709,7 +1755,11 @@ notions:
       exercice: topo-uvsq-td2-ex10q1
       extrait: 'f(adh A) inclus dans adh f(A) : correction demandée après un indice'
       verdict: faux
-    maj: 2026-12-08
+    - date: '2026-12-28'
+      source: cours
+      verdict: juste
+      extrait: 'adh(A U B) = union, adh(A inter B) inclus ; ]0,1[ et ]1,2[ : adh du vide vide, intersection des adhérences {1} (après un 0,2)'
+    maj: '2026-12-28'
   mesure-n-0038:
     niveau: fragile
     vision: μ(∪A_n) ≤ Σ μ(A_n) pour une suite dénombrable ; la σ-additivité donne l'égalité pour des disjoints ; l'écart vient des chevauchements (μ(A∩B)>0)
@@ -1882,7 +1932,11 @@ notions:
       exercice: mod-td2-ex06
       extrait: vérifie les trois matrices seul
       verdict: juste
-    maj: '2026-12-07'
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: 'lignes de somme 1 (après avoir dit la somme sur x, bien réexpliqué : x fixé, somme sur y)'
+    maj: '2026-12-28'
   mod-n-0022:
     niveau: fragile
     vision: '« la mesure, c''est la loi » : un élément de P(E) = les poids de la loi d''une variable à valeurs dans E ; les lignes de P en sont'
@@ -1938,7 +1992,11 @@ notions:
       source: cours
       extrait: enchaînement X_n, loi, matrice compris après plusieurs reprises
       verdict: partiel
-    maj: '2026-12-07'
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: 'propriété de Markov homogène écrite : conditionnement par le passé = par le dernier état = P(a,b)'
+    maj: '2026-12-28'
   mod-n-0028:
     niveau: fragile
     vision: P^k est la puissance de la matrice ; µ_n = µ_0 P^n
@@ -1959,20 +2017,32 @@ notions:
       exercice: mod-td2-ex04
       extrait: P_3(X_2=6)=7/72 et P_1(X_2=7)=5/16 justes
       verdict: juste
-    maj: '2026-12-07'
+    - date: '2026-12-28'
+      source: annexe
+      verdict: partiel
+      extrait: 'Ex8 : absurde puis p=N+1, conditionnait par l''état avant y au lieu de X_n=x'
+    maj: '2026-12-28'
   mod-n-0032:
     niveau: fragile
     vision: pas irréductible dès que plusieurs classes (deux récurrentes, une transitoire)
     liens: []
     liens_manquants: []
-    confusions: []
+    confusions:
+    - date: '2026-12-28'
+      texte: irréductible pris pour « un seul état récurrent » au lieu d'une seule classe (x→y pour tous x,y)
+      statut: ouverte
     preuves:
     - date: '2026-12-07'
       source: exercice
       exercice: mod-td2-ex04
       extrait: conclut « pas irréductible » avec la bonne raison
       verdict: juste
-    maj: '2026-12-07'
+    - date: '2026-12-28'
+      source: exercice
+      exercice: mod-td2-ex08
+      verdict: partiel
+      extrait: 'A dit : irréductible = un seul état récurrent ; corrigé aussitôt (une seule classe)'
+    maj: '2026-12-28'
   mod-n-0033:
     niveau: fragile
     vision: récurrents / transitoires lus sur le graphe
@@ -1985,7 +2055,11 @@ notions:
       exercice: mod-td2-ex06
       extrait: états récurrents et transitoires justes sur trois matrices
       verdict: juste
-    maj: '2026-12-07'
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: 'récurrent (fini) : pour tout y tel que x->y, on a y->x'
+    maj: '2026-12-28'
   mod-n-0035:
     niveau: fragile
     vision: repère les états transitoires ; ne présente pas les classes
@@ -2033,7 +2107,10 @@ notions:
     vision: unique « parce que une seule classe, tous récurrents, pas de transitoire »
     liens: []
     liens_manquants: []
-    confusions: []
+    confusions:
+    - date: '2026-12-28'
+      texte: positivité de pi cherchée par la limite de Cesàro, qui ne donne que >=0 ; partir de pi=pi P^k
+      statut: ouverte
     preuves:
     - date: '2026-12-07'
       source: exercice
@@ -2044,7 +2121,12 @@ notions:
       source: question
       extrait: unicité justifiée par la classe unique ; ajoute « pas de transitoire », qui n'est pas nécessaire
       verdict: juste
-    maj: '2026-12-07'
+    - date: '2026-12-28'
+      source: exercice
+      exercice: mod-td2-ex08
+      verdict: partiel
+      extrait: 'Ex8 Q2 (positivité de pi) : partait sur Cesàro, puis terminé après l''indice mu0=pi'
+    maj: '2026-12-28'
   topo-n-0010:
     niveau: fragile
     vision: boule unité de d_inf = carré ouvert de côté 2 (les deux coordonnées dans ]-1,1[) ; d_1 = somme des valeurs absolues
@@ -2758,7 +2840,11 @@ notions:
       source: question
       verdict: partiel
       extrait: Beppo-Levi sur |f_n| juste ; « finie p.p. » manque
-    maj: '2026-12-22'
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: 'donne les deux cas : termes positifs, ou somme des intégrales de |f_n| finie, alors interversion'
+    maj: '2026-12-28'
   mesure-n-0106:
     niveau: recitee
     vision: 'hypothèses : mesurable en x, continue en u0 p.p., dominée'
@@ -2910,7 +2996,7 @@ notions:
       extrait: 'en passant : E de s^X par transfert, existence par convergence absolue ; formule générale non énoncée'
     maj: '2026-12-24'
   proba-n-0013:
-    niveau: fragile
+    niveau: tenue
     vision: 'en passant : la mesurabilité de X sert à définir la loi (préimages dans la tribu)'
     liens: []
     liens_manquants: []
@@ -2928,7 +3014,11 @@ notions:
       source: annexe
       verdict: juste
       extrait: Dit que la mesurabilité est ce qui fait que l'image réciproque de A est un événement, donc que la loi est définie.
-    maj: '2026-12-26'
+    - date: '2026-12-28'
+      source: cours
+      verdict: juste
+      extrait: 'application mesurable, sert à définir la loi ; {1,2,3} avec tribu grossière : X(w)=w non mesurable ; X^-1(B) dans A pour tout B de la tribu d''arrivée (précisé)'
+    maj: '2026-12-28'
   topo-n-0004:
     niveau: tenue
     vision: 'à froid : complémentaire ouvert, vide et X ouverts et fermés, ]0,1] ni l''un ni l''autre ; puis « fermé = points isolés et d''accumulation »'
@@ -3267,11 +3357,11 @@ notions:
       extrait: Écrit la loi à valeurs 0 ou 2 comme 2 fois une Bernoulli de paramètre 1/2
     maj: '2026-12-27'
   proba-n-0026:
-    niveau: fragile
+    niveau: tenue
     vision: éléments x tels que P(]x-e,x+e[) > 0 pour tout e > 0 ; support discret pas forcément fermé
     confusions:
     - date: '2026-12-27'
-      statut: ouverte
+      statut: reparee
       texte: 'exclut les bornes d''un support de loi à densité (0 pour 1/X²) : un tel support est fermé'
     preuves:
     - date: '2026-12-27'
@@ -3279,7 +3369,11 @@ notions:
       exercice: pro-td2-ex05
       verdict: partiel
       extrait: valeurs des supports justes, mais 0 exclu pour 1/X² et bornes ouvertes ; 1/(1+X) donné ]1,+inf[ ; redit la définition juste après explication
-    maj: '2026-12-27'
+    - date: '2026-12-28'
+      source: cours
+      verdict: juste
+      extrait: 'Y=e^-E : support [0,1] car fermé ; P et non f dans la définition (lapsus) ; f(x0)>0 et f continue en x0 entraîne x0 dans S, sens unique'
+    maj: '2026-12-28'
   proba-n-0034:
     niveau: fragile
     preuves:
@@ -3290,10 +3384,10 @@ notions:
       extrait: 'X² : diverge par équivalent et Riemann ; 4e variable bornée donc espérance finie (limite -1 après question)'
     maj: '2026-12-27'
   proba-n-0037:
-    niveau: fragile
+    niveau: tenue
     confusions:
     - date: '2026-12-27'
-      statut: ouverte
+      statut: reparee
       texte: n'arrive pas à intervertir une double somme à domaine triangulaire (bornes de la somme intérieure)
     preuves:
     - date: '2026-12-27'
@@ -3301,7 +3395,232 @@ notions:
       exercice: pro-td4-ex04
       verdict: faux
       extrait: bloqué sur l'interversion de la double somme 1 ≤ n ≤ k, deux fois ; corrigé lu
-    maj: '2026-12-27'
+    - date: '2026-12-28'
+      source: cours
+      verdict: juste
+      extrait: 'hypothèses justes, positif par Beppo-Lévi ; bornes 0<=n<k trouvées ; k termes redit après un (k-1) : E[N]'
+    maj: '2026-12-28'
+  mesure-n-0050:
+    niveau: fragile
+    vision: 'cas positif : sommes partielles mesurables et croissantes, Beppo-Lévi car l''espérance est une intégrale'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: 'cas positif : sommes partielles mesurables et croissantes, Beppo-Lévi car l''espérance est une intégrale'
+    maj: '2026-12-28'
+  mod-n-0017:
+    niveau: fragile
+    vision: bloque sur {tau>n}={Z_n>=1}, compris après exemple ; au contrôle Markov avec seuil 3 au lieu de 1 ; démo à revoir de son côté
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-28'
+      texte: 'ne traduit pas {tau>n} en {Z_n>=1} (0 absorbant) ; Markov : divise par n au lieu du seuil 1, P(Z_n>=1) <= E[Z_n]=m^n'
+      statut: ouverte
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: bloque sur {tau>n}={Z_n>=1}, compris après exemple ; au contrôle Markov avec seuil 3 au lieu de 1 ; démo à revoir de son côté
+    maj: '2026-12-28'
+  mod-n-0019:
+    niveau: fragile
+    vision: Z_n/m^n, W=0 sur l'extinction ; ignore le sens de la convergence ; au contrôle prend E[W]=0 et en déduit W constante
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-28'
+      texte: 'cas sur-critique : ne retrouve pas E[Z_n/m^n]=1 (E[Z_n]=m^n), donc E[W]=1 ; confond la valeur de W sur l''extinction (0) avec son espérance ; convergence p.s. et L^2 non sue'
+      statut: ouverte
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: Z_n/m^n, W=0 sur l'extinction ; ignore le sens de la convergence ; au contrôle prend E[W]=0 et en déduit W constante
+    maj: '2026-12-28'
+  topo-n-0029:
+    niveau: fragile
+    vision: 'séparable : admet une partie dénombrable dense'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: 'séparable : admet une partie dénombrable dense'
+    maj: '2026-12-28'
+  proba-n-0010:
+    niveau: fragile
+    vision: 'p.s. = P(X!=Y)=0 ; contre-exemple Ber(1/2) et 1-X trouvé seul ; preuve directe : intuition, découpage X=Y / X!=Y donné ; {X dans B} != {Y dans B} justifié'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: 'p.s. = P(X!=Y)=0 ; contre-exemple Ber(1/2) et 1-X trouvé seul ; preuve directe : intuition, découpage X=Y / X!=Y donné ; {X dans B} != {Y dans B} justifié'
+    maj: '2026-12-28'
+  mod-n-0026:
+    niveau: fragile
+    vision: ne savait pas à froid ; redit les hypothèses après le théorème ; trouve P(X_n+1=a|X_n=b)=P(phi(b,U_n+1)=a|X_n=b)
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: ne savait pas à froid ; redit les hypothèses après le théorème ; trouve P(X_n+1=a|X_n=b)=P(phi(b,U_n+1)=a|X_n=b)
+    maj: '2026-12-28'
+  proba-n-0008:
+    niveau: tenue
+    vision: 'application mesurable, sert à définir la loi ; {1,2,3} avec tribu grossière : X(w)=w non mesurable ; X^-1(B) dans A pour tout B de la tribu d''arrivée (précisé)'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: juste
+      extrait: 'application mesurable, sert à définir la loi ; {1,2,3} avec tribu grossière : X(w)=w non mesurable ; X^-1(B) dans A pour tout B de la tribu d''arrivée (précisé)'
+    maj: '2026-12-28'
+  mod-n-0030:
+    niveau: fragile
+    vision: exemple a->b->b juste (n>=1) ; chemin écrit de y vers x puis corrigé ; sans la condition >0 ni la version P^n(x,y)>0
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-28'
+      texte: 'accessibilité x->y : oublie que chaque pas doit avoir P(a_i,a_i+1)>0, et ne donne pas la version matricielle (existe n>=1, P^n(x,y)>0)'
+      statut: ouverte
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: exemple a->b->b juste (n>=1) ; chemin écrit de y vers x puis corrigé ; sans la condition >0 ni la version P^n(x,y)>0
+    maj: '2026-12-28'
+  proba-n-0015:
+    niveau: fragile
+    vision: preuve dénombrabilité complète seul (1/n, n+1 éléments) ; définit discrète par S dénombrable, puis P(S)=1 après l'idée ; au contrôle S=[0,1]
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-28'
+      texte: 'loi discrète : oublie P(S)=1 (S, points de masse >0, est toujours dénombrable) ; confond S avec le support fermé de la loi'
+      statut: ouverte
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: preuve dénombrabilité complète seul (1/n, n+1 éléments) ; définit discrète par S dénombrable, puis P(S)=1 après l'idée ; au contrôle S=[0,1]
+    maj: '2026-12-28'
+  topo-n-0016:
+    niveau: tenue
+    vision: 'voisinage = contient un ouvert contenant x ; intersection de deux prouvée par intersection des ouverts ; infinie : stabilité des ouverts seulement finie'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: juste
+      extrait: 'voisinage = contient un ouvert contenant x ; intersection de deux prouvée par intersection des ouverts ; infinie : stabilité des ouverts seulement finie'
+    maj: '2026-12-28'
+  topo-n-0017:
+    niveau: tenue
+    vision: 'voisinage = contient un ouvert contenant x ; intersection de deux prouvée par intersection des ouverts ; infinie : stabilité des ouverts seulement finie'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: juste
+      extrait: 'voisinage = contient un ouvert contenant x ; intersection de deux prouvée par intersection des ouverts ; infinie : stabilité des ouverts seulement finie'
+    maj: '2026-12-28'
+  proba-n-0014:
+    niveau: fragile
+    vision: 'atomes : union des {p>1/n}, chacun d''au plus n éléments, donc au plus dénombrable'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: annexe
+      verdict: juste
+      extrait: 'atomes : union des {p>1/n}, chacun d''au plus n éléments, donc au plus dénombrable'
+    maj: '2026-12-28'
+  topo-n-0026:
+    niveau: fragile
+    vision: frontière de A = frontière du complémentaire ; les trois ensembles disjoints prouvés ; recouvrement de X non dit
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: frontière de A = frontière du complémentaire ; les trois ensembles disjoints prouvés ; recouvrement de X non dit
+    maj: '2026-12-28'
+  mod-n-0036:
+    niveau: fragile
+    vision: 'récurrent = tout y accessible depuis x renvoie à x ; existence d''un récurrent : ne sait pas, a arrêté le cours là'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: cours
+      verdict: partiel
+      extrait: 'récurrent = tout y accessible depuis x renvoie à x ; existence d''un récurrent : ne sait pas, a arrêté le cours là'
+    maj: '2026-12-28'
+  mod-n-0018:
+    niveau: fragile
+    vision: 'Ex9 : u_n=1-G_n(0), récurrence, limite et E[tau] seul ; DL, 1/u_n et Cesàro avec aide'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: exercice
+      exercice: mod-td1-ex09
+      verdict: partiel
+      extrait: 'Ex9 : u_n=1-G_n(0), récurrence, limite et E[tau] seul ; DL, 1/u_n et Cesàro avec aide'
+    maj: '2026-12-28'
+  mod-n-0041:
+    niveau: fragile
+    vision: 'Ex10 : tirait l''existence de pi d''irréductible apériodique'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2026-12-28'
+      texte: l'existence d'une mesure invariante vient de E fini (Thm 2.5), pas d'irréductible apériodique
+      statut: ouverte
+    preuves:
+    - date: '2026-12-28'
+      source: exercice
+      exercice: mod-td2-ex10
+      verdict: partiel
+      extrait: 'Ex10 : tirait l''existence de pi d''irréductible apériodique'
+    maj: '2026-12-28'
+  mod-n-0049:
+    niveau: fragile
+    vision: 'Ex10/Ex3 : arithmético-géométrique seul ; point fixe et pi=pi P lus dans la correction à l''ex10'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2026-12-28'
+      source: annexe
+      verdict: partiel
+      extrait: 'Ex10/Ex3 : arithmético-géométrique seul ; point fixe et pi=pi P lus dans la correction à l''ex10'
+    maj: '2026-12-28'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'

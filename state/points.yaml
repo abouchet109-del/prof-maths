@@ -75,15 +75,24 @@
   point: '∈ ou ⊂ dans P(A) : Y ∈ P(A) veut dire Y ⊂ A ; comparer deux ensembles de parties en partant d''un Y'
   cree: '2026-12-25'
   statut: ouvert
-  essais: []
+  essais:
+  - date: '2026-12-28'
+    verdict: partiel
+    extrait: 'P(A) dans P(B) si A dans B : bonne idée ; conclut ''appartient'', corrige en ''inclus'', puis dit ''inclus dans B'' au lieu de P(B)'
+  - date: '2026-12-28'
+    verdict: juste
+    extrait: 'précise : ''dans B'' était un raccourci de frappe pour ''dans l''ensemble des parties de B'' ; a corrigé appartient/inclus avec la bonne raison'
 - id: pt-009
   exercice: mes-td2-ex03
   matiere: mesure
   question: Q2
   point: '∈ ou ⊂ avec une tribu : un ensemble mesurable A vérifie A ∈ 𝒜, pas A ⊂ 𝒜 ; et A ⊂ X'
   cree: '2026-12-25'
-  statut: ouvert
-  essais: []
+  statut: acquis
+  essais:
+  - date: '2026-12-28'
+    verdict: juste
+    extrait: 'à froid : {a,b} dans la tribu, inclus dans X, {{a,b}} inclus dans la tribu, tribu incluse dans P(X) : tout juste'
 - id: pt-010
   exercice: pro-td2-ex06
   matiere: proba
@@ -99,7 +108,10 @@
   point: 'Trouver une loi invariante : résoudre πP = π (équations aux bords, puis suite géométrique), puis normaliser à somme 1'
   cree: '2026-12-25'
   statut: ouvert
-  essais: []
+  essais:
+  - date: '2026-12-28'
+    verdict: partiel
+    extrait: pose d'abord P pi, repère l'inversion après question ; milieu et somme justes, les deux équations aux bords fausses ; résolution non finie
 - id: pt-012
   exercice: topo-td2-ex04
   matiere: topologie
@@ -160,6 +172,29 @@
   exercice: pro-td2-ex09
   matiere: proba
   point: 'Découper une probabilité selon les valeurs de ⌊T⌋ : chaque terme est P(Y ≤ x et ⌊T⌋ = k), une intersection à écrire en encadrant T, pas un produit'
+  cree: '2026-12-28'
+  statut: ouvert
+  essais: []
+- id: pt-021
+  exercice: mod-td1-ex04
+  matiere: modelisation
+  point: 'Impossibilité sur une somme : lire les coefficients extrêmes (k=2, 12), puis minorer un coefficient central par les seuls termes extrêmes'
+  cree: '2026-12-28'
+  statut: ouvert
+  essais: []
+- id: pt-022
+  exercice: mod-td1-ex09
+  matiere: modelisation
+  question: Q4
+  point: 'u_{n+1}=f(u_n) avec u_n→0 : DL, limite de 1/u_{n+1}-1/u_n, puis somme télescopique et Cesàro'
+  cree: '2026-12-28'
+  statut: ouvert
+  essais: []
+- id: pt-023
+  exercice: mod-td1-ex09
+  matiere: modelisation
+  question: Q3
+  point: 'DL d''ordre 2 en 1 : f(1-h)=f(1)-h f''(1)+h²/2 f''''(1)+o(h²), avec les signes'
   cree: '2026-12-28'
   statut: ouvert
   essais: []
