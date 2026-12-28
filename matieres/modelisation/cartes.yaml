@@ -1759,97 +1759,109 @@
   tags: [exercice]
 - id: ex-mod-td1-ex04
   exercice: mod-td1-ex04
+  relue: '2026-12-28'
   notion: mod-n-0004
   recto: |-
     <b>Exo mod-td1-ex04 : Dés truqués et somme uniforme</b><br>
     Montrer par les fonctions génératrices qu'il est impossible de « truquer » deux dés cubiques indépendants pour que la somme des deux résultats suive la loi uniforme sur \(\{2,\dots,12\}\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \(G_{X+Y}=G_XG_Y\) ; on obtiendrait un produit de deux polynômes de degré 5 égal à \(\frac1{11}(1+s+\dots+s^{10})\), qui n'a aucune racine réelle.<br>
+    <b>Idée clé :</b> \(G_S=G_XG_Y\), puis identifier les coefficients : ceux de \(s^2\) et \(s^{12}\) valent \(\frac1{11}\), et celui du milieu, \(s^7\), vaut alors au moins \(\frac2{11}\).<br>
     <br>
-    <b>Arguments à écrire absolument :</b> indépendance (produit des fonctions génératrices) ; \(a_6\neq0\) et \(b_6\neq0\) (degré exactement 5) ; un polynôme réel de degré impair a une racine réelle.<br>
+    <b>Arguments à écrire absolument :</b> indépendance (pour \(G_S=G_XG_Y\)) ; \(a_1,b_1,a_6,b_6\) non nuls avant de diviser ; les termes laissés de côté dans \(\mathbb P(S=7)\) sont positifs ; \(x+\frac1x\ge2\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Par l'absurde : \(X,Y\) les résultats des deux dés, \(a_i=\mathbb P(X=i)\), \(b_i=\mathbb P(Y=i)\) pour \(1\le i\le6\), \(S=X+Y\) avec \(\mathbb P(S=k)=\frac1{11}\) pour \(2\le k\le12\) (hypothèse à réfuter).<br>
-    2. Pour \(s\in[0,1]\), \(G_S(s)=G_X(s)\,G_Y(s)\) (Prop. 1.2 : \(X\) et \(Y\) indépendantes).<br>
-    3. \(G_X(s)=sA(s)\) et \(G_Y(s)=sB(s)\), avec \(A(s)=\sum_{i=1}^6a_is^{i-1}\) et \(B(s)=\sum_{i=1}^6b_is^{i-1}\) (définition de la fonction génératrice).<br>
-    4. \(G_S(s)=\frac1{11}\sum_{k=2}^{12}s^k=\frac{s^2}{11}(1+s+\dots+s^{10})\) (loi de \(S\)).<br>
-    5. En divisant par \(s^2\) pour \(s\in\,]0,1]\) :<br>
+    1. Par l'absurde. \(X,Y\) sont les résultats des deux dés, \(a_i=\mathbb P(X=i)\), \(b_i=\mathbb P(Y=i)\) pour \(1\le i\le6\), et \(S=X+Y\). On suppose \(\mathbb P(S=k)=\frac1{11}\) pour \(2\le k\le12\) (loi uniforme sur 11 valeurs).<br>
+    2. \(G_X(s)=\sum_{i=1}^6a_is^i\) et \(G_Y(s)=\sum_{j=1}^6b_js^j\) sont des polynômes (définition de la fonction génératrice ; nombre fini de valeurs).<br>
+    3. Pour \(s\in[0,1]\), \(G_S(s)=G_X(s)\,G_Y(s)\) (Prop. 1.2 : \(X,Y\) à valeurs dans \(\mathbb N\) ✓, indépendantes ✓).<br>
+    4. Avec la loi supposée de \(S\) :<br>
+    \[\Big(\sum_{i=1}^6a_is^i\Big)\Big(\sum_{j=1}^6b_js^j\Big)=\frac1{11}\sum_{k=2}^{12}s^k.\]<br>
+    Deux polynômes égaux en une infinité de points (tout \([0,1]\)) ont les mêmes coefficients.<br>
+    5. À gauche, le coefficient de \(s^k\) est \(\sum_{i+j=k}a_ib_j\) (produit de deux polynômes).<br>
+    6. Pour \(s^2\), seul \(i=j=1\) convient ; pour \(s^{12}\), seul \(i=j=6\) :<br>
+    \[a_1b_1=\frac1{11},\qquad a_6b_6=\frac1{11}.\]<br>
+    Donc \(a_1,b_1,a_6,b_6\) sont non nuls, et même \(\gt0\) (ce sont des probabilités).<br>
+    7. Pour \(s^7\), les couples sont \((i,7-i)\), \(1\le i\le6\). On garde \(i=1\) et \(i=6\), les quatre autres termes sont positifs ou nuls :<br>
+    \[\frac1{11}=\sum_{i=1}^6a_ib_{7-i}\ge a_1b_6+a_6b_1.\]<br>
+    8. \(a_1=\frac1{11b_1}\) et \(a_6=\frac1{11b_6}\) (étape 6). On pose \(x=\frac{b_6}{b_1}\gt0\) :<br>
+    \[a_1b_6+a_6b_1=\frac1{11}\Big(\frac{b_6}{b_1}+\frac{b_1}{b_6}\Big)=\frac1{11}\Big(x+\frac1x\Big).\]<br>
+    9. \(x+\frac1x-2=\frac{(x-1)^2}x\ge0\) (car \(x\gt0\)), donc \(a_1b_6+a_6b_1\ge\frac2{11}\).<br>
+    10. Les étapes 7 et 9 donnent \(\frac1{11}\ge\frac2{11}\) : absurde. De tels dés n'existent pas.<br>
+    <br>
+    <b>Autre méthode (par les racines) :</b><br>
+    a. On factorise \(G_X(s)=sA(s)\) et \(G_Y(s)=sB(s)\), avec \(A(s)=\sum_{i=1}^6a_is^{i-1}\) et \(B(s)=\sum_{i=1}^6b_is^{i-1}\). En divisant l'égalité de l'étape 4 par \(s^2\) :<br>
     \[A(s)B(s)=\frac1{11}(1+s+\dots+s^{10}).\]<br>
-    Deux polynômes égaux en une infinité de points sont égaux : l'égalité vaut pour tout \(s\in\mathbb R\).<br>
-    6. Coefficient de \(s^{10}\) : \(a_6b_6=\frac1{11}\), donc \(a_6\neq0\) et \(b_6\neq0\) : \(A\) est de degré exactement 5 (identification des coefficients).<br>
-    7. \(A\) est réel, de degré impair, de coefficient dominant \(a_6\gt0\) : il tend vers \(-\infty\) en \(-\infty\) et vers \(+\infty\) en \(+\infty\), donc il a une racine réelle \(r\) (théorème des valeurs intermédiaires : \(A\) continu ✓).<br>
-    8. Alors \(1+r+\dots+r^{10}=11A(r)B(r)=0\) (étape 5). En \(r=1\) la somme vaut \(11\neq0\), donc \(r\neq1\) et \(\frac{r^{11}-1}{r-1}=0\) (somme géométrique), soit \(r^{11}=1\).<br>
-    9. \(t\mapsto t^{11}\) est strictement croissante sur \(\mathbb R\), donc \(r=1\) : contradiction. De tels dés n'existent pas.<br>
+    Elle est vraie pour \(s\in\,]0,1]\), donc pour tout \(s\in\mathbb R\) (polynômes égaux en une infinité de points).<br>
+    b. \(a_6\neq0\) (étape 6), donc \(A\) est de degré exactement 5, impair, avec \(a_6\gt0\) : \(A\to-\infty\) en \(-\infty\) et \(A\to+\infty\) en \(+\infty\). \(A\) étant continu, il a une racine réelle \(r\) (théorème des valeurs intermédiaires).<br>
+    c. Alors \(1+r+\dots+r^{10}=11A(r)B(r)=0\). Or cette somme vaut \(11\) en \(r=1\), donc \(r\neq1\), et elle vaut \(\frac{r^{11}-1}{r-1}\) (somme géométrique) : \(r^{11}=1\).<br>
+    d. \(t\mapsto t^{11}\) est strictement croissante sur \(\mathbb R\), donc \(r=1\) : contradiction.<br>
     <br>
-    <b>Autre méthode (sur les coefficients) :</b><br>
-    a. \(\mathbb P(S=2)=a_1b_1=\frac1{11}\) et \(\mathbb P(S=12)=a_6b_6=\frac1{11}\) : \(a_1,b_1,a_6,b_6\) sont non nuls.<br>
-    b. \(\frac1{11}=\mathbb P(S=7)=\sum_{i=1}^6a_ib_{7-i}\ge a_1b_6+a_6b_1\) (indépendance ; termes positifs).<br>
-    c. \(a_1=\frac1{11b_1}\), \(a_6=\frac1{11b_6}\) (étape a), donc avec \(x=\frac{b_6}{b_1}\gt0\) :<br>
-    \[a_1b_6+a_6b_1=\frac1{11}\Big(x+\frac1x\Big)\ge\frac2{11},\]<br>
-    car \(x+\frac1x-2=\frac{(x-1)^2}x\ge0\).<br>
-    d. On aurait \(\frac1{11}\ge\frac2{11}\) : contradiction.<br>
-    <br>
-    <b>Piège :</b> ne pas supposer les deux dés identiques ; les coefficients extrêmes ne suffisent pas, il faut un coefficient central.<br>
-    <b>Coquilles / points d'attention :</b> \(G_X\) et \(G_Y\) sont des polynômes, pas des séries ; \(a_1=\frac1{11b_1}\), pas \(\frac{b_1}{11}\).
+    <b>Piège :</b> ne pas supposer les deux dés identiques ; les coefficients extrêmes ne suffisent pas, il faut celui du milieu.<br>
+    <b>Coquilles / points d'attention :</b> regarder les indices 2, 12, puis 7 ; \(G_X\) et \(G_Y\) sont des polynômes, pas des séries ; \(a_1=\frac1{11b_1}\), pas \(\frac{b_1}{11}\).
   source: 'Énoncé : modelisation/td/td1-galton-watson.pdf p.1 (Ex 4). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Carte créée le 2026-12-28 pour un exercice fait le 2026-12-28.'
   chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
   priorite: 1
   tags: [exercice]
 - id: ex-mod-td1-ex09
   exercice: mod-td1-ex09
+  relue: '2026-12-28'
   notion: mod-n-0018
   recto: |-
     <b>Exo mod-td1-ex09 : Cas critique, temps d'extinction d'espérance infinie</b><br>
-    \((Z_n)\) processus de Galton-Watson (\(Z_0=1\)), \(\varphi\) la fonction génératrice de \(Z_1\), \(m=\varphi'(1)=1\), \(\varphi''(1^-)\) existe (finie), \(\mathrm{Var}(Z_1)\neq0\). On pose \(\tau=\inf\{n\ge0:Z_n=0\}\) et \(u_n=\mathbb P(\tau\gt n)\).<br>
-    1. \(\tau\) est fini p.s. 2. Écrire \(u_n\) avec \(G_n(0)\) (\(G_n\) fonction génératrice de \(Z_n\)) et une récurrence. 3. \(\lim u_n\), puis développement d'ordre 2 dans la récurrence. 4. \(\frac1{u_{n+1}}-\frac1{u_n}\sim\frac{\varphi''(1^-)}2\). 5. \(u_n\sim\frac2{\varphi''(1^-)\,n}\). 6. \(\mathbb E[\tau]=+\infty\).<br>
+    \((Z_n)\) processus de Galton-Watson (\(Z_0=1\)), \(\varphi\) la fonction génératrice de \(Z_1\), \(m=\varphi'(1)=1\), \(Z_1\) admet un moment d'ordre 2 (donc \(\varphi''(1^-)\) existe), \(\mathrm{Var}(Z_1)\neq0\). On pose \(\tau=\inf\{n\ge0:Z_n=0\}\) et \(u_n=\mathbb P(\tau\gt n)\).<br>
+    1. Justifier que \(\tau\) est fini p.s. 2. Écrire \(u_n\) avec \(G_n(0)\) (\(G_n\) fonction génératrice de \(Z_n\)) et en déduire une récurrence sur \((u_n)\). 3. \(\lim u_n\), puis développement limité d'ordre 2 dans la récurrence. 4. Montrer : \(\frac1{u_{n+1}}-\frac1{u_n}\sim\frac{\varphi''(1^-)}2\). 5. En déduire : \(u_n\sim\frac2{\varphi''(1^-)\,n}\). 6. Montrer : \(\mathbb E[\tau]=+\infty\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \(u_{n+1}=1-\varphi(1-u_n)\) ; développer en 1 à l'ordre 2, passer à \(1/u_n\), puis Cesàro.<br>
+    <b>Idée clé :</b> \(u_{n+1}=1-\varphi(1-u_n)\) ; développer \(\varphi\) en 1 à l'ordre 2, passer à \(1/u_n\), puis Cesàro.<br>
     <br>
-    <b>Arguments à écrire absolument :</b> \(\mathbb P(Z_1=1)\lt1\) ; \(u_n\gt0\) ; \(u_n\to0\) ; \(\varphi\) de classe \(\mathcal C^2\) jusqu'en 1 ; Cesàro ; comparaison de séries à termes positifs.<br>
+    <b>Arguments à écrire absolument :</b> \(\mathbb P(Z_1=1)\lt1\) (Q1) ; \(u_n\gt0\) avant de diviser ; \(u_n\to0\) avant de développer ; \(\varphi\) de classe \(\mathcal C^2\) jusqu'en 1 ; hypothèse de Cesàro : la suite converge ; séries à termes positifs (Q6).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    On note \(p_k=\mathbb P(Z_1=k)\) et \(\sigma^2=\varphi''(1^-)\). Comme \(\varphi''(1^-)=\mathbb E[Z_1(Z_1-1)]=\mathbb E[Z_1^2]-1=\mathrm{Var}(Z_1)\) (Prop. 1.3 et \(m=1\)), on a \(\sigma^2\gt0\).<br>
+    On note \(\sigma^2=\varphi''(1^-)\). C'est la variance : \(\mathrm{Var}(Z_1)=\varphi''(1)+\varphi'(1)-\varphi'(1)^2=\varphi''(1)\) (Prop. 1.3 et \(\varphi'(1)=1\)). Donc \(\sigma^2\gt0\) (hypothèse : variance non nulle).<br>
     <b>Question 1.</b><br>
-    1. \(\mathrm{Var}(Z_1)\neq0\), donc \(\mathbb P(Z_1=1)\lt1\), et il existe \(k\ge2\) avec \(p_k\gt0\) (sinon \(Z_1\in\{0,1\}\) avec \(\mathbb E[Z_1]=1\), donc \(Z_1=1\) p.s.).<br>
-    2. Pour \(s\in[0,1[\) : \(\varphi'(s)=\sum_{k\ge1}kp_ks^{k-1}\lt\sum_{k\ge1}kp_k=1\) (le terme d'indice \(k\ge2\) avec \(p_k\gt0\) est strictement diminué).<br>
-    3. \(h(s)=\varphi(s)-s\) est continue sur \([0,1]\), \(h'\lt0\) sur \([0,1[\) et \(h(1)=0\) : donc \(h\gt0\) sur \([0,1[\).<br>
-    4. La seule solution de \(\varphi(s)=s\) dans \([0,1]\) est 1, donc la probabilité d'extinction vaut 1 (Thm 1.1). L'extinction est \(\{\tau\lt\infty\}\).<br>
+    1. Si on avait \(\mathbb P(Z_1=1)=1\), \(Z_1\) serait constante p.s. et sa variance serait nulle. Donc \(\mathbb P(Z_1=1)\lt1\).<br>
+    2. \(\mathbb P(\text{extinction})=1\) (Cor. 1.1 (2) : \(m=1\le1\) ✓, \(\mathbb P(Z_1=1)\lt1\) ✓).<br>
+    3. L'extinction est l'événement « il existe \(n\) avec \(Z_n=0\) », c'est-à-dire \(\{\tau\lt\infty\}\) (définition de \(\tau\)) : \(\tau\) est fini p.s.<br>
     <b>Question 2.</b><br>
-    5. \(Z_n=0\) entraîne \(Z_{n+1}=0\) (somme vide). Donc \(\{\tau\gt n\}=\{Z_n\neq0\}\) et \(u_n=1-G_n(0)\).<br>
-    6. \(G_{n+1}=\varphi\circ G_n\) (Prop. 1.5), donc \(1-u_{n+1}=\varphi(1-u_n)\) :<br>
-    \[u_{n+1}=1-\varphi(1-u_n),\qquad u_0=1.\]<br>
+    4. Si \(Z_n=0\), alors \(Z_{n+1}=0\) (somme vide). Donc \(\tau\gt n\) équivaut à \(Z_n\neq0\) : si \(Z_n\neq0\), aucun \(Z_k\) avec \(k\le n\) n'est nul.<br>
+    5. \(\mathbb P(Z_n=0)=G_n(0)\) (définition de la fonction génératrice), donc \(u_n=1-G_n(0)\).<br>
+    6. \(G_{n+1}=\varphi\circ G_n\) (Prop. 1.5), donc \(G_{n+1}(0)=\varphi(G_n(0))\), soit \(1-u_{n+1}=\varphi(1-u_n)\) :<br>
+    \[u_{n+1}=1-\varphi(1-u_n),\qquad u_0=1-G_0(0)=1.\]<br>
     <b>Question 3.</b><br>
-    7. Les événements \(\{\tau\gt n\}\) décroissent, d'intersection \(\{\tau=\infty\}\) : \(u_n\to\mathbb P(\tau=\infty)=0\) (continuité monotone, puis Q1).<br>
-    8. \(u_n\gt0\) : \(\mathbb E[Z_n]=m^n=1\) (Prop. 1.4), donc \(Z_n\) n'est pas nul p.s.<br>
-    9. \(\varphi''(s)=\sum_{k\ge2}k(k-1)p_ks^{k-2}\), à termes positifs, de somme finie en \(s=1\) (hypothèse) : convergence normale sur \([0,1]\), donc \(\varphi\) est \(\mathcal C^2\) sur \([0,1]\).<br>
-    10. Taylor-Young en 1, avec \(\varphi(1)=1\), \(\varphi'(1)=1\), \(\varphi''(1)=\sigma^2\), quand \(h\to0^+\) :<br>
+    7. Les événements \(\{\tau\gt n\}\) décroissent et leur intersection est \(\{\tau=\infty\}\). Donc \(u_n\to\mathbb P(\tau=\infty)=0\) (continuité monotone décroissante, puis question 1).<br>
+    8. \(u_n\gt0\) pour tout \(n\) : \(\mathbb E[Z_n]=m^n=1\) (Prop. 1.4), donc \(Z_n\) n'est pas nul p.s., et \(u_n=\mathbb P(Z_n\neq0)\gt0\).<br>
+    9. \(\varphi\) est de classe \(\mathcal C^2\) sur \([0,1]\) (Prop. 1.3 : \(Z_1\) a un moment d'ordre 2 ✓).<br>
+    10. Taylor-Young en 1 à l'ordre 2 (\(\varphi\) de classe \(\mathcal C^2\) ✓), avec \(\varphi(1)=1\), \(\varphi'(1)=1\), \(\varphi''(1)=\sigma^2\). Quand \(h\to0^+\) :<br>
     \[\varphi(1-h)=1-h+\frac{\sigma^2}2h^2+o(h^2).\]<br>
-    11. Avec \(h=u_n\to0\) :<br>
+    11. On prend \(h=u_n\), permis car \(u_n\to0\) et \(u_n\gt0\). Alors \(u_{n+1}=1-\varphi(1-u_n)\) donne :<br>
     \[u_{n+1}=u_n-\frac{\sigma^2}2u_n^2+o(u_n^2).\]<br>
     <b>Question 4.</b><br>
-    12. En divisant par \(u_n\gt0\) : \(\frac{u_{n+1}}{u_n}=1-\frac{\sigma^2}2u_n+o(u_n)\to1\).<br>
-    13. En réduisant au même dénominateur :<br>
+    12. On divise par \(u_n\gt0\) : \(\frac{u_{n+1}}{u_n}=1-\frac{\sigma^2}2u_n+o(u_n)\to1\) (car \(u_n\to0\)). Donc aussi \(\frac{u_n}{u_{n+1}}\to1\).<br>
+    13. On réduit au même dénominateur, puis on remplace \(u_n-u_{n+1}=\frac{\sigma^2}2u_n^2+o(u_n^2)\) (étape 11) :<br>
     \[\frac1{u_{n+1}}-\frac1{u_n}=\frac{u_n-u_{n+1}}{u_nu_{n+1}}=\Big(\frac{\sigma^2}2+o(1)\Big)\frac{u_n}{u_{n+1}}.\]<br>
-    14. Le membre de droite tend vers \(\frac{\sigma^2}2\neq0\) (étape 12), ce qui donne l'équivalent demandé.<br>
+    14. Le membre de droite tend vers \(\frac{\sigma^2}2\) (étape 12). Cette limite est non nulle, donc c'est un équivalent : \(\frac1{u_{n+1}}-\frac1{u_n}\sim\frac{\sigma^2}2\).<br>
     <b>Question 5.</b><br>
-    15. \(v_k=\frac1{u_{k+1}}-\frac1{u_k}\to\frac{\sigma^2}2\), donc \(\frac1n\sum_{k=0}^{n-1}v_k\to\frac{\sigma^2}2\) (Cesàro : suite convergente, les moyennes ont la même limite).<br>
-    16. La somme est télescopique : \(\sum_{k=0}^{n-1}v_k=\frac1{u_n}-\frac1{u_0}=\frac1{u_n}-1\).<br>
-    17. Donc \(\frac1{nu_n}-\frac1n\to\frac{\sigma^2}2\), et comme \(\frac1n\to0\), \(\frac1{nu_n}\to\frac{\sigma^2}2\neq0\). Par passage à l'inverse :<br>
-    \[u_n\sim\frac2{\sigma^2n}.\]<br>
+    15. On pose \(v_k=\frac1{u_{k+1}}-\frac1{u_k}\). La suite \((v_k)\) converge vers \(\frac{\sigma^2}2\) (question 4) ✓, donc ses moyennes ont la même limite (théorème de Cesàro) :<br>
+    \[\frac1n\sum_{k=0}^{n-1}v_k\to\frac{\sigma^2}2.\]<br>
+    16. La somme est télescopique : \(\sum_{k=0}^{n-1}v_k=\frac1{u_n}-\frac1{u_0}=\frac1{u_n}-1\) (car \(u_0=1\)).<br>
+    17. Donc \(\frac1{nu_n}-\frac1n\to\frac{\sigma^2}2\), et \(\frac1n\to0\) : \(\frac1{nu_n}\to\frac{\sigma^2}2\). La limite est non nulle, on passe à l'inverse : \(nu_n\to\frac2{\sigma^2}\), soit<br>
+    \[u_n\sim\frac2{\sigma^2n}=\frac2{\varphi''(1^-)\,n}.\]<br>
     <b>Question 6.</b><br>
-    18. \(\tau\) est à valeurs dans \(\mathbb N\) p.s. et \(\tau=\sum_{n\ge0}\mathbf 1_{\{\tau\gt n\}}\), donc \(\mathbb E[\tau]=\sum_{n\ge0}u_n\) (termes positifs : interversion somme et espérance).<br>
-    19. \(u_n\sim\frac2{\sigma^2n}\), termes positifs, et \(\sum\frac1n\) diverge : \(\mathbb E[\tau]=+\infty\).<br>
+    18. \(\tau\) est à valeurs dans \(\mathbb N\) p.s. (question 1), donc \(\tau=\sum_{n\ge0}\mathbf 1_{\{\tau\gt n\}}\) (il y a exactement \(\tau\) entiers \(n\ge0\) avec \(n\lt\tau\)). Les termes sont positifs, on intervertit somme et espérance :<br>
+    \[\mathbb E[\tau]=\sum_{n\ge0}\mathbb P(\tau\gt n)=\sum_{n\ge0}u_n.\]<br>
+    19. \(u_n\sim\frac2{\sigma^2n}\) avec des termes positifs, et \(\sum\frac1n\) diverge : \(\sum u_n\) diverge (comparaison par équivalent des séries à termes positifs). Donc \(\mathbb E[\tau]=+\infty\).<br>
     <br>
-    <b>Piège :</b> on ne peut pas sommer directement la relation avec des \(o(u_n^2)\) : c'est \(1/u_n\) qui a des différences convergentes.<br>
-    <b>Coquilles / points d'attention :</b> en Q1, vérifier \(\mathbb P(Z_1=1)\lt1\) ; \(u_{n+1}=1-\varphi(1-u_n)\), pas \(1-\varphi(u_n)\) ; signes du développement d'ordre 2 ; Cesàro à connaître (la somme de \(n\) termes \(o(1)\) est \(o(n)\) : c'est exactement Cesàro).
+    <b>Autre méthode pour 1 (sans citer le corollaire) :</b> il existe \(k\ge2\) avec \(\mathbb P(Z_1=k)\gt0\) (sinon \(Z_1\in\{0,1\}\) p.s. avec \(\mathbb E[Z_1]=1\), donc \(Z_1=1\) p.s.). Alors \(\varphi'(s)=\sum_{j\ge1}j\,\mathbb P(Z_1=j)s^{j-1}\lt\varphi'(1)=1\) pour \(s\in[0,1[\) (le terme \(j=k\) diminue strictement). Donc \(s\mapsto\varphi(s)-s\), continue sur \([0,1]\), décroît strictement et vaut 0 en 1 : elle est \(\gt0\) sur \([0,1[\). La seule solution de \(\varphi(s)=s\) dans \([0,1]\) est 1, et c'est la probabilité d'extinction (Thm 1.1).<br>
+    <br>
+    <b>Piège :</b> sommer directement la relation sur \(u_n\) ne donne rien : ce sont les différences de \(1/u_n\) qui convergent.<br>
+    <b>Coquilles / points d'attention :</b> en Q1, vérifier \(\mathbb P(Z_1=1)\lt1\) ; \(u_{n+1}=1-\varphi(1-u_n)\), pas \(1-\varphi(u_n)\) ; en Q3, faire le développement d'ordre 2 ; Cesàro : si \(v_k\to\ell\), alors \(\frac1n\sum_{k=0}^{n-1}v_k\to\ell\).
   source: 'Énoncé : modelisation/td/td1-galton-watson.pdf p.2 (Ex 9). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Carte créée le 2026-12-28 pour un exercice fait le 2026-12-28.'
   chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
   priorite: 1
   tags: [exercice]
 - id: ex-mod-td2-ex10
   exercice: mod-td2-ex10
+  relue: '2026-12-28'
   notion: mod-n-0049
   recto: |-
     <b>Exo mod-td2-ex10 : Propagation d'une information</b><br>
@@ -1859,32 +1871,40 @@
   verso: |-
     <b>Idée clé :</b> chaîne à deux états ; la loi limite est la mesure invariante, \(\mathbb P(\text{vraie})\to\frac\beta{\alpha+\beta}\).<br>
     <br>
-    <b>Arguments à écrire absolument :</b> l'hypothèse de modélisation (chaque relais ne dépend que de ce qu'il reçoit) ; irréductibilité et apériodicité avant de parler de limite.<br>
+    <b>Arguments à écrire absolument :</b> l'hypothèse de modélisation (chaque relais ne dépend que de ce qu'il reçoit) ; l'hypothèse sur \(\alpha,\beta\) ; irréductible et apériodique avant de parler de limite ; pourquoi la limite vérifie \(\pi=\pi P\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel non disponible sur ce PC : vérifiée par Claude, à confirmer)<br>
-    1. \(X_k\in\{V,F\}\) est l'état de l'information reçue par l'individu \(k\). On suppose que chaque relais ne dépend que de ce qu'il reçoit, avec les mêmes probabilités à chaque étape : chaîne de Markov homogène (Déf. 2.3), de matrice, dans l'ordre \((V,F)\) :<br>
+    <b>Question 1.</b><br>
+    1. \(X_k\in\{V,F\}\) est l'état de l'information chez l'individu \(k\). On suppose que ce qu'un relais transmet ne dépend que de ce qu'il a reçu, avec les mêmes probabilités à chaque étape : \((X_k)\) est une chaîne de Markov homogène (Déf. 2.3).<br>
+    2. L'énoncé donne \(\mathbb P(X_{k+1}=F\mid X_k=V)=\alpha\) et \(\mathbb P(X_{k+1}=V\mid X_k=F)=\beta\) ; chaque ligne a pour somme 1 (Déf. 2.1). Dans l'ordre \((V,F)\) :<br>
     \[P=\begin{pmatrix}1-\alpha&\alpha\\ \beta&1-\beta\end{pmatrix}.\]<br>
-    La chaîne est la suite \((X_k)\) ; sa loi à l'instant \(k\) est \(\mu_k=(a_k,b_k)\) avec \(a_k=\mathbb P(X_k=V)\). Si l'information de départ est vraie, \(\mu_0=(1,0)\).<br>
-    2. On suppose \(0\lt\alpha\lt1\) et \(0\lt\beta\lt1\). \(V\to F\) et \(F\to V\), chaque état revient en lui-même : irréductible (Déf. 2.5). Les boucles \(P(V,V)\gt0\) donnent l'apériodicité (Prop. 2.4).<br>
-    3. Donc \(\mu_k=\mu_0P^k\to\pi\), l'unique mesure invariante, quelle que soit \(\mu_0\) (Thm 2.8 : irréductible ✓, apériodique ✓, \(E\) fini ✓).<br>
-    4. \(\pi P=\pi\) et \(\pi(V)+\pi(F)=1\) : \(\pi(V)=(1-\alpha)\pi(V)+\beta\,\pi(F)\), soit \(\alpha\pi(V)=\beta(1-\pi(V))\). Donc<br>
-    \[\pi=\Big(\frac\beta{\alpha+\beta},\ \frac\alpha{\alpha+\beta}\Big),\qquad\mathbb P(X_k=V)\to\frac\beta{\alpha+\beta}.\]<br>
+    3. La loi de \(X_k\) est \(\mu_k=(a_k,b_k)\), avec \(a_k=\mathbb P(X_k=V)\) et \(b_k=1-a_k\). L'information est vraie au départ : \(\mu_0=(1,0)\).<br>
+    <b>Question 2.</b><br>
+    4. On suppose \(0\lt\alpha\lt1\) et \(0\lt\beta\lt1\) (l'énoncé ne le dit pas : à écrire).<br>
+    5. Irréductible : \(P(V,F)=\alpha\gt0\) et \(P(F,V)=\beta\gt0\), donc \(V\to F\) et \(F\to V\) (Déf. 2.5). Apériodique (Prop. 2.4 : irréductible ✓, \(P(V,V)=1-\alpha\gt0\) ✓).<br>
+    6. Donc \(\mu_k=\mu_0P^k\to\pi\), l'unique probabilité invariante (Thm 2.8 : \(E\) fini ✓, irréductible ✓, apériodique ✓).<br>
+    7. Calcul de \(\pi\) : \(\pi=\pi P\) (Déf. 2.8), première coordonnée, avec \(\pi(F)=1-\pi(V)\) :<br>
+    \[\pi(V)=(1-\alpha)\,\pi(V)+\beta\,(1-\pi(V)),\quad\text{soit}\quad(\alpha+\beta)\,\pi(V)=\beta.\]<br>
+    8. Comme \(\alpha+\beta\gt0\) :<br>
+    \[\mathbb P(X_k=V)\to\pi(V)=\frac\beta{\alpha+\beta},\qquad\pi(F)=\frac\alpha{\alpha+\beta}.\]<br>
     <br>
-    <b>Autre méthode (suite arithmético-géométrique) :</b><br>
-    a. Probabilités totales : \(a_{k+1}=(1-\alpha)a_k+\beta(1-a_k)=(1-\alpha-\beta)a_k+\beta\).<br>
-    b. Point fixe \(\ell=\frac\beta{\alpha+\beta}\) (si \(\alpha+\beta\gt0\)) ; par soustraction, \(a_k-\ell=(1-\alpha-\beta)^k(a_0-\ell)\).<br>
-    c. Si \(0\lt\alpha+\beta\lt2\), \(|1-\alpha-\beta|\lt1\), donc \(a_k\to\ell\).<br>
+    <b>Autre méthode (suite arithmético-géométrique), avec \(r=1-\alpha-\beta\) :</b><br>
+    a. Probabilités totales avec le système complet \(\{X_k=V\},\{X_k=F\}\) :<br>
+    \[a_{k+1}=(1-\alpha)\,a_k+\beta\,(1-a_k)=r\,a_k+\beta.\]<br>
+    b. Point fixe : on cherche \(\ell\) avec \(\ell=r\ell+\beta\), soit \((1-r)\ell=\beta\). Comme \(1-r=\alpha+\beta\gt0\), il y a une seule solution, \(\ell=\frac\beta{\alpha+\beta}\). On ne suppose pas ici que \((a_k)\) converge.<br>
+    c. Par soustraction, \(a_{k+1}-\ell=r(a_k-\ell)\) : suite géométrique, donc \(a_k=\ell+r^k(a_0-\ell)\), avec \(a_0=1\).<br>
+    d. \(0\lt\alpha+\beta\lt2\), donc \(|r|\lt1\) et \(r^k\to0\) : \(a_k\to\ell\).<br>
+    e. La limite \(\pi=(\ell,1-\ell)\) vérifie \(\pi=\pi P\) : dans \(\mu_{k+1}=\mu_kP\), le membre de gauche tend vers \(\pi\), celui de droite vers \(\pi P\) (chaque coordonnée est une somme finie), et la limite est unique.<br>
     <br>
-    <b>Pourquoi la limite vérifie \(\pi P=\pi\) :</b> si \(\mu_k\to\pi\), alors \(\mu_{k+1}=\mu_kP\to\pi P\) (sommes finies) et \(\mu_{k+1}\to\pi\) ; la limite est unique.<br>
-    <br>
-    <b>Piège :</b> cas limites : \(\alpha=\beta=0\), \(a_k=a_0\) ; \(\alpha=\beta=1\), \(a_k\) alterne entre \(a_0\) et \(1-a_0\) (pas de limite si \(a_0\neq\frac12\)).<br>
-    <b>Coquilles / points d'attention :</b> \((a_k,b_k)\) est la loi, pas la chaîne ; l'existence de \(\pi\) vient de \(E\) fini (Thm 2.5), l'unicité de l'irréductibilité (Thm 2.6), la convergence de l'apériodicité (Thm 2.8).
+    <b>Piège :</b> cas limites. \(\alpha=\beta=0\) : \(a_k=a_0\), rien ne change. \(\alpha=\beta=1\) : \(a_k\) alterne entre \(a_0\) et \(1-a_0\), pas de limite si \(a_0\neq\frac12\). Dans tous les autres cas, la méthode \(a_k=\ell+r^k(a_0-\ell)\) marche ; par exemple \(\beta=0\), \(\alpha\gt0\) : la chaîne n'est pas irréductible, et \(a_k\to0\).<br>
+    <b>Coquilles / points d'attention :</b> la chaîne est \((X_k)\), et \((a_k,b_k)\) est sa loi ; l'existence de \(\pi\) vient de \(E\) fini (Thm 2.5), l'unicité de l'irréductibilité (Thm 2.6), la convergence demande en plus l'apériodicité (Thm 2.8).
   source: 'Énoncé : modelisation/td/td2-markov.pdf p.3 (Ex 10). Corrigé officiel (modelisation/td/td2-markov-corrige.pdf p.9) non disponible sur ce PC : vérifiée par Claude, à confirmer. Carte créée le 2026-12-28 pour un exercice fait le 2026-12-28.'
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
   priorite: 1
   tags: [exercice]
 - id: ex-mod-td2-ex08
   exercice: mod-td2-ex08
+  relue: '2026-12-28'
   notion: mod-n-0043
   recto: |-
     <b>Exo mod-td2-ex08 : Positivité de la mesure invariante</b><br>
@@ -1893,56 +1913,71 @@
     2. La chaîne est irréductible et \(\pi\) est une probabilité invariante. Montrer que \(\pi(x)\gt0\) pour tout \(x\in S\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \(p\) est la longueur du chemin ; puis on fait partir la chaîne de \(\mu_0=\pi\).<br>
+    <b>Idée clé :</b> \(p\) est la longueur du chemin ; pour la question 2, on fait partir la chaîne de \(\mu_0=\pi\).<br>
     <br>
-    <b>Arguments à écrire absolument :</b> les probabilités le long du chemin sont strictement positives et les autres termes positifs ou nuls ; \(\sum\pi=1\) donne un état chargé.<br>
+    <b>Arguments à écrire absolument :</b> les probabilités le long du chemin sont strictement positives, les autres termes sont positifs ou nuls ; \(\sum_z\pi(z)=1\) donne un état \(x_0\) avec \(\pi(x_0)\gt0\) ; si \(\mu_0=\pi\), alors \(\mu_p=\pi\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel non disponible sur ce PC : vérifiée par Claude, à confirmer)<br>
-    1. Chemin \(x=a_0,a_1,\dots,a_p=y\) avec \(P(a_{i-1},a_i)\gt0\) (Déf. 2.4). Si \(p=0\), \(y=x\) et c'est fini.<br>
-    2. \(\mu_{n+p}=\mu_0P^{n+p}=\mu_nP^p\) (Thm 2.4 (1)), donc<br>
-    \[\mu_{n+p}(y)=\sum_{z\in S}\mu_n(z)P^p(z,y)\ge\mu_n(x)P^p(x,y)\]<br>
-    (on garde le seul terme \(z=x\), les autres sont positifs ou nuls).<br>
-    3. \(P^p(x,y)\) est la somme, sur tous les trajets de longueur \(p\), des produits des probabilités de transition : \(P^p(x,y)\ge P(a_0,a_1)\cdots P(a_{p-1},a_p)\gt0\).<br>
-    4. Comme \(\mu_n(x)\gt0\), on a \(\mu_{n+p}(y)\gt0\).<br>
-    5. Question 2 : \(\sum_z\pi(z)=1\), donc il existe \(x_0\) avec \(\pi(x_0)\gt0\).<br>
-    6. On prend la chaîne de matrice \(P\) et de loi initiale \(\mu_0=\pi\) : \(\mu_n=\pi\) pour tout \(n\) (Prop. 2.5).<br>
-    7. Soit \(y\in S\) : par irréductibilité il existe un chemin de \(x_0\) à \(y\) (Déf. 2.5). La question 1 avec \(n=0\) donne \(p\) avec \(\mu_p(y)\gt0\), c'est-à-dire \(\pi(y)\gt0\).<br>
+    <b>Question 1.</b><br>
+    1. Un chemin de \(x\) à \(y\) est une suite \(x=a_0,a_1,\dots,a_p=y\) avec \(P(a_{i-1},a_i)\gt0\) pour \(1\le i\le p\) (Déf. 2.4). Son nombre de flèches est \(p\) : c'est ce \(p\) qu'on prend. (Si \(y=x\), \(p=0\) convient aussi.)<br>
+    2. \(\mu_{n+p}=\mu_0P^{n+p}=(\mu_0P^n)P^p=\mu_nP^p\) (Thm 2.4 (1)). On garde le seul terme \(z=x\), les autres sont positifs ou nuls :<br>
+    \[\mu_{n+p}(y)=\sum_{z\in S}\mu_n(z)\,P^p(z,y)\ge\mu_n(x)\,P^p(x,y).\]<br>
+    3. \(P^p(x,y)\) est la somme, sur toutes les suites de \(p\) flèches de \(x\) à \(y\), du produit des probabilités de transition (définition du produit de matrices). On garde le seul chemin de l'étape 1, les autres termes sont positifs ou nuls :<br>
+    \[P^p(x,y)\ge P(a_0,a_1)\,P(a_1,a_2)\cdots P(a_{p-1},a_p)\gt0.\]<br>
+    4. \(\mu_n(x)\gt0\) (hypothèse) et \(P^p(x,y)\gt0\) (étape 3), donc \(\mu_{n+p}(y)\gt0\).<br>
+    <b>Question 2.</b><br>
+    5. Il existe \(x_0\in S\) avec \(\pi(x_0)\gt0\) : sinon \(\sum_z\pi(z)\) vaudrait 0, or elle vaut 1 (\(\pi\) est une probabilité).<br>
+    6. On considère la chaîne de matrice \(P\) et de loi initiale \(\mu_0=\pi\). Comme \(\pi\) est invariante, \(\mu_n=\pi\) pour tout \(n\) (Prop. 2.5).<br>
+    7. Soit \(y\in S\). Il existe un chemin de \(x_0\) à \(y\) (Déf. 2.5 : \(P\) irréductible, ce qui ne dépend pas de la loi initiale).<br>
+    8. La question 1 avec \(n=0\) et \(x=x_0\) (\(\mu_0(x_0)=\pi(x_0)\gt0\) ✓, chemin ✓) donne un \(p\) avec \(\mu_p(y)\gt0\). Or \(\mu_p=\pi\) (étape 6), donc \(\pi(y)\gt0\).<br>
     <br>
-    <b>Autre méthode pour 1 (probabilités composées) :</b> \(\mu_{n+p}(y)\ge\mathbb P(X_n=x,X_{n+1}=a_1,\dots,X_{n+p}=y)=\mu_n(x)P(x,a_1)\cdots P(a_{p-1},y)\gt0\) (propriété de Markov).<br>
+    <b>Autre méthode pour 1 (probabilités composées) :</b> l'événement \(\{X_n=x,X_{n+1}=a_1,\dots,X_{n+p}=y\}\) est inclus dans \(\{X_{n+p}=y\}\), donc, par la propriété de Markov,<br>
+    \[\mu_{n+p}(y)\ge\mu_n(x)\,P(x,a_1)\cdots P(a_{p-1},y)\gt0.\]<br>
     <br>
-    <b>Piège :</b> la limite de Cesàro donne seulement \(\pi(x)\ge0\) ; irréductible signifie une seule classe (\(x\to y\) pour tous \(x,y\)), pas un seul état récurrent.<br>
-    <b>Coquilles / points d'attention :</b> \(p\) est la longueur du chemin, pas \(p+1\) ; conditionner par \(\{X_n=x\}\), pas par l'état qui précède \(y\).
+    <b>Piège :</b> ne pas citer le Thm 2.6 (unicité et positivité) : c'est ce qu'on démontre. Une limite (Cesàro) ne donne que \(\pi(x)\ge0\), pas \(\gt0\).<br>
+    <b>Coquilles / points d'attention :</b> \(p\) est le nombre de flèches du chemin, pas un de plus ; conditionner par \(\{X_n=x\}\), pas par l'état qui précède \(y\) ; irréductible veut dire une seule classe (\(x\to y\) pour tous \(x,y\)), pas un seul état récurrent.
   source: 'Énoncé : modelisation/td/td2-markov.pdf p.2 (Ex 8). Corrigé officiel (modelisation/td/td2-markov-corrige.pdf p.7) non disponible sur ce PC : vérifiée par Claude, à confirmer. Carte créée le 2026-12-28 pour un exercice fait le 2026-12-28.'
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
   priorite: 1
   tags: [exercice]
 - id: ex-mod-td2-ex03
   exercice: mod-td2-ex03
+  relue: '2026-12-28'
   notion: mod-n-0047
   recto: |-
     <b>Exo mod-td2-ex03 : Deux urnes, rouge et bleue</b><br>
     L'urne rouge contient 2 boules rouges et 3 bleues, l'urne bleue 1 rouge et 4 bleues. À chaque étape on tire une boule dans une urne, on note sa couleur et on la remet ; le tirage suivant se fait dans l'urne de la couleur tirée. \(X_n\in\{R,B\}\) est la couleur de l'urne de l'étape \(n\).<br>
-    1. Matrice de transition \(P\) et graphe. 2. Départ dans l'urne rouge : probabilité d'être dans l'urne rouge à \(n=3\), à \(n=100\) ? 3. Quelle que soit la loi initiale, \(\mathbb P(X_n=R)\to\frac14\) et \(\mathbb P(X_n=B)\to\frac34\).<br>
+    1. Matrice de transition \(P\) et graphe. 2. Départ dans l'urne rouge : probabilité d'être dans l'urne rouge à \(n=3\), à \(n=100\) ? 3. Montrer que, quelle que soit la loi initiale, \(\mathbb P(X_n=R)\to\frac14\) et \(\mathbb P(X_n=B)\to\frac34\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \(a_n=\mathbb P(X_n=R)\) est arithmético-géométrique ; un seul terme général sert aux questions 2 et 3.<br>
+    <b>Idée clé :</b> \(a_n=\mathbb P(X_n=R)\) est arithmético-géométrique ; un seul terme général, avec \(a_0\) quelconque, sert aux questions 2 et 3.<br>
     <br>
-    <b>Arguments à écrire absolument :</b> système complet \(\{R,B\}\) ; \(|\frac15|\lt1\) ; garder \(a_0\) quelconque en 3.<br>
+    <b>Arguments à écrire absolument :</b> système complet \(\{X_n=R\},\{X_n=B\}\) ; \(|\frac15|\lt1\) ; garder \(a_0\) quelconque en question 3.<br>
     <br>
     <b>Correction :</b> (corrigé officiel non disponible sur ce PC : vérifiée par Claude, à confirmer)<br>
-    1. Dans l'ordre \((R,B)\), la ligne est l'urne où l'on tire :<br>
-    \[P=\begin{pmatrix}2/5&3/5\\1/5&4/5\end{pmatrix}.\]<br>
-    Graphe : boucle \(2/5\) en \(R\), \(R\to B\) (\(3/5\)), \(B\to R\) (\(1/5\)), boucle \(4/5\) en \(B\).<br>
-    2. Probabilités totales sur \(\{X_n=R\},\{X_n=B\}\) : \(a_{n+1}=\frac25a_n+\frac15(1-a_n)=\frac15a_n+\frac15\).<br>
-    3. Point fixe \(\ell=\frac14\) ; par soustraction, \(a_{n+1}-\ell=\frac15(a_n-\ell)\), donc<br>
+    <b>Question 1.</b><br>
+    1. La couleur tirée à l'étape \(n\) donne l'urne de l'étape \(n+1\), et elle ne dépend que de l'urne \(X_n\) (la boule est remise) : \((X_n)\) est une chaîne de Markov homogène (Déf. 2.3).<br>
+    2. Depuis l'urne rouge (2 rouges, 3 bleues) : \(\frac25\) vers \(R\), \(\frac35\) vers \(B\). Depuis l'urne bleue (1 rouge, 4 bleues) : \(\frac15\) vers \(R\), \(\frac45\) vers \(B\). Dans l'ordre \((R,B)\) :<br>
+    \[P=\begin{pmatrix}2/5&3/5\\ 1/5&4/5\end{pmatrix}.\]<br>
+    3. Graphe : boucle \(\frac25\) en \(R\), flèche \(R\to B\) (\(\frac35\)), flèche \(B\to R\) (\(\frac15\)), boucle \(\frac45\) en \(B\).<br>
+    <b>Terme général, pour \(a_0\) quelconque.</b><br>
+    4. Probabilités totales avec le système complet \(\{X_n=R\},\{X_n=B\}\), et \(\mathbb P(X_n=B)=1-a_n\) :<br>
+    \[a_{n+1}=\frac25a_n+\frac15(1-a_n)=\frac15a_n+\frac15.\]<br>
+    5. Point fixe : \(\ell=\frac15\ell+\frac15\), soit \(\frac45\ell=\frac15\), donc \(\ell=\frac14\).<br>
+    6. Par soustraction, \(a_{n+1}-\frac14=\frac15\big(a_n-\frac14\big)\) : suite géométrique de raison \(\frac15\), donc<br>
     \[a_n=\frac14+\Big(\frac15\Big)^n\Big(a_0-\frac14\Big).\]<br>
-    4. Question 2 : \(a_0=1\), \(a_n=\frac14+\frac34\big(\frac15\big)^n\). Donc \(a_3=\frac14+\frac3{500}=\frac{32}{125}\) et \(a_{100}=\frac14+\frac34\cdot5^{-100}\approx\frac14\).<br>
-    5. Question 3 : \(\big(\frac15\big)^n\to0\) car \(|\frac15|\lt1\), donc \(a_n\to\frac14\) pour tout \(a_0\in[0,1]\), et \(\mathbb P(X_n=B)=1-a_n\to\frac34\).<br>
+    <b>Question 2.</b><br>
+    7. On part de l'urne rouge : \(a_0=1\), donc \(a_n=\frac14+\frac34\big(\frac15\big)^n\).<br>
+    8. \(n=3\) : \(a_3=\frac14+\frac34\cdot\frac1{125}=\frac14+\frac3{500}=\frac{128}{500}=\frac{32}{125}=0{,}256\).<br>
+    9. \(n=100\) : \(a_{100}=\frac14+\frac34\cdot\frac1{5^{100}}\approx\frac14\).<br>
+    <b>Question 3.</b><br>
+    10. \(\big(\frac15\big)^n\to0\) car \(|\frac15|\lt1\). L'étape 6 donne donc \(a_n\to\frac14\), quel que soit \(a_0\in[0,1]\).<br>
+    11. \(\mathbb P(X_n=B)=1-a_n\to\frac34\) (événement contraire).<br>
     <br>
-    <b>Autre méthode pour 3 :</b> irréductible et apériodique sur un ensemble fini, donc convergence vers \(\pi\) (Thm 2.8) ; \(\pi P=\pi\) donne \(\pi(B)=3\pi(R)\), soit \(\pi=(\frac14,\frac34)\).<br>
+    <b>Autre méthode pour 3 (mesure invariante) :</b> tous les coefficients de \(P\) sont \(\gt0\), donc la chaîne est irréductible (Déf. 2.5) et apériodique (Prop. 2.4) ; \(E\) est fini, donc \(\mu_0P^n\to\pi\) pour toute loi \(\mu_0\) (Thm 2.8). Première coordonnée de \(\pi=\pi P\) : \(\pi(R)=\frac25\pi(R)+\frac15\pi(B)\), soit \(\pi(B)=3\pi(R)\). Avec \(\pi(R)+\pi(B)=1\) : \(\pi=(\frac14,\frac34)\).<br>
     <br>
-    <b>Piège :</b> lire les lignes (urne de départ), pas les colonnes.<br>
-    <b>Coquilles / points d'attention :</b> c'est \(a_n-\ell\) qui tend vers 0, pas \(a_n\) ; inutile de séparer le cas \(a_0=\ell\).
+    <b>Piège :</b> une ligne de \(P\) correspond à l'urne où l'on tire, pas à la couleur obtenue. C'est l'exercice mod-td2-ex10 avec \(\alpha=\frac35\) et \(\beta=\frac15\).<br>
+    <b>Coquilles / points d'attention :</b> c'est \(a_n-\frac14\) qui tend vers 0, pas \(a_n\) ; prendre \(a_0=1\) seulement en question 2.
   source: 'Énoncé : modelisation/td/td2-markov.pdf p.1 (Ex 3). Corrigé officiel (modelisation/td/td2-markov-corrige.pdf p.2) non disponible sur ce PC : vérifiée par Claude, à confirmer. Carte créée le 2026-12-28 pour un exercice fait le 2026-12-28.'
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
   priorite: 1
