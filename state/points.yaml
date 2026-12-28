@@ -156,3 +156,10 @@
   cree: '2026-12-27'
   statut: ouvert
   essais: []
+- id: pt-020
+  exercice: pro-td2-ex09
+  matiere: proba
+  point: 'Découper une probabilité selon les valeurs de ⌊T⌋ : chaque terme est P(Y ≤ x et ⌊T⌋ = k), une intersection à écrire en encadrant T, pas un produit'
+  cree: '2026-12-28'
+  statut: ouvert
+  essais: []
