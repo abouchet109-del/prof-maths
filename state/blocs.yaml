@@ -84,3 +84,6 @@
 '2026-12-27':
   matiere: proba
   sous_chapitre: Chapitre 2 - Variables aléatoires réelles > 2.3 Variables aléatoires à densité
+'2026-12-28':
+  matiere: modelisation
+  sous_chapitre: Chapitre 1 - Modèle de Galton-Watson et séries génératrices > 1.2.2 Sommes de variables indépendantes
