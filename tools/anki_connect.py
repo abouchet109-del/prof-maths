@@ -713,8 +713,7 @@ def vertes() -> int:
     par = defaultdict(Counter)
     for c in appel("cardsInfo", cards=appel("findCards", query=dedans)):
         racine, *reste = c["deckName"].split("::")
-        cle = reste[0] if racine != "Exercices du jour" else " ".join(reste[:1]).lower()
-        par[racine][cle] += 1
+        par[racine][reste[0]] += 1
     for r in racines:
         print(f"{r} : {sum(par[r].values())} (" + ", ".join(f"{k} : {n}" for k, n in sorted(par[r].items())) + ")")
     if appel("findCards", query='"deck:Cours en apprentissage"'):

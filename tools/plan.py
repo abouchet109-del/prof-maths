@@ -1982,7 +1982,7 @@ def lignes_anki(ctx, cartes=None) -> list[str]:
     L = ["", f"## Anki{f' ({j['anki']} min)' if j.get('anki') else ''}" + ("" if (cartes or {}).get("jamais_vues") else " : rien à copier"),
          "- « Vertes du jour » (cartes en apprentissage comprises), refait seul chaque jour. Dans l'ordre des numéros (l'examen le "
          "plus proche d'abord), « Après les examens » en dernier. Les démos se font pendant le cours.",
-         "- « Exercices du jour » : pour tes reprises, en plus de ce temps."]
+         "- « Exercices du jour », par matière puis bleus, à revoir, verts, plus tard : pour tes reprises, en plus de ce temps."]
     if ids := (cartes or {}).get("jamais_vues"):
         nids = [i[4:] for i in ids if i.startswith("nid:")]
         req = " or ".join(([_requete([i for i in ids if not i.startswith("nid:")])] if len(nids) < len(ids) else [])

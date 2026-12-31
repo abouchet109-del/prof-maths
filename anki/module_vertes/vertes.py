@@ -1,7 +1,8 @@
 """Paquets filtrés du jour. Verte = révision due ; bleue = jamais vue ; en apprentissage = rouge.
 
 - « Vertes du jour » : cours, vertes et cartes en apprentissage, par matière puis par chapitre ;
-- « Exercices du jour » : verts, en apprentissage, bleus, par matière.
+- « Exercices du jour » : tous les exercices, par matière puis par état (31/12/2026, demande de l'utilisateur ; avant : par
+  état puis par matière) : bleus, à revoir (en apprentissage), verts, plus tard (déjà vus, pas encore dus).
 
 27/12/2026 (demandes de l'utilisateur) : les démos, travaillées pendant le cours, restent dans leur chapitre ; les cartes
 de cours en apprentissage sont dans le paquet de leur chapitre (plus de paquet à part) ; un chapitre entamé par le
@@ -23,7 +24,7 @@ RACINES = (VERTES, EXERCICES, ROUGES)        # ROUGES : ancien paquet à part, e
 BASE = "tg::Maths::L3 Paris Cité"
 MATIERES = {"Topologie": "Topologie", "Modélisation": "Modélisation", "Mesure et intégration": "Mesure",
             "Probabilités 5": "Probabilités"}
-VERSION = 3                                  # à augmenter si les paquets changent : ils sont refaits le jour même
+VERSION = 4                                  # à augmenter si les paquets changent : ils sont refaits le jour même
 CLE_JOUR = "prof_maths_vertes_jour"          # dans la collection, donc synchronisé : un seul PC construit chaque jour
 # Paquets verts faits à la main le 23/12 : vidés (jamais supprimés), sinon ils retiennent leurs cartes.
 ANCIENS = re.compile(r"\d\d-\d\d - (vertes .+|exos verts)")
@@ -32,6 +33,8 @@ VERTE = f"is:due -is:learn {LIBRE}"
 ROUGE = f"is:due is:learn {LIBRE}"           # pas celles dont la prochaine étape est un autre jour
 BLEUE = f"is:new {LIBRE}"
 DUE = f"is:due {LIBRE}"                      # verte ou rouge
+TARD = f"-is:new -is:due -is:buried {LIBRE}"  # déjà vue, prochaine révision un autre jour
+ETATS = (("1 Bleus", BLEUE), ("2 À revoir", ROUGE), ("3 Verts", VERTE), ("4 Plus tard", TARD))   # jamais une carte dans deux
 EXO = '(tag:exercice or "deck:*::Exercices" or "deck:*::Exercices::*")'
 DEMO = r'(tag:preuve or tag:demonstration or "Recto:re:^(<[^>]+>|\s)*(Preuve|Démo)")'
 APRES = "Après les examens"
@@ -65,8 +68,8 @@ def voulus(noms, prog=None, jour=None):
             else:
                 notes = f"nid:{','.join(map(str, h))}"
                 res[f"{VERTES}::{nom}::{chap}"] = [f"{cours} -{notes}", f"{cours} {notes}"]
-        for couleur, etat in (("Verts", VERTE), ("En apprentissage", ROUGE), ("Bleus", BLEUE)):
-            res[f"{EXERCICES}::{couleur}::{nom}"] = [f"{_q(f'{BASE}::{m}')} {etat} {EXO}"]
+        for sous, etat in ETATS:
+            res[f"{EXERCICES}::{nom}::{sous}"] = [f"{_q(f'{BASE}::{m}')} {etat} {EXO}"]
     return res
 
 

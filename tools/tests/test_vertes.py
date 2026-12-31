@@ -11,7 +11,9 @@ def test_un_paquet_par_chapitre_et_exercices_a_part():
     v = V.voulus([f"{b}::Topologie::Chapitre 1 - Espace métrique::Cours", f"{b}::Topologie::Chapitre 1 - Espace métrique",
                   f"{b}::Topologie::Chapitre 1 - Espace métrique::Exercices", "tg::Maths::2ere année ECG::Chapitre 1"])
     assert [n for n in v if n.startswith(V.VERTES)] == ["Vertes du jour::Topologie::Chapitre 1 - Espace métrique"]
-    assert sum(n.startswith(V.EXERCICES) for n in v) == 3 * len(V.MATIERES)      # verts, en apprentissage, bleus
+    assert [n for n in v if n.startswith(f"{V.EXERCICES}::Topologie::")] == [          # 31/12 : par matière puis par état
+        f"Exercices du jour::Topologie::{e}" for e in ("1 Bleus", "2 À revoir", "3 Verts", "4 Plus tard")]
+    assert sum(n.startswith(V.EXERCICES) for n in v) == 4 * len(V.MATIERES)
     assert not any(n.startswith(V.ROUGES) for n in v)                         # 27/12 : plus de paquet à part
     assert all(V.BASE in r and "-is:suspended" in r for rs in v.values() for r in rs)     # L3 seulement
     cours = v["Vertes du jour::Topologie::Chapitre 1 - Espace métrique"][0]
@@ -33,7 +35,7 @@ def test_examen_le_plus_proche_d_abord_chapitre_entier_sans_demos():
     assert programme.endswith(" -nid:11,12") and fin.endswith(" nid:11,12")
     assert all(f"-{V.DEMO}" in r for n, rs in v.items() if not n.startswith(V.EXERCICES) for r in rs)
     apres = V.voulus(noms, prog, "2027-01-07")                                     # examen passé : la matière va à la fin
-    assert "Exercices du jour::Verts::1 Modélisation" in apres
+    assert "Exercices du jour::1 Modélisation::3 Verts" in apres
     assert "Vertes du jour::Après les examens::Topologie::Ch 1" in apres
 
 
