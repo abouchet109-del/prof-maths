@@ -36,6 +36,8 @@ exceptions:
   # (simulé : topologie, modélisation et toutes les annales vues ; au pire 5 ou 6 TD secondaires de mesure et proba en moins).
   - {type: quota, du: 2026-12-26, au: 2026-12-26, minutes_exercices_jour: 180, plafond: true, raison: ""}
   - {type: quota, du: 2026-12-27, au: 2027-01-10, minutes_exercices_jour: 150, plafond: true, raison: "journée type"}
+  # 31/12/2026 (demande de l'utilisateur) : 9 exercices ce jour-là, soit 270 min (aucune séance les 29 et 30/12). Après la ligne ci-dessus : la dernière exception qui couvre la date gagne.
+  - {type: quota, du: 2026-12-31, au: 2026-12-31, minutes_exercices_jour: 270, plafond: true, raison: "9 exercices, à ta demande"}
   # 15/12/2026 : veille d'examen = aucun exercice nouveau pour ces matières ; si toutes les matières encore actives
   # ce jour-là y sont, capacité 0 (comme un jour off pour les exercices). Section « Veille d'examen » de NOW.md.
   - {type: veille, date: 2027-01-06, matieres: [topologie]}          # les autres matières continuent
