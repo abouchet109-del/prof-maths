@@ -398,7 +398,7 @@ $$d(x_t,x_s)=d(f(t,x_t),f(s,x_s))\le d(f(t,x_t),f(s,x_t))+\underbrace{d(f(s,x_t)
 
 **Idée clé.** Si $X=\{x_n\}$ n'a pas de point isolé, les ouverts $X\setminus\{x_n\}$ sont denses et leur intersection est vide : c'est impossible par Baire.
 
-**1.** Non. Dans $\mathbb R$, pour $q\in\mathbb Q$, soit $O_q=\mathbb R\setminus\{q\}$. Chaque $O_q$ est ouvert (rappel de l'énoncé) et dense, car $q=\lim\left(q+\frac1n\right)$. Mais $\bigcap_{q\in\mathbb Q}O_q=\mathbb R\setminus\mathbb Q$ n'est pas ouvert : tout intervalle ouvert non vide contient un rationnel.
+**1.** Non. Dans $\mathbb R$, pour $q\in\mathbb Q$, soit $O_q=\mathbb R\setminus\{q\}$. Chaque $O_q$ est ouvert (rappel de l'énoncé) et dense, car $q=\lim\left(q+\frac1n\right)$. Mais $\bigcap_{q\in\mathbb Q}O_q=\mathbb R\setminus\mathbb Q$ n'est pas ouvert : il contient $\sqrt2$, et tout intervalle ouvert centré en $\sqrt2$ contient un rationnel.
 
 **2.** Par l'absurde, on suppose $\mathbb R=\{x_n:n\in\mathbb N\}$. Pour tout $n$, $O_n=\mathbb R\setminus\{x_n\}$ est ouvert et dense (question 1). $\mathbb R$ est complet ✓, donc $\bigcap_nO_n$ est dense dans $\mathbb R$ (Baire), en particulier non vide. Or $\bigcap_nO_n=\mathbb R\setminus\{x_n:n\in\mathbb N\}=\emptyset$. Contradiction.
 

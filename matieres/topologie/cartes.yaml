@@ -5488,6 +5488,7 @@
   tags: [exercice]
 - id: ex-topo-td3-ex06
   exercice: topo-td3-ex06
+  relue: '2027-01-01'
   notion: topo-n-0067
   recto: |-
     <b>Exo topo-td3-ex06 : un opérateur intégral dont seul le carré contracte</b><br>
@@ -5508,7 +5509,7 @@
     2. \(\Phi g=0\) et \(\Phi f(0)=\int_0^1 1\,dt=1\), donc \(d_\infty(\Phi f,\Phi g)\ge1=d_\infty(f,g)\) (le sup majore la valeur en \(0\)).<br>
     3. Une constante \(k\lt1\) donnerait \(1\le k\) : impossible. Donc \(\Phi\) n'est pas contractante (Déf 27 : application contractante).<br>
     <b>Question 2</b><br>
-    4. Soient \(f\in E\) et \(t\in[0,1]\). On pose \(a(t)=\int_0^1\frac{ds}{1+s^2t^2}\). Alors \(|\Phi f(t)|\le\|f\|\,a(t)\) (inégalité triangulaire pour l'intégrale et \(|f|\le\|f\|\)).<br>
+    4. Soient \(f\in E\) et \(t\in[0,1]\). On pose \(a(t)=\int_0^1\frac{ds}{1+s^2t^2}\). Alors \(|\Phi f(t)|\le\|f\|\,a(t)\) (inégalité triangulaire pour l'intégrale et \(|f|\le\|f\|\)). De plus \(a=\Phi(1)\in E\) : \(a\) est continue, on peut l'intégrer.<br>
     5. Pour \(x\in[0,1]\) : \[|\Phi(\Phi f)(x)|\le\int_0^1\frac{|\Phi f(t)|}{1+t^2x^2}\,dt\le\int_0^1|\Phi f(t)|\,dt\le k\,\|f\|,\quad k=\int_0^1a(t)\,dt\] (car \(\frac1{1+t^2x^2}\le1\), puis étape 4). \(k\) ne dépend ni de \(x\) ni de \(f\).<br>
     6. <i>(ajout)</i> Pour \(u\in[0,1]\), \(\frac1{1+u}\le1-\frac u2\), car \((1+u)\left(1-\frac u2\right)=1+\frac{u(1-u)}2\ge1\).<br>
     7. Avec \(u=s^2t^2\) : \[k\le1-\frac12\int_0^1\!\!\int_0^1s^2t^2\,ds\,dt=1-\frac12\cdot\frac13\cdot\frac13=\frac{17}{18}\lt1\] (croissance de l'intégrale).<br>
@@ -5535,6 +5536,7 @@
   tags: [exercice]
 - id: ex-topo-td3-ex07
   exercice: topo-td3-ex07
+  relue: '2027-01-01'
   notion: topo-n-0067
   recto: |-
     <b>Exo topo-td3-ex07 : un système non linéaire dans le plan</b><br>
@@ -5562,6 +5564,7 @@
   tags: [exercice]
 - id: ex-topo-uvsq-cc2-2025-ex02q1
   exercice: topo-uvsq-cc2-2025-ex02q1
+  relue: '2027-01-01'
   notion: topo-n-0067
   recto: |-
     <b>Exo topo-uvsq-cc2-2025-ex02q1 : T = Id + Φ est bijective (UVSQ, CC2 2025)</b><br>
@@ -5577,9 +5580,9 @@
     1. Soit \(y\in\mathbb R^N\) fixé, et \(F_y:\mathbb R^N\to\mathbb R^N\), \(F_y(x)=y-\Phi(x)\) (indication de l'énoncé).<br>
     2. Pour tout \(x\) : \(T(x)=y\iff x+\Phi(x)=y\iff x=F_y(x)\) (définitions de \(T\) et de \(F_y\)).<br>
     3. Pour tous \(x,x'\) : \(\|F_y(x)-F_y(x')\|=\|\Phi(x)-\Phi(x')\|\le\frac12\|x-x'\|\) (hypothèse sur \(\Phi\)).<br>
-    4. \(\mathbb R^N\) est complet pour la distance euclidienne et non vide (\(\mathbb R\) complet, Prop. 32 : produit fini d'espaces complets ; la distance euclidienne est équivalente à la distance somme).<br>
+    4. \(\mathbb R^N\) est complet pour la distance euclidienne et non vide (\(\mathbb R\) est complet, donc \((\mathbb R^N,d_1)\) aussi, Prop. 32 : produit fini d'espaces complets ; et \(d_2\le d_1\le\sqrt N\,d_2\), avec \(d_1\) la distance somme et \(d_2\) la distance euclidienne : elles sont équivalentes au sens <b>Lipschitz</b>, donc elles ont les mêmes suites de Cauchy et les mêmes suites convergentes).<br>
     5. Point fixe de Picard (Thm 2) : espace complet non vide ✓, \(F_y\) de \(\mathbb R^N\) dans lui-même ✓, contractante de rapport \(\frac12\lt1\) ✓. \(F_y\) a un unique point fixe.<br>
-    6. Donc, pour tout \(y\in\mathbb R^N\), l'équation \(T(x)=y\) a une unique solution (étape 2) : \(T\) est bijective.<br>
+    6. Donc, pour tout \(y\in\mathbb R^N\), l'équation \(T(x)=y\) a une unique solution (étape 2). Au moins une : \(T\) est surjective. Au plus une : \(T\) est injective. Donc \(T\) est bijective.<br>
     <br>
     <b>Piège :</b> \(F_y\) n'est pas \(T^{-1}\). \(F_y\) est une fonction de \(x\) à \(y\) fixé ; \(T^{-1}(y)\) est son point fixe.<br>
     <b>Coquilles / points d'attention :</b> nommer le théorème du point fixe et vérifier la complétude ; conclure sur \(T\), pas sur \(F_y\). La continuité de \(T^{-1}\) est une autre question : le calcul sur \(F_y\) ne la donne pas.
@@ -5589,6 +5592,7 @@
   tags: [exercice]
 - id: ex-topo-td3-ex05
   exercice: topo-td3-ex05
+  relue: '2027-01-01'
   notion: topo-n-0069
   recto: |-
     <b>Exo topo-td3-ex05 : inégalité stricte et point fixe</b><br>
@@ -5609,7 +5613,7 @@
     3. Soit \((y_k)\) de Cauchy. Avec \(\varepsilon=1\), il existe \(N\) tel que \(d(y_p,y_q)\lt1\) pour \(p,q\ge N\) (Déf 21 : suite de Cauchy), donc \(y_p=y_q\).<br>
     4. La suite est constante à partir du rang \(N\), donc converge dans \(X\) : \((X,d)\) est complet (Déf 22 : espace métrique complet).<br>
     <b>Question 2</b><br>
-    5. Soient \(x=x_m\ne y=x_n\). Alors \(m+1\ne n+1\) et \[d(f(x),f(y))=1+\tfrac1{m+1}+\tfrac1{n+1}\lt1+\tfrac1m+\tfrac1n=d(x,y)\] (décroissance de \(k\mapsto\frac1k\)).<br>
+    5. Soient \(x=x_m\ne y=x_n\). Alors \(m+1\ne n+1\) et \[d(f(x),f(y))=1+\tfrac1{m+1}+\tfrac1{n+1}\lt1+\tfrac1m+\tfrac1n=d(x,y)\] (<b>stricte</b> décroissance de \(k\mapsto\frac1k\)).<br>
     6. \(f(x_n)=x_{n+1}\ne x_n\) (les \(x_n\) sont distincts) : \(f\) n'a pas de point fixe.<br>
     <b>Question 3</b><br>
     7. On pose \(g(x_1)=x_1\) et \(g(x_n)=x_{n+1}\) pour \(n\ge2\). Alors \(a=x_1\) est un point fixe.<br>
@@ -5626,6 +5630,7 @@
   tags: [exercice]
 - id: ex-topo-td3-ex09
   exercice: topo-td3-ex09
+  relue: '2027-01-01'
   notion: topo-n-0070
   recto: |-
     <b>Exo topo-td3-ex09 : Baire, dénombrabilité et point isolé</b><br>
@@ -5642,19 +5647,19 @@
     <b>Correction :</b><br>
     <b>Question 1 : non.</b><br>
     1. Dans \(\mathbb R\), pour \(q\in\mathbb Q\), \(O_q=\mathbb R\setminus\{q\}\) est ouvert (rappel) et dense, car \(q=\lim(q+\frac1n)\) avec \(q+\frac1n\in O_q\).<br>
-    2. \(\mathbb Q\) est dénombrable et \(\bigcap_{q\in\mathbb Q}O_q=\mathbb R\setminus\mathbb Q\) n'est pas ouvert : tout intervalle ouvert non vide contient un rationnel (densité de \(\mathbb Q\)).<br>
+    2. \(\mathbb Q\) est dénombrable et \(\bigcap_{q\in\mathbb Q}O_q=\mathbb R\setminus\mathbb Q\). Cet ensemble n'est pas vide : il contient \(\sqrt2\). Il n'est pas ouvert : tout intervalle ouvert centré en \(\sqrt2\) contient un rationnel (densité de \(\mathbb Q\)), donc n'est pas inclus dans \(\mathbb R\setminus\mathbb Q\).<br>
     <b>Question 2</b><br>
-    3. Supposons \(\mathbb R=\{x_n:n\in\mathbb N\}\). Les \(O_n=\mathbb R\setminus\{x_n\}\) sont des ouverts denses (rappel ; aucun point de \(\mathbb R\) n'est isolé).<br>
+    3. Supposons \(\mathbb R=\{x_n:n\in\mathbb N\}\). Les \(O_n=\mathbb R\setminus\{x_n\}\) sont ouverts (rappel) et denses (\(x_n=\lim_k(x_n+\frac1k)\), comme à l'étape 1).<br>
     4. \(\mathbb R\) est complet, la famille est dénombrable : \(\bigcap_nO_n\) est dense dans \(\mathbb R\) (Thm 3 : théorème de Baire).<br>
     5. Or \(\bigcap_nO_n=\emptyset\), qui n'est pas dense dans \(\mathbb R\ne\emptyset\). Contradiction.<br>
     <b>Question 3</b><br>
     6. Soit \(X=\{x_n:n\in\mathbb N\}\) complet non vide (répétitions permises si \(X\) est fini). Supposons qu'il n'ait aucun point isolé.<br>
     7. \(O_n=X\setminus\{x_n\}\) est ouvert (rappel : un singleton est fermé).<br>
-    8. \(O_n\) est dense : \(x_n\) n'est pas isolé, donc tout voisinage de \(x_n\) contient un point différent de \(x_n\), c'est-à-dire un point de \(O_n\) (Déf : point isolé).<br>
+    8. \(O_n\) est dense : tout point autre que \(x_n\) est déjà dans \(O_n\) ; et \(x_n\) n'est pas isolé, donc tout voisinage de \(x_n\) contient un point différent de \(x_n\), c'est-à-dire un point de \(O_n\) (Déf : point isolé). Donc \(\overline{O_n}=X\).<br>
     9. \(X\) complet, famille dénombrable d'ouverts denses : \(\bigcap_nO_n\) est dense (Thm 3), donc non vide car \(X\ne\emptyset\). Or \(\bigcap_nO_n=\emptyset\). Contradiction : \(X\) a un point isolé.<br>
     <br>
     <b>Piège :</b> \(X\setminus\{x\}\) est <b>toujours</b> ouvert ; il est dense <b>si et seulement si</b> \(x\) n'est pas isolé.<br>
-    <b>Coquilles / points d'attention :</b> la question 1 demande « ouverte », pas « dense » ; l'intersection doit porter sur un ensemble dénombrable (\(\mathbb Q\), pas \(\mathbb R\)) ; \(x\) est isolé s'il <b>existe</b> un voisinage \(V\) de \(x\) égal à \(\{x\}\), et non « pour tout voisinage » ; préciser \(X\ne\emptyset\).
+    <b>Coquilles / points d'attention :</b> la question 1 demande « ouverte », pas « dense », et \(\emptyset\) est ouvert ; l'intersection doit porter sur un ensemble dénombrable (\(\mathbb Q\), pas \(\mathbb R\)) ; \(x\) est isolé s'il <b>existe</b> un voisinage \(V\) de \(x\) égal à \(\{x\}\), et non « pour tout voisinage » ; préciser \(X\ne\emptyset\).
   source: 'Énoncé : topologie/td/td3.pdf p.2 (Ex 9). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.22, vérifiée par Claude, à confirmer.'
   chapitre: 'Chapitre 2 - Espace complet'
   priorite: 1
