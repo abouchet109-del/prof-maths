@@ -429,6 +429,7 @@
   tags: [erreur]
 - id: ex-mes-cc1-2324-ex02
   exercice: mes-cc1-2324-ex02
+  relue: '2027-01-01'
   notion: mesure-n-0014
   recto: |-
     <b>Exo mes-cc1-2324-ex02 : Mesurabilité d'une fonction définie par morceaux</b><br>
@@ -455,6 +456,7 @@
   tags: [exercice]
 - id: ex-mes-td2-ex01
   exercice: mes-td2-ex01
+  relue: '2027-01-01'
   notion: mesure-n-0011
   recto: |-
     <b>Exo mes-td2-ex01 : Tribu engendrée par une partie</b><br>
@@ -469,7 +471,7 @@
     <i>1.</i> \(\sigma(\{B\})=\{\emptyset,B,B^c,E\}\) (Exemple 1.2, point 3 : c'est la plus petite tribu contenant \(B\)). Le corrigé donne seulement le résultat ; justification <i>(ajout)</i> :<br>
     1a. Toute tribu \(\mathcal T\) contenant \(B\) contient \(\emptyset\) (Déf. 1.1, point 1), \(B^c\) (Déf. 1.1, point 3 : complémentaire) et \(E\) (Prop. 1.3, point 1) : \(\{\emptyset,B,B^c,E\}\subset\mathcal T\). <i>(ajout)</i><br>
     1b. \(\{\emptyset,B,B^c,E\}\) est une tribu : elle contient \(\emptyset\), le complémentaire de chacun de ses éléments est l'un d'eux, et une réunion d'éléments est \(\emptyset\), \(B\), \(B^c\) ou \(E\) (car \(B\cup B^c=E\)) (Déf. 1.1 : les trois axiomes). <i>(ajout)</i><br>
-    1c. C'est donc la plus petite tribu contenant \(B\), c'est-à-dire \(\sigma(\{B\})\) (Prop. 1.4 : définition de la tribu engendrée). <i>(ajout)</i><br>
+    1c. C'est donc la plus petite tribu contenant \(B\), c'est-à-dire \(\sigma(\{B\})\) (Prop. 1.4 : définition de la tribu engendrée). Si \(B=\emptyset\) ou \(B=E\), elle se réduit à \(\{\emptyset,E\}\). <i>(ajout)</i><br>
     <i>2.</i> On vérifie les trois axiomes de la Déf. 1.1 pour \(\mathcal A\).<br>
     2a. \(\emptyset\in\mathcal A\), car \(B\cap\emptyset=\emptyset\) (définition de \(\mathcal A\), second cas).<br>
     2b. Soit \(A\in\mathcal A\). Si \(B\subset A\), alors \(B\cap A^c=\emptyset\), donc \(A^c\in\mathcal A\) (second cas). Sinon \(B\cap A=\emptyset\) (car \(A\in\mathcal A\) et \(B\not\subset A\)), donc \(B\subset A^c\) et \(A^c\in\mathcal A\) (premier cas). Dans tous les cas \(A^c\in\mathcal A\).<br>
@@ -480,13 +482,14 @@
     2e. \(\mathcal A\) vérifie les trois axiomes : c'est une tribu sur \(E\) (Déf. 1.1).<br>
     2f. <i>(ajout)</i> \(B\in\mathcal A\) (car \(B\subset B\)), donc \(\sigma(\{B\})\subset\mathcal A\) (Prop. 1.4 : \(\sigma(\{B\})\) est la plus petite tribu contenant \(B\)).<br>
     <br>
-    <b>Piège :</b> l'inclusion est \(\sigma(\{B\})\subset\mathcal A\), jamais \(\mathcal A\subset\sigma(\{B\})\) : pour \(E=\{1,2,3\}\) et \(B=\{1\}\), on trouve \(\mathcal A=\mathcal P(E)\), strictement plus grande que \(\sigma(\{B\})\) (8 éléments contre 4). Rédiger aussi la conclusion de la question 1 (la phrase « c'est la plus petite tribu contenant \(B\) »). Pour (iii), le cas « sinon » repose sur \(A_n\in\mathcal A\) pour tout \(n\) : c'est ce qui donne \(B\cap A_n=\emptyset\).
+    <b>Piège :</b> l'inclusion est \(\sigma(\{B\})\subset\mathcal A\), jamais \(\mathcal A\subset\sigma(\{B\})\) : pour \(E=\{1,2,3\}\) et \(B=\{1\}\), on trouve \(\mathcal A=\mathcal P(E)\), strictement plus grande que \(\sigma(\{B\})\) (8 éléments contre 4). Rédiger aussi la conclusion de la question 1 (la phrase « c'est la plus petite tribu contenant \(B\) »). Pour la réunion dénombrable (2d), le cas « sinon » repose sur \(A_n\in\mathcal A\) pour tout \(n\) : c'est ce qui donne \(B\cap A_n=\emptyset\).
   source: 'Énoncé : mesure/td/td2-corrige.pdf p.1 (Ex 1). Corrigé officiel : mesure/td/td2-corrige.pdf p.1 (justification de la question 1 ajoutée). Erreurs de la séance du 2026-11-04.'
   chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
   priorite: 1
   tags: [exercice]
 - id: ex-mes-td3-ex04
   exercice: mes-td3-ex04
+  relue: '2027-01-01'
   notion: mesure-n-0022
   recto: |-
     <b>Exo mes-td3-ex04 : Ensembles de convergence d'une suite de fonctions mesurables</b><br>
@@ -496,38 +499,42 @@
     3. \(C_3:=\{x\in E : \text{la suite } (f_n(x))_{n\in\mathbb N} \text{ est bornée}\}\)<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> écrire chaque ensemble avec des fonctions mesurables (\(\liminf f_n\), \(\limsup f_n\), \(f_p-f_q\)) et des opérations <i>dénombrables</i> : \(\forall\to\bigcap\), \(\exists\to\bigcup\), avec \(\varepsilon=\frac1m\) et des bornes entières.<br>
+    <b>Idée clé :</b> écrire chaque ensemble avec des fonctions mesurables (\(f_p-f_q\) par le critère de Cauchy, ou \(\liminf f_n\) et \(\limsup f_n\)) et des opérations <i>dénombrables</i> : \(\forall\to\bigcap\), \(\exists\to\bigcup\), avec \(\varepsilon=\frac1m\) et des bornes entières.<br>
     <br>
-    <b>Correction :</b> (pas de corrigé officiel : méthode des notes de TD du 20/10/2026, dans leur ordre)<br>
-    <i>1. Première méthode (notes).</i><br>
-    1a. Une suite réelle converge dans \(\mathbb R\) si et seulement si \(\liminf f_n(x)=\limsup f_n(x)\) et cette valeur commune est finie (Déf. de \(\limsup\) et \(\liminf\) d'une suite réelle, et Prop. 0.2 : ce sont la plus grande et la plus petite valeur d'adhérence). Donc<br>
-    \[C_1=\{x\in E:\liminf f_n(x)=\limsup f_n(x)\}\cap\{x\in E:\limsup f_n(x)\in\mathbb R\}.\]<br>
-    1b. \(\liminf f_n\) et \(\limsup f_n\) sont mesurables de \(E\) dans \(\overline{\mathbb R}\) (Prop. 1.14, point 2 ; hypothèse : chaque \(f_n\) mesurable).<br>
-    1c. \(\{\limsup f_n\in\mathbb R\}=(\limsup f_n)^{-1}(\mathbb R)\in\mathcal E\) (Déf. 1.6 ; \(\mathbb R\) est un ouvert de \(\overline{\mathbb R}\), donc un borélien de \(\overline{\mathbb R}\)).<br>
-    1d. Les notes écrivent \(\{\liminf f_n=\limsup f_n\}=(\liminf f_n-\limsup f_n)^{-1}(\{0\})\). <i>(point des notes à rectifier : la différence n'a pas de sens où les deux valent \(+\infty\) ou \(-\infty\).)</i> Version juste <i>(ajout)</i> : le complémentaire est \(\{\liminf f_n<\limsup f_n\}\) (car toujours \(\liminf\le\limsup\)), et<br>
-    \[\{\liminf f_n<\limsup f_n\}=\bigcup_{r\in\mathbb Q}\big(\{\liminf f_n<r\}\cap\{\limsup f_n>r\}\big)\]<br>
-    (entre deux éléments distincts de \(\overline{\mathbb R}\) il y a un rationnel). Chaque ensemble de la réunion est l'image réciproque d'un borélien par une fonction mesurable (Déf. 1.6), la réunion est dénombrable (\(\mathbb Q\) dénombrable), donc \(\{\liminf f_n<\limsup f_n\}\in\mathcal E\) (Déf. 1.1, points 2 et 3 ; Prop. 1.3, point 2).<br>
-    1e. \(C_1\) est l'intersection de deux éléments de \(\mathcal E\) : \(C_1\in\mathcal E\) (Prop. 1.3, point 2).<br>
-    <i>2.</i> \(f_n(x)\to+\infty\iff\forall K\in\mathbb N,\ \exists N\in\mathbb N,\ \forall n\ge N,\ f_n(x)>K\) (définition de la limite \(+\infty\) ; \(K\) entier suffit, car tout réel est majoré par un entier). Donc<br>
+    <b>Correction :</b> (méthode du corrigé officiel)<br>
+    <i>1. Critère de Cauchy.</i><br>
+    1a. \(\mathbb R\) est complet, donc \((f_n(x))\) converge dans \(\mathbb R\) \(\iff\) elle est de Cauchy. Avec \(\varepsilon=\frac1m\), \(m\in\mathbb N^*\) (il suffit, car tout \(\varepsilon\gt0\) majore un \(\frac1m\)) :<br>
+    \[x\in C_1\iff\forall m\in\mathbb N^*,\ \exists N\in\mathbb N,\ \forall p,q\ge N,\ |f_p(x)-f_q(x)|\le\tfrac1m.\]<br>
+    1b. Donc<br>
+    \[C_1=\bigcap_{m\ge1}\ \bigcup_{N\in\mathbb N}\ \bigcap_{p,q\ge N}(f_p-f_q)^{-1}\big([-\tfrac1m,\tfrac1m]\big).\]<br>
+    1c. \(f_p-f_q\) est mesurable (Prop. 1.14, point 1 : \(f_p+(-1)f_q\)) <i>(ajout)</i> et \([-\frac1m,\frac1m]\) est fermé, donc borélien : chaque \((f_p-f_q)^{-1}([-\frac1m,\frac1m])\in\mathcal E\) (Déf. 1.6).<br>
+    1d. Les opérations portent sur \(m\), \(N\) et \((p,q)\in\mathbb N^2\), ensembles dénombrables : \(C_1\in\mathcal E\) (Déf. 1.1, point 2 ; Prop. 1.3, point 2).<br>
+    <i>2.</i> \(f_n(x)\to+\infty\iff\forall K\in\mathbb N,\ \exists N\in\mathbb N,\ \forall n\ge N,\ f_n(x)\gt K\) (définition de la limite \(+\infty\) ; \(K\) entier suffit, car tout réel est majoré par un entier). <i>(corrigé officiel faux ici : il prend \(\{|f_n|\gt K\}\), ce qui décrit \(|f_n(x)|\to+\infty\) ; avec \(f_n=-n\) ou \(f_n=(-1)^nn\), tout \(x\) serait compté à tort. Il faut \(\{f_n\gt K\}\).)</i> Donc<br>
     \[C_2=\bigcap_{K\in\mathbb N}\ \bigcup_{N\in\mathbb N}\ \bigcap_{n\ge N}f_n^{-1}\big(\,]K,+\infty[\,\big).\]<br>
     2a. \(]K,+\infty[\) est un ouvert, donc un borélien (Déf. 1.5), et \(f_n\) est mesurable (hypothèse) : \(f_n^{-1}(]K,+\infty[)\in\mathcal E\) (Déf. 1.6).<br>
     2b. Les intersections et réunions portent sur \(K,N,n\in\mathbb N\), donc sont dénombrables : \(C_2\in\mathcal E\) (Déf. 1.1, point 2 ; Prop. 1.3, point 2).<br>
-    <i>3.</i> (laissée en exercice dans les notes ; rédigée par Claude, vérifiée par Claude, à confirmer) \((f_n(x))\) bornée \(\iff\exists M\in\mathbb N,\ \forall n\in\mathbb N,\ |f_n(x)|\le M\) (\(M\) entier suffit). Donc<br>
+    <i>3.</i> \((f_n(x))\) bornée \(\iff\exists M\in\mathbb N,\ \forall n\in\mathbb N,\ |f_n(x)|\le M\) (\(M\) entier suffit). Donc<br>
     \[C_3=\bigcup_{M\in\mathbb N}\ \bigcap_{n\in\mathbb N}f_n^{-1}([-M,M]).\]<br>
     3a. \([-M,M]\) est fermé, donc borélien (complémentaire d'un ouvert, Déf. 1.5 et Déf. 1.1, point 3), et \(f_n\) mesurable : \(f_n^{-1}([-M,M])\in\mathcal E\) (Déf. 1.6).<br>
     3b. Opérations dénombrables : \(C_3\in\mathcal E\) (Déf. 1.1, point 2 ; Prop. 1.3, point 2).<br>
     <br>
-    <b>Autre méthode pour 1 (seconde méthode des notes) :</b> \(\mathbb R\) est complet, donc \((f_n(x))\) converge \(\iff\) elle est de Cauchy :<br>
-    \[C_1=\bigcap_{m\ge1}\ \bigcup_{N\in\mathbb N}\ \bigcap_{p,q\ge N}(f_p-f_q)^{-1}\big([-\tfrac1m,\tfrac1m]\big),\]<br>
-    où \(f_p-f_q\) est mesurable (Prop. 1.14, point 1), \([-\frac1m,\frac1m]\) borélien, et toutes les opérations dénombrables.<br>
-    <br>
+    <b>Autre méthode pour 1 (première méthode des notes de TD) :</b><br>
+    (i) Une suite réelle converge dans \(\mathbb R\) si et seulement si \(\liminf f_n(x)=\limsup f_n(x)\) et cette valeur commune est finie (Déf. de \(\limsup\) et \(\liminf\) d'une suite réelle, et Prop. 0.2 : ce sont la plus grande et la plus petite valeur d'adhérence). Donc<br>
+    \[C_1=\{x\in E:\liminf f_n(x)=\limsup f_n(x)\}\cap\{x\in E:\limsup f_n(x)\in\mathbb R\}.\]<br>
+    (ii) \(\liminf f_n\) et \(\limsup f_n\) sont mesurables de \(E\) dans \(\overline{\mathbb R}\) (Prop. 1.14, point 2 ; hypothèse : chaque \(f_n\) mesurable).<br>
+    (iii) \(\{\limsup f_n\in\mathbb R\}=(\limsup f_n)^{-1}(\mathbb R)\in\mathcal E\) (Déf. 1.6 ; \(\mathbb R\) est un ouvert de \(\overline{\mathbb R}\), donc un borélien de \(\overline{\mathbb R}\)).<br>
+    (iv) Les notes écrivent \(\{\liminf f_n=\limsup f_n\}=(\liminf f_n-\limsup f_n)^{-1}(\{0\})\). <i>(point des notes à rectifier : la différence n'a pas de sens où les deux valent \(+\infty\) ou \(-\infty\).)</i> Version juste <i>(ajout)</i> : le complémentaire est \(\{\liminf f_n\lt \limsup f_n\}\) (car toujours \(\liminf\le\limsup\)), et<br>
+    \[\{\liminf f_n\lt \limsup f_n\}=\bigcup_{r\in\mathbb Q}\big(\{\liminf f_n\lt r\}\cap\{\limsup f_n\gt r\}\big)\]<br>
+    (entre deux éléments distincts de \(\overline{\mathbb R}\) il y a un rationnel). Chaque ensemble de la réunion est l'image réciproque d'un borélien par une fonction mesurable (Déf. 1.6), la réunion est dénombrable (\(\mathbb Q\) dénombrable), donc \(\{\liminf f_n\lt \limsup f_n\}\in\mathcal E\) (Déf. 1.1, points 2 et 3 ; Prop. 1.3, point 2).<br>
+    (v) \(C_1\) est l'intersection de deux éléments de \(\mathcal E\) : \(C_1\in\mathcal E\) (Prop. 1.3, point 2).<br><br>
     <b>Piège :</b> respecter l'ordre des quantificateurs (\(\forall\exists\forall\to\bigcap\bigcup\bigcap\)) ; ne jamais garder un \(\varepsilon\) réel quelconque, car une tribu n'est stable que par réunion et intersection <i>dénombrables</i> (carte d'erreur mesure-e001). Ne pas laisser la question 3 : elle suit le même schéma (\(\exists M\,\forall n\)).
-  source: 'Énoncé : mesure/td/td3.pdf p.1 (Ex 4). Pas de corrigé officiel : questions 1 et 2 d''après les notes de TD du 20/10/2026 (mesure/notes/td3-2026-10-20.pdf p.1), question 3 (laissée en exercice) rédigée par Claude : vérifiée par Claude, à confirmer ; aucune étape douteuse. Erreurs de la séance du 2026-11-04.'
+  source: 'Énoncé : mesure/td/td3.pdf p.1 (Ex 4). Corrigé officiel : mesure/td/td3-corrige.pdf p.2-3 (faux sur la question 2, corrigé ici). Autre méthode pour 1 : notes de TD du 20/10/2026 (mesure/notes/td3-2026-10-20.pdf p.1). Erreurs de la séance du 2026-11-04.'
   chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
   priorite: 1
   tags: [exercice]
 - id: ex-mes-cc1-2425-ex03
   exercice: mes-cc1-2425-ex03
+  relue: '2027-01-01'
   notion: mesure-n-0008
   recto: |-
     <b>Exo mes-cc1-2425-ex03 : Intersection dénombrable de tribus (CC1 2024-25)</b><br>
@@ -551,6 +558,7 @@
   tags: [exercice]
 - id: ex-mes-td1-ex06
   exercice: mes-td1-ex06
+  relue: '2027-01-01'
   notion: mesure-n-0005
   recto: |-
     <b>Exo mes-td1-ex06 : limsup et liminf d'ensembles</b><br>
@@ -570,16 +578,16 @@
     <i>2.</i> Lois de De Morgan, appliquées deux fois (Prop. 0.3) :<br>
     \[\big(\limsup A_n\big)^c=\Big(\bigcap_k\bigcup_{n\ge k}A_n\Big)^c=\bigcup_k\bigcap_{n\ge k}A_n^c=\liminf A_n^c.\]<br>
     Inclusion : soit \(x\in\liminf A_n\) ; il existe \(k\) tel que \(x\in A_n\) pour tout \(n\ge k\) (Déf. de \(\liminf\)). Soit \(N\in\mathbb N\) ; \(K:=\max(N,k)\) vérifie \(K\ge N\), et \(K\ge k\) donc \(x\in A_K\). Ainsi pour tout \(N\) il existe \(K\ge N\) avec \(x\in A_K\) : \(x\in\limsup A_n\) (Déf. de \(\limsup\)).<br>
-    <i>3(a).</i> On a \(a_{2p+1}<-1<1<a_{2p}\), \(a_{2p}\to1\) et \(a_{2p+1}\to-1\) (définition des \(a_n\)). Double inclusion pour \(\limsup A_n=]-\infty,1]\) :<br>
-    – \(\subset\) : soit \(x\in\limsup A_n\), donc dans une infinité de \(A_n\) (Déf. de \(\limsup\)). Si \(x>1\) : \(x\notin A_{2p+1}\) pour tout \(p\) (car \(a_{2p+1}<1<x\)) et, comme \(a_{2p}\to1<x\), il existe \(p_0\) tel que \(x\notin A_{2p}\) pour \(p\ge p_0\) (définition de la limite) : \(x\) n'est que dans un nombre fini de \(A_n\), contradiction. Donc \(x\le1\).<br>
-    – \(\supset\) : si \(x\le1\), alors \(x<a_{2p}\), donc \(x\in A_{2p}\) pour tout \(p\ge1\) : une infinité de \(A_n\).<br>
+    <i>3(a).</i> On a \(a_{2p+1}\lt -1\lt 1\lt a_{2p}\), \(a_{2p}\to1\) et \(a_{2p+1}\to-1\) (définition des \(a_n\)). Double inclusion pour \(\limsup A_n=]-\infty,1]\) :<br>
+    – \(\subset\) : soit \(x\in\limsup A_n\), donc dans une infinité de \(A_n\) (Déf. de \(\limsup\)). Si \(x\gt 1\) : \(x\notin A_{2p+1}\) pour tout \(p\) (car \(a_{2p+1}\lt 1\lt x\)) et, comme \(a_{2p}\to1\lt x\), il existe \(p_0\) tel que \(x\notin A_{2p}\) pour \(p\ge p_0\) (définition de la limite) : \(x\) n'est que dans un nombre fini de \(A_n\), contradiction. Donc \(x\le1\).<br>
+    – \(\supset\) : si \(x\le1\), alors \(x\lt a_{2p}\), donc \(x\in A_{2p}\) pour tout \(p\ge1\) : une infinité de \(A_n\).<br>
     Double inclusion pour \(\liminf A_n=]-\infty,-1[\) :<br>
-    – \(\subset\) : soit \(x\in\liminf A_n\), donc dans tous les \(A_n\) sauf un nombre fini (Déf. de \(\liminf\)). Si \(x\ge-1\), alors \(x>a_{2p+1}\), donc \(x\notin A_{2p+1}\) pour tout \(p\) : une infinité d'absences, contradiction. Donc \(x<-1\).<br>
-    – \(\supset\) : si \(x<-1\), alors \(x<a_{2p}\) donc \(x\in A_{2p}\) pour tout \(p\) ; et comme \(a_{2p+1}\to-1>x\), il existe \(p_0\) tel que \(x<a_{2p+1}\) pour \(p\ge p_0\) (définition de la limite). Seuls les \(A_{2p+1}\), \(p<p_0\), peuvent manquer : \(x\in\liminf A_n\).<br>
+    – \(\subset\) : soit \(x\in\liminf A_n\), donc dans tous les \(A_n\) sauf un nombre fini (Déf. de \(\liminf\)). Si \(x\ge-1\), alors \(x\gt a_{2p+1}\), donc \(x\notin A_{2p+1}\) pour tout \(p\) : une infinité d'absences, contradiction. Donc \(x\lt -1\).<br>
+    – \(\supset\) : si \(x\lt -1\), alors \(x\lt a_{2p}\) donc \(x\in A_{2p}\) pour tout \(p\) ; et comme \(a_{2p+1}\to-1\gt x\), il existe \(p_0\) tel que \(x\lt a_{2p+1}\) pour \(p\ge p_0\) (définition de la limite). Seuls les \(A_{2p+1}\), \(p\lt p_0\), peuvent manquer : \(x\in\liminf A_n\).<br>
     <i>3(b).</i> \(A_n\) est défini pour \(n\ge2\). On pose \(B_{2p}:=A_{2p}\cup A_{2p+1}=]-1-\frac1{3p},3+\frac1{3p}[\) et \(B_{2p+1}:=A_{2p+1}\cup A_{2p+2}=]-1-\frac1{3p},3+\frac1{3(p+1)}[\).<br>
     – \((-1-\frac1{3p})_p\) croît et \((3+\frac1{3p})_p\) décroît, donc \((B_n)_{n\ge2}\) est décroissante pour l'inclusion, et \(\bigcup_{n\ge k}A_n=\bigcup_{n\ge k}B_n=B_k\) pour \(k\ge2\).<br>
-    – Donc \(\limsup A_n=\bigcap_{k\ge2}B_k\) (Déf. de \(\limsup\)). Les bornes tendent vers \(-1\) et \(3\), et \(-1\in B_k\), \(3\in B_k\) pour tout \(k\) : \(\limsup A_n=[-1,3]\). <i>(ajout : un \(x<-1\) sort de \(B_{2p}\) dès que \(x\le-1-\frac1{3p}\), ce qui arrive pour \(p\) assez grand ; de même pour \(x>3\).)</i><br>
-    – Intersections : \(A_{2p}\cap A_{2p+1}=]0,2]\) et \(A_{2p+1}\cap A_{2p+2}=]0,2]\) <i>(coquille du corrigé officiel : il écrit \(\cup\) pour la seconde)</i>. Tous les \(A_n\) contiennent \(]0,2]\), donc \(\bigcap_{n\ge k}A_n=]0,2]\) pour \(k\ge2\), et \(\liminf A_n=]0,2]\) (Déf. de \(\liminf\)).<br>
+    – Donc \(\limsup A_n=\bigcap_{k\ge2}B_k\) (Déf. de \(\limsup\)). Les bornes tendent vers \(-1\) et \(3\), et \(-1\in B_k\), \(3\in B_k\) pour tout \(k\) : \(\limsup A_n=[-1,3]\). <i>(ajout : un \(x\lt -1\) sort de \(B_{2p}\) dès que \(x\le-1-\frac1{3p}\), ce qui arrive pour \(p\) assez grand ; de même pour \(x\gt 3\).)</i><br>
+    – Intersections : \(A_{2p}\cap A_{2p+1}=]0,2]\) et \(A_{2p+1}\cap A_{2p+2}=]0,2]\) <i>(coquille du corrigé officiel : il écrit \(\cup\) pour la seconde)</i>. Tous les \(A_n\) contiennent \(]0,2]\) (inclusion \(\supset\)) et \(\bigcap_{n\ge k}A_n\subset A_k\cap A_{k+1}=]0,2]\) <i>(ajout : les deux inclusions)</i>, donc \(\bigcap_{n\ge k}A_n=]0,2]\) pour \(k\ge2\), et \(\liminf A_n=]0,2]\) (Déf. de \(\liminf\)).<br>
     <i>3(c).</i> \(p_0=2,p_1=3,p_2=5,\dots\) Pour \(k\in\mathbb N^*\), un entier \(m\ge1\) est dans \(\bigcup_{n\ge k}p_n\mathbb N\) si et seulement s'il a un diviseur premier \(\ge p_k\), c'est-à-dire s'il n'est pas un produit de puissances de \(p_0,\dots,p_{k-1}\) ; et \(0\) est dans tous les \(p_n\mathbb N\). Donc<br>
     \[\bigcup_{n\ge k}p_n\mathbb N=\{0\}\cup\Big(\mathbb N^*\setminus\{p_0^{m_0}\cdots p_{k-1}^{m_{k-1}}:m_i\in\mathbb N\}\Big).\]<br>
     <i>(corrigé officiel faux ici : il écrit \(\mathbb N^*\setminus\dots\), oubliant \(0\), qui est dans chaque \(p_n\mathbb N\), et ne retire que les puissances de \(k-1\) premiers alors que \(p_0,\dots,p_{k-1}\) en font \(k\) ; la conclusion reste juste.)</i><br>
@@ -590,13 +598,14 @@
     Dernière équivalence : si \(v_n=1\) pour tout \(n\), \(\limsup\mathbf 1_{A_n}(x)=\lim v_n=1\) ; réciproquement si \(\lim v_n=1\), comme \(v_n\in\{0,1\}\), \(v_n=1\) à partir d'un rang \(N\), et \((v_n)\) est décroissante (sup sur un ensemble d'indices plus petit), donc \(v_n=1\) pour tout \(n\). Les deux indicatrices valent 0 ou 1 et valent 1 aux mêmes points : \(\limsup\mathbf 1_{A_n}=\mathbf 1_{\limsup A_n}\).<br>
     Analogue <i>(ajout : le corrigé ne le rédige pas)</i> : avec \(w_n:=\inf_{k\ge n}\mathbf 1_{A_k}(x)\in\{0,1\}\), croissante, \(\lim w_n=1\iff\exists n,\ w_n=1\iff\exists n,\ \forall k\ge n,\ x\in A_k\iff x\in\liminf A_n\) : \(\liminf\mathbf 1_{A_n}=\mathbf 1_{\liminf A_n}\).<br>
     <br>
-    <b>Piège :</b> \(\limsup A_n=F\cup G\), pas \(F\cap G\) (erreur de la séance : le résultat du \(\liminf\) a été reporté sur le \(\limsup\) sans recalcul). \(\limsup\) = « infiniment souvent » (\(\bigcup\) à l'intérieur), \(\liminf\) = « à partir d'un certain rang » (\(\bigcap\) à l'intérieur). En 3(a), \(a_{2p}>1\) strictement donne \(1\in\limsup\) (crochet fermé), \(a_{2p+1}<-1\) donne \(-1\notin\liminf\) (crochet ouvert) ; ne pas confondre avec \(\limsup a_n=1\) de la suite réelle. Pour \(\liminf\subset\limsup\), prendre \(K=\max(N,k)\).
+    <b>Piège :</b> \(\limsup A_n=F\cup G\), pas \(F\cap G\) (erreur de la séance : le résultat du \(\liminf\) a été reporté sur le \(\limsup\) sans recalcul). \(\limsup\) = « infiniment souvent » (\(\bigcup\) à l'intérieur), \(\liminf\) = « à partir d'un certain rang » (\(\bigcap\) à l'intérieur). En 3(a), \(a_{2p}\gt 1\) strictement donne \(1\in\limsup\) (crochet fermé), \(a_{2p+1}\lt -1\) donne \(-1\notin\liminf\) (crochet ouvert) ; ne pas confondre avec \(\limsup a_n=1\) de la suite réelle. Pour \(\liminf\subset\limsup\), prendre \(K=\max(N,k)\).
   source: 'Énoncé et corrigé officiel : mesure/td/td1-corrige.pdf p.5-7 (Ex 6). Erreurs de la séance du 2026-11-09.'
   chapitre: 'Chapitre 0 - Préliminaires'
   priorite: 1
   tags: [exercice]
 - id: ex-mes-cc1-2324-ex01
   exercice: mes-cc1-2324-ex01
+  relue: '2027-01-01'
   notion: mesure-n-0008
   recto: |-
     <b>Exo mes-cc1-2324-ex01 : Tribu \(\{E:\mu(E)=0\text{ ou }\mu(X\setminus E)=0\}\) et mesure 0-1 (CC1 2023-24)</b><br>
@@ -616,7 +625,7 @@
     – Cas 2 : il existe \(n_0\) avec \(\mu(X\setminus E_{n_0})=0\). Comme \(E_{n_0}\subset\bigcup_nE_n\), on a \(X\setminus\bigcup_nE_n\subset X\setminus E_{n_0}\), donc \(\mu(X\setminus\bigcup_nE_n)\le\mu(X\setminus E_{n_0})=0\) (Prop. (i) : croissance de \(\mu\)).<br>
     Dans les deux cas \(\bigcup_nE_n\in\mathcal T'\). Les trois axiomes sont vérifiés : \(\mathcal T'\) est une tribu.<br>
     <i>2. \(\nu\) est une mesure sur \(\mathcal T'\)</i> (on vérifie la Déf. 1.18).<br>
-    2a. \(\nu\) est bien définie : \(\mu(X\setminus E)+\mu(E)=\mu(X)\neq0\) (\(\sigma\)-additivité, Déf. 1.18 point 2, pour la famille disjointe \(E,X\setminus E,\emptyset,\dots\) <i>(ajout)</i> ; \(\mu(X)>0\) car \(\mu\) n'est pas nulle : il existe \(A\) avec \(\mu(A)>0\), et \(\mu(X)\ge\mu(A)\) par la Prop. (i) <i>(ajout)</i>). On ne peut donc pas avoir à la fois \(\mu(E)=0\) et \(\mu(X\setminus E)=0\) : une seule valeur est attribuée.<br>
+    2a. \(\nu\) est bien définie : \(\mu(X\setminus E)+\mu(E)=\mu(X)\neq0\) (\(\sigma\)-additivité, Déf. 1.18 point 2, pour la famille disjointe \(E,X\setminus E,\emptyset,\dots\) <i>(ajout)</i> ; \(\mu(X)\gt 0\) car \(\mu\) n'est pas nulle : il existe \(A\) avec \(\mu(A)\gt 0\), et \(\mu(X)\ge\mu(A)\) par la Prop. (i) <i>(ajout)</i>). On ne peut donc pas avoir à la fois \(\mu(E)=0\) et \(\mu(X\setminus E)=0\) : une seule valeur est attribuée.<br>
     2b. \(\mu(\emptyset)=0\), donc \(\nu(\emptyset)=0\) (définition de \(\nu\)).<br>
     2c. Soit \((E_n)\) une suite d'éléments de \(\mathcal T'\) deux à deux disjoints ; \(\bigcup_nE_n\in\mathcal T'\) (question 1). Mêmes deux cas.<br>
     – Cas 1 : \(\mu(E_n)=0\) pour tout \(n\), donc \(\nu(E_n)=0\) pour tout \(n\). D'autre part \(\mu(\bigcup_nE_n)=0\) (Prop. (v), comme en 1c), donc \(\nu(\bigcup_nE_n)=0=\sum_n\nu(E_n)\).<br>
@@ -1006,6 +1015,7 @@
   tags: [propriete]
 - id: ex-mes-cc1-2526-ex01
   exercice: mes-cc1-2526-ex01
+  relue: '2027-01-01'
   notion: mesure-n-0008
   recto: |-
     <b>Exo mes-cc1-2526-ex01 : parties finies ou de complémentaire fini (contre-exemple)</b><br>
@@ -1030,6 +1040,7 @@
   tags: [exercice]
 - id: ex-mes-td2-ex03
   exercice: mes-td2-ex03
+  relue: '2027-01-01'
   notion: mesure-n-0011
   recto: |-
     <b>Exo mes-td2-ex03 : tribu engendrée par les singletons</b><br>
@@ -1042,9 +1053,9 @@
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
     <i>1. \(X\) au plus dénombrable.</i><br>
-    1a. On indexe \(X\) par \(\mathbb N\), avec répétitions si \(X\) est fini : \(X=\bigcup_{n\in\mathbb N}\{a_n\}\) (hypothèse : \(X\) au plus dénombrable), et \(S=\{\{a_n\}:n\in\mathbb N\}\subset\mathcal P(X)\).<br>
+    1a. Si \(X=\emptyset\), \(S=\emptyset\) et \(\sigma(S)=\{\emptyset\}=\mathcal P(X)\) <i>(ajout)</i>. Sinon, on indexe \(X\) par \(\mathbb N\), avec répétitions si \(X\) est fini : \(X=\bigcup_{n\in\mathbb N}\{a_n\}\) (hypothèse : \(X\) au plus dénombrable), et \(S=\{\{a_n\}:n\in\mathbb N\}\subset\mathcal P(X)\).<br>
     1b. \(\sigma(S)\subset\mathcal P(X)\) : \(\mathcal P(X)\) est une tribu (Exemple 1.2, point 2) qui contient \(S\), et \(\sigma(S)\) est la plus petite (Prop. 1.4).<br>
-    1c. \(\mathcal P(X)\subset\sigma(S)\) : si \(A\subset X\), il existe une sous-suite \((n_k)\) avec \(A=\bigcup_k\{a_{n_k}\}\) ; c'est une réunion dénombrable d'éléments de la tribu \(\sigma(S)\), donc \(A\in\sigma(S)\) (Déf. 1.1, point 2). <i>(ajout : si \(A=\emptyset\), \(A\in\sigma(S)\) par Déf. 1.1, point 1.)</i><br>
+    1c. \(\mathcal P(X)\subset\sigma(S)\) : si \(A\subset X\) est non vide, il existe une suite d'indices \((n_k)_{k\in\mathbb N}\) (avec répétitions si \(A\) est fini) telle que \(A=\bigcup_k\{a_{n_k}\}\) ; c'est une réunion dénombrable d'éléments de la tribu \(\sigma(S)\), donc \(A\in\sigma(S)\) (Déf. 1.1, point 2). <i>(ajout : si \(A=\emptyset\), \(A\in\sigma(S)\) par Déf. 1.1, point 1.)</i><br>
     1d. Donc \(\sigma(S)=\mathcal P(X)\).<br>
     <i>2. \(X\) non dénombrable. D'abord, \(\mathcal A\) est une tribu</i> (Déf. 1.1).<br>
     2a. \(\emptyset\) est fini, donc \(\emptyset\in\mathcal A\).<br>
@@ -1056,7 +1067,7 @@
     2f. Soit \(A\in\mathcal A\). Si \(A\) est au plus dénombrable, \(A\in\sigma(S)\) par le raisonnement de 1c (réunion dénombrable de singletons). Sinon \(A^c\) est au plus dénombrable, donc \(A^c\in\sigma(S)\), puis \(A\in\sigma(S)\) (Déf. 1.1, point 3). Ainsi \(\mathcal A\subset\sigma(S)\).<br>
     2g. Donc \(\sigma(S)=\mathcal A\).<br>
     <br>
-    <b>Piège :</b> « dénombrable » est exactement la condition : la stabilité d'une tribu ne s'applique qu'à une famille indexée par \(\mathbb N\) (énumération \(a_0,a_1,\dots\)). Pour \(A\) non dénombrable, rien ne garantit \(A\in\sigma(S)\), et pour \(X\) non dénombrable \(\sigma(S)\ne\mathcal P(X)\) (une partie dont \(A\) et \(A^c\) sont non dénombrables n'est pas dans \(\mathcal A\)).<br>
+    <b>Piège :</b> « dénombrable » est exactement la condition : la stabilité d'une tribu ne s'applique qu'à une famille indexée par \(\mathbb N\) (énumération \(a_0,a_1,\dots\)). Pour \(A\) non dénombrable, rien ne garantit \(A\in\sigma(S)\), et pour \(X\) non dénombrable \(\sigma(S)\ne\mathcal P(X)\) (une partie \(A\) telle que \(A\) et \(A^c\) soient non dénombrables n'est pas dans \(\mathcal A\) ; par exemple \(A=[0,+\infty[\) dans \(X=\mathbb R\) ; dans un \(X\) non dénombrable quelconque, l'existence d'une telle partie est admise).<br>
     <br>
     <b>Coquilles / points d'attention :</b> l'inclusion \(\sigma(S)\subset\mathcal A\) (minimalité de \(\sigma(S)\), car \(\mathcal A\) est une tribu contenant \(S\)) a été omise en rédaction ; justifier \(A=\bigcup_{a\in A}\{a\}\) par une énumération de \(A\) (en répétant un élément si \(A\) est fini), pas par « dénombrable donc ça marche » ; \(A\in\mathcal A\) et non \(A\subset\mathcal A\).
   source: 'Énoncé et corrigé officiel : mesure/td/td2-corrige.pdf p.1-2 (Ex 3).'
@@ -1065,10 +1076,11 @@
   tags: [exercice]
 - id: ex-mes-td2-ex08
   exercice: mes-td2-ex08
+  relue: '2027-01-01'
   notion: mesure-n-0012
   recto: |-
     <b>Exo mes-td2-ex08 : exemples de boréliens</b><br>
-    1. Démontrer que \(A:=\{x\in\mathbb R:\exists n\in\mathbb N^*,\ |x-n|<1/n\}\) est un borélien de \(\mathbb R\).<br>
+    1. Démontrer que \(A:=\{x\in\mathbb R:\exists n\in\mathbb N^*,\ |x-n|\lt 1/n\}\) est un borélien de \(\mathbb R\).<br>
     2. Démontrer que \(B:=\{(x,x):x\in\mathbb R\}\) est un borélien de \(\mathbb R^2\).<br>
     3. Démontrer que \(C:=\{(x,y)\in\mathbb R^2:x^2+y^2=1\text{ et }x\notin\mathbb Q\}\) est un borélien de \(\mathbb R^2\).<br>
     4. Soient \(d\in\mathbb N^*\) et \((f_n)_{n\in\mathbb N}\) une suite de fonctions continues de \(\mathbb R^d\) dans \(\mathbb R\). Démontrer que \(D:=\{x\in\mathbb R^d:\lim_{n\to+\infty}f_n(x)=0\}\) est un borélien de \(\mathbb R^d\).<br>
@@ -1078,15 +1090,15 @@
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
     Outils : \(\mathcal B(\mathbb R^d)=\sigma(\text{ouverts})\) contient les ouverts (Déf. 1.5), donc les fermés (Déf. 1.1, point 3 : complémentaire), et est stable par réunion et intersection dénombrables (Déf. 1.1, point 2 ; Prop. 1.3, point 2). L'image réciproque d'un ouvert (d'un fermé) par une application continue est ouverte (fermée) (caractérisation de la continuité, topologie).<br>
-    <i>1.</i> \(|x-n|<\frac1n\iff x\in\,]n-\frac1n,n+\frac1n[\), donc \(A=\bigcup_{n\in\mathbb N^*}]n-\frac1n,n+\frac1n[\) : réunion dénombrable d'ouverts, donc de boréliens, donc borélien (Déf. 1.5 ; Déf. 1.1, point 2).<br>
+    <i>1.</i> \(|x-n|\lt \frac1n\iff x\in\,]n-\frac1n,n+\frac1n[\), donc \(A=\bigcup_{n\in\mathbb N^*}]n-\frac1n,n+\frac1n[\) : réunion dénombrable d'ouverts, donc de boréliens, donc borélien (Déf. 1.5 ; Déf. 1.1, point 2).<br>
     <i>2.</i> \(B=f^{-1}(\{0\})\) avec \(f:(x,y)\mapsto x-y\) continue et \(\{0\}\) fermé : \(B\) est un fermé de \(\mathbb R^2\) (continuité), donc un borélien (complémentaire d'un ouvert).<br>
     <b>Autre écriture (aussi dans le corrigé) :</b> \(B=\bigcap_{n\in\mathbb N^*}\bigcup_{x\in\mathbb Q}[x-\frac1n,x+\frac1n]^2\) : opérations dénombrables sur des fermés. <i>(ajout : si \((a,b)\) est dans le membre de droite, \(|a-b|\le\frac2n\) pour tout \(n\), donc \(a=b\) ; si \(a=b\), par densité de \(\mathbb Q\) il existe \(x\in\mathbb Q\) avec \(|a-x|\le\frac1n\).)</i><br>
     <i>3.</i> \(C=S^1\cap C_0\), avec \(S^1:=\{x^2+y^2=1\}\) et \(C_0:=\{(x,y):x\notin\mathbb Q\}\). <i>(corrigé officiel faux ici : il écrit \(C=S^1\cup C_0\) ; c'est une intersection, à cause du « et » de l'énoncé, et la conclusion devient « intersection finie de boréliens ».)</i><br>
-    3a. \(S^1\) est fermé : c'est le complémentaire de la réunion de \(\{x^2+y^2>1\}\) (complémentaire de la boule fermée unité) et de la boule ouverte unité, deux ouverts. Donc \(S^1\) est un fermé, donc un borélien (Déf. 1.5 et Déf. 1.1, point 3).<br>
+    3a. \(S^1\) est fermé : c'est le complémentaire de la réunion de \(\{x^2+y^2\gt 1\}\) (complémentaire de la boule fermée unité) et de la boule ouverte unité, deux ouverts. Donc \(S^1\) est un fermé, donc un borélien (Déf. 1.5 et Déf. 1.1, point 3).<br>
     3b. \(C_0^c=\mathbb Q\times\mathbb R=\bigcup_{x\in\mathbb Q}\bigcup_{n\in\mathbb N^*}\{x\}\times[-n,n]\) : réunion dénombrable (\(\mathbb Q\times\mathbb N^*\) dénombrable) de fermés, donc borélien (Déf. 1.1, point 2).<br>
     3c. \(C_0\) est un borélien (Déf. 1.1, point 3 : complémentaire).<br>
     3d. \(C=S^1\cap C_0\) est l'intersection de deux boréliens : borélien (Prop. 1.3, point 2).<br>
-    <i>4.</i> Pour tout \(x\in\mathbb R^d\) (définition de la limite ; \(\varepsilon\in\mathbb Q_+^*\) suffit, car tout \(\varepsilon>0\) majore un rationnel \(>0\)) :<br>
+    <i>4.</i> Pour tout \(x\in\mathbb R^d\) (définition de la limite ; \(\varepsilon\in\mathbb Q_+^*\) suffit, car tout \(\varepsilon\gt 0\) majore un rationnel \(\gt 0\)) :<br>
     \[\lim_nf_n(x)=0\iff\forall\varepsilon\in\mathbb Q_+^*,\ \exists N\in\mathbb N,\ \forall n\ge N,\ x\in f_n^{-1}(]-\varepsilon,\varepsilon[).\]<br>
     Donc<br>
     \[D=\bigcap_{\varepsilon\in\mathbb Q_+^*}\ \bigcup_{N\in\mathbb N}\ \bigcap_{n\ge N}f_n^{-1}(]-\varepsilon,\varepsilon[).\]<br>
@@ -1102,6 +1114,7 @@
   tags: [exercice]
 - id: ex-mes-td3-ex01
   exercice: mes-td3-ex01
+  relue: '2027-01-01'
   notion: mesure-n-0014
   recto: |-
     <b>Exo mes-td3-ex01 : fonctions mesurables pour des tribus simples</b><br>
@@ -1113,31 +1126,36 @@
   verso: |-
     <b>Idée clé :</b> \(f\) est mesurable si et seulement si \(f^{-1}(B)\in\mathcal E\) pour tout borélien \(B\). Plus la tribu de départ est pauvre, plus \(f\) est contrainte : elle doit être constante sur chaque « atome » de \(\mathcal E\). On teste avec les singletons \(\{y\}\), fermés donc boréliens.<br>
     <br>
-    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    <b>Correction :</b> (méthode du corrigé officiel)<br>
     Outil : \(f\) est mesurable \(\iff f^{-1}(B)\in\mathcal E\) pour tout \(B\in\mathcal B(\mathbb R)\) (Déf. 1.6). Un singleton \(\{y\}\) est fermé, donc borélien (Déf. 1.5 et Déf. 1.1, point 3).<br>
     <i>1. \(\mathcal E=\{\emptyset,E\}\) : les fonctions mesurables sont les constantes.</i><br>
-    1a. Si \(f\equiv y\) : \(f^{-1}(B)=E\) si \(y\in B\), et \(\emptyset\) sinon ; dans les deux cas \(f^{-1}(B)\in\mathcal E\), donc \(f\) est mesurable (Déf. 1.6).<br>
-    1b. Réciproquement, soit \(f\) mesurable (et \(E\neq\emptyset\)). Soit \(x_0\in E\) et \(y=f(x_0)\). \(f^{-1}(\{y\})\in\mathcal E=\{\emptyset,E\}\) (Déf. 1.6 avec le borélien \(\{y\}\)) et contient \(x_0\), donc c'est \(E\) : \(f\equiv y\).<br>
+    1a. <i>(ajout : le corrigé ne donne que le sens 1b)</i> Si \(f\equiv y\) : \(f^{-1}(B)=E\) si \(y\in B\), et \(\emptyset\) sinon ; dans les deux cas \(f^{-1}(B)\in\mathcal E\), donc \(f\) est mesurable (Déf. 1.6).<br>
+    1b. Réciproquement, soit \(f\) mesurable (et \(E\neq\emptyset\), sinon il n'y a que la fonction vide). Soit \(x_0\in E\) et \(y=f(x_0)\). \(f^{-1}(\{y\})\in\mathcal E=\{\emptyset,E\}\) (Déf. 1.6 avec le borélien \(\{y\}\)) et contient \(x_0\), donc c'est \(E\) : \(f\equiv y\).<br>
     <i>2. \(\mathcal E=\mathcal P(E)\) : toutes les fonctions sont mesurables.</i> Pour tout borélien \(B\), \(f^{-1}(B)\subset E\), donc \(f^{-1}(B)\in\mathcal P(E)\) (Déf. 1.6).<br>
     <i>3. \(E=\{a,b,c,d\}\), \(\mathcal E=\sigma(\{\{a\},\{b,c\}\})\).</i><br>
     3a. \(\mathcal E=\{\emptyset,\{a\},\{d\},\{a,d\},\{b,c\},\{a,b,c\},\{b,c,d\},E\}=\{A\subset E:\{b,c\}\subset A\text{ ou }\{b,c\}\cap A=\emptyset\}\) (TD2, Ex 2, question 2, corrigé officiel). Ses atomes sont \(\{a\}\), \(\{b,c\}\) et \(\{d\}=(\{a\}\cup\{b,c\})^c\).<br>
-    3b. Résultat : \(f\) est mesurable \(\iff f(b)=f(c)\), c'est-à-dire \(f=\alpha\mathbf 1_{\{a\}}+\beta\mathbf 1_{\{b,c\}}+\gamma\mathbf 1_{\{d\}}\) avec \((\alpha,\beta,\gamma)\in\mathbb R^3\).<br>
+    3b. Le corrigé écrit la chaîne :
+    \[f\text{ mesurable}\iff\forall B\in\mathcal B(\mathbb R),\ \{b,c\}\subset f^{-1}(B)\text{ ou }\{b,c\}\cap f^{-1}(B)=\emptyset\]
+    \[\iff\forall B\in\mathcal B(\mathbb R),\ \{f(b),f(c)\}\subset B\text{ ou }\{f(b),f(c)\}\cap B=\emptyset\iff f(b)=f(c),\]
+    c'est-à-dire <i>(ajout)</i> \(f=\alpha\mathbf 1_{\{a\}}+\beta\mathbf 1_{\{b,c\}}+\gamma\mathbf 1_{\{d\}}\) avec \((\alpha,\beta,\gamma)\in\mathbb R^3\).<br>
+    Détail de la dernière équivalence <i>(ajout : 3c et 3d)</i>.<br>
     3c. Si \(f(b)\neq f(c)\) : \(f^{-1}(\{f(b)\})\) contient \(b\) mais pas \(c\) ; or tout élément de \(\mathcal E\) qui contient \(b\) contient \(c\) (étape 3a). Donc \(f^{-1}(\{f(b)\})\notin\mathcal E\) : \(f\) n'est pas mesurable (Déf. 1.6, avec le borélien \(\{f(b)\}\)).<br>
     3d. Si \(f(b)=f(c)\) : \(f\) est constante sur chaque atome, donc \(f^{-1}(B)\) est la réunion des atomes où la valeur de \(f\) est dans \(B\) ; une réunion d'atomes est dans \(\mathcal E\) (étape 3a), donc \(f\) est mesurable (Déf. 1.6).<br>
     <br>
     <b>Piège :</b> « fonctions constantes », pas « surjectives » ; et il faut démontrer les <i>deux</i> sens (mesurable \(\Rightarrow\) constante : la ligne \(f^{-1}(\{y\})\in\mathcal E\) car \(\{y\}\) est fermé est la clé ; constante \(\Rightarrow\) mesurable).<br>
     <br>
     <b>Coquilles / points d'attention :</b> \(f^{-1}(B)\in\mathcal E\) et non \(\subset\mathcal E\) ; ne pas rayer la ligne « \(\{y\}\) fermé donc borélien » ; en 3, lister les 8 éléments de \(\mathcal E\) (\(\{d\}\) et \(E\) y sont) puis conclure sur les fonctions.
-  source: 'Énoncé : mesure/td/td3.pdf p.1 (Ex 1). Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
+  source: 'Énoncé : mesure/td/td3.pdf p.1 (Ex 1). Corrigé officiel : mesure/td/td3-corrige.pdf p.1.'
   chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
   priorite: 1
   tags: [exercice]
 - id: ex-mes-ex-2526-ex01
   exercice: mes-ex-2526-ex01
+  relue: '2027-01-01'
   notion: mesure-n-0021
   recto: |-
     <b>Exo mes-ex-2526-ex01 : troncature d'une fonction mesurable</b><br>
-    Soit \((X,\mathcal T)\) un espace mesurable et \(f:X\to\mathbb R\) mesurable. On définit \(g:X\to\mathbb R\) par \(g(x)=1\) si \(f(x)>1\), \(g(x)=f(x)\) si \(|f(x)|\le1\), \(g(x)=-1\) si \(f(x)<-1\).<br>
+    Soit \((X,\mathcal T)\) un espace mesurable et \(f:X\to\mathbb R\) mesurable. On définit \(g:X\to\mathbb R\) par \(g(x)=1\) si \(f(x)\gt 1\), \(g(x)=f(x)\) si \(|f(x)|\le1\), \(g(x)=-1\) si \(f(x)\lt -1\).<br>
     1. Montrer que \(-1\le g(x)\le1\) pour tout \(x\in X\).<br>
     2. Caractériser \(\{g\le\alpha\}\) pour tout \(\alpha\in\mathbb R\).<br>
     3. En déduire que \(g\) est mesurable.<br>
@@ -1149,15 +1167,15 @@
     <i>1.</i> Soit \(x\in X\). Si \(|f(x)|\le1\), alors \(|g(x)|=|f(x)|\le1\) (définition de \(g\)). Sinon \(g(x)=-1\) ou \(1\). Dans tous les cas \(-1\le g(x)\le1\).<br>
     <i>2.</i> Trois cas selon \(\alpha\).<br>
     2a. Si \(\alpha\ge1\) : \(g\le1\le\alpha\) partout (question 1), donc \(\{g\le\alpha\}=X\).<br>
-    2b. Si \(\alpha<-1\) : \(g\ge-1>\alpha\) partout (question 1), donc \(\{g\le\alpha\}=\emptyset\).<br>
-    2c. Si \(\alpha\in[-1,1[\) : \(g(x)\le\alpha\) arrive quand \(|f(x)|\le1\) et \(f(x)\le\alpha\) (alors \(g=f\)), ou quand \(f(x)<-1\) (alors \(g=-1\le\alpha\)) ; jamais quand \(f(x)>1\) (alors \(g=1>\alpha\)). Donc<br>
-    \[\{g\le\alpha\}=\{f\le\alpha\text{ et }|f|\le1\}\cup\{f<-1\}=\{-1\le f\le\alpha\}\cup\{f<-1\}=\{f\le\alpha\}.\]<br>
+    2b. Si \(\alpha\lt -1\) : \(g\ge-1\gt \alpha\) partout (question 1), donc \(\{g\le\alpha\}=\emptyset\).<br>
+    2c. Si \(\alpha\in[-1,1[\) : \(g(x)\le\alpha\) arrive quand \(|f(x)|\le1\) et \(f(x)\le\alpha\) (alors \(g=f\)), ou quand \(f(x)\lt -1\) (alors \(g=-1\le\alpha\)) ; jamais quand \(f(x)\gt 1\) (alors \(g=1\gt \alpha\)). Donc<br>
+    \[\{g\le\alpha\}=\{f\le\alpha\text{ et }|f|\le1\}\cup\{f\lt -1\}=\{-1\le f\le\alpha\}\cup\{f\lt -1\}=\{f\le\alpha\}.\]<br>
     <i>3.</i> \(\emptyset\in\mathcal T\) et \(X=\complement\emptyset\in\mathcal T\) (Déf. 1.1, points 1 et 3). \(\{f\le\alpha\}=f^{-1}(]-\infty,\alpha])\in\mathcal T\) pour tout \(\alpha\) (hypothèse : \(f\) mesurable ; Déf. 1.6, \(]-\infty,\alpha]\) fermé donc borélien). Par la question 2, \(\{g\le\alpha\}\in\mathcal T\) pour tout \(\alpha\in\mathbb R\).<br>
     4. <i>(ajout : le corrigé conclut directement)</i> Les demi-droites \(]-\infty,\alpha]\) engendrent \(\mathcal B(\mathbb R)\) (Prop. : familles génératrices de \(\mathcal B(\mathbb R)\), demi-droites ; par complémentaire de celles de la Déf. 1.5, application), donc \(g\) est mesurable (Prop. 1.8 : il suffit de tester une famille génératrice).<br>
     <br>
-    <b>Piège :</b> ne pas confondre les cas : pour \(\alpha\ge1\), \(\{g\le\alpha\}\) est tout \(X\) (pas \(\{f\le\alpha\}\)), et pour \(\alpha=-1\) c'est \(\{f\le-1\}\) (pas \(\{f>1\}\), où \(g=1\)). Tester chaque cas sur les trois zones de \(f\) (\(f<-1\), \(|f|\le1\), \(f>1\)).<br>
+    <b>Piège :</b> ne pas confondre les cas : pour \(\alpha\ge1\), \(\{g\le\alpha\}\) est tout \(X\) (pas \(\{f\le\alpha\}\)), et pour \(\alpha=-1\) c'est \(\{f\le-1\}\) (pas \(\{f\gt 1\}\), où \(g=1\)). Tester chaque cas sur les trois zones de \(f\) (\(f\lt -1\), \(|f|\le1\), \(f\gt 1\)).<br>
     <br>
-    <b>Coquilles / points d'attention :</b> le tableau du 2 écrit en séance était faux dans quatre cas sur cinq ; ne garder que 3 cas (\(\alpha<-1\), \(-1\le\alpha<1\), \(\alpha\ge1\)) ; au 3, dire que chaque ensemble est l'image réciproque d'un intervalle (donc borélien) par \(f\) mesurable ; au 1, \(g(x)\in\{-1,1\}\) pour \(|f(x)|>1\), pas \(]-1,1[\).
+    <b>Coquilles / points d'attention :</b> le tableau du 2 écrit en séance était faux dans quatre cas sur cinq ; ne garder que 3 cas (\(\alpha\lt -1\), \(-1\le\alpha\lt 1\), \(\alpha\ge1\)) ; au 3, dire que chaque ensemble est l'image réciproque d'un intervalle (donc borélien) par \(f\) mesurable ; au 1, \(g(x)\in\{-1,1\}\) pour \(|f(x)|\gt 1\), pas \(]-1,1[\).
   source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/examen.pdf p.1 (Ex 1). Corrigé officiel : examen-corrige.pdf p.1.'
   chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
   priorite: 1
@@ -1737,12 +1755,13 @@
   tags: [exercice]
 - id: ex-mes-td4-ex05
   exercice: mes-td4-ex05
+  relue: '2027-01-01'
   notion: mesure-n-0026
   recto: |-
     <b>Exo mes-td4-ex05 : Mesure image</b><br>
     Soit \((E,\mathcal E,\mu)\) un espace mesuré et \(f:(E,\mathcal E)\to(F,\mathcal F)\) mesurable.<br>
     1. Montrer que \(f_*\mu(B)=\mu(f^{-1}(B))\) définit une mesure sur \((F,\mathcal F)\).<br>
-    2. Déterminer \(f_*\mu\) si \(\mu=\delta_a\). 3. \(f(x)=x^3\) sur \(\mathbb R\), \(\lambda\) de Lebesgue : calculer \(f_*\lambda([a,b])\).<br>
+    2. Déterminer \(f_*\mu\) si \(\mu=\delta_a\), \(a\in E\). 3. \(f(x)=x^3\) sur \(\mathbb R\), \(\lambda\) de Lebesgue : calculer \(f_*\lambda([a,b])\).<br>
     4. Montrer \((g\circ f)_*\mu=g_*(f_*\mu)\) (\(g:(E',\mathcal E')\to(G,\mathcal G)\) mesurable, \(f:(E,\mathcal E)\to(E',\mathcal E')\)).<br>
     5. \(\nu\) mesure sur \(F\), \(f\) surjective : montrer qu'il existe une unique mesure \(\mu\) sur \((E,f^{-1}(\mathcal F))\) avec \(\nu=f_*\mu\).<br>
     <b>Méthode ? Étape clé ?</b>
@@ -1777,6 +1796,7 @@
   tags: [exercice]
 - id: ex-mes-ex-2425-ex04
   exercice: mes-ex-2425-ex04
+  relue: '2027-01-01'
   notion: mesure-n-0026
   recto: |-
     <b>Exo mes-ex-2425-ex04 : Limite croissante de mesures (examen 2024-25)</b><br>
@@ -1791,7 +1811,7 @@
     3. Soit \((A_k)_{k\in\mathbb N}\) une famille d'éléments de \(\mathcal T\) deux à deux disjoints. Alors<br>
     \[\mu\Big(\bigcup_kA_k\Big)=\lim_n\mu_n\Big(\bigcup_kA_k\Big)=\lim_n\sum_{k\in\mathbb N}\mu_n(A_k)\]<br>
     (définition de \(\mu\) ; Déf. 1.18, point 2 : \(\sigma\)-additivité de chaque \(\mu_n\)).<br>
-    4. Il faut intervertir limite et somme. Soit \(\nu\) la mesure de comptage sur \((\mathbb N,\mathcal P(\mathbb N))\) (Exemple 1.21) et \(f_n:\mathbb N\to\mathbb R_+\), \(f_n(k)=\mu_n(A_k)\). Alors<br>
+    4. Il faut intervertir limite et somme. Soit \(\nu\) la mesure de comptage sur \((\mathbb N,\mathcal P(\mathbb N))\) (Exemple 1.21) et \(f_n:\mathbb N\to[0,+\infty]\), \(f_n(k)=\mu_n(A_k)\). Alors<br>
     \[\sum_{k\in\mathbb N}\mu_n(A_k)=\int_{\mathbb N}f_n(k)\,d\nu(k).\]<br>
     <i>(ajout : pour \(g\ge0\) sur \(\mathbb N\), \(g=\sum_kg(k)\mathbf 1_{\{k\}}\), donc \(\int_{\mathbb N}g\,d\nu=\sum_kg(k)\nu(\{k\})=\sum_kg(k)\), par la Prop. : interversion série-intégrale pour des fonctions positives, et \(\nu(\{k\})=1\).)</i><br>
     5. Théorème de convergence monotone (Thm : Beppo-Levi), hypothèses :<br>
@@ -1814,6 +1834,7 @@
   tags: [exercice]
 - id: ex-mes-cc1-2324-ex04
   exercice: mes-cc1-2324-ex04
+  relue: '2027-01-01'
   notion: mesure-n-0042
   recto: |-
     <b>Exo mes-cc1-2324-ex04 : Tribu complétée (CC1 2023-24)</b><br>
@@ -1846,21 +1867,22 @@
   tags: [exercice]
 - id: ex-mes-td4-ex06
   exercice: mes-td4-ex06
+  relue: '2027-01-01'
   notion: mesure-n-0039
   recto: |-
     <b>Exo mes-td4-ex06 : Vrai ou faux sur la mesure de Lebesgue</b><br>
     Sur \(\mathbb R\), tribu borélienne, mesure de Lebesgue \(\lambda\) : vrai ou faux ? Justifier.<br>
-    1. \(A\) dense \(\Rightarrow\lambda(A\cap]0,1])>0\). 2. \(U\) ouvert non vide \(\Rightarrow\lambda(U)>0\). 3. \(K\) compact \(\Rightarrow\) mesurable et \(\lambda(K)<+\infty\). 4. \(A\) mesurable, \(\lambda(A)<+\infty\Rightarrow\) il existe un compact \(K\supset A\). 5. \(A\) mesurable, \(\lambda(A)>0\Rightarrow\) il existe un ouvert non vide \(\subset A\). 6. \(A\) mesurable, \(\lambda(A)=0\Rightarrow A\) fermé. 7. \(\mathcal B(\mathbb R)=\sigma(\mathcal C)\), \(m_1=m_2\) sur \(\mathcal C\) \(\Rightarrow m_1=m_2\).<br>
+    1. \(A\) dense \(\Rightarrow\lambda(A\cap]0,1])\gt 0\). 2. \(U\) ouvert non vide \(\Rightarrow\lambda(U)\gt 0\). 3. \(K\) compact \(\Rightarrow\) mesurable et \(\lambda(K)\lt +\infty\). 4. \(A\) mesurable, \(\lambda(A)\lt +\infty\Rightarrow\) il existe un compact \(K\supset A\). 5. \(A\) mesurable, \(\lambda(A)\gt 0\Rightarrow\) il existe un ouvert non vide \(\subset A\). 6. \(A\) mesurable, \(\lambda(A)=0\Rightarrow A\) fermé. 7. \(\mathcal B(\mathbb R)=\sigma(\mathcal C)\), \(m_1,m_2\) mesures sur \((\mathbb R,\mathcal B(\mathbb R))\) égales sur \(\mathcal C\) \(\Rightarrow m_1=m_2\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> « vrai » demande une preuve (croissance de \(\lambda\), un ouvert contient un intervalle, compact = fermé borné) ; « faux » demande un contre-exemple <i>mesurable</i> dont on calcule la mesure (\(\mathbb Q\), \(\mathbb N\), \([0,1]\setminus\mathbb Q\)).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
     1. Faux. \(A=\mathbb Q\) est dense, et \(\lambda(\mathbb Q\cap]0,1])\le\lambda(\mathbb Q)=\sum_{q\in\mathbb Q}\lambda(\{q\})=0\) (\(\mathbb Q\) dénombrable ; Déf. 1.18, point 2 : \(\sigma\)-additivité ; \(\lambda(\{q\})=0\) : Propriétés de la mesure de Lebesgue, points ; Prop. (i) : croissance).<br>
-    2. Vrai. Soit \(x\in U\) ; \(U\) ouvert, donc il existe \(\varepsilon>0\) avec \(]x-\varepsilon,x+\varepsilon[\subset U\) (définition d'un ouvert de \(\mathbb R\)). Donc \(\lambda(U)\ge\lambda(]x-\varepsilon,x+\varepsilon[)=2\varepsilon>0\) (Prop. (i) : croissance ; Prop. : mesure de Lebesgue d'un intervalle).<br>
-    3. Vrai. Un compact de \(\mathbb R\) est fermé et borné (Borel-Lebesgue). Fermé, \(K\) est un borélien (complémentaire d'un ouvert : Déf. 1.5 et Déf. 1.1, point 3). Borné, \(K\subset[-R,R]\) pour un \(R\), donc \(\lambda(K)\le\lambda([-R,R])=2R<+\infty\) (Prop. (i)).<br>
+    2. Vrai. Soit \(x\in U\) ; \(U\) ouvert, donc il existe \(\varepsilon\gt 0\) avec \(]x-\varepsilon,x+\varepsilon[\subset U\) (définition d'un ouvert de \(\mathbb R\)). Donc \(\lambda(U)\ge\lambda(]x-\varepsilon,x+\varepsilon[)=2\varepsilon\gt 0\) (Prop. (i) : croissance ; Prop. : mesure de Lebesgue d'un intervalle).<br>
+    3. Vrai. Un compact de \(\mathbb R\) est fermé et borné (Borel-Lebesgue). Fermé, \(K\) est un borélien (complémentaire d'un ouvert : Déf. 1.5 et Déf. 1.1, point 3). Borné, \(K\subset[-R,R]\) pour un \(R\), donc \(\lambda(K)\le\lambda([-R,R])=2R\lt +\infty\) (Prop. (i)).<br>
     4. Faux. \(A=\mathbb N\) : mesurable (réunion dénombrable de singletons fermés), \(\lambda(\mathbb N)=0\) (comme en 1), mais \(\mathbb N\) n'est pas borné, donc n'est contenu dans aucun compact (un compact est borné).<br>
-    5. Faux. \(A=[0,1]\setminus\mathbb Q\) : mesurable (Prop. 1.3, point 3), \(\lambda(A)=\lambda([0,1])-\lambda([0,1]\cap\mathbb Q)=1-0=1\) (Rem. : \(\mu(B\setminus A)=\mu(B)-\mu(A)\) si \(\mu(A)<+\infty\)). Mais tout ouvert non vide contient un rationnel (densité de \(\mathbb Q\)), donc n'est pas inclus dans \(A\).<br>
+    5. Faux. \(A=[0,1]\setminus\mathbb Q\) : mesurable (Prop. 1.3, point 3), \(\lambda(A)=\lambda([0,1])-\lambda([0,1]\cap\mathbb Q)=1-0=1\) (Rem. : \(\mu(B\setminus A)=\mu(B)-\mu(A)\) si \(\mu(A)\lt +\infty\)). Mais tout ouvert non vide contient un rationnel (densité de \(\mathbb Q\)), donc n'est pas inclus dans \(A\).<br>
     6. Faux. \(A=\mathbb Q\) : \(\lambda(\mathbb Q)=0\) (question 1), mais \(\mathbb Q\) n'est pas fermé (\(\overline{\mathbb Q}=\mathbb R\neq\mathbb Q\)).<br>
     7. Faux en général : l'unicité d'une mesure par ses valeurs sur un générateur demande des hypothèses (générateur stable par intersection finie, et mesures finies sur une suite croissante d'éléments du générateur qui recouvre \(\mathbb R\)). Contre-exemple : \(\mathcal C=\{]-\infty,a]:a\in\mathbb R\}\), qui engendre \(\mathcal B(\mathbb R)\) (Prop. : familles génératrices de \(\mathcal B(\mathbb R)\), demi-droites) ; \(m_1=\lambda\), \(m_2=2\lambda\) valent \(+\infty\) sur tout \(]-\infty,a]\), donc sont égales sur \(\mathcal C\), mais \(m_1([0,1])=1\neq2=m_2([0,1])\).<br>
     <br>
@@ -2854,31 +2876,32 @@
 
 - id: ex-mes-cc1-2425-ex04
   exercice: mes-cc1-2425-ex04
+  relue: '2027-01-01'
   notion: mesure-n-0039
   recto: |-
     <b>Exo mes-cc1-2425-ex04 : Invariance par translation, deux points à distance entière</b><br>
-    Sur \((\mathbb R,\mathcal B(\mathbb R))\), \(\lambda\) mesure de Lebesgue, invariante par translation : \(\lambda(A-x)=\lambda(A)\) où \(A-x=\{a-x,\ a\in A\}\). Soit \(B\in\mathcal B(\mathbb R)\) tel que \(\lambda(B)>1\).<br>
+    Sur \((\mathbb R,\mathcal B(\mathbb R))\), \(\lambda\) mesure de Lebesgue, invariante par translation : pour tout \(A\in\mathcal B(\mathbb R)\) et tout \(x\in\mathbb R\), \(\lambda(A-x)=\lambda(A)\) où \(A-x=\{a-x,\ a\in A\}\). Soit \(B\in\mathcal B(\mathbb R)\) tel que \(\lambda(B)\gt 1\).<br>
     1. Montrer que \(\lambda(B)=\sum_{n\in\mathbb Z}\lambda(B\cap[n,n+1[)\), puis que \(\lambda(B)=\sum_{n\in\mathbb Z}\lambda((B-n)\cap[0,1[)\).<br>
     2. En déduire que les \((B-n)\cap[0,1[\), \(n\in\mathbb Z\), ne sont pas deux à deux disjoints.<br>
     3. Conclure qu'il existe \(a,b\in B\) tels que \(a-b\) est un entier \(\ge1\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> découper \(B\) selon les intervalles \([n,n+1[\) et tout ramener dans \([0,1[\) : des morceaux de mesure totale \(>1\) ne tiennent pas sans se chevaucher.<br>
+    <b>Idée clé :</b> découper \(B\) selon les intervalles \([n,n+1[\) et tout ramener dans \([0,1[\) : des morceaux de mesure totale \(\gt 1\) ne tiennent pas sans se chevaucher.<br>
     <br>
     <b>Correction (corrigé officiel) :</b><br>
     1a. Les \([n,n+1[\), \(n\in\mathbb Z\), recouvrent \(\mathbb R\) : tout réel \(x\) vérifie \(n\le x\lt n+1\) avec \(n=\lfloor x\rfloor\) <i>(ajout)</i> (définition de la partie entière).<br>
     1b. Donc \(B=\bigcup_{n\in\mathbb Z}\big(B\cap[n,n+1[\big)\) (distributivité de \(\cap\) sur \(\cup\)).<br>
-    1c. Ces morceaux sont boréliens <i>(ajout)</i> (Déf. 1.1 : tribu, stabilité par intersection) et deux à deux disjoints : si \(n\lt m\), alors \(n+1\le m\) <i>(ajout)</i>.<br>
+    1c. Ces morceaux sont boréliens <i>(ajout)</i> (Prop. 1.3, point 2 : stabilité par intersection ; \([n,n+1[\) est un intervalle, donc un borélien) et deux à deux disjoints : si \(n\lt m\), alors \(n+1\le m\) <i>(ajout)</i>.<br>
     1d. Donc \(\lambda(B)=\sum_{n\in\mathbb Z}\lambda(B\cap[n,n+1[)\) (Déf 1.18 : mesure, σ-additivité ; \(\mathbb Z\) dénombrable ✓, disjoints ✓).<br>
-    1e. Soit \(A_n=B\cap[n,n+1[\). \(x\in A_n-n\iff x+n\in B\cap[n,n+1[\iff x\in(B-n)\cap[0,1[\) (définition de \(A-x\)).<br>
+    1e. Soit \(A_n=B\cap[n,n+1[\). \(x\in A_n-n\iff x+n\in B\cap[n,n+1[\iff x\in(B-n)\cap[0,1[\) (définition de \(A-x\)). Cet ensemble est borélien <i>(ajout : c'est l'image réciproque de \(A_n\) par \(x\mapsto x+n\), continue donc mesurable)</i>.<br>
     1f. Donc \(\lambda(A_n)=\lambda(A_n-n)=\lambda((B-n)\cap[0,1[)\) (hypothèse : invariance par translation), puis on somme sur \(n\) avec 1d.<br>
     2. Supposons les \(C_n=(B-n)\cap[0,1[\) deux à deux disjoints. Alors
     \[\lambda(B)=\sum_{n\in\mathbb Z}\lambda(C_n)=\lambda\Big(\bigcup_{n\in\mathbb Z}C_n\Big)\le\lambda([0,1[)=1\]
-    (question 1 ; Déf 1.18 : σ-additivité ; \(\bigcup C_n\subset[0,1[\) et Prop. (i) : croissance ; Prop. : mesure de Lebesgue d'un intervalle). Contradiction avec \(\lambda(B)>1\).<br>
-    3. Il existe donc \(n\ne m\) et \(x\in C_n\cap C_m\) (question 2 : négation de « deux à deux disjoints »). Quitte à échanger, \(n>m\).<br>
+    (question 1 ; Déf 1.18 : σ-additivité ; \(\bigcup C_n\subset[0,1[\) et Prop. (i) : croissance ; Prop. : mesure de Lebesgue d'un intervalle). Contradiction avec \(\lambda(B)\gt 1\).<br>
+    3. Il existe donc \(n\ne m\) et \(x\in C_n\cap C_m\) (question 2 : négation de « deux à deux disjoints »). Quitte à échanger, \(n\gt m\).<br>
     4. \(x\in B-n\), donc \(a=x+n\in B\) ; \(x\in B-m\), donc \(b=x+m\in B\) (définition de \(B-n\)). Alors \(a-b=n-m\in\mathbb N^*\). \(\square\)<br>
     <br>
-    <b>Piège :</b> à la question 3, « intersection non vide » suffit (on veut un point) ; pour une inégalité stricte entre mesures il faudrait une intersection de mesure \(>0\).<br>
+    <b>Piège :</b> à la question 3, « intersection non vide » suffit (on veut un point) ; pour une inégalité stricte entre mesures il faudrait une intersection de mesure \(\gt 0\).<br>
     <b>Coquilles / points d'attention :</b> justifier \(B=\bigcup_n(B\cap[n,n+1[)\) par le recouvrement de \(\mathbb R\) (c'est là que tu bloquais) ; écrire la disjonction pour tous les \(n\ne m\), même si elle paraît immédiate.
   source: 'Énoncé : uvsq/mesure/Théorie de la mesure/Annales/CC1-2024-2025.pdf p.2 (Ex 4). Corrigé officiel : CC1-corrige-2024-2025.pdf p.4.'
   chapitre: 'Chapitre 1 - Tribus, espaces mesurables et applications mesurables'
@@ -2887,6 +2910,7 @@
 
 - id: ex-mes-td4-ex04
   exercice: mes-td4-ex04
+  relue: '2027-01-01'
   notion: mesure-n-0038
   recto: |-
     <b>Exo mes-td4-ex04 : Lemme de Borel-Cantelli</b><br>
@@ -2913,13 +2937,14 @@
 
 - id: ex-mes-cc1-2526-ex03
   exercice: mes-cc1-2526-ex03
+  relue: '2027-01-01'
   notion: mesure-n-0047
   recto: |-
     <b>Exo mes-cc1-2526-ex03 : Décomposition atomique d'une mesure σ-finie</b><br>
     \((X,\mathcal T,\mu)\) espace mesuré, \(\{x\}\in\mathcal T\) pour tout \(x\). \(X=\bigcup_{n\in\mathbb N}X_n\) avec \(X_n\in\mathcal T\), \(\mu(X_n)\lt+\infty\).<br>
     1. Pour \(n\in\mathbb N\), \(k\in\mathbb N^*\), montrer que \(A_{n,k}=\{x\in X_n:\mu(\{x\})\ge\frac1k\}\) est fini.<br>
-    2. En déduire que \(A=\{x\in X:\mu(\{x\})>0\}\) est dénombrable et que \(A\in\mathcal T\).<br>
-    3. \(\mu_1(B)=\mu(A\cap B)\), \(\mu_2(B)=\mu(A^c\cap B)\). Montrer que \(\mu_1\) est une mesure et que \(\mu=\mu_1+\mu_2\).<br>
+    2. En déduire que \(A=\{x\in X:\mu(\{x\})\gt 0\}\) est dénombrable et que \(A\in\mathcal T\).<br>
+    3. Pour \(B\in\mathcal T\), \(\mu_1(B)=\mu(A\cap B)\), \(\mu_2(B)=\mu(A^c\cap B)\). Montrer que \(\mu_1\) (ou \(\mu_2\)) est une mesure sur \((X,\mathcal T)\) et que \(\mu=\mu_1+\mu_2\).<br>
     4. Montrer que \(\mu_2(\{x\})=0\) pour tout \(x\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
@@ -2929,15 +2954,15 @@
     1a. Soient \(x_1,\dots,x_p\) des points distincts de \(A_{n,k}\) et \(F=\{x_1,\dots,x_p\}\). <i>(corrigé officiel faux ici : il écrit \(\mu(A_{n,k})\ge p/k\) sans savoir que \(A_{n,k}\in\mathcal T\) ; on passe par \(F\))</i><br>
     1b. \(F\in\mathcal T\) (hypothèse \(\{x\}\in\mathcal T\) ; Déf. 1.1 : tribu, réunion finie).<br>
     1c. \(\mu(F)=\sum_{i=1}^p\mu(\{x_i\})\ge\frac pk\) (Déf 1.18 : additivité, singletons disjoints ; définition de \(A_{n,k}\)).<br>
-    1d. \(F\subset X_n\), donc \(\frac pk\le\mu(F)\le\mu(X_n)\) (Prop. (i) : croissance). D'où \(p\le k\,\mu(X_n)\lt+\infty\) : \(A_{n,k}\) est fini.<br>
-    2a. \(\mu(\{x\})>0\iff\exists k\in\mathbb N^*,\ \mu(\{x\})\ge\frac1k\) (car \(\frac1k\to0\)).<br>
+    1d. \(F\subset X_n\), donc \(\frac pk\le\mu(F)\le\mu(X_n)\) (Prop. (i) : croissance). D'où \(p\le k\,\mu(X_n)\lt+\infty\) : la borne ne dépend pas des points choisis, donc \(A_{n,k}\) est fini.<br>
+    2a. \(\mu(\{x\})\gt 0\iff\exists k\in\mathbb N^*,\ \mu(\{x\})\ge\frac1k\) (car \(\frac1k\to0\)).<br>
     2b. Comme \(X=\bigcup_nX_n\) (hypothèse) : \(A=\bigcup_{(n,k)\in\mathbb N\times\mathbb N^*}A_{n,k}\) (2a).<br>
     2c. \(\mathbb N\times\mathbb N^*\) est dénombrable et les \(A_{n,k}\) finis, donc \(A\) est dénombrable (Propriété : union dénombrable d'ensembles dénombrables ; question 1).<br>
     2d. \(A=\bigcup_{x\in A}\{x\}\), réunion dénombrable d'éléments de \(\mathcal T\), donc \(A\in\mathcal T\) (2c ; hypothèse ; Déf. 1.1 : stabilité par réunion dénombrable).<br>
     3a. \(\mu_1\) est définie sur \(\mathcal T\) (\(A\cap B\in\mathcal T\)), à valeurs dans \([0,+\infty]\) <i>(ajout)</i>, et \(\mu_1(\varnothing)=\mu(\varnothing)=0\) (Déf 1.18).<br>
     3b. Pour \((B_n)\) dans \(\mathcal T\) deux à deux disjoints, les \(A\cap B_n\) le sont aussi, donc
     \[\mu_1\Big(\bigcup_nB_n\Big)=\mu\Big(\bigcup_n(A\cap B_n)\Big)=\sum_n\mu(A\cap B_n)=\sum_n\mu_1(B_n)\]
-    (distributivité ; Déf 1.18 : σ-additivité de \(\mu\), disjoints ✓).<br>
+    (distributivité ; Déf 1.18 : σ-additivité de \(\mu\), disjoints ✓). Donc \(\mu_1\) est une mesure ; même preuve pour \(\mu_2\), avec \(A^c\in\mathcal T\) à la place de \(A\) <i>(ajout)</i>.<br>
     3c. \(B=(A\cap B)\cup(A^c\cap B)\), réunion disjointe d'éléments de \(\mathcal T\), donc \(\mu(B)=\mu_1(B)+\mu_2(B)\) (Déf 1.18 : additivité ; \(A^c\in\mathcal T\), Déf. 1.1).<br>
     4. Si \(x\in A\) : \(A^c\cap\{x\}=\varnothing\), donc \(\mu_2(\{x\})=0\). Si \(x\notin A\) : \(\mu_2(\{x\})=\mu(\{x\})=0\) (définition de \(A\) ; \(\mu\ge0\)). \(\square\)<br>
     <br>
@@ -2949,6 +2974,7 @@
   tags: [exercice]
 - id: ex-mes-tdrev-ex02
   exercice: mes-tdrev-ex02
+  relue: '2027-01-01'
   notion: mesure-n-0008
   recto: |-
     <b>Exo mes-tdrev-ex02 : Union de deux tribus</b><br>
@@ -2975,6 +3001,7 @@
   tags: [exercice]
 - id: ex-mes-tdrev-ex06
   exercice: mes-tdrev-ex06
+  relue: '2027-01-01'
   notion: mesure-n-0014
   recto: |-
     <b>Exo mes-tdrev-ex06 : Une fonction continue est mesurable</b><br>
@@ -2999,6 +3026,7 @@
   tags: [exercice]
 - id: ex-mes-tdrev-ex07
   exercice: mes-tdrev-ex07
+  relue: '2027-01-01'
   notion: mesure-n-0015
   recto: |-
     <b>Exo mes-tdrev-ex07 : Indicatrice mesurable si et seulement si A mesurable</b><br>
@@ -3027,6 +3055,7 @@
   tags: [exercice]
 - id: ex-mes-tdrev-ex03
   exercice: mes-tdrev-ex03
+  relue: '2027-01-01'
   notion: mesure-n-0017
   recto: |-
     <b>Exo mes-tdrev-ex03 : Tribu trace sur B</b><br>
@@ -3058,6 +3087,7 @@
   tags: [exercice]
 - id: ex-mes-cc1-2324-ex03
   exercice: mes-cc1-2324-ex03
+  relue: '2027-01-01'
   notion: mesure-n-0093
   recto: |-
     <b>Exo mes-cc1-2324-ex03 : Inégalité de Markov et ensemble {f=+inf}</b><br>
@@ -3073,7 +3103,7 @@
     • Continuité décroissante : elle exige \(\mu(A_{n_0})\lt+\infty\), donné ici par Markov et \(\int f\lt+\infty\).<br><br>
     <b>Correction (corrigé officiel) :</b> notons \(A_n=\{f\ge n\}\).<br>
     1. \(A_n\in\mathcal T\) <i>(ajout)</i> (\(f\) mesurable ; Prop. 1.8 (conséquence) : \(\{f\ge a\}\in\mathcal T\)).<br>
-    2. Pour tout \(x\), \(\mathbf 1_{A_n}(x)f(x)\le f(x)\) (\(f\ge0\)). Ces fonctions sont mesurables positives (Rem. 1.7 : indicatrice mesurable ; Prop. 1.14 (1) : produit), donc
+    2. Pour tout \(x\), \(\mathbf 1_{A_n}(x)f(x)\le f(x)\) (\(f\ge0\)). Ces fonctions sont mesurables positives (Rem. 1.7 : indicatrice mesurable ; Prop. 1.14 (1) : produit ; <i>(ajout)</i> si \(f\) prend la valeur \(+\infty\), directement : \(\{\mathbf 1_{A_n}f\gt a\}=A_n\cap\{f\gt a\}\) pour \(a\ge0\), et \(=X\) pour \(a\lt0\)), donc
     \[\int_X\mathbf 1_{A_n}f\,d\mu\le\int_Xf\,d\mu\]
     (Rem. 2.8 : croissance de l'intégrale des fonctions positives).<br>
     3. Pour tout \(x\), \(\mathbf 1_{A_n}(x)f(x)\ge n\mathbf 1_{A_n}(x)\) (sur \(A_n\), \(f\ge n\) ; ailleurs les deux valent \(0\)). Donc
@@ -3092,6 +3122,7 @@
   tags: [exercice]
 - id: ex-mes-ex-2324-ex02q1
   exercice: mes-ex-2324-ex02q1
+  relue: '2027-01-01'
   notion: mesure-n-0091
   recto: |-
     <b>Exo mes-ex-2324-ex02q1 : Limite de \(\int f(e^{-x/n})\) avec \(f\) croissante</b><br>
@@ -3121,6 +3152,7 @@
   tags: [exercice]
 - id: ex-mes-ex-2425-ex02q1
   exercice: mes-ex-2425-ex02q1
+  relue: '2027-01-01'
   notion: mesure-n-0104
   recto: |-
     <b>Exo mes-ex-2425-ex02q1 : Convergence dominée pour \(f_ne^{-f_n}\)</b><br>
@@ -3138,7 +3170,7 @@
     <b>Correction (corrigé officiel) :</b><br>
     1. \(\varphi(t)=te^{-t}\) est continue sur \(\mathbb R^+\), \(\varphi'(t)=(1-t)e^{-t}\), donc \(\varphi\) est maximale en \(t=1\) : \(0\le\varphi(t)\le\varphi(1)=1/e=:C\) sur \(\mathbb R^+\) <i>(ajout : calcul du majorant)</i>.<br>
     2. Convergence p.p. : \(f_n(x)\to f(x)\) pour presque tout \(x\), \(\varphi\) continue, donc \(f_n(x)e^{-f_n(x)}\to f(x)e^{-f(x)}\) pour presque tout \(x\) (\(f\) à valeurs réelles positives comme limite de positifs <i>(ajout)</i>).<br>
-    3. Mesurabilité <i>(ajout)</i> : \(f_ne^{-f_n}=\varphi\circ f_n\) est mesurable (\(\varphi\) continue donc borélienne, Prop. 1.8 (conséquence) ; Prop. 1.12 (1) : composée), et \(f\) est mesurable (limite presque partout de fonctions mesurables).<br>
+    3. Mesurabilité <i>(ajout)</i> : \(f_ne^{-f_n}=\varphi\circ f_n\) est mesurable (\(\varphi\) continue donc borélienne, Prop. 1.8 (conséquence) ; Prop. 1.12 (1) : composée), et \(f\) est mesurable, quitte à la modifier sur un ensemble négligeable, ce qui ne change pas l'intégrale (la limite de \((f_n)\) là où elle existe dans \(\mathbb R\), \(0\) ailleurs : Prop. 1.14 (2)).<br>
     4. Domination : les \(f_n\) sont positives (hypothèse), donc pour tous \(n\in\mathbb N\) et \(x\in[0,1]\), \(|f_n(x)e^{-f_n(x)}|\le C\).<br>
     5. La constante \(C\) est intégrable sur \([0,1]\) (\(\int_0^1C\,dx=C\lt+\infty\), mesure finie). Donc \(f_ne^{-f_n}\in\mathcal L^1\) <i>(ajout : \(\int|f_ne^{-f_n}|\le C\lt+\infty\) ; Déf. 2.14 : intégrable ssi \(\int|\cdot|\lt+\infty\) ; Rem. 2.8 : croissance de l'intégrale des fonctions positives)</i>.<br>
     6. Théorème de convergence dominée (Thm 3.3) : \(f_ne^{-f_n}\in\mathcal L^1\) ✓, convergence p.p. ✓, domination \(|f_ne^{-f_n}|\le C\), \(C\in\mathcal L^1\) ✓. Donc
@@ -3151,6 +3183,7 @@
   tags: [exercice]
 - id: ex-mes-td5-ex09
   exercice: mes-td5-ex09
+  relue: '2027-01-01'
   notion: mesure-n-0104
   recto: |-
     <b>Exo mes-td5-ex09 : Limite avec 1/(1+n sin²x)</b><br>
@@ -3178,6 +3211,7 @@
   tags: [exercice]
 - id: ex-mes-cc2l3-2425-ex04
   exercice: mes-cc2l3-2425-ex04
+  relue: '2027-01-01'
   notion: mesure-n-0104
   recto: |-
     <b>Exo mes-cc2l3-2425-ex04 : Queue d'une fonction intégrable et limsup/liminf de \(\{|f|\ge n\}\)</b><br>
@@ -3201,8 +3235,8 @@
     1d. TCD (Thm 3.3) : \(h_n\in\mathcal L^1\) ✓, \(h_n\to0\) ✓, \(|h_n|\le|f|\in\mathcal L^1\) ✓. Donc \(\int_{E_n}|f|\,d\mu\to0\).<br>
     <i>Q2.</i><br>
     2a. Sur \(E_n\), \(|f|\ge n\) : \(n\mathbf 1_{E_n}\le|f|\mathbf 1_{E_n}\), donc (croissance, Rem. 2.8) \(n\mu(E_n)\le\int_{E_n}|f|\,d\mu\), qui tend vers \(0\) (Q1). Donc \(n\mu(E_n)\to0\) : \(\mu(E_n)=o(1/n)\).<br>
-    2b. Pour \(0\lt a\le1\) : \(n^a\mu(E_n)=n^{a-1}\cdot n\mu(E_n)\le n\mu(E_n)\to0\) (\(n^{a-1}\le1\)). Donc \(\mu(E_n)=o(n^{-a})\) pour tout \(a\in]0,1]\). <i>(le corrigé écrit \(O(n^{-a})\) : le « petit o » est vrai, grâce à Q1)</i><br>
-    2c. Pour \(a\gt1\), cela dépend de \(f\) (le corrigé : « il faudrait en savoir plus sur \(f\) »). <i>(complément vérifié par Claude)</i> : \(X=]0,1]\) avec \(\lambda\), \(f(x)=x^{-s}\) (\(0\lt s\lt1\), intégrable) : \(E_n=]0,n^{-1/s}]\), \(\mu(E_n)=n^{-1/s}\), qui est \(o(n^{-a})\) ssi \(a\lt1/s\) ; \(f\) bornée : \(E_n=\emptyset\) pour \(n\) grand, tout \(a\) convient.<br>
+    2b. Pour \(0\lt a\le1\) et \(n\ge1\) : \(n^a\mu(E_n)=n^{a-1}\cdot n\mu(E_n)\le n\mu(E_n)\to0\) (\(n^{a-1}\le1\)). Donc \(\mu(E_n)=o(n^{-a})\) pour tout \(a\in]0,1]\). <i>(le corrigé écrit \(O(n^{-a})\) : le « petit o » est vrai, grâce à Q1)</i><br>
+    2c. Pour \(a\gt1\), cela dépend de \(f\) (le corrigé : « il faudrait en savoir plus sur \(f\) »). <i>(complément vérifié par Claude)</i> : \(X=]0,1]\) avec \(\lambda\), \(f(x)=x^{-s}\) (\(0\lt s\lt1\), intégrable) : \(E_n=]0,n^{-1/s}]\), \(\mu(E_n)=n^{-1/s}\), qui est \(o(n^{-a})\) ssi \(a\lt1/s\) ; \(f\) bornée : \(E_n=\emptyset\) pour \(n\) grand, tout \(a\) convient. Donc les \(a\) valables pour <b>toute</b> \(f\) intégrable sont exactement ceux de \(]0,1]\) : si \(a\gt1\), \(s=1/a\) donne \(\mu(E_n)=n^{-a}\), qui n'est pas \(o(n^{-a})\).<br>
     <i>Q3.</i><br>
     3a. Les \(E_k\) décroissent (\(|f|\ge k+1\Rightarrow|f|\ge k\)). Pour \(n\ge1\) : \(\bigcap_{k\ge n}E_k=\{x\mid\forall k\ge n,\ |f(x)|\ge k\}=\emptyset\) (\(f(x)\in\mathbb R\)). Donc \(\liminf E_n=\bigcup_n\emptyset=\emptyset\).<br>
     3b. \(\bigcup_{k\ge n}E_k=E_n\) (décroissance), donc \(\limsup E_n=\bigcap_{n\ge1}E_n=\emptyset\) (même argument). Ici \(\liminf=\limsup=\emptyset\) : la suite converge, vers \(\emptyset\).<br>
@@ -3217,6 +3251,7 @@
   tags: [exercice]
 - id: ex-mes-td5-ex03
   exercice: mes-td5-ex03
+  relue: '2027-01-01'
   notion: mesure-n-0091
   recto: |-
     <b>Exo mes-td5-ex03 : Contre-exemple \(n\mathbf 1_{]0,1/n]}\)</b><br>
@@ -3257,6 +3292,7 @@
   tags: [exercice]
 - id: ex-mes-dm-s3
   exercice: mes-dm-s3
+  relue: '2027-01-01'
   notion: mesure-n-0026
   recto: |-
     <b>Exo mes-dm-s3 : théorème d'unicité de mesures</b><br>
@@ -3273,12 +3309,12 @@
     <b>Classe monotone :</b> contient \(E\), stable par différence (\(A\subset B\Rightarrow B\setminus A\)) et par réunion croissante. <b>Lemme :</b> si \(\mathcal B\) est un \(\pi\)-système contenant \(E\), la plus petite classe monotone contenant \(\mathcal B\) est \(\sigma(\mathcal B)\).<br><br>
     <b>Correction (pas de corrigé officiel : vérifiée par Claude, à confirmer) :</b><br>
     1a. \(\mathcal B\subset\mathcal C\) (\(\mathcal B\subset\mathcal A\) et \(\mu=\nu\) sur \(\mathcal B\)) ; en particulier \(E\in\mathcal C\) (\(E\in\mathcal B\)).<br>
-    1b. \(A\subset B\) dans \(\mathcal C\) : \(\mu(B)=\mu(A)+\mu(B\setminus A)\) (additivité), et \(\mu(A)\lt+\infty\) (mesure finie), donc \(\mu(B\setminus A)=\mu(B)-\mu(A)=\nu(B)-\nu(A)=\nu(B\setminus A)\).<br>
-    1c. \(A_k\in\mathcal C\) croissants : \(\mu(\bigcup A_k)=\lim\mu(A_k)=\lim\nu(A_k)=\nu(\bigcup A_k)\) (continuité croissante).<br>
+    1b. \(A\subset B\) dans \(\mathcal C\) : \(B\setminus A\in\mathcal A\) (Prop. 1.3, point 3), \(\mu(B)=\mu(A)+\mu(B\setminus A)\) (additivité), de même pour \(\nu\), et \(\mu(A)=\nu(A)\lt+\infty\) (mesures finies : on peut soustraire), donc \(\mu(B\setminus A)=\mu(B)-\mu(A)=\nu(B)-\nu(A)=\nu(B\setminus A)\) : \(B\setminus A\in\mathcal C\).<br>
+    1c. \(A_k\in\mathcal C\) croissants : \(\mu(\bigcup A_k)=\lim\mu(A_k)=\lim\nu(A_k)=\nu(\bigcup A_k)\) (Prop. (iii) : continuité croissante), et \(\bigcup A_k\in\mathcal A\) (tribu) : \(\bigcup A_k\in\mathcal C\). Donc \(\mathcal C\) est une classe monotone contenant \(\mathcal B\).<br>
     2. \(\mathcal C\) classe monotone contenant \(\mathcal B\) (1), donc \(\sigma(\mathcal B)\subset\mathcal C\) (lemme). Or \(\sigma(\mathcal B)=\mathcal A\) (hypothèse) et \(\mathcal C\subset\mathcal A\) : \(\mathcal C=\mathcal A\), donc \(\mu=\nu\).<br>
-    3. On prend les \(E_n\) du point (b). \(\mu_n(E)=\mu(E_n)=\nu(E_n)=\nu_n(E)\lt+\infty\) (hypothèse). Pour \(B\in\mathcal B\) : \(B\cap E_n\in\mathcal B\) (\(\pi\)-système), donc \(\mu_n(B)=\mu(B\cap E_n)=\nu(B\cap E_n)=\nu_n(B)\). D'après 1-2, \(\mu_n=\nu_n\) sur \(\mathcal A\).<br>
-    4. \(A\in\mathcal A\) : \((A\cap E_n)\) croît (\(E_n\) croissants) et a pour réunion \(A\) (\(\bigcup E_n=E\)). Donc \(\mu(A)=\lim\mu(A\cap E_n)=\lim\nu(A\cap E_n)=\nu(A)\) (continuité croissante, question 3).<br>
-    5. \(E=\{1,2,3,4\}\), \(\mathcal A=\mathcal P(E)\), \(\mathcal B=\{\{1,2\},\{2,3\},E\}\) : \(\sigma(\mathcal B)=\mathcal P(E)\) (on obtient les singletons), mais \(\{2\}\notin\mathcal B\). \(\mu\) : masse \(\frac14\) en chaque point ; \(\nu\) : masse \(\frac12\) en 2 et en 4, nulle en 1 et 3. Elles coïncident sur \(\mathcal B\), mais \(\mu(\{2\})=\frac14\ne\frac12=\nu(\{2\})\).<br><br>
+    3. On prend les \(E_n\) du point (b). \(\mu_n\) et \(\nu_n\) sont des mesures sur \((E,\mathcal A)\) : \(\mu_n(\emptyset)=0\), et si les \(A_k\in\mathcal A\) sont deux à deux disjoints, les \(A_k\cap E_n\) aussi, d'où la \(\sigma\)-additivité. Elles sont finies : \(\mu_n(E)=\mu(E_n)=\nu(E_n)=\nu_n(E)\lt+\infty\) (hypothèse). Pour \(B\in\mathcal B\) : \(B\cap E_n\in\mathcal B\) (\(\pi\)-système), donc \(\mu_n(B)=\mu(B\cap E_n)=\nu(B\cap E_n)=\nu_n(B)\). D'après 1-2, appliquées aux mesures finies \(\mu_n,\nu_n\), qui coïncident sur \(\mathcal B\) : \(\mu_n=\nu_n\) sur \(\mathcal A\).<br>
+    4. \(A\in\mathcal A\) : \((A\cap E_n)\) croît (\(E_n\) croissants) et a pour réunion \(A\) (\(\bigcup E_n=E\)). Donc \(\mu(A)=\lim\mu(A\cap E_n)=\lim\nu(A\cap E_n)=\nu(A)\) (Prop. (iii) : continuité croissante ; l'égalité du milieu est la question 3).<br>
+    5. \(E=\{1,2,3,4\}\), \(\mathcal A=\mathcal P(E)\), \(\mathcal B=\{\{1,2\},\{2,3\},E\}\) : \(\sigma(\mathcal B)=\mathcal P(E)\) (on obtient les singletons : \(\{2\}=\{1,2\}\cap\{2,3\}\), \(\{1\}=\{1,2\}\setminus\{2\}\), \(\{3\}=\{2,3\}\setminus\{2\}\), \(\{4\}=E\setminus\{1,2,3\}\)), mais \(\{1,2\}\cap\{2,3\}=\{2\}\notin\mathcal B\) : \(\mathcal B\) n'est pas un \(\pi\)-système. \(\mu\) : masse \(\frac14\) en chaque point ; \(\nu\) : masse \(\frac12\) en 2 et en 4, nulle en 1 et 3. Elles coïncident sur \(\mathcal B\) (\(\frac12\), \(\frac12\) et \(1\)), mais \(\mu(\{2\})=\frac14\ne\frac12=\nu(\{2\})\).<br><br>
     <b>Piège :</b> \(\sigma\)-finie n'est pas finie (comptage sur \(\mathbb N\)) ; la question 3 a besoin des \(E_n\in\mathcal B\) du point (b), pas de ceux de la seule définition « \(\sigma\)-finie ».<br>
     <b>Coquilles / points d'attention :</b> lemme de classe monotone inconnu ; σ-finie confondue avec finie. L'énoncé du théorème d'unicité est une question de cours d'examen (contrôle final 2025-26).
   source: 'Énoncé : mesure/dm/dm-facultatif-lebesgue.pdf p.2 (Partie I, 3). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer. Séance du 2026-12-22.'
@@ -3287,6 +3323,7 @@
   tags: [exercice]
 - id: ex-mes-td5-ex04
   exercice: mes-td5-ex04
+  relue: '2027-01-01'
   notion: mesure-n-0105
   recto: |-
     <b>Exo mes-td5-ex04 : interversion série-intégrale</b><br>
@@ -3300,14 +3337,14 @@
     <i>1, cas \(f_n\ge0\).</i> \(S_N=\sum_{n\le N}f_n\) est mesurable positive et croît vers \(S=\sum f_n\). Donc \(\int S=\lim\int S_N\) (Beppo-Levi, Thm 2.9) \(=\lim\sum_{n\le N}\int f_n\) (linéarité, somme finie) \(=\sum\int f_n\).<br>
     <i>1, cas général.</i><br>
     1a. \(g=\sum|f_n|\) : \(\int g=\sum\int|f_n|\lt+\infty\) (cas positif, hypothèse).<br>
-    1b. Donc \(g\lt+\infty\) \(\mu\)-p.p. (positive d'intégrale finie) : la série converge absolument, donc converge, \(\mu\)-p.p. On note \(S\) sa somme.<br>
-    1c. TCD (Thm 3.3) : \(S_N\in\mathcal L^1\) ✓ ; \(S_N\to S\) p.p. ✓ ; \(|S_N|\le g\) ✓, \(g\) intégrable indépendante de \(N\) ✓. Donc \(\int S_N\to\int S\).<br>
+    1b. Donc \(g\lt+\infty\) \(\mu\)-p.p. (positive d'intégrale finie) : la série converge absolument, donc converge, \(\mu\)-p.p. On note \(S\) sa somme, et \(S=0\) sur l'ensemble négligeable \(\{g=+\infty\}\) : \(S\) est mesurable (limite simple des \(S_N\mathbf 1_{\{g\lt+\infty\}}\), Prop. 1.14 (2)) et \(|S|\le g\).<br>
+    1c. TCD (Thm 3.3) : \(S_N\in\mathcal L^1\) ✓ (somme finie de fonctions intégrables) ; \(S_N\to S\) p.p. ✓ ; \(|S_N|\le\sum_{n\le N}|f_n|\le g\) ✓, \(g\) intégrable indépendante de \(N\) ✓. Donc \(\int S_N\to\int S\).<br>
     1d. \(\int S_N=\sum_{n\le N}\int f_n\) (linéarité) : d'où l'égalité.<br>
     <i>2.</i><br>
-    2a. Pour \(x\gt0\) : \(\sum_{n\ge1}f_n(x)=\frac1{e^x-1}-\frac2{e^{2x}-1}\) (séries géométriques) \(=\frac1{e^x+1}\).<br>
-    2b. \(\int_0^{+\infty}\frac{e^{-x}}{1+e^{-x}}dx=\big[-\ln(1+e^{-x})\big]_0^{+\infty}=\ln2\).<br>
-    2c. \(\int f_n=\frac1n-2\cdot\frac1{2n}=0\), donc \(\sum\int f_n=0\ne\ln2\).<br>
-    2d. L'hypothèse de 1 est bien fausse : \(\int|f_n|=\frac1{2n}\) (poser \(t=nx\)), de somme \(+\infty\).<br><br>
+    2a. On prend \(n\ge1\) : \(f_0(x)=1-2=-1\) pour \(x\gt0\) n'est pas intégrable. Pour \(x\gt0\), \(0\lt e^{-x}\lt1\) et \(\sum_{n\ge1}f_n(x)=\frac1{e^x-1}-\frac2{e^{2x}-1}\) (séries géométriques de raisons \(e^{-x}\) et \(e^{-2x}\)) \(=\frac{(e^x+1)-2}{(e^x-1)(e^x+1)}=\frac1{e^x+1}\).<br>
+    2b. \(\int_{\mathbb R}\sum_nf_n\,dx=\int_0^{+\infty}\frac{dx}{e^x+1}=\int_0^{+\infty}\frac{e^{-x}}{1+e^{-x}}dx=\big[-\ln(1+e^{-x})\big]_0^{+\infty}=\ln2\).<br>
+    2c. \(\int f_n=\int_0^{+\infty}e^{-nx}dx-2\int_0^{+\infty}e^{-2nx}dx=\frac1n-2\cdot\frac1{2n}=0\), donc \(\sum\int f_n=0\ne\ln2\).<br>
+    2d. L'hypothèse de 1 est bien fausse : avec \(t=nx\), \(\int|f_n|=\frac1n\int_0^{+\infty}|e^{-t}-2e^{-2t}|dt=\frac1n\big(\frac14+\frac14\big)=\frac1{2n}\), de somme \(+\infty\). (Le signe change en \(t=\ln2\) ; une primitive est \(-e^{-t}+e^{-2t}\), qui vaut \(0\) en \(0\), \(-\frac14\) en \(\ln2\), et tend vers \(0\).)<br><br>
     <b>Piège :</b> ce sont les sommes partielles \(S_N\) qui doivent converger pour le TCD, pas les \(f_n\).<br>
     <b>Coquilles / points d'attention :</b> convergence p.p. des \(S_N\) trouvée avec un indice ; question 2 traitée sans le facteur 2 (avec lui, les \(f_n\) changent de signe et Beppo-Levi ne s'applique plus).
   source: 'Énoncé : mesure/td/td5.pdf p.1 (Ex 4) ; n≥1 précisé (f_0 non intégrable). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer. Séance du 2026-12-22.'
@@ -3316,6 +3353,7 @@
   tags: [exercice]
 - id: ex-mes-td5-ex06
   exercice: mes-td5-ex06
+  relue: '2027-01-01'
   notion: mesure-n-0104
   recto: |-
     <b>Exo mes-td5-ex06 : limite par convergence dominée</b><br>
@@ -3325,11 +3363,11 @@
   verso: |-
     <b>Idée clé :</b> mettre l'indicatrice \(\mathbf 1_{[0,n]}\) dans la fonction pour intégrer sur un domaine fixe, puis dominer par \(e^{-x}\).<br><br>
     <b>Correction (pas de corrigé officiel : vérifiée par Claude, à confirmer) :</b><br>
-    1. \(\varphi(x)=x-\ln(1+x)\) : \(\varphi(0)=0\) et \(\varphi'(x)=\frac x{1+x}\ge0\), donc \(\varphi\ge0\).<br>
-    2a. \(g_n=\mathbf 1_{[0,n]}\big(1+\frac xn\big)^ne^{-2x}\) sur \([0,+\infty[\) : \(I_n=\int_0^{+\infty}g_n\) ; \(g_n\) mesurable positive.<br>
-    2b. \(x\) fixé, dès que \(n\ge x\) : \(g_n(x)=e^{n\ln(1+x/n)}e^{-2x}\to e^{x}e^{-2x}=e^{-x}\).<br>
-    2c. Domination : \(n\ln(1+\frac xn)\le x\) (question 1), donc \(0\le g_n(x)\le e^{-x}\), intégrable sur \([0,+\infty[\) et indépendante de \(n\) ✓.<br>
-    2d. TCD (Thm 3.3) : \(\lim I_n=\int_0^{+\infty}e^{-x}dx=1\).<br><br>
+    1. \(\varphi(x)=x-\ln(1+x)\) : \(\varphi(0)=0\) et \(\varphi'(x)=1-\frac1{1+x}=\frac x{1+x}\ge0\) pour \(x\ge0\), donc \(\varphi\) est croissante sur \([0,+\infty[\) et \(\varphi(x)\ge\varphi(0)=0\).<br>
+    2a. \(g_n=\mathbf 1_{[0,n]}\big(1+\frac xn\big)^ne^{-2x}\) sur \([0,+\infty[\) : \(I_n=\int_0^{+\infty}g_n\) ; \(g_n\) mesurable (indicatrice d'un intervalle fois une fonction continue) et positive.<br>
+    2b. \(x\) fixé, dès que \(n\ge x\) : \(g_n(x)=e^{n\ln(1+x/n)}e^{-2x}\to e^{x}e^{-2x}=e^{-x}\), car \(n\ln(1+\frac xn)\to x\) (\(\ln(1+u)\sim u\) en \(0\)).<br>
+    2c. Domination : \(n\ln(1+\frac xn)\le n\cdot\frac xn=x\) (question 1 appliquée à \(\frac xn\ge0\)), donc \((1+\frac xn)^n\le e^x\) et \(0\le g_n(x)\le e^{-x}\), intégrable sur \([0,+\infty[\) et indépendante de \(n\) ✓.<br>
+    2d. TCD (Thm 3.3) : \(g_n\) mesurables et intégrables (car dominées) ✓, convergence simple ✓, domination ✓. Donc \(\lim I_n=\int_0^{+\infty}e^{-x}dx=1\).<br><br>
     <b>Piège :</b> des \(g_n\) chacune intégrable (continues sur \([0,n]\)) ne donnent pas la domination : il faut un seul majorant intégrable pour tous les \(n\).<br>
     <b>Coquilles / points d'attention :</b> indicatrice \(\mathbf 1_{[0,n]}\) oubliée (bornes prises \(0,+\infty\) sans elle).
   source: 'Énoncé : mesure/td/td5.pdf p.1 (Ex 6). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer. Séance du 2026-12-22.'
