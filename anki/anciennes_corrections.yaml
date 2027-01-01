@@ -1,6 +1,8 @@
 # Corrections des anciennes cartes d'exercices au programme (voir state/anciens_exercices.yaml), demandées le 01/01/2027.
-# <id de la note> : un verso, ou la liste des cartes du harness dont il reprend la correction (même exercice).
-# Mises dans Anki le 01/01/2027, au verso, au-dessus des anciennes captures d'écran ; ce fichier en garde le texte. Rien ne le relit automatiquement.
+# <id de la note> : un verso, ou la liste des cartes du harness dont il reprend la correction (même exercice ; une ligne
+# qui n'est pas un id de carte est un titre, affiché tel quel).
+# Mises dans Anki le 01/01/2027, au verso, au-dessus des anciennes captures d'écran ; ce fichier en garde le texte,
+# mis en page par `tools/mise_en_forme.py anciennes` (qui n'écrit rien dans Anki).
 
 # ---------------------------------------------------------------- Mesure
 1785918770785: |-
@@ -265,7 +267,11 @@
   <br>
   <b>Piège :</b> l'adhérence d'une réunion <b>infinie</b> n'est pas la réunion des adhérences : chaque \(F_n\) est fermé, mais \(G\) ne l'est pas (\((0,0)\in\overline G\) et \((0,0)\notin G\)). La règle \(\overline{A\cup B}=\overline A\cup\overline B\) (Cor. 1 (iii)) ne vaut que pour un nombre fini d'ensembles.
 1786468179968: [ex-topo-uvsq-td1-ex09q2]
-1786488698389: [ex-topo-uvsq-td1-ex15q1, ex-topo-uvsq-td1-ex15q2]
+1786488698389:
+  - 'Question 1 (\(F\) : les \(f\) nulles en 0 et en 1)'
+  - ex-topo-uvsq-td1-ex15q1
+  - 'Question 2 (\(P\) : les \(f\) strictement positives)'
+  - ex-topo-uvsq-td1-ex15q2
 1786531243500: [ex-topo-uvsq-td2-ex01q1]
 1786560456614: [ex-topo-uvsq-td2-ex10q1]
 1786629418328: [ex-topo-uvsq-td3-ex01q1]

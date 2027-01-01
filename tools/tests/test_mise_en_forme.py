@@ -65,3 +65,8 @@ def test_listes():
                      "<b>Correction (corrigé officiel) :</b><br>1. oui")
     assert h.count(">•</div>") == 2  # puces déjà écrites : ni doublées ni recoupées
     assert ">(corrigé officiel)</span>" in h and "Correction <span" in h
+
+
+def test_anciennes_liste_garde_ses_titres():
+    html = M.anciennes()["1786488698389"]
+    assert html.index(r"Question 1 (\(F\)") < html.index("Idée clé") < html.index(r"Question 2 (\(P\)") < html.rindex("Idée clé")

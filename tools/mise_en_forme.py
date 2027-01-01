@@ -251,12 +251,13 @@ def correction(verso: str, centre: bool = False) -> str:
 
 
 def anciennes() -> dict[str, str]:
-    """{id de la note : HTML} des 16 anciennes cartes ; une liste d'ids reprend le verso de ces cartes du harness."""
+    """{id de la note : HTML} des 16 anciennes cartes ; une liste reprend le verso de ces cartes du harness, entre ses titres."""
     textes = yaml.safe_load((RACINE / "anki" / "anciennes_corrections.yaml").read_text(encoding="utf-8"))
     versos = {c["id"]: c["verso"] for f in (RACINE / "matieres").glob("*/cartes.yaml")
               for c in yaml.safe_load(f.read_text(encoding="utf-8")) or []}
-    return {str(nid): "<br>".join(correction(versos[i], centre=True) for i in t) if isinstance(t, list)
-            else correction(t, centre=True) for nid, t in textes.items()}
+    titre = '<div style="text-align:left;max-width:40em;margin:1.4em auto 0;font-weight:bold;font-size:1.15em">%s</div>'
+    return {str(nid): "".join(correction(versos[i], centre=True) if i in versos else titre % i for i in t)
+            if isinstance(t, list) else correction(t, centre=True) for nid, t in textes.items()}
 
 
 if __name__ == "__main__":
