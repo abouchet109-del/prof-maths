@@ -76,6 +76,7 @@ Demander, en un seul message, pour chaque exercice du plan : le niveau, le temps
      - Chaque étape finit par sa raison entre parenthèses : définition, proposition ou théorème du poly, nommé comme sur la carte de cours et avec son numéro s'il en a un, ou l'hypothèse de l'énoncé utilisée.
      - Pour un théorème appliqué, lister ses hypothèses et vérifier chacune (✓). Aucun « donc » sans raison, aucun « clairement ».
      - Avant l'export, relire le verso étape par étape : une étape sans raison est à compléter.
+   - **Lisible comme le corrigé d'un prof (règle du 01/01/2027, exemple à suivre : `docs/FORMATS.md`) :** un titre par question, une idée par étape, des phrases complètes et courtes, les deux sens d'une équivalence ou d'une double inclusion séparés ; tout calcul à deux signes `=` ou plus en bloc aligné, un signe par ligne, 40 caractères affichés au plus. Aucun style à écrire : `tools/mise_en_forme.py` pose les encadrés et les retraits à l'export. Puis `.venv/Scripts/python.exe tools/voir_cartes.py <ids>` : couper ce qu'il signale trop large, énoncé compris.
    - La carte ne remplace pas la reprise sur papier : elle est à sa charge, le plan ne la programme pas.
 3. Maths en `\( … \)`, texte YAML entre apostrophes ou en bloc `|`. **Ne jamais** réorganiser le planning à la main : c'est le rôle de `plan.py`.
 
@@ -123,7 +124,7 @@ Demande du 27/12/2026 : aucune nouvelle carte d'exercice n'arrive dans Anki sans
 2. **Le corrigé** : ouvrir la page de `corrige.ref` (`tools/rendre_page.py`), ou la section de `corriges.md`. La carte suit sa méthode, dans son ordre. Un corrigé officiel faux est corrigé à l'endroit précis, et dit.
 3. **Le recto** : même énoncé, toutes les hypothèses, tous les symboles définis.
 4. **Le verso, étape par étape** : juste, sans étape sautée, chacune avec sa raison ; hypothèses des théorèmes vérifiées ; cas limites (division par zéro, bornes, ensemble vide, inégalité stricte ou large) ; piège vrai ; points d'attention qui correspondent à ses erreurs du jour.
-5. **La forme** : `docs/FORMATS.md`, « Cartes d'exercices » ; pas de `<` ni `>` dans une formule (`\lt`, `\gt`).
+5. **La forme** : `docs/FORMATS.md`, « Cartes d'exercices » ; pas de `<` ni `>` dans une formule (`\lt`, `\gt`). Lancer `.venv/Scripts/python.exe tools/voir_cartes.py <ids>` et **regarder chaque image** (Read) : aérée, rien de trop large ni en erreur ; sinon la reprendre.
 6. Corriger dans `cartes.yaml` (et dans `corriges.md`, puis `tools/corriges.py`, si l'erreur en vient).
 
 Ensuite : `.venv/Scripts/python.exe tools/anki.py --relues <ids>` (seulement celles vraiment relues), importer le paquet, `check.py`, commit `cartes: relecture du <date>`, push. Dire à l'utilisateur combien de cartes sont parties et, en une ligne chacune, celles qui étaient fausses.

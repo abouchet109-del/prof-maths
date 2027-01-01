@@ -54,7 +54,7 @@ Système de révision du S5 de L3 à Paris Cité (topologie, mesure, modélisati
 - Résultat d'un exercice : `python tools/resultat.py ajouter …` (`--questions "Q1=reussi,Q2=presque"` : suivi par sous-question, la reprise ne redemande que ce qui manque) ; profil : `python tools/resultat.py profil`.
 - Voir la feuille : `python tools/regarde.py [--lister | --camera N]` (une image, chemin affiché, gardée 7 jours).
 - Cohérence : `python tools/check.py` (avant chaque commit).
-- Cartes : `python tools/anki.py [--dry-run]`.
+- Cartes : `python tools/anki.py [--dry-run]` ; voir des cartes d'exercices rendues (téléphone et PC, formules trop larges signalées) : `python tools/voir_cartes.py <ids>`.
 - Anki en ligne (AnkiConnect) : `python tools/anki_connect.py importer|fusionner [--dry-run]|ranger [--dry-run]|annuler|vertes|installer-module`. Chaque chapitre a ses sous-paquets `::Cours` et `::Exercices`.
 - Tests : `python -m pytest -q`.
 
