@@ -1356,21 +1356,25 @@
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
     <i>1) Binomiale, par la loi.</i><br>
-    1. Définition de \(\varphi_X\) (Déf. : fonction génératrice, \(\varphi_X(z)=\sum_k\mathbb P(X=k)z^k\)), loi \(\mathbb P(X=k)=\binom nkp^k(1-p)^{n-k}\) pour \(0\le k\le n\), et \(p^kz^k=(pz)^k\) :<br>
-    \[\varphi_X(z)=\sum_{k=0}^n\binom nkp^k(1-p)^{n-k}z^k=\sum_{k=0}^n\binom nk(pz)^k(1-p)^{n-k}.\]<br>
-    2. Binôme de Newton : \(\varphi_X(z)=(pz+1-p)^n\), pour tout \(z\in\mathbb R\) (somme finie, toujours définie).<br>
+    1. On part de la définition (Déf. : fonction génératrice, \(\varphi_X(z)=\sum_k\mathbb P(X=k)z^k\)), avec la loi \(\mathbb P(X=k)=\binom nkp^k(1-p)^{n-k}\) pour \(0\le k\le n\), et \(p^kz^k=(pz)^k\) :<br>
+    \[\begin{aligned}\varphi_X(z)&=\sum_{k=0}^n\binom nkp^k(1-p)^{n-k}z^k\\ &=\sum_{k=0}^n\binom nk(pz)^k(1-p)^{n-k}.\end{aligned}\]<br>
+    2. Par le binôme de Newton, pour tout \(z\in\mathbb R\) (somme finie, toujours définie),<br>
+    \[\varphi_X(z)=(pz+1-p)^n\]<br>
     <i>2) Binomiale, comme somme de Bernoulli.</i><br>
-    3. Soient \(X_1,\dots,X_n\) indépendantes de loi \(\mathcal B(p)\) ; \(Y=\sum_iX_i\sim\mathcal B(n,p)\) (nombre de succès en \(n\) épreuves indépendantes).<br>
-    4. Fonction génératrice d'une Bernoulli : \(\varphi_{X_i}(z)=(1-p)z^0+pz^1=1-p+pz\) (Déf. : fonction génératrice ; Exemple : loi de Bernoulli).<br>
+    3. Soient \(X_1,\dots,X_n\) indépendantes de loi \(\mathcal B(p)\). Alors \(Y=\sum_iX_i\sim\mathcal B(n,p)\) (nombre de succès en \(n\) épreuves indépendantes).<br>
+    4. Fonction génératrice d'une Bernoulli (Déf. : fonction génératrice ; Exemple : loi de Bernoulli) :<br>
+    \[\varphi_{X_i}(z)=(1-p)z^0+pz^1=1-p+pz\]<br>
     5. Prop. 1.2 (f.g. d'une somme de v.a. indépendantes), hypothèses : \(X_i\) à valeurs dans \(\mathbb N\) ✓, indépendantes ✓, de même loi ✓. Donc<br>
     \[\varphi_Y(z)=\varphi_{X_1}(z)^n=(pz+1-p)^n.\]<br>
     <i>3) Poisson.</i><br>
-    6. Définition de \(\varphi_X\) avec \(\mathbb P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!}\), puis \(\lambda^kz^k=(\lambda z)^k\) et la série exponentielle \(\sum_kw^k/k!=e^w\), de rayon infini (donc pour tout \(z\in\mathbb R\)) :<br>
-    \[\varphi_X(z)=\sum_{k\ge0}e^{-\lambda}\frac{\lambda^k}{k!}z^k=e^{-\lambda}\sum_{k\ge0}\frac{(\lambda z)^k}{k!}=e^{-\lambda}e^{\lambda z}=e^{\lambda(z-1)}.\]<br>
-    <i>4) Géométrique</i> (\(q=1-p\)).<br>
-    7. La loi est portée par \(\mathbb N^*\) : la somme commence à \(k=1\). On sort \(pz\) et on pose \(j=k-1\) :<br>
+    6. On part de la définition avec \(\mathbb P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!}\), et \(\lambda^kz^k=(\lambda z)^k\).<br>
+    La série exponentielle \(\sum_kw^k/k!=e^w\) a un rayon infini, donc pour tout \(z\in\mathbb R\) :<br>
+    \[\begin{aligned}\varphi_X(z)&=\sum_{k\ge0}e^{-\lambda}\frac{\lambda^k}{k!}z^k\\ &=e^{-\lambda}\sum_{k\ge0}\frac{(\lambda z)^k}{k!}\\ &=e^{-\lambda}e^{\lambda z}\\ &=e^{\lambda(z-1)}.\end{aligned}\]<br>
+    <i>4) Géométrique (\(q=1-p\)).</i><br>
+    7. La loi est portée par \(\mathbb N^*\), donc la somme commence à \(k=1\). On sort \(pz\) et on pose \(j=k-1\) :<br>
     \[\varphi_X(z)=\sum_{k\ge1}pq^{k-1}z^k=pz\sum_{j\ge0}(qz)^j.\]<br>
-    8. Série géométrique de raison \(qz\) : elle converge si et seulement si \(|qz|\lt 1\), c'est-à-dire \(|z|\lt \frac1q\) (rayon \(R=\frac1q\ge1\), conforme à la Déf. : rayon \(\ge1\)). Alors \(\varphi_X(z)=\dfrac{pz}{1-qz}\) (somme d'une série géométrique).<br>
+    8. C'est une série géométrique de raison \(qz\). Elle converge si et seulement si \(|qz|\lt 1\), c'est-à-dire \(|z|\lt \frac1q\) (rayon \(R=\frac1q\ge1\), conforme à la Déf. : rayon \(\ge1\)). Alors (somme d'une série géométrique)<br>
+    \[\varphi_X(z)=\dfrac{pz}{1-qz}\]<br>
     9. Cas \(p=1\) : \(q=0\), \(X=1\) p.s. et \(\varphi_X(z)=z\) pour tout \(z\in\mathbb R\).<br>
     <br>
     <b>Piège :</b> la loi géométrique est portée par \(\mathbb N^*\) (la somme commence à \(k=1\), d'où le facteur \(z\)) ; la formule de la géométrique n'est valable que sur \(]-\frac1q,\frac1q[\), pas sur \(\mathbb R\) ; en 2, c'est l'indépendance qui donne le produit.<br>
@@ -1392,20 +1396,35 @@
     <b>Idée clé :</b> \(\mathbb E[X]=\varphi_X'(1)\), \(\mathrm{Var}(X)=\varphi_X''(1)+\varphi_X'(1)-\varphi_X'(1)^2\) (Prop. 1.3) : on dérive deux fois et on évalue en 1.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Outil (Prop. 1.3) : si \(\mathbb E[X^2]\lt +\infty\), \(\varphi_X\) est \(C^2\) sur \([0,1]\), \(\varphi_X'(1)=\mathbb E[X]\) et \(\varphi_X''(1)=\mathbb E[X(X-1)]=\mathbb E[X^2]-\mathbb E[X]\). D'où \(\mathrm{Var}(X)=\mathbb E[X^2]-\mathbb E[X]^2=\varphi_X''(1)+\varphi_X'(1)-\varphi_X'(1)^2\) (formule de König-Huygens). Hypothèse \(\mathbb E[X^2]\lt +\infty\) : ✓ pour les trois lois (binomiale bornée ; Poisson et géométrique : \(\varphi_X\) est \(C^2\) au voisinage de 1, car leur rayon est \(\gt 1\), et Prop. 1.3 (ii)\(\Rightarrow\)(i)).<br>
-    <i>Binomiale</i>, \(\varphi(z)=(pz+1-p)^n\) (ex. 1), polynôme.<br>
-    2. Dérivée de \(z\mapsto(az+b)^n\) : \(\varphi'(z)=np(pz+1-p)^{n-1}\), \(\varphi''(z)=n(n-1)p^2(pz+1-p)^{n-2}\) pour \(n\ge2\) (si \(n=1\), \(\varphi''=0\), et les formules en 1 restent vraies).<br>
-    3. En \(z=1\), \(pz+1-p=1\) : \(\mathbb E[X]=\varphi'(1)=np\) et \(\varphi''(1)=n(n-1)p^2\) (Prop. 1.3).<br>
-    4. \(\mathrm{Var}(X)=n(n-1)p^2+np-n^2p^2=np-np^2=np(1-p)\) (formule de l'étape 1).<br>
-    <i>Poisson</i>, \(\varphi(z)=e^{\lambda(z-1)}\) (ex. 1), définie sur \(\mathbb R\).<br>
-    5. \(\varphi'(z)=\lambda e^{\lambda(z-1)}\), \(\varphi''(z)=\lambda^2e^{\lambda(z-1)}\) ; en 1, \(e^0=1\) : \(\mathbb E[X]=\lambda\), \(\varphi''(1)=\lambda^2\) (Prop. 1.3).<br>
-    6. \(\mathrm{Var}(X)=\lambda^2+\lambda-\lambda^2=\lambda\) (étape 1).<br>
-    <i>Géométrique</i>, \(q=1-p\), \(\varphi(z)=\frac{pz}{1-qz}\) sur \(]-\frac1q,\frac1q[\) (ex. 1).<br>
-    7. Si \(p=1\), \(X=1\) p.s. : espérance 1, variance 0, conforme aux formules ci-dessous. Si \(0\lt p\lt 1\), \(1\in\,]-\frac1q,\frac1q[\) car \(0\lt q\lt 1\) : \(\varphi\) est dérivable en 1 (série entière dérivable sur son intervalle ouvert de convergence : Thm : dérivation terme à terme d'une série entière). Dérivée d'un quotient :<br>
-    \[\varphi'(z)=\frac{p(1-qz)+pqz}{(1-qz)^2}=\frac p{(1-qz)^2},\qquad\varphi''(z)=\frac{2pq}{(1-qz)^3}.\]<br>
-    8. En 1, \(1-q=p\) : \(\mathbb E[X]=\frac p{p^2}=\frac1p\) et \(\varphi''(1)=\frac{2pq}{p^3}=\frac{2q}{p^2}\) (Prop. 1.3).<br>
+    <i>Outil : les formules de la Prop. 1.3</i><br>
+    1. Si \(\mathbb E[X^2]\lt +\infty\), \(\varphi_X\) est \(C^2\) sur \([0,1]\) et<br>
+    \[\begin{aligned}\varphi_X'(1)&=\mathbb E[X]\\\varphi_X''(1)&=\mathbb E[X(X-1)]=\mathbb E[X^2]-\mathbb E[X]\end{aligned}\]<br>
+    D'où, par König-Huygens,<br>
+    \[\begin{aligned}\mathrm{Var}(X)&=\mathbb E[X^2]-\mathbb E[X]^2\\&=\varphi_X''(1)+\varphi_X'(1)-\varphi_X'(1)^2\end{aligned}\]<br>
+    L'hypothèse \(\mathbb E[X^2]\lt +\infty\) est vérifiée pour les trois lois ✓ :<br>
+    – la binomiale est bornée ;<br>
+    – pour Poisson et la géométrique, \(\varphi_X\) est \(C^2\) au voisinage de 1, car leur rayon est \(\gt 1\) (Prop. 1.3 (ii)\(\Rightarrow\)(i)).<br>
+    <i>Binomiale : \(\varphi(z)=(pz+1-p)^n\) (ex. 1), polynôme</i><br>
+    2. On dérive comme \(z\mapsto(az+b)^n\). Pour \(n\ge2\) :<br>
+    \[\begin{aligned}\varphi'(z)&=np(pz+1-p)^{n-1}\\\varphi''(z)&=n(n-1)p^2(pz+1-p)^{n-2}\end{aligned}\]<br>
+    Si \(n=1\), \(\varphi''=0\), et les formules en 1 restent vraies.<br>
+    3. En \(z=1\), \(pz+1-p=1\), donc \(\mathbb E[X]=\varphi'(1)=np\) et \(\varphi''(1)=n(n-1)p^2\) (Prop. 1.3).<br>
+    4. Variance (formule de l'étape 1) :<br>
+    \[\begin{aligned}\mathrm{Var}(X)&=n(n-1)p^2+np-n^2p^2\\&=np-np^2=np(1-p)\end{aligned}\]<br>
+    <i>Poisson : \(\varphi(z)=e^{\lambda(z-1)}\) (ex. 1), définie sur \(\mathbb R\)</i><br>
+    5. \(\varphi'(z)=\lambda e^{\lambda(z-1)}\) et \(\varphi''(z)=\lambda^2e^{\lambda(z-1)}\).<br>
+    En 1, \(e^0=1\), donc \(\mathbb E[X]=\lambda\) et \(\varphi''(1)=\lambda^2\) (Prop. 1.3).<br>
+    6. Variance (étape 1) : \(\mathrm{Var}(X)=\lambda^2+\lambda-\lambda^2=\lambda\).<br>
+    <i>Géométrique : \(\varphi(z)=\frac{pz}{1-qz}\) sur \(]-\frac1q,\frac1q[\), avec \(q=1-p\) (ex. 1)</i><br>
+    7. Si \(p=1\), \(X=1\) p.s. : espérance 1, variance 0, conforme aux formules ci-dessous.<br>
+    Si \(0\lt p\lt 1\), alors \(0\lt q\lt 1\), donc \(1\in\,]-\frac1q,\frac1q[\). \(\varphi\) est dérivable en 1, car une série entière est dérivable sur son intervalle ouvert de convergence (Thm : dérivation terme à terme d'une série entière).<br>
+    Dérivée d'un quotient :<br>
+    \[\varphi'(z)=\frac{p(1-qz)+pqz}{(1-qz)^2}=\frac p{(1-qz)^2}\]<br>
+    \[\varphi''(z)=\frac{2pq}{(1-qz)^3}\]<br>
+    8. En 1, \(1-q=p\), donc (Prop. 1.3)<br>
+    \[\mathbb E[X]=\frac p{p^2}=\frac1p,\qquad\varphi''(1)=\frac{2pq}{p^3}=\frac{2q}{p^2}\]<br>
     9. Variance (étape 1), au dénominateur \(p^2\) :<br>
-    \[\mathrm{Var}(X)=\frac{2q}{p^2}+\frac1p-\frac1{p^2}=\frac{2-2p+p-1}{p^2}=\frac{1-p}{p^2}.\]<br>
+    \[\begin{aligned}\mathrm{Var}(X)&=\frac{2q}{p^2}+\frac1p-\frac1{p^2}\\ &=\frac{2-2p+p-1}{p^2}\\ &=\frac{1-p}{p^2}.\end{aligned}\]<br>
     <br>
     <b>Piège :</b> le terme \(-\varphi'(1)^2\) (carré de la dérivée, pas de la fonction) ; pour la géométrique, \(\varphi\) n'est pas définie sur tout \(\mathbb R\), il faut vérifier que 1 est dans \(]-\frac1q,\frac1q[\).<br>
     <br>
@@ -1426,14 +1445,24 @@
     <b>Idée clé :</b> la fonction génératrice d'un tirage est \(\frac{1+2z+z^2}4=\left(\frac{1+z}2\right)^2\), le carré de celle d'une Bernoulli \(\mathcal B(\frac12)\) ; la somme de \(n\) tirages indépendants donne la puissance \(n\) : \(S\sim\mathcal B(2n,\tfrac12)\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Soit \(X_i\) le score du tirage \(i\). Boules équiprobables (hypothèse implicite de l'urne) : \(\mathbb P(X_i=0)=\frac14\), \(\mathbb P(X_i=1)=\frac24=\frac12\) (deux boules sur quatre), \(\mathbb P(X_i=2)=\frac14\).<br>
-    2. Fonction génératrice d'un tirage (Déf. : fonction génératrice ; somme finie, donc tout \(z\in\mathbb R\)), et carré parfait \(1+2z+z^2=(1+z)^2\) :<br>
+    <i>Un tirage</i><br>
+    1. Soit \(X_i\) le score du tirage \(i\). Les boules sont équiprobables (hypothèse implicite de l'urne), et deux boules sur quatre portent le numéro 1 :<br>
+    \[\begin{aligned}\mathbb P(X_i=0)&=\tfrac14\\\mathbb P(X_i=1)&=\tfrac24=\tfrac12\\\mathbb P(X_i=2)&=\tfrac14\end{aligned}\]<br>
+    2. Fonction génératrice d'un tirage (Déf. : fonction génératrice ; somme finie, donc tout \(z\in\mathbb R\)), avec le carré parfait \(1+2z+z^2=(1+z)^2\) :<br>
     \[\varphi_{X_i}(z)=\frac14+\frac z2+\frac{z^2}4=\frac{(1+z)^2}4.\]<br>
-    3. \(S=\sum_{i=1}^nX_i\). Prop. 1.2 (f.g. d'une somme), hypothèses : \(X_i\) à valeurs dans \(\mathbb N\) ✓ ; indépendantes ✓ (tirages avec remise) ; même loi ✓. Donc<br>
-    \[\varphi_S(z)=\varphi_{X_1}(z)^n=\frac{(1+z)^{2n}}{4^n}=\Big(\frac{1+z}2\Big)^{2n}=\Big(1-\tfrac12+\tfrac12z\Big)^{2n}.\]<br>
-    4. C'est la fonction génératrice de \(\mathcal B(2n,\frac12)\), \((1-p+pz)^{2n}\) avec \(p=\frac12\) (Exemple : f.g. d'une loi binomiale, ou exercice 1).<br>
-    5. Prop. 1.1 (la fonction génératrice caractérise la loi ; hypothèses : \(S\) et \(Y\sim\mathcal B(2n,\frac12)\) à valeurs dans \(\mathbb N\) ✓, \(\varphi_S=\varphi_Y\) ✓) : \(S\sim\mathcal B(2n,\frac12)\), soit \(\mathbb P(S=k)=\binom{2n}k2^{-2n}\) pour \(0\le k\le2n\).<br>
-    6. Interprétation : \(\varphi_{X_i}=\big(\frac{1+z}2\big)^2\) est la f.g. d'une somme de deux Bernoulli \(\mathcal B(\frac12)\) indépendantes (Prop. 1.2) : chaque tirage revient à lancer deux pièces équilibrées et à compter les faces (boule 0 = aucune face, boules 1 = une face sur deux, boule 2 = deux faces). \(S\) est le nombre de faces en \(2n\) lancers indépendants.<br>
+    <i>\(n\) tirages</i><br>
+    3. On a \(S=\sum_{i=1}^nX_i\). Prop. 1.2 (f.g. d'une somme), hypothèses : \(X_i\) à valeurs dans \(\mathbb N\) ✓ ; indépendantes ✓ (tirages avec remise) ; même loi ✓. Donc<br>
+    \[\begin{aligned}\varphi_S(z)&=\varphi_{X_1}(z)^n\\ &=\frac{(1+z)^{2n}}{4^n}\\ &=\Big(\frac{1+z}2\Big)^{2n}\\ &=\Big(1-\tfrac12+\tfrac12z\Big)^{2n}.\end{aligned}\]<br>
+    4. C'est la fonction génératrice de \(\mathcal B(2n,\frac12)\) : \((1-p+pz)^{2n}\) avec \(p=\frac12\) (Exemple : f.g. d'une loi binomiale, ou exercice 1).<br>
+    5. Prop. 1.1 : la fonction génératrice caractérise la loi. Hypothèses : \(S\) et \(Y\sim\mathcal B(2n,\frac12)\) à valeurs dans \(\mathbb N\) ✓, \(\varphi_S=\varphi_Y\) ✓. Donc \(S\sim\mathcal B(2n,\frac12)\), soit<br>
+    \[\mathbb P(S=k)=\binom{2n}k2^{-2n},\quad 0\le k\le2n\]<br>
+    <i>Interprétation</i><br>
+    6. \(\varphi_{X_i}=\big(\frac{1+z}2\big)^2\) est la f.g. d'une somme de deux Bernoulli \(\mathcal B(\frac12)\) indépendantes (Prop. 1.2).<br>
+    Chaque tirage revient donc à lancer deux pièces équilibrées et à compter les faces :<br>
+    – boule 0 : aucune face ;<br>
+    – boules 1 : une face sur deux ;<br>
+    – boule 2 : deux faces.<br>
+    \(S\) est le nombre de faces en \(2n\) lancers indépendants.<br>
     <br>
     <b>Piège :</b> reconnaître le carré parfait \(1+2z+z^2=(1+z)^2\) ; \(S\) est exactement la somme des \(X_i\), pas seulement égale en loi.<br>
     <br>
@@ -1454,13 +1483,18 @@
     <b>Idée clé :</b> \(\mathbb E[Z_n]=G_n'(1)\) (Prop. 1.3) et \(G_{n+1}=G_n\circ\varphi\) (Prop. 1.5) : on dérive la composée en 1, avec \(\varphi(1)=1\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Notations : \(\varphi\) est la f.g. commune des \(X_{i,j}\), \(G_n\) celle de \(Z_n\). \(Z_1=X_{0,1}\) (Déf. : processus de Galton-Watson), donc \(G_1=\varphi\) et \(m:=\mathbb E[Z_1]=\mathbb E[X_{0,1}]\lt +\infty\) (hypothèse).<br>
-    2. Prop. 1.3 avec \(p=1\), hypothèse \(\mathbb E[X_{0,1}]\lt +\infty\) ✓ : \(\varphi\) est \(C^1\) sur \([0,1]\) et \(\varphi'(1)=m\) (dérivée à gauche en 1).<br>
-    3. Récurrence sur \(n\ge1\), \(P(n)\) : « \(\mathbb E[Z_n]\lt +\infty\), \(G_n\) est \(C^1\) sur \([0,1]\) et \(G_n'(1)=\mathbb E[Z_n]=m^n\) ». \(P(1)\) : étape 2.<br>
-    4. Hérédité. Prop. 1.5 : \(G_n=\varphi^{\circ n}\) sur \([0,1]\), donc \(G_{n+1}=G_n\circ\varphi\) sur \([0,1]\). De plus \(\varphi([0,1])\subset[0,1]\) (coefficients positifs de somme 1) et \(\varphi(1)=\sum_k\mathbb P(X=k)=1\).<br>
-    5. Dérivée d'une composée de fonctions \(C^1\) sur \([0,1]\) (\(G_n\) par \(P(n)\), \(\varphi\) par l'étape 2), en 1 :<br>
-    \[G_{n+1}'(1)=G_n'(\varphi(1))\cdot\varphi'(1)=G_n'(1)\cdot m=m^n\cdot m=m^{n+1}.\]<br>
-    6. \(G_{n+1}\) est \(C^1\) sur \([0,1]\), donc \(\mathbb E[Z_{n+1}]\lt +\infty\) et \(\mathbb E[Z_{n+1}]=G_{n+1}'(1)=m^{n+1}\) (Prop. 1.3, sens (ii)\(\Rightarrow\)(i), puis la formule) <i>(ajout : la finitude de \(\mathbb E[Z_{n+1}]\) est ce qui autorise la formule)</i>. \(P(n+1)\) est vraie : \(\mathbb E[Z_n]=\mathbb E[Z_1]^n\) pour tout \(n\ge1\) (c'est la Prop. 1.4 (1)).<br>
+    1. Notations. \(\varphi\) est la f.g. commune des \(X_{i,j}\), \(G_n\) celle de \(Z_n\).<br>
+    On a \(Z_1=X_{0,1}\) (Déf. : processus de Galton-Watson), donc \(G_1=\varphi\), et \(m:=\mathbb E[Z_1]=\mathbb E[X_{0,1}]\lt +\infty\) (hypothèse).<br>
+    2. Prop. 1.3 avec \(p=1\), hypothèse \(\mathbb E[X_{0,1}]\lt +\infty\) ✓. Donc \(\varphi\) est \(C^1\) sur \([0,1]\) et \(\varphi'(1)=m\) (dérivée à gauche en 1).<br>
+    3. On montre par récurrence sur \(n\ge1\) la propriété \(P(n)\) : « \(\mathbb E[Z_n]\lt +\infty\), \(G_n\) est \(C^1\) sur \([0,1]\) et \(G_n'(1)=\mathbb E[Z_n]=m^n\) ».<br>
+    \(P(1)\) est l'étape 2.<br>
+    4. Hérédité. Prop. 1.5 : \(G_n=\varphi^{\circ n}\) sur \([0,1]\), donc \(G_{n+1}=G_n\circ\varphi\) sur \([0,1]\).<br>
+    De plus \(\varphi([0,1])\subset[0,1]\) (coefficients positifs de somme 1) et \(\varphi(1)=\sum_k\mathbb P(X=k)=1\).<br>
+    5. On dérive en 1 une composée de fonctions \(C^1\) sur \([0,1]\) (\(G_n\) par \(P(n)\), \(\varphi\) par l'étape 2) :<br>
+    \[\begin{aligned}G_{n+1}'(1)&=G_n'(\varphi(1))\cdot\varphi'(1)\\&=G_n'(1)\cdot m\\&=m^n\cdot m=m^{n+1}\end{aligned}\]<br>
+    6. \(G_{n+1}\) est \(C^1\) sur \([0,1]\), donc \(\mathbb E[Z_{n+1}]\lt +\infty\) et \(\mathbb E[Z_{n+1}]=G_{n+1}'(1)=m^{n+1}\) (Prop. 1.3, sens (ii)\(\Rightarrow\)(i), puis la formule).<br>
+    <i>(ajout : la finitude de \(\mathbb E[Z_{n+1}]\) est ce qui autorise la formule)</i><br>
+    7. \(P(n+1)\) est vraie. Donc \(\mathbb E[Z_n]=\mathbb E[Z_1]^n\) pour tout \(n\ge1\) (c'est la Prop. 1.4 (1)).<br>
     <br>
     <b>Piège :</b> la dérivée d'une composée n'est pas un produit de dérivées de facteurs, et la somme \(\sum_{j=1}^{Z_n}X_{n,j}\) a un nombre de termes aléatoire : on ne peut pas écrire un produit \(\prod_{i=1}^{Z_n}\varphi'\) ; c'est la composition \(G_n\circ\varphi\) qui gère cette borne aléatoire ; \(\varphi(1)=1\) est indispensable pour que \(G_n'(\varphi(1))=G_n'(1)\).<br>
     <br>
@@ -1482,22 +1516,40 @@
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer ; méthode des preuves de la Prop. 1.4 et de la Prop. 1.5 du cours)<br>
     <i>Espérance.</i><br>
-    1. \(Z_n\) est fonction de \((X_{i,j})_{i\lt n}\), donc indépendant de \((X_{n,j})_{j\ge1}\) (Rem. 1.1, qui vaut aussi avec \(Z_0=N\) déterministe). Sachant \(Z_n=k\), \(Z_{n+1}=\sum_{j=1}^kX_{n,j}\), somme de \(k\) v.a. d'espérance \(m\) : \(\mathbb E[Z_{n+1}\mathbf 1_{Z_n=k}]=\mathbb E\big[\sum_{j\le k}X_{n,j}\big]\mathbb P(Z_n=k)=km\,\mathbb P(Z_n=k)\) (indépendance ; linéarité).<br>
-    2. Les \(\{Z_n=k\}\), \(k\ge0\), forment un système complet : \(\mathbb E[Z_{n+1}]=\sum_{k\ge0}km\,\mathbb P(Z_n=k)=m\,\mathbb E[Z_n]\) (formule de l'espérance totale).<br>
-    3. \(\mathbb E[Z_0]=N\) (hypothèse \(Z_0=N\)) ; par récurrence (suite géométrique) : \(\mathbb E[Z_n]=Nm^n\).<br>
+    1. \(Z_n\) est fonction de \((X_{i,j})_{i\lt n}\), donc indépendant de \((X_{n,j})_{j\ge1}\) (Rem. 1.1, qui vaut aussi avec \(Z_0=N\) déterministe).<br>
+    Sachant \(Z_n=k\), \(Z_{n+1}=\sum_{j=1}^kX_{n,j}\) est une somme de \(k\) v.a. d'espérance \(m\). Par indépendance, puis linéarité :<br>
+    \[\begin{aligned}\mathbb E[Z_{n+1}\mathbf 1_{Z_n=k}]&=\mathbb E\Big[\sum_{j\le k}X_{n,j}\Big]\mathbb P(Z_n=k)\\&=km\,\mathbb P(Z_n=k)\end{aligned}\]<br>
+    2. Les \(\{Z_n=k\}\), \(k\ge0\), forment un système complet. Par la formule de l'espérance totale :<br>
+    \[\begin{aligned}\mathbb E[Z_{n+1}]&=\sum_{k\ge0}km\,\mathbb P(Z_n=k)\\&=m\,\mathbb E[Z_n]\end{aligned}\]<br>
+    3. \(\mathbb E[Z_0]=N\) (hypothèse \(Z_0=N\)). Par récurrence (suite géométrique), \(\mathbb E[Z_n]=Nm^n\).<br>
     <i>Variance.</i><br>
-    4. Sachant \(Z_n=k\), \(\sum_{j\le k}X_{n,j}\) est une somme de \(k\) v.a. indépendantes : variance \(k\sigma^2\) (variance d'une somme de v.a. indépendantes), espérance \(km\), donc moment d'ordre 2 \(k\sigma^2+(km)^2\) (König-Huygens ; tout est fini, car \(X\) a un moment d'ordre 2). En sommant contre \(\mathbb P(Z_n=k)\) (espérance totale, comme en 2) :<br>
+    4. Sachant \(Z_n=k\), \(\sum_{j\le k}X_{n,j}\) est une somme de \(k\) v.a. indépendantes :<br>
+    – sa variance est \(k\sigma^2\) (variance d'une somme de v.a. indépendantes) ;<br>
+    – son espérance est \(km\) ;<br>
+    – son moment d'ordre 2 est donc \(k\sigma^2+(km)^2\) (König-Huygens ; tout est fini, car \(X\) a un moment d'ordre 2).<br>
+    En sommant contre \(\mathbb P(Z_n=k)\) (espérance totale, comme en 2) :<br>
     \[\mathbb E[Z_{n+1}^2]=\sigma^2\,\mathbb E[Z_n]+m^2\,\mathbb E[Z_n^2].\]<br>
-    Comme \(\mathbb E[Z_0^2]=N^2\) est fini, on en déduit par récurrence que \(\mathbb E[Z_n^2]\lt +\infty\) pour tout \(n\) : la variance existe.<br>
-    5. On retranche \(\mathbb E[Z_{n+1}]^2=m^2\mathbb E[Z_n]^2\) (étape 2) : \(\mathrm{Var}(Z_{n+1})=\sigma^2Nm^n+m^2\mathrm{Var}(Z_n)\) (étape 3), avec \(\mathrm{Var}(Z_0)=0\) (\(Z_0\) constant).<br>
-    6. Récurrence : pour \(n\ge1\), \(\mathrm{Var}(Z_n)=N\sigma^2\sum_{k=n-1}^{2n-2}m^k\). Rang 1 : \(N\sigma^2m^0=N\sigma^2\) (étape 5 avec \(n=0\)). Hérédité (étape 5) :<br>
-    \[N\sigma^2m^n+m^2N\sigma^2\sum_{k=n-1}^{2n-2}m^k=N\sigma^2\Big(m^n+\sum_{k=n+1}^{2n}m^k\Big)=N\sigma^2\sum_{k=n}^{2n}m^k.\]<br>
-    7. Forme close : \(N\sigma^2\frac{m^{n-1}(m^n-1)}{m-1}\) si \(m\neq1\) (somme géométrique de \(n\) termes de premier terme \(m^{n-1}\)), \(Nn\sigma^2\) si \(m=1\) (\(n\) termes égaux à 1).<br>
+    Comme \(\mathbb E[Z_0^2]=N^2\) est fini, on a par récurrence \(\mathbb E[Z_n^2]\lt +\infty\) pour tout \(n\) : la variance existe.<br>
+    5. On retranche \(\mathbb E[Z_{n+1}]^2=m^2\mathbb E[Z_n]^2\) (étape 2), et \(\mathbb E[Z_n]=Nm^n\) (étape 3) :<br>
+    \[\mathrm{Var}(Z_{n+1})=\sigma^2Nm^n+m^2\mathrm{Var}(Z_n)\]<br>
+    avec \(\mathrm{Var}(Z_0)=0\), car \(Z_0\) est constant.<br>
+    6. On montre par récurrence que, pour \(n\ge1\),<br>
+    \[\mathrm{Var}(Z_n)=N\sigma^2\sum_{k=n-1}^{2n-2}m^k\]<br>
+    Rang 1 : \(N\sigma^2m^0=N\sigma^2\) (étape 5 avec \(n=0\)).<br>
+    Hérédité (étape 5) :<br>
+    \[\begin{aligned}&N\sigma^2m^n+m^2N\sigma^2\sum_{k=n-1}^{2n-2}m^k\\&=N\sigma^2\Big(m^n+\sum_{k=n+1}^{2n}m^k\Big)\\&=N\sigma^2\sum_{k=n}^{2n}m^k\end{aligned}\]<br>
+    7. Forme close. Si \(m\neq1\), c'est une somme géométrique de \(n\) termes de premier terme \(m^{n-1}\). Si \(m=1\), ce sont \(n\) termes égaux à 1.<br>
+    \[\mathrm{Var}(Z_n)=\begin{cases}N\sigma^2\dfrac{m^{n-1}(m^n-1)}{m-1}&\text{si }m\neq1\\Nn\sigma^2&\text{si }m=1\end{cases}\]<br>
     <i>Fonction génératrice.</i><br>
-    8. Même conditionnement : sachant \(Z_n=k\), \(\mathbb E[s^{Z_{n+1}}]=\varphi(s)^k\) (Prop. 1.2 : f.g. d'une somme de \(k\) v.a. i.i.d. ; indépendance de l'étape 1). Donc, pour \(s\in[0,1]\), \(G_{n+1}(s)=\sum_k\varphi(s)^k\mathbb P(Z_n=k)=G_n(\varphi(s))\) (espérance totale ; Déf. : fonction génératrice, évaluée en \(\varphi(s)\in[0,1]\)).<br>
-    9. En itérant, \(G_n=G_0\circ\varphi^{\circ n}\), et \(G_0(s)=\mathbb E[s^N]=s^N\) : \(G_n(s)=\big(\varphi^{\circ n}(s)\big)^N\) (Rem. 1.3).<br>
+    8. Même conditionnement. Sachant \(Z_n=k\), \(\mathbb E[s^{Z_{n+1}}]=\varphi(s)^k\) (Prop. 1.2 : f.g. d'une somme de \(k\) v.a. i.i.d. ; indépendance de l'étape 1).<br>
+    Donc, pour \(s\in[0,1]\) (espérance totale ; Déf. : fonction génératrice, évaluée en \(\varphi(s)\in[0,1]\)) :<br>
+    \[\begin{aligned}G_{n+1}(s)&=\sum_k\varphi(s)^k\mathbb P(Z_n=k)\\&=G_n(\varphi(s))\end{aligned}\]<br>
+    9. En itérant, \(G_n=G_0\circ\varphi^{\circ n}\). Or \(G_0(s)=\mathbb E[s^N]=s^N\), donc (Rem. 1.3)<br>
+    \[G_n(s)=\big(\varphi^{\circ n}(s)\big)^N\]<br>
     <i>Interprétation.</i><br>
-    10. \(Z_n\) est la somme de \(N\) processus de Galton-Watson indépendants issus chacun d'un ancêtre (les descendances de deux ancêtres utilisent des \(X_{i,j}\) disjoints) : l'espérance et la variance sont multipliées par \(N\) (linéarité ; variances additives par indépendance) et la f.g. est la puissance \(N\) de \(\varphi^{\circ n}\) (Prop. 1.2 et Prop. 1.5).<br>
+    10. \(Z_n\) est la somme de \(N\) processus de Galton-Watson indépendants, issus chacun d'un ancêtre : les descendances de deux ancêtres utilisent des \(X_{i,j}\) disjoints.<br>
+    – L'espérance et la variance sont multipliées par \(N\) (linéarité ; variances additives par indépendance).<br>
+    – La f.g. est la puissance \(N\) de \(\varphi^{\circ n}\) (Prop. 1.2 et Prop. 1.5).<br>
     <br>
     <b>Piège :</b> \(Z_n\) est aléatoire : on ne peut pas écrire un produit ou une somme à \(Z_n\) termes sans conditionner sur \(\{Z_n=k\}\) ; \(\mathbb E[Z_{n+1}\mid Z_n=k]=km\) (indépendance de \(Z_n\) et des \(X_{n,j}\)).<br>
     <br>
@@ -1523,47 +1575,84 @@
     <b>Idée clé :</b> \(Z_1\) a la loi de \(X\), et \(G_n=\varphi^{\circ n}\) (composition, jamais un produit). \(m=\varphi'(1)\) et \(\mathbb E[Z_n]=m^n\). Extinction : si \(m\le1\) (avec \(X\) non constante égale à 1), probabilité 1 ; si \(m\gt 1\), plus petite racine dans \([0,1]\) de \(\varphi(s)=s\), où \(s=1\) est toujours racine : on factorise \((s-1)\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer ; formules recoupées numériquement en itérant \(\varphi\) depuis 0 et par la somme des probabilités de \(Z_2\))<br>
-    Outils : Prop. 1.5 (\(G_n=\varphi^{\circ n}\)), Prop. 1.4 (1) (\(\mathbb E[Z_n]=m^n\) si \(m\lt +\infty\)), Thm 1.1 (\(\mathbb P(E)\) = plus petite solution de \(\varphi(s)=s\) dans \([0,1]\)), Cor. 1.1 (2) (si \(m\le1\) et \(\mathbb P(X=1)\lt 1\), \(\mathbb P(E)=1\)). On note \(q=1-p\).<br>
-    <b>1. Géométrique sur \(\mathbb N\).</b><br>
+    Outils :<br>
+    – Prop. 1.5 : \(G_n=\varphi^{\circ n}\) ;<br>
+    – Prop. 1.4 (1) : \(\mathbb E[Z_n]=m^n\) si \(m\lt +\infty\) ;<br>
+    – Thm 1.1 : \(\mathbb P(E)\) est la plus petite solution de \(\varphi(s)=s\) dans \([0,1]\) ;<br>
+    – Cor. 1.1 (2) : si \(m\le1\) et \(\mathbb P(X=1)\lt 1\), \(\mathbb P(E)=1\).<br>
+    <br>
+    On note \(q=1-p\).<br>
+    <b>1. Géométrique sur \(\mathbb N\) : lois de \(Z_1\) et \(Z_2\)</b><br>
     1a. \(Z_0=1\), donc \(Z_1=X_{0,1}\) (Déf. : processus de Galton-Watson) : \(\mathbb P(Z_1=l)=p\,q^l\), \(l\ge0\).<br>
-    1b. Fonction génératrice (Déf. ; série géométrique de raison \(qs\), \(|qs|\lt 1\) sur \([-1,1]\)) ; pas de facteur \(s\), car \(\mathbb P(X=0)=p\) :<br>
+    1b. Fonction génératrice (Déf. ; série géométrique de raison \(qs\), \(|qs|\lt 1\) sur \([-1,1]\)). Il n'y a pas de facteur \(s\), car \(\mathbb P(X=0)=p\) :<br>
     \[\varphi(s)=\sum_{l\ge0}p\,q^ls^l=\frac{p}{1-qs}.\]<br>
     1c. \(G_2=\varphi\circ\varphi\) (Prop. 1.5) :<br>
     \[G_2(s)=\frac{p}{1-q\frac{p}{1-qs}}=\frac{p(1-qs)}{(1-pq)-qs}.\]<br>
-    1d. On pose \(a=1-pq\), \(b=\frac qa\) (\(b\lt 1\) car \(a-q=p^2\gt 0\)), et on développe en série géométrique (\(0\le bs\lt 1\) pour \(s\in[0,1]\)) : \(G_2(s)=\frac pa(1-qs)\sum_{l\ge0}b^ls^l\). Les coefficients d'une série entière de rayon \(\gt 0\) sont uniques (prérequis L1-L2 : unicité du développement en série entière ; c'est l'argument de la Prop. 1.1), et \(G_2(s)=\sum_l\mathbb P(Z_2=l)s^l\) (Déf. : fonction génératrice) : on lit la loi.<br>
+    1d. On pose \(a=1-pq\) et \(b=\frac qa\) (\(b\lt 1\), car \(a-q=p^2\gt 0\)). On développe en série géométrique (\(0\le bs\lt 1\) pour \(s\in[0,1]\)) :<br>
+    \[G_2(s)=\frac pa(1-qs)\sum_{l\ge0}b^ls^l\]<br>
+    Or \(G_2(s)=\sum_l\mathbb P(Z_2=l)s^l\) (Déf. : fonction génératrice). Les coefficients d'une série entière de rayon \(\gt 0\) sont uniques (prérequis L1-L2 : unicité du développement en série entière ; c'est l'argument de la Prop. 1.1). On lit donc la loi :<br>
     – \(\mathbb P(Z_2=0)=\frac pa=\frac{p}{1-pq}\) ;<br>
-    – pour \(l\ge1\), \(\mathbb P(Z_2=l)=\frac pab^{l-1}(b-q)\), avec \(b-q=\frac{q(1-a)}a=\frac{pq^2}{a}\) :<br>
-    \[\mathbb P(Z_2=l)=\frac{p^2q^2}{(1-pq)^2}\Big(\frac{q}{1-pq}\Big)^{l-1},\quad l\ge1.\]<br>
+    – pour tout \(l\ge1\), \(\mathbb P(Z_2=l)=\frac pab^{l-1}(b-q)\), avec \(b-q=\frac{q(1-a)}a=\frac{pq^2}{a}\) :<br>
+    \[\mathbb P(Z_2=l)=\frac{p^2q^2}{(1-pq)^2}\Big(\frac{q}{1-pq}\Big)^{l-1}\]<br>
     1e. Ce n'est pas une géométrique : le terme en 0 est à part. Contrôle : la somme vaut \(\frac{p+q^2}{1-pq}=1\), car \(1-pq=p+q^2\).<br>
-    <b>2.</b> \(\varphi\) est dérivable en 1 (rayon \(\frac1q\gt 1\)) et \(m=\varphi'(1)=\frac{pq}{(1-q)^2}=\frac qp\) (Prop. 1.3), fini. Prop. 1.4 (1), hypothèse \(X\) a un moment d'ordre 1 ✓ : \(\mathbb E[Z_n]=\big(\frac{1-p}{p}\big)^n\).<br>
-    <b>3. Extinction.</b><br>
+    <b>2. Espérance</b><br>
+    \(\varphi\) est dérivable en 1 (rayon \(\frac1q\gt 1\)), et (Prop. 1.3)<br>
+    \[m=\varphi'(1)=\frac{pq}{(1-q)^2}=\frac qp\]<br>
+    \(m\) est fini : Prop. 1.4 (1), hypothèse \(X\) a un moment d'ordre 1 ✓. Donc<br>
+    \[\mathbb E[Z_n]=\Big(\frac{1-p}{p}\Big)^n\]<br>
+    <b>3. Extinction</b><br>
     3a. \(m\gt 1\iff q\gt p\iff p\lt \frac12\).<br>
-    3b. Si \(p\ge\frac12\) : Cor. 1.1 (2), hypothèses \(m\le1\) ✓, \(\mathbb P(X=1)=pq\lt 1\) ✓ : \(\mathbb P(E)=1\).<br>
-    3c. Si \(p\lt \frac12\) : Thm 1.1. Sur \([0,1]\), \(1-qs\gt 0\), donc<br>
+    3b. Si \(p\ge\frac12\) : Cor. 1.1 (2), hypothèses \(m\le1\) ✓, \(\mathbb P(X=1)=pq\lt 1\) ✓. Donc \(\mathbb P(E)=1\).<br>
+    3c. Si \(p\lt \frac12\) : on applique le Thm 1.1. Sur \([0,1]\), \(1-qs\gt 0\), donc<br>
     \[\frac{p}{1-qs}=s\iff qs^2-s+p=0.\]<br>
-    3d. \(s=1\) est racine (\(\varphi(1)=1\) ; ici \(q-1+p=0\)). On factorise, avec \(p+q=1\) : \(qs^2-s+p=(s-1)(qs-p)\). Racines \(1\) et \(\frac pq\) ; pour \(p\lt \frac12\), \(\frac pq\lt 1\) : c'est la plus petite dans \([0,1]\).<br>
+    3d. \(s=1\) est racine (\(\varphi(1)=1\) ; ici \(q-1+p=0\)). On factorise, avec \(p+q=1\) :<br>
+    \[qs^2-s+p=(s-1)(qs-p)\]<br>
+    Les racines sont \(1\) et \(\frac pq\). Pour \(p\lt \frac12\), \(\frac pq\lt 1\) : c'est la plus petite dans \([0,1]\).<br>
     \[\mathbb P(\text{extinction})=\begin{cases}\frac{p}{1-p}&p\lt \frac12\\1&p\ge\frac12\end{cases}\]<br>
-    3e. Contrôles : raccord en \(p=\frac12\). Pour \(p=\frac13\), la probabilité vaut \(\frac12\), et \(\mathbb P(Z_2=0)=\frac37\approx0{,}43\) reste en dessous (\(\mathbb P(Z_n=0)=\varphi^{\circ n}(0)\) croît vers \(\mathbb P(E)\)).<br>
-    <b>4. \(\mathcal B(2,p)\).</b> \(\varphi(s)=(q+ps)^2\) (Exemple : loi binomiale), \(m=\varphi'(1)=2p\) (Prop. 1.3).<br>
+    3e. Contrôles.<br>
+    – Les deux formules se raccordent en \(p=\frac12\).<br>
+    – Pour \(p=\frac13\), la probabilité vaut \(\frac12\), et \(\mathbb P(Z_2=0)=\frac37\approx0{,}43\) reste en dessous (\(\mathbb P(Z_n=0)=\varphi^{\circ n}(0)\) croît vers \(\mathbb P(E)\)).<br>
+    <b>4. \(\mathcal B(2,p)\)</b><br>
+    \(\varphi(s)=(q+ps)^2\) (Exemple : loi binomiale), et \(m=\varphi'(1)=2p\) (Prop. 1.3).<br>
     4a. \(Z_1=X_{0,1}\sim\mathcal B(2,p)\) : \(\mathbb P(Z_1=k)=\binom2kp^kq^{2-k}\), \(k=0,1,2\).<br>
-    4b. \(G_2(s)=\big(q+p(q+ps)^2\big)^2=(A+Bs+Cs^2)^2\) (Prop. 1.5), avec \(A=q+pq^2\), \(B=2p^2q\), \(C=p^3\). Les coefficients, donc les \(\mathbb P(Z_2=k)\) de \(k=0\) à \(4\) (unicité des coefficients) : \(A^2\), \(2AB\), \(B^2+2AC\), \(2BC\), \(C^2\). Contrôle : \(A+B+C=q+p(q+p)^2=1\).<br>
+    4b. Loi de \(Z_2\) (Prop. 1.5) :<br>
+    \[\begin{aligned}G_2(s)&=\big(q+p(q+ps)^2\big)^2\\&=(A+Bs+Cs^2)^2\end{aligned}\]<br>
+    avec \(A=q+pq^2\), \(B=2p^2q\), \(C=p^3\).<br>
+    Les \(\mathbb P(Z_2=k)\), de \(k=0\) à \(4\), sont les coefficients (unicité des coefficients) : \(A^2\), \(2AB\), \(B^2+2AC\), \(2BC\), \(C^2\).<br>
+    Contrôle : \(A+B+C=q+p(q+p)^2=1\).<br>
     4c. \(\mathbb E[Z_n]=(2p)^n\) (Prop. 1.4 (1) ; hypothèse : moment d'ordre 1 fini ✓, car \(X\in\{0,1,2\}\) est bornée).<br>
-    4d. \(m\gt 1\iff p\gt \frac12\). Si \(p\le\frac12\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=2pq\lt 1\) ✓ (vaut \(\frac12\) en \(p=\frac12\)) : \(\mathbb P(E)=1\).<br>
-    4e. Si \(p\gt \frac12\) (Thm 1.1) : \((q+ps)^2=s\iff p^2s^2+(2pq-1)s+q^2=0\iff(s-1)(p^2s-q^2)=0\) (car \(2pq-1=-(p^2+q^2)\), puisque \((p+q)^2=1\)). Racines \(1\) et \(\frac{q^2}{p^2}\lt 1\) (car \(q\lt p\)) :<br>
+    4d. \(m\gt 1\iff p\gt \frac12\). Si \(p\le\frac12\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=2pq\lt 1\) ✓ (vaut \(\frac12\) en \(p=\frac12\)). Donc \(\mathbb P(E)=1\).<br>
+    4e. Si \(p\gt \frac12\) (Thm 1.1). Comme \((p+q)^2=1\), \(2pq-1=-(p^2+q^2)\), donc<br>
+    \[\begin{aligned}&(q+ps)^2=s\\&\iff p^2s^2+(2pq-1)s+q^2=0\\&\iff(s-1)(p^2s-q^2)=0\end{aligned}\]<br>
+    Les racines sont \(1\) et \(\frac{q^2}{p^2}\lt 1\) (car \(q\lt p\)) :<br>
     \[\mathbb P(\text{extinction})=\begin{cases}\big(\frac{1-p}{p}\big)^2&p\gt \frac12\\1&p\le\frac12\end{cases}\]<br>
-    <b>5. \(\mathcal B(3,p)\).</b> \(\varphi(s)=(q+ps)^3\), \(m=3p\) (Prop. 1.3).<br>
-    5a. \(Z_1\sim\mathcal B(3,p)\). \(G_2(s)=\big(q+p(q+ps)^3\big)^3=(A+Bs+Cs^2+Ds^3)^3\) (Prop. 1.5), \(A=q+pq^3\), \(B=3p^2q^2\), \(C=3p^3q\), \(D=p^4\). La loi de \(Z_2\) (valeurs \(0\) à \(9\)) est donnée par les coefficients (formule du multinôme) :<br>
-    \[\mathbb P(Z_2=k)=\sum_{\substack{a+b+c+d=3\\ b+2c+3d=k}}\frac{3!}{a!\,b!\,c!\,d!}A^aB^bC^cD^d,\]<br>
-    par exemple \(\mathbb P(Z_2=0)=A^3\), \(\mathbb P(Z_2=1)=3A^2B\) et \(\mathbb P(Z_2=9)=D^3=p^{12}\).<br>
+    <b>5. \(\mathcal B(3,p)\)</b><br>
+    \(\varphi(s)=(q+ps)^3\), et \(m=3p\) (Prop. 1.3).<br>
+    5a. \(Z_1\sim\mathcal B(3,p)\). Pour \(Z_2\) (Prop. 1.5) :<br>
+    \[\begin{aligned}G_2(s)&=\big(q+p(q+ps)^3\big)^3\\&=(A+Bs+Cs^2+Ds^3)^3\end{aligned}\]<br>
+    avec \(A=q+pq^3\), \(B=3p^2q^2\), \(C=3p^3q\), \(D=p^4\).<br>
+    La loi de \(Z_2\) (valeurs \(0\) à \(9\)) est donnée par les coefficients (formule du multinôme) :<br>
+    \[\mathbb P(Z_2=k)=\sum_{\substack{a+b+c+d=3\\ b+2c+3d=k}}\frac{3!\,A^aB^bC^cD^d}{a!\,b!\,c!\,d!}\]<br>
+    Par exemple \(\mathbb P(Z_2=0)=A^3\), \(\mathbb P(Z_2=1)=3A^2B\) et \(\mathbb P(Z_2=9)=D^3=p^{12}\).<br>
     5b. \(\mathbb E[Z_n]=(3p)^n\) (Prop. 1.4 (1) ; moment d'ordre 1 fini ✓, \(X\in\{0,\dots,3\}\) bornée).<br>
-    5c. \(m\gt 1\iff p\gt \frac13\). Si \(p\le\frac13\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=3pq^2\lt 1\) ✓ (le maximum de \(p\mapsto3p(1-p)^2\) sur \([0,1]\) est \(\frac49\), atteint en \(p=\frac13\)) : \(\mathbb P(E)=1\).<br>
-    5d. Si \(p\gt \frac13\) (Thm 1.1) : on développe \((q+ps)^3=s\) et on factorise \((s-1)\) (coefficient en \(s\) vérifié avec \((p+q)^3=1\)) :<br>
-    \[p^3s^3+3p^2qs^2+(3pq^2-1)s+q^3=0\iff(s-1)\big(p^3s^2+p^2(p+3q)s-q^3\big)=0.\]<br>
-    5e. Le facteur de degré 2 a pour discriminant \(\Delta=p^3(4-3p)\) (avec \(p+3q=3-2p\)). Ses racines :<br>
+    5c. \(m\gt 1\iff p\gt \frac13\). Si \(p\le\frac13\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=3pq^2\lt 1\) ✓ (le maximum de \(p\mapsto3p(1-p)^2\) sur \([0,1]\) est \(\frac49\), atteint en \(p=\frac13\)). Donc \(\mathbb P(E)=1\).<br>
+    5d. Si \(p\gt \frac13\) (Thm 1.1), on développe \((q+ps)^3=s\) :<br>
+    \[p^3s^3+3p^2qs^2+(3pq^2-1)s+q^3=0\]<br>
+    On factorise \((s-1)\) (coefficient en \(s\) vérifié avec \((p+q)^3=1\)) :<br>
+    \[(s-1)\big(p^3s^2+p^2(p+3q)s-q^3\big)=0\]<br>
+    5e. Le facteur de degré 2 a pour discriminant \(\Delta=p^3(4-3p)\), avec \(p+3q=3-2p\). Ses racines :<br>
     \[s_\pm=\frac{-p(3-2p)\pm\sqrt{p(4-3p)}}{2p^2}.\]<br>
-    5f. Le produit des racines vaut \(-\frac{q^3}{p^3}\lt 0\) : \(s_-\lt 0\) est hors de \([0,1]\), et \(s_+\gt 0\). Le trinôme \(R(s)=p^3s^2+p^2(3-2p)s-q^3\) a un coefficient dominant \(\gt 0\), donc il est \(\lt 0\) entre ses racines et \(\gt 0\) au-delà de \(s_+\) ; et \(R(1)=p^3+3p^2-2p^3-(1-p)^3=3p-1\). Donc \(s_+\lt 1\iff R(1)\gt 0\iff p\gt \frac13\). Donc<br>
-    \[\mathbb P(\text{extinction})=\begin{cases}\dfrac{-p(3-2p)+\sqrt{p(4-3p)}}{2p^2}&p\gt \frac13\\[2mm]1&p\le\frac13\end{cases}\]<br>
-    5g. Contrôles : en \(p=\frac13\), \(s_+=1\) (raccord). En \(p=\frac12\), \(s_+=\sqrt5-2\approx0{,}236\), et \((q+ps_+)^3=s_+\) (testé).<br>
+    5f. Position des racines.<br>
+    Leur produit vaut \(-\frac{q^3}{p^3}\lt 0\) : \(s_-\lt 0\) est hors de \([0,1]\), et \(s_+\gt 0\).<br>
+    Le trinôme \(R(s)=p^3s^2+p^2(3-2p)s-q^3\) a un coefficient dominant \(\gt 0\) : il est \(\lt 0\) entre ses racines et \(\gt 0\) au-delà de \(s_+\). Or<br>
+    \[R(1)=p^3+3p^2-2p^3-(1-p)^3=3p-1\]<br>
+    Donc \(s_+\lt 1\iff R(1)\gt 0\iff p\gt \frac13\). Conclusion :<br>
+    Si \(p\gt \frac13\) :<br>
+    \[\mathbb P(\text{extinction})=\frac{-p(3-2p)+\sqrt{p(4-3p)}}{2p^2}\]<br>
+    Si \(p\le\frac13\) : \(\mathbb P(\text{extinction})=1\).<br>
+    5g. Contrôles.<br>
+    – En \(p=\frac13\), \(s_+=1\) (raccord).<br>
+    – En \(p=\frac12\), \(s_+=\sqrt5-2\approx0{,}236\), et \((q+ps_+)^3=s_+\) (testé).<br>
     <br>
     <b>Piège :</b> la géométrique « sur \(\mathbb N\) » (\(\mathbb P(X=l)=pq^l\), \(l\ge0\)) a pour fonction génératrice \(\frac{p}{1-qs}\), et non \(\frac{ps}{1-qs}\), qui est celle de la géométrique sur \(\mathbb N^*\). Test immédiat : \(\varphi(0)=\mathbb P(X=0)\) et \(\varphi(1)=1\). Autre piège : \(G_2=\varphi\circ\varphi\), pas \(\varphi\cdot\varphi\). Et dans les trois cas, séparer le cas \(m\le1\) (probabilité 1) du cas \(m\gt 1\), puis factoriser \((s-1)\) dans l'équation \(\varphi(s)=s\).<br>
     <br>
@@ -1586,15 +1675,27 @@
     <b>Idée clé :</b> c'est un Galton-Watson : écrire la loi du nombre de descendants \(X\), puis calculer \(m\) et résoudre \(\varphi(s)=s\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Modèle : on suppose les baleines indépendantes entre elles et d'une année à l'autre, et \(Z_0=1\) (hypothèses de modélisation) ; \(Z_n\), nombre de femelles l'année \(n\), est alors un processus de Galton-Watson (Déf. : processus de Galton-Watson).<br>
-    2. Loi de \(X\) (mort et enfantement indépendants, hypothèse de l'énoncé) : \(\mathbb P(X=0)=p\), \(\mathbb P(X=1)=(1-p)(1-\mu)\), \(\mathbb P(X=2)=(1-p)\mu\).<br>
-    3. \(m=\mathbb E[X]=(1-p)(1-\mu)+2(1-p)\mu=(1-p)(1+\mu)\).<br>
-    4. Question 1. Cor. 1.1 : si \(m\le1\) et \(\mathbb P(X=1)\lt 1\), extinction presque sûre (point 2) ; si \(m\gt 1\), \(\mathbb P(E)\lt 1\) (point 1) ; si \(X=1\) p.s., \(\mathbb P(E)=0\) (point 3). L'extinction n'est donc pas certaine si et seulement si \(m\gt 1\) ou \(X=1\) p.s., c'est-à-dire \((1-p)(1+\mu)\gt 1\), ou \(p=\mu=0\).<br>
-    5. Question 2 (Thm 1.1 : \(\mathbb P(E)\) est la plus petite solution de \(\varphi(s)=s\) dans \([0,1]\)). \(\varphi(s)=p+(1-p)(1-\mu)s+(1-p)\mu s^2\) (Déf. : fonction génératrice). Comme \(\varphi(1)=1\), on factorise \(s-1\) (coefficient en \(s\) : \((1-p)(1-\mu)-1=-p-(1-p)\mu\)) :<br>
+    <i>Modèle</i><br>
+    1. On suppose les baleines indépendantes entre elles et d'une année à l'autre, et \(Z_0=1\) (hypothèses de modélisation). Alors \(Z_n\), nombre de femelles l'année \(n\), est un processus de Galton-Watson (Déf. : processus de Galton-Watson).<br>
+    2. Loi de \(X\) (mort et enfantement indépendants, hypothèse de l'énoncé) :<br>
+    \[\begin{aligned}\mathbb P(X=0)&=p\\\mathbb P(X=1)&=(1-p)(1-\mu)\\\mathbb P(X=2)&=(1-p)\mu\end{aligned}\]<br>
+    3. Espérance :<br>
+    \[\begin{aligned}m=\mathbb E[X]&=(1-p)(1-\mu)+2(1-p)\mu\\&=(1-p)(1+\mu)\end{aligned}\]<br>
+    <i>Question 1</i><br>
+    4. On applique le Cor. 1.1 :<br>
+    – si \(m\gt 1\), \(\mathbb P(E)\lt 1\) (point 1) ;<br>
+    – si \(m\le1\) et \(\mathbb P(X=1)\lt 1\), l'extinction est presque sûre (point 2) ;<br>
+    – si \(X=1\) p.s., \(\mathbb P(E)=0\) (point 3).<br>
+    L'extinction n'est donc pas certaine si et seulement si \(m\gt 1\) ou \(X=1\) p.s., c'est-à-dire \((1-p)(1+\mu)\gt 1\), ou \(p=\mu=0\).<br>
+    <i>Question 2</i><br>
+    5. \(\mathbb P(E)\) est la plus petite solution de \(\varphi(s)=s\) dans \([0,1]\) (Thm 1.1), avec (Déf. : fonction génératrice)<br>
+    \[\varphi(s)=p+(1-p)(1-\mu)s+(1-p)\mu s^2\]<br>
+    Comme \(\varphi(1)=1\), on factorise \(s-1\) (coefficient en \(s\) : \((1-p)(1-\mu)-1=-p-(1-p)\mu\)) :<br>
     \[\varphi(s)-s=(s-1)\big((1-p)\mu s-p\big).\]<br>
-    6. Si \(m\gt 1\), alors \((1-p)+(1-p)\mu\gt 1\), soit \((1-p)\mu\gt p\ge0\) : on peut diviser par \((1-p)\mu\ne0\). Les racines sont \(1\) et \(\frac{p}{\mu(1-p)}\), et la seconde est dans \([0,1[\) : c'est la plus petite (Thm 1.1).<br>
+    6. Si \(m\gt 1\), alors \((1-p)+(1-p)\mu\gt 1\), soit \((1-p)\mu\gt p\ge0\) : on peut diviser par \((1-p)\mu\ne0\).<br>
+    Les racines sont \(1\) et \(\frac{p}{\mu(1-p)}\). La seconde est dans \([0,1[\) : c'est la plus petite (Thm 1.1). Donc<br>
     \[\mathbb P(\text{extinction})=\frac{p}{\mu(1-p)}.\]<br>
-    7. Si \(p=\mu=0\) : chaque baleine a exactement un descendant, probabilité d'extinction \(0\) (Cor. 1.1 (3)).<br>
+    7. Si \(p=\mu=0\), chaque baleine a exactement un descendant : la probabilité d'extinction est \(0\) (Cor. 1.1 (3)).<br>
     <br>
     <b>Piège :</b> oublier le cas \(p=\mu=0\) (\(m=1\) mais pas d'extinction).<br>
     <b>Coquilles / points d'attention :</b> écrire l'hypothèse d'indépendance entre baleines ; dire \(Z_0=1\) (avec \(N\) baleines au départ, la probabilité est élevée à la puissance \(N\)). Pour factoriser vite : \(1\) est racine, donc l'autre racine est \(c/a\). Rédaction non reçue.
@@ -1615,11 +1716,14 @@
     <b>Idée clé :</b> une matrice markovienne a des coefficients positifs et la somme de chaque ligne vaut \(1\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé ; méthode des notes de TD du 21/10/2026 ; vérifiée par Claude, à confirmer)<br>
-    1. Déf. 2.1 (matrice markovienne) : \(P(x,y)\ge0\) pour tous \(x,y\), et \(\sum_yP(x,y)=1\) pour tout \(x\).<br>
-    2. Ligne 1 : \(0{,}5+0{,}1+a=1\), donc \(a=0{,}4\) (somme de la ligne égale à 1).<br>
-    3. Ligne 2 : \(b+0{,}2+0{,}4=1\), donc \(b=0{,}4\).<br>
-    4. Ligne 3 : \(0{,}3+c+0{,}1=1\), donc \(c=0{,}6\).<br>
-    5. Ces valeurs sont imposées (étapes 2 à 4), et elles sont positives, comme les autres coefficients : \(P\) est markovienne si et seulement si \(a=0{,}4\), \(b=0{,}4\), \(c=0{,}6\) (Déf. 2.1, les deux conditions).<br>
+    1. Déf. 2.1 (matrice markovienne) :<br>
+    – \(P(x,y)\ge0\) pour tous \(x,y\) ;<br>
+    – \(\sum_yP(x,y)=1\) pour tout \(x\).<br>
+    2. Ligne 1 : la somme vaut 1, soit \(0{,}5+0{,}1+a=1\). Donc \(a=0{,}4\).<br>
+    3. Ligne 2 : \(b+0{,}2+0{,}4=1\). Donc \(b=0{,}4\).<br>
+    4. Ligne 3 : \(0{,}3+c+0{,}1=1\). Donc \(c=0{,}6\).<br>
+    5. Ces valeurs sont imposées (étapes 2 à 4), et elles sont positives, comme les autres coefficients.<br>
+    Donc \(P\) est markovienne si et seulement si \(a=0{,}4\), \(b=0{,}4\), \(c=0{,}6\) (Déf. 2.1, les deux conditions).<br>
     <br>
     <b>Piège :</b> sommer les colonnes au lieu des lignes, oublier de vérifier la positivité.<br>
     <b>Coquilles / points d'attention :</b> aucune relevée (rédaction non reçue).
@@ -1642,15 +1746,24 @@
     <b>Idée clé :</b> probabilités totales sur le système complet \(\{X_n=1\},\{X_n=2\}\), puis homogénéité : \(\mu_{n+1}=\mu_nP\), et par récurrence \(\mu_n=\mu_0P^n\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé ; méthode des notes de TD du 21/10/2026 ; vérifiée par Claude, à confirmer)<br>
-    1. Formule des probabilités totales sur le système complet \(\{X_0=1\},\{X_0=2\}\) (si un \(\mathbb P(X_0=i)\) est nul, le terme correspondant vaut 0), avec \(\mathbb P(X_1=j\mid X_0=i)=p_{ij}\) (hypothèse) :<br>
-    \[\mathbb P(X_1=1)=\mathbb P(X_1=1\mid X_0=1)\mathbb P(X_0=1)+\mathbb P(X_1=1\mid X_0=2)\mathbb P(X_0=2)=p_{11}a+p_{21}b,\]<br>
-    \[\mathbb P(X_1=2)=p_{12}a+p_{22}b.\]<br>
+    <i>Question 1 : loi de \(X_1\)</i><br>
+    1. On applique la formule des probabilités totales sur le système complet \(\{X_0=1\},\{X_0=2\}\), avec \(\mathbb P(X_1=j\mid X_0=i)=p_{ij}\) (hypothèse). Si un \(\mathbb P(X_0=i)\) est nul, le terme correspondant vaut 0.<br>
+    \[\begin{aligned}&\mathbb P(X_1=1)\\&=\mathbb P(X_1=1\mid X_0=1)\mathbb P(X_0=1)\\&\quad+\mathbb P(X_1=1\mid X_0=2)\mathbb P(X_0=2)\\&=p_{11}a+p_{21}b\end{aligned}\]<br>
+    De même<br>
+    \[\mathbb P(X_1=2)=p_{12}a+p_{22}b\]<br>
     Autrement dit \(\mu_1=\mu_0P\) (produit ligne par matrice).<br>
-    2. Même calcul sur le système complet \(\{X_n=1\},\{X_n=2\}\), avec \(\mathbb P(X_{n+1}=j\mid X_n=i)=\mathbb P(X_1=j\mid X_0=i)=p_{ij}\) (Déf. 2.3 : la chaîne est homogène) :<br>
-    \[a_{n+1}=p_{11}a_n+p_{21}b_n,\qquad b_{n+1}=p_{12}a_n+p_{22}b_n,\]<br>
-    soit \(\mu_{n+1}=(a_{n+1},b_{n+1})=(a_n,b_n)\begin{pmatrix}p_{11}&p_{12}\\p_{21}&p_{22}\end{pmatrix}=\mu_nP\).<br>
-    3. Récurrence, \(H(n)\) : \(\mu_n=\mu_0P^n\). Initialisation : \(\mu_0P^0=\mu_0I=\mu_0\) (\(P^0=I\)).<br>
-    4. Hérédité : si \(H(n)\), alors \(\mu_{n+1}=\mu_nP=(\mu_0P^n)P=\mu_0P^{n+1}\) (étape 2 ; associativité du produit matriciel). C'est le Thm 2.4 (1).<br>
+    <i>Question 2 : de \(\mu_n\) à \(\mu_{n+1}\)</i><br>
+    2. Même calcul sur le système complet \(\{X_n=1\},\{X_n=2\}\). La chaîne est homogène (Déf. 2.3), donc<br>
+    \[\begin{aligned}\mathbb P(X_{n+1}=j\mid X_n=i)&=\mathbb P(X_1=j\mid X_0=i)\\&=p_{ij}\end{aligned}\]<br>
+    et on obtient<br>
+    \[\begin{aligned}a_{n+1}&=p_{11}a_n+p_{21}b_n\\b_{n+1}&=p_{12}a_n+p_{22}b_n\end{aligned}\]<br>
+    soit<br>
+    \[\begin{aligned}\mu_{n+1}&=(a_{n+1},b_{n+1})\\&=(a_n,b_n)\begin{pmatrix}p_{11}&p_{12}\\p_{21}&p_{22}\end{pmatrix}=\mu_nP\end{aligned}\]<br>
+    <i>Question 3 : \(\mu_n=\mu_0P^n\)</i><br>
+    3. On montre \(H(n)\) : \(\mu_n=\mu_0P^n\) par récurrence. Initialisation : \(P^0=I\), donc \(\mu_0P^0=\mu_0I=\mu_0\).<br>
+    4. Hérédité. Si \(H(n)\) est vraie, alors (étape 2 ; associativité du produit matriciel)<br>
+    \[\mu_{n+1}=\mu_nP=(\mu_0P^n)P=\mu_0P^{n+1}\]<br>
+    C'est le Thm 2.4 (1).<br>
     <br>
     <b>Piège :</b> \(\mu\) est un vecteur ligne, placé à gauche ; \(P^n\) est la puissance de la matrice, pas celle des coefficients.<br>
     <b>Coquilles / points d'attention :</b> en Q2, ne pas utiliser \(\mu_n=\mu_0P^n\) : c'est ce qu'on démontre en Q3. La récurrence vient des probabilités totales.
@@ -1672,14 +1785,32 @@
     <b>Idée clé :</b> lire le graphe sur les lignes de \(Q\), puis découper en classes ; un état est récurrent si tout état qu'il atteint le ramène à lui (Déf. 2.6). Probabilités à 2 pas : \(Q^2(x,y)=\sum_zQ(x,z)Q(z,y)\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé ; questions 1 et 2 comme dans les notes de TD du 21/10/2026 ; vérifiée par Claude, à confirmer)<br>
-    1. Graphe (Déf. : graphe de transition, flèche \(x\to y\) si \(Q(x,y)\gt 0\), poids entre parenthèses, lus sur la ligne de départ) : \(1\to1\,(\frac12),\ 2\,(\frac14),\ 4\,(\frac14)\) ; \(2\to1\,(\frac12),\ 7\,(\frac12)\) ; \(3\to3\,(\frac18),\ 5\,(\frac78)\) ; \(4\to1\,(\frac14),\ 7\,(\frac34)\) ; \(5\to2\,(\frac19),\ 3\,(\frac79),\ 6\,(\frac19)\) ; \(6\to6\,(1)\) ; \(7\to4\,(1)\).<br>
-    2. \(\{1,2,4,7\}\) : \(1\to2\to7\to4\to1\) (Déf. 2.4 : accessibilité par un chemin), donc ces quatre états communiquent ; et aucune flèche ne sort de \(\{1,2,4,7\}\) (étape 1). Tout état atteint depuis l'un d'eux est donc dans \(\{1,2,4,7\}\) et y ramène : ils sont récurrents (Déf. 2.6), et forment une classe récurrente (Lemme 2.2 (2, 3)).<br>
-    3. \(\{6\}\) : \(Q(6,6)=1\), état absorbant (Déf. 2.10) ; le seul état atteint depuis 6 est 6 : récurrent (Déf. 2.6), classe récurrente.<br>
-    4. \(\{3,5\}\) : \(3\to5\) et \(5\to3\), mais \(5\to6\) et \(6\not\to5\) (étape 3) : 5 est transitoire (Déf. 2.6 : il existe \(y\) avec \(5\to y\), \(y\not\to5\)) ; de même \(3\to5\to6\) et \(6\not\to3\) : 3 est transitoire. Comme \(3\to5\) et \(5\to3\), \(\{3,5\}\) est la classe des états transitoires. <i>(Lemme 2.2 (1) le confirme : un état récurrent ne mène qu'à des états récurrents.)</i><br>
+    <i>Question 1 : le graphe</i><br>
+    1. Il y a une flèche \(x\to y\) si \(Q(x,y)\gt 0\) (Déf. : graphe de transition). On lit chaque ligne de départ, poids entre parenthèses :<br>
+    – \(1\to1\,(\frac12),\ 2\,(\frac14),\ 4\,(\frac14)\) ;<br>
+    – \(2\to1\,(\frac12),\ 7\,(\frac12)\) ;<br>
+    – \(3\to3\,(\frac18),\ 5\,(\frac78)\) ;<br>
+    – \(4\to1\,(\frac14),\ 7\,(\frac34)\) ;<br>
+    – \(5\to2\,(\frac19),\ 3\,(\frac79),\ 6\,(\frac19)\) ;<br>
+    – \(6\to6\,(1)\) ;<br>
+    – \(7\to4\,(1)\).<br>
+    <i>Question 2 : les classes</i><br>
+    2. \(\{1,2,4,7\}\) est une classe récurrente.<br>
+    Le chemin \(1\to2\to7\to4\to1\) montre que ces quatre états communiquent (Déf. 2.4 : accessibilité par un chemin).<br>
+    Aucune flèche ne sort de \(\{1,2,4,7\}\) (étape 1). Tout état atteint depuis l'un d'eux est donc dans \(\{1,2,4,7\}\) et y ramène : ils sont récurrents (Déf. 2.6), et forment une classe récurrente (Lemme 2.2 (2, 3)).<br>
+    3. \(\{6\}\) est une classe récurrente.<br>
+    \(Q(6,6)=1\) : l'état est absorbant (Déf. 2.10). Le seul état atteint depuis 6 est 6, donc 6 est récurrent (Déf. 2.6).<br>
+    4. \(\{3,5\}\) est la classe des états transitoires.<br>
+    \(5\to6\) mais \(6\not\to5\) (étape 3) : 5 est transitoire (Déf. 2.6 : il existe \(y\) avec \(5\to y\), \(y\not\to5\)).<br>
+    De même \(3\to5\to6\) et \(6\not\to3\) : 3 est transitoire. Et \(3\to5\), \(5\to3\) : ils communiquent.<br>
+    <i>(Lemme 2.2 (1) le confirme : un état récurrent ne mène qu'à des états récurrents.)</i><br>
     5. La chaîne n'est pas irréductible : il y a des états transitoires et deux classes récurrentes (Rem. : irréductibilité, états transitoires et classes récurrentes ; Déf. 2.5 : par exemple \(6\not\to1\)).<br>
-    6. Thm 2.4 (2) avec \(n=0\), \(k=2\) (sous \(\mathbb P_x\), \(X_0=x\), donc \(\mathbb P_x(X_0=x)=1\gt 0\) ✓) : \(\mathbb P_x(X_2=y)=Q^2(x,y)=\sum_zQ(x,z)Q(z,y)\) ; on somme sur les chemins de longueur 2 (états intermédiaires \(z\) avec \(Q(x,z)Q(z,y)\gt 0\)) :<br>
-    \[\mathbb P_3(X_2=6)=Q(3,3)Q(3,6)+Q(3,5)Q(5,6)=\frac18\cdot0+\frac78\cdot\frac19=\frac7{72}.\]<br>
-    \[\mathbb P_1(X_2=7)=Q(1,1)Q(1,7)+Q(1,2)Q(2,7)+Q(1,4)Q(4,7)=0+\frac14\cdot\frac12+\frac14\cdot\frac34=\frac5{16}.\]<br>
+    <i>Question 3 : probabilités à 2 pas</i><br>
+    6. Thm 2.4 (2) avec \(n=0\), \(k=2\) (sous \(\mathbb P_x\), \(X_0=x\), donc \(\mathbb P_x(X_0=x)=1\gt 0\) ✓) :<br>
+    \[\mathbb P_x(X_2=y)=Q^2(x,y)=\sum_zQ(x,z)Q(z,y)\]<br>
+    On somme sur les chemins de longueur 2 (états intermédiaires \(z\) avec \(Q(x,z)Q(z,y)\gt 0\)) :<br>
+    \[\begin{aligned}&\mathbb P_3(X_2=6)\\&=Q(3,3)Q(3,6)+Q(3,5)Q(5,6)\\&=\frac18\cdot0+\frac78\cdot\frac19=\frac7{72}\end{aligned}\]<br>
+    \[\begin{aligned}&\mathbb P_1(X_2=7)\\&=Q(1,1)Q(1,7)+Q(1,2)Q(2,7)\\&\quad+Q(1,4)Q(4,7)\\&=0+\frac14\cdot\frac12+\frac14\cdot\frac34=\frac5{16}\end{aligned}\]<br>
     <br>
     <b>Piège :</b> il y a deux classes récurrentes distinctes.<br>
     <b>Coquilles / points d'attention :</b> a répondu « tous récurrents sauf 5 et 3 » : écrire les classes, ce sont elles qui justifient.
@@ -1700,15 +1831,36 @@
     <b>Idée clé :</b> chaîne en ligne : à l'équilibre, flux montant = flux descendant, \(\pi(k)\,p=\pi(k+1)(1-p)\), d'où \(\pi(k)\propto r^k\) avec \(r=\frac p{1-p}\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé : vérifiée par Claude, à confirmer)<br>
-    1. Diagramme (Déf. : graphe de transition) : de \(k\) vers \(k+1\) avec poids \(p\) (\(k\lt N\)), de \(k\) vers \(k-1\) avec poids \(1-p\) (\(k\gt 0\)), boucle en \(0\) (poids \(1-p\) : pas de mort possible) et en \(N\) (poids \(p\) : pas de naissance possible).<br>
-    2. Matrice : \(P(k,k+1)=p\) (\(k\lt N\)), \(P(k,k-1)=1-p\) (\(k\gt 0\)), \(P(0,0)=1-p\), \(P(N,N)=p\), le reste nul. Coefficients \(\ge0\) et chaque ligne de somme \(p+(1-p)=1\) : matrice markovienne (Déf. 2.1).<br>
-    3. Irréductible (Déf. 2.5) : \(0\lt p\lt 1\) (hypothèse), donc \(P(k,k+1)=p\gt 0\) pour \(k\lt N\) et \(P(k,k-1)=1-p\gt 0\) pour \(k\gt 0\) ; le chemin \(0\to1\to\dots\to N\) et le chemin retour \(N\to N-1\to\dots\to0\) relient tous les états : tout état est accessible depuis tout état (Déf. 2.4). Thm 2.6, hypothèse \(P\) irréductible ✓ : une unique probabilité invariante \(\pi\), avec \(\pi(k)\gt 0\).<br>
-    4. Équation de la colonne \(0\) de \(\pi P=\pi\) (Déf. 2.8) : \(\pi(0)=(1-p)\pi(0)+(1-p)\pi(1)\), soit \(p\,\pi(0)=(1-p)\,\pi(1)\).<br>
-    5. Colonne \(k\) (\(0\lt k\lt N\)) : \(\pi(k)=p\,\pi(k-1)+(1-p)\,\pi(k+1)\). Récurrence sur \(k\), initialisée par l'étape 4 : si \(p\,\pi(k-1)=(1-p)\,\pi(k)\), alors \(\pi(k)=(1-p)\pi(k)+(1-p)\pi(k+1)\), soit \(p\,\pi(k)=(1-p)\,\pi(k+1)\). (La colonne \(N\), \((1-p)\pi(N)=p\,\pi(N-1)\), est alors vérifiée.)<br>
-    6. Avec \(r=\frac{p}{1-p}\) : \(\pi(k)=\pi(0)r^k\). On normalise par \(\sum_k\pi(k)=1\) (somme géométrique si \(r\neq1\), c'est-à-dire \(p\neq\frac12\)) :<br>
-    \[\pi(k)=\frac{(1-r)r^k}{1-r^{N+1}}\ (p\neq\tfrac12),\qquad\pi(k)=\frac1{N+1}\ (p=\tfrac12).\]<br>
-    7. Comportement asymptotique. Prop. 2.4, hypothèses : irréductible ✓ (étape 3), un \(P(x_0,x_0)\gt 0\) ✓ (\(P(0,0)=1-p\gt 0\)) : la chaîne est apériodique. Thm 2.8, hypothèses : irréductible ✓, apériodique ✓, \(E\) fini ✓ : \(\mu_0P^n\to\pi\) pour toute loi initiale \(\mu_0\).<br>
-    8. \(p\) très petit : \(r\to0\), \(\pi(0)=\frac{1-r}{1-r^{N+1}}\to1\) (population presque toujours vide). \(p\) proche de \(1\) : \(r\to+\infty\), \(\pi(N)=\frac{r^{N+1}-r^N}{r^{N+1}-1}=\frac{1-1/r}{1-1/r^{N+1}}\to1\) (population presque toujours pleine). \(p=\frac12\) : \(\pi\) uniforme (étape 6).<br>
+    <i>Diagramme, matrice, irréductibilité</i><br>
+    1. Diagramme (Déf. : graphe de transition) :<br>
+    – de \(k\) vers \(k+1\) avec poids \(p\) (\(k\lt N\)) ;<br>
+    – de \(k\) vers \(k-1\) avec poids \(1-p\) (\(k\gt 0\)) ;<br>
+    – une boucle en \(0\), de poids \(1-p\) (pas de mort possible) ;<br>
+    – une boucle en \(N\), de poids \(p\) (pas de naissance possible).<br>
+    2. Matrice :<br>
+    \[\begin{aligned}P(k,k+1)&=p\quad(k\lt N)\\P(k,k-1)&=1-p\quad(k\gt 0)\\P(0,0)&=1-p\\P(N,N)&=p\end{aligned}\]<br>
+    et le reste est nul. Les coefficients sont \(\ge0\) et chaque ligne a pour somme \(p+(1-p)=1\) : c'est une matrice markovienne (Déf. 2.1).<br>
+    3. La chaîne est irréductible (Déf. 2.5).<br>
+    Par hypothèse \(0\lt p\lt 1\), donc \(P(k,k+1)=p\gt 0\) pour \(k\lt N\) et \(P(k,k-1)=1-p\gt 0\) pour \(k\gt 0\).<br>
+    Le chemin \(0\to1\to\dots\to N\) et le chemin retour \(N\to N-1\to\dots\to0\) relient tous les états : tout état est accessible depuis tout état (Déf. 2.4).<br>
+    Thm 2.6, hypothèse \(P\) irréductible ✓ : il existe une unique probabilité invariante \(\pi\), avec \(\pi(k)\gt 0\).<br>
+    <i>Calcul de \(\pi\)</i><br>
+    4. Colonne \(0\) de \(\pi P=\pi\) (Déf. 2.8) : \(\pi(0)=(1-p)\pi(0)+(1-p)\pi(1)\), soit<br>
+    \[p\,\pi(0)=(1-p)\,\pi(1)\]<br>
+    5. Colonne \(k\) (\(0\lt k\lt N\)) : \(\pi(k)=p\,\pi(k-1)+(1-p)\,\pi(k+1)\).<br>
+    On raisonne par récurrence sur \(k\), initialisée par l'étape 4. Si \(p\,\pi(k-1)=(1-p)\,\pi(k)\), alors \(\pi(k)=(1-p)\pi(k)+(1-p)\pi(k+1)\), soit<br>
+    \[p\,\pi(k)=(1-p)\,\pi(k+1)\]<br>
+    La colonne \(N\), \((1-p)\pi(N)=p\,\pi(N-1)\), est alors vérifiée.<br>
+    6. Avec \(r=\frac{p}{1-p}\), on obtient \(\pi(k)=\pi(0)r^k\). On normalise par \(\sum_k\pi(k)=1\) (somme géométrique si \(r\neq1\), c'est-à-dire \(p\neq\frac12\)) :<br>
+    \[\pi(k)=\begin{cases}\dfrac{(1-r)r^k}{1-r^{N+1}}&\text{si }p\neq\tfrac12\\\dfrac1{N+1}&\text{si }p=\tfrac12\end{cases}\]<br>
+    <i>Comportement asymptotique</i><br>
+    7. Prop. 2.4, hypothèses : irréductible ✓ (étape 3), un \(P(x_0,x_0)\gt 0\) ✓ (\(P(0,0)=1-p\gt 0\)). Donc la chaîne est apériodique.<br>
+    Thm 2.8, hypothèses : irréductible ✓, apériodique ✓, \(E\) fini ✓. Donc \(\mu_0P^n\to\pi\) pour toute loi initiale \(\mu_0\).<br>
+    8. Selon la valeur de \(p\) :<br>
+    – \(p\) très petit : \(r\to0\), et \(\pi(0)=\frac{1-r}{1-r^{N+1}}\to1\) (population presque toujours vide) ;<br>
+    – \(p\) proche de \(1\) : \(r\to+\infty\), et la population est presque toujours pleine :<br>
+    \[\pi(N)=\frac{r^{N+1}-r^N}{r^{N+1}-1}=\frac{1-1/r}{1-1/r^{N+1}}\to1\]<br>
+    – \(p=\frac12\) : \(\pi\) est uniforme (étape 6).<br>
     <br>
     <b>Piège :</b> traiter \(r=1\) à part ; c'est la loi de \(X_n\) qui converge, pas \(X_n\).<br>
     <b>Coquilles / points d'attention :</b> Q1 et Q2 réussies ; Q3 et Q4 non trouvées (méthode pour \(\pi P=\pi\)).
@@ -1729,14 +1881,37 @@
     <b>Idée clé :</b> d'abord les classes (poids nul sur les états transitoires), puis une équation de \(\pi P=\pi\) par colonne, avec la somme égale à \(1\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé : vérifiée par Claude, à confirmer)<br>
-    1. Coefficients \(\ge0\) et chaque ligne de somme \(1\) (par exemple \(P_1\), ligne 2 : \(\frac15+\frac12+\frac3{10}=1\)) : trois matrices de transition (Déf. 2.1).<br>
-    2. Graphes (flèche \(x\to y\) si \(P(x,y)\gt 0\), avec pour poids \(P(x,y)\)). \(P_1\) : \(1\leftrightarrow2\leftrightarrow3\), boucles en 1, 2, 3. \(P_2\) : \(1\leftrightarrow3\) avec boucles, \(2\to1\) et \(2\to3\), \(4\) absorbant (\(P_2(4,4)=1\), Déf. 2.10). \(P_3\) : cycle \(1\to2\to3\to1\).<br>
-    3. \(P_1\) et \(P_3\) : tout état est accessible depuis tout état (Déf. 2.4), donc irréductibles (Déf. 2.5) ; et tous les états sont récurrents : si \(x\to y\), alors \(y\to x\) par irréductibilité, ce qui est la Déf. 2.6. \(P_2\) : \(2\to1\) mais \(1\not\to2\) (colonne 2 nulle), donc 2 est transitoire (Déf. 2.6) ; aucune flèche ne sort de \(\{1,3\}\), où \(1\to3\) et \(3\to1\), ni de \(\{4\}\) : tout état atteint depuis 1, 3 ou 4 y ramène, donc 1, 3 et 4 sont récurrents, en deux classes \(\{1,3\}\) et \(\{4\}\) (Déf. 2.6 ; Lemme 2.2 (2, 3)).<br>
-    4. \(P_1\) : Thm 2.6 (irréductible ✓) : il existe une unique \(\pi\), donc deux équations et la somme 1 suffisent à la trouver. Colonne 1 de \(\pi P_1=\pi\) (Déf. 2.8) : \(\pi_1=\frac25\pi_1+\frac15\pi_2\), donc \(\pi_2=3\pi_1\). Colonne 3 : \(\pi_3=\frac3{10}\pi_2+\frac35\pi_3\), donc \(\pi_3=\frac34\pi_2=\frac94\pi_1\). Avec \(\pi_1+\pi_2+\pi_3=1\), \(\pi_1\cdot\frac{25}4=1\) :<br>
+    <i>Question 1 : matrices de transition</i><br>
+    1. Les coefficients sont \(\ge0\) et chaque ligne a pour somme \(1\) (par exemple \(P_1\), ligne 2 : \(\frac15+\frac12+\frac3{10}=1\)). Ce sont trois matrices de transition (Déf. 2.1).<br>
+    <i>Question 2 : graphes</i><br>
+    2. Il y a une flèche \(x\to y\) si \(P(x,y)\gt 0\), avec pour poids \(P(x,y)\).<br>
+    – \(P_1\) : \(1\leftrightarrow2\leftrightarrow3\), boucles en 1, 2, 3.<br>
+    – \(P_2\) : \(1\leftrightarrow3\) avec boucles, \(2\to1\) et \(2\to3\), \(4\) absorbant (\(P_2(4,4)=1\), Déf. 2.10).<br>
+    – \(P_3\) : cycle \(1\to2\to3\to1\).<br>
+    <i>Question 3 : nature des états</i><br>
+    3a. \(P_1\) et \(P_3\) : tout état est accessible depuis tout état (Déf. 2.4), donc elles sont irréductibles (Déf. 2.5).<br>
+    Tous les états sont récurrents : si \(x\to y\), alors \(y\to x\) par irréductibilité, ce qui est la Déf. 2.6.<br>
+    3b. \(P_2\), état 2 : \(2\to1\) mais \(1\not\to2\) (colonne 2 nulle), donc 2 est transitoire (Déf. 2.6).<br>
+    3c. \(P_2\), états 1, 3 et 4 : aucune flèche ne sort de \(\{1,3\}\), où \(1\to3\) et \(3\to1\), ni de \(\{4\}\). Tout état atteint depuis 1, 3 ou 4 y ramène.<br>
+    Donc 1, 3 et 4 sont récurrents, en deux classes \(\{1,3\}\) et \(\{4\}\) (Déf. 2.6 ; Lemme 2.2 (2, 3)).<br>
+    <i>Question 4 : mesures invariantes</i><br>
+    4. \(P_1\) est irréductible ✓ : il existe une unique \(\pi\) (Thm 2.6). Deux équations de \(\pi P_1=\pi\) (Déf. 2.8) et la somme 1 suffisent donc à la trouver.<br>
+    – Colonne 1 : \(\pi_1=\frac25\pi_1+\frac15\pi_2\), donc \(\pi_2=3\pi_1\).<br>
+    – Colonne 3 : \(\pi_3=\frac3{10}\pi_2+\frac35\pi_3\), donc \(\pi_3=\frac34\pi_2=\frac94\pi_1\).<br>
+    – Somme : \(\pi_1+\pi_2+\pi_3=1\), donc \(\pi_1\cdot\frac{25}4=1\).<br>
     \[\pi=\Big(\frac4{25},\frac{12}{25},\frac9{25}\Big)\quad\text{(unique)}.\]<br>
-    5. \(P_2\) (non irréductible, le Thm 2.6 ne s'applique pas) : la colonne 2 est nulle, donc \(\pi_2=\sum_x\pi_xP_2(x,2)=0\) ; la colonne 1 donne \(\pi_1=\frac12\pi_1+\frac12\pi_2+\frac13\pi_3=\frac12\pi_1+\frac13\pi_3\), soit \(\pi_3=\frac32\pi_1\) ; la colonne 3 redonne la même relation ; la colonne 4 donne \(\pi_4=\pi_4\) (aucune contrainte). Avec \(\pi_1+\pi_3=\alpha\) et la somme \(1\), l'ensemble des mesures invariantes est<br>
+    5. \(P_2\) n'est pas irréductible : le Thm 2.6 ne s'applique pas.<br>
+    – Colonne 2 (nulle) : \(\pi_2=\sum_x\pi_xP_2(x,2)=0\).<br>
+    – Colonne 1 :<br>
+    \[\begin{aligned}\pi_1&=\tfrac12\pi_1+\tfrac12\pi_2+\tfrac13\pi_3\\&=\tfrac12\pi_1+\tfrac13\pi_3\end{aligned}\]<br>
+    soit \(\pi_3=\frac32\pi_1\).<br>
+    – Colonne 3 : elle redonne la même relation.<br>
+    – Colonne 4 : \(\pi_4=\pi_4\) (aucune contrainte).<br>
+    Avec \(\pi_1+\pi_3=\alpha\) et la somme \(1\), l'ensemble des mesures invariantes est<br>
     \[\Big\{\Big(\tfrac25\alpha,\,0,\,\tfrac35\alpha,\,1-\alpha\Big):\alpha\in[0,1]\Big\}.\]<br>
-    6. \(P_3\) : Thm 2.6 (irréductible ✓). Colonne 1 : \(\pi_1=\pi_3\) ; colonne 2 : \(\pi_2=\pi_1\). Avec la somme \(1\) : \(\pi=\big(\frac13,\frac13,\frac13\big)\) (unique).<br>
+    6. \(P_3\) est irréductible ✓ : \(\pi\) est unique (Thm 2.6).<br>
+    Colonne 1 : \(\pi_1=\pi_3\). Colonne 2 : \(\pi_2=\pi_1\). Avec la somme \(1\) :<br>
+    \[\pi=\Big(\frac13,\frac13,\frac13\Big)\]<br>
     <br>
     <b>Piège :</b> plusieurs classes récurrentes donnent une infinité de mesures (combinaisons convexes) ; pour \(P_3\), mesure unique mais \(\mu_0P^n\) ne converge pas en général.<br>
     <b>Coquilles / points d'attention :</b> Q1 à Q3 réussies ; les mesures invariantes (Q4) non trouvées.
@@ -1756,14 +1931,19 @@
     <b>Idée clé :</b> écrire \(\pi=(\pi_1,\pi_2)\), prendre une seule équation de \(\pi P=\pi\) et ajouter \(\pi_1+\pi_2=1\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé : vérifiée par Claude, à confirmer)<br>
-    1. Une mesure invariante est une probabilité \(\pi\) avec \(\pi P=\pi\) (Déf. 2.8) : \(\pi_1,\pi_2\ge0\), \(\pi_1+\pi_2=1\). Il en existe toujours au moins une (Thm 2.5).<br>
-    2. Colonne 1 de \(\pi P=\pi\) : \(\pi_1=p\,\pi_1+(1-q)\,\pi_2\), soit \((1-p)\,\pi_1=(1-q)\,\pi_2\). La colonne 2, \(\pi_2=(1-p)\pi_1+q\,\pi_2\), redonne la même équation.<br>
-    3. Avec \(\pi_2=1-\pi_1\) : \((1-p)\pi_1=(1-q)(1-\pi_1)\), soit \((2-p-q)\,\pi_1=1-q\).<br>
-    4. Si \(p=q=1\) : \(P=I_2\) et l'équation de l'étape 3 est \(0=0\) : toute loi \((\alpha,1-\alpha)\), \(\alpha\in[0,1]\), est invariante.<br>
-    5. Sinon \(2-p-q\gt 0\) (car \(p,q\le1\) et l'un est \(\lt 1\)), et<br>
+    1. Une mesure invariante est une probabilité \(\pi\) avec \(\pi P=\pi\) (Déf. 2.8), donc \(\pi_1,\pi_2\ge0\) et \(\pi_1+\pi_2=1\).<br>
+    Il en existe toujours au moins une (Thm 2.5).<br>
+    2. Colonne 1 de \(\pi P=\pi\) : \(\pi_1=p\,\pi_1+(1-q)\,\pi_2\), soit<br>
+    \[(1-p)\,\pi_1=(1-q)\,\pi_2\]<br>
+    La colonne 2, \(\pi_2=(1-p)\pi_1+q\,\pi_2\), redonne la même équation.<br>
+    3. Avec \(\pi_2=1-\pi_1\) : \((1-p)\pi_1=(1-q)(1-\pi_1)\), soit<br>
+    \[(2-p-q)\,\pi_1=1-q\]<br>
+    4. Cas \(p=q=1\). Ici \(P=I_2\) et l'équation de l'étape 3 est \(0=0\) : toute loi \((\alpha,1-\alpha)\), \(\alpha\in[0,1]\), est invariante.<br>
+    5. Autres cas. Ici \(2-p-q\gt 0\), car \(p,q\le1\) et l'un est \(\lt 1\). Donc<br>
     \[\pi=\Big(\frac{1-q}{2-p-q},\frac{1-p}{2-p-q}\Big),\]<br>
-    dont les coordonnées sont \(\ge0\) : c'est la seule.<br>
-    6. Unicité si et seulement si \((p,q)\neq(1,1)\). <i>(Remarque : l'unicité ne vient pas ici du Thm 2.6 : pour \(p=1\), \(q\lt 1\), la chaîne n'est pas irréductible mais \(\pi=(1,0)\) est unique.)</i><br>
+    Ses coordonnées sont \(\ge0\) : c'est la seule.<br>
+    6. Conclusion : il y a unicité si et seulement si \((p,q)\neq(1,1)\).<br>
+    <i>(Remarque : l'unicité ne vient pas ici du Thm 2.6 : pour \(p=1\), \(q\lt 1\), la chaîne n'est pas irréductible mais \(\pi=(1,0)\) est unique.)</i><br>
     <br>
     <b>Piège :</b> isoler \(p=q=1\) avant de diviser ; pour \(p=q=0\), mesure unique mais la loi ne converge pas en général.<br>
     <b>Coquilles / points d'attention :</b> rien réussi seul : c'est la méthode \(\pi P=\pi\) à refaire jusqu'à ce qu'elle soit automatique.
@@ -1785,29 +1965,37 @@
     <b>Arguments à écrire absolument :</b> indépendance (pour \(G_S=G_XG_Y\)) ; \(a_1,b_1,a_6,b_6\) non nuls avant de diviser ; les termes laissés de côté dans \(\mathbb P(S=7)\) sont positifs ; \(x+\frac1x\ge2\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Par l'absurde. \(X,Y\) sont les résultats des deux dés, \(a_i=\mathbb P(X=i)\), \(b_i=\mathbb P(Y=i)\) pour \(1\le i\le6\), et \(S=X+Y\). On suppose \(\mathbb P(S=k)=\frac1{11}\) pour \(2\le k\le12\) (loi uniforme sur 11 valeurs).<br>
-    2. \(G_X(s)=\sum_{i=1}^6a_is^i\) et \(G_Y(s)=\sum_{j=1}^6b_js^j\) sont des polynômes (définition de la fonction génératrice ; nombre fini de valeurs).<br>
+    1. Par l'absurde. \(X,Y\) sont les résultats des deux dés, \(a_i=\mathbb P(X=i)\) et \(b_i=\mathbb P(Y=i)\) pour \(1\le i\le6\), et \(S=X+Y\).<br>
+    On suppose \(\mathbb P(S=k)=\frac1{11}\) pour \(2\le k\le12\) (loi uniforme sur 11 valeurs).<br>
+    2. Les fonctions génératrices (définition de la fonction génératrice ; nombre fini de valeurs) sont des polynômes :<br>
+    \[G_X(s)=\sum_{i=1}^6a_is^i,\quad G_Y(s)=\sum_{j=1}^6b_js^j\]<br>
     3. Pour \(s\in[0,1]\), \(G_S(s)=G_X(s)\,G_Y(s)\) (Prop. 1.2 : \(X,Y\) à valeurs dans \(\mathbb N\) ✓, indépendantes ✓).<br>
-    4. Avec la loi supposée de \(S\) :<br>
+    4. Avec la loi supposée de \(S\), pour tout \(s\in[0,1]\) :<br>
     \[\Big(\sum_{i=1}^6a_is^i\Big)\Big(\sum_{j=1}^6b_js^j\Big)=\frac1{11}\sum_{k=2}^{12}s^k.\]<br>
     Deux polynômes égaux en une infinité de points (tout \([0,1]\)) ont les mêmes coefficients.<br>
-    5. À gauche, le coefficient de \(s^k\) est \(\sum_{i+j=k}a_ib_j\) (produit de deux polynômes).<br>
+    5. Dans le produit de gauche, le coefficient de \(s^k\) est \(\sum_{i+j=k}a_ib_j\) (produit de deux polynômes).<br>
     6. Pour \(s^2\), seul \(i=j=1\) convient ; pour \(s^{12}\), seul \(i=j=6\) :<br>
     \[a_1b_1=\frac1{11},\qquad a_6b_6=\frac1{11}.\]<br>
     Donc \(a_1,b_1,a_6,b_6\) sont non nuls, et même \(\gt0\) (ce sont des probabilités).<br>
-    7. Pour \(s^7\), les couples sont \((i,7-i)\), \(1\le i\le6\). On garde \(i=1\) et \(i=6\), les quatre autres termes sont positifs ou nuls :<br>
+    7. Pour \(s^7\), les couples sont \((i,7-i)\), \(1\le i\le6\). On garde \(i=1\) et \(i=6\) ; les quatre autres termes sont positifs ou nuls :<br>
     \[\frac1{11}=\sum_{i=1}^6a_ib_{7-i}\ge a_1b_6+a_6b_1.\]<br>
-    8. \(a_1=\frac1{11b_1}\) et \(a_6=\frac1{11b_6}\) (étape 6). On pose \(x=\frac{b_6}{b_1}\gt0\) :<br>
-    \[a_1b_6+a_6b_1=\frac1{11}\Big(\frac{b_6}{b_1}+\frac{b_1}{b_6}\Big)=\frac1{11}\Big(x+\frac1x\Big).\]<br>
-    9. \(x+\frac1x-2=\frac{(x-1)^2}x\ge0\) (car \(x\gt0\)), donc \(a_1b_6+a_6b_1\ge\frac2{11}\).<br>
+    8. Par l'étape 6, \(a_1=\frac1{11b_1}\) et \(a_6=\frac1{11b_6}\). On pose \(x=\frac{b_6}{b_1}\gt0\) :<br>
+    \[\begin{aligned}a_1b_6+a_6b_1&=\frac1{11}\Big(\frac{b_6}{b_1}+\frac{b_1}{b_6}\Big)\\&=\frac1{11}\Big(x+\frac1x\Big)\end{aligned}\]<br>
+    9. Comme \(x\gt0\),<br>
+    \[x+\frac1x-2=\frac{(x-1)^2}x\ge0\]<br>
+    Donc \(a_1b_6+a_6b_1\ge\frac2{11}\).<br>
     10. Les étapes 7 et 9 donnent \(\frac1{11}\ge\frac2{11}\) : absurde. De tels dés n'existent pas.<br>
     <br>
     <b>Autre méthode (par les racines) :</b><br>
-    a. On factorise \(G_X(s)=sA(s)\) et \(G_Y(s)=sB(s)\), avec \(A(s)=\sum_{i=1}^6a_is^{i-1}\) et \(B(s)=\sum_{i=1}^6b_is^{i-1}\). En divisant l'égalité de l'étape 4 par \(s^2\) :<br>
+    a. On factorise \(G_X(s)=sA(s)\) et \(G_Y(s)=sB(s)\), avec<br>
+    \[A(s)=\sum_{i=1}^6a_is^{i-1},\quad B(s)=\sum_{i=1}^6b_is^{i-1}\]<br>
+    En divisant l'égalité de l'étape 4 par \(s^2\) :<br>
     \[A(s)B(s)=\frac1{11}(1+s+\dots+s^{10}).\]<br>
     Elle est vraie pour \(s\in\,]0,1]\), donc pour tout \(s\in\mathbb R\) (polynômes égaux en une infinité de points).<br>
-    b. \(a_6\neq0\) (étape 6), donc \(A\) est de degré exactement 5, impair, avec \(a_6\gt0\) : \(A\to-\infty\) en \(-\infty\) et \(A\to+\infty\) en \(+\infty\). \(A\) étant continu, il a une racine réelle \(r\) (théorème des valeurs intermédiaires).<br>
-    c. Alors \(1+r+\dots+r^{10}=11A(r)B(r)=0\). Or cette somme vaut \(11\) en \(r=1\), donc \(r\neq1\), et elle vaut \(\frac{r^{11}-1}{r-1}\) (somme géométrique) : \(r^{11}=1\).<br>
+    b. \(a_6\neq0\) (étape 6), donc \(A\) est de degré exactement 5, impair, avec \(a_6\gt0\). Ainsi \(A\to-\infty\) en \(-\infty\) et \(A\to+\infty\) en \(+\infty\).<br>
+    \(A\) est continu, donc il a une racine réelle \(r\) (théorème des valeurs intermédiaires).<br>
+    c. Alors \(1+r+\dots+r^{10}=11A(r)B(r)=0\).<br>
+    Cette somme vaut \(11\) en \(r=1\), donc \(r\neq1\). Elle vaut alors \(\frac{r^{11}-1}{r-1}\) (somme géométrique), donc \(r^{11}=1\).<br>
     d. \(t\mapsto t^{11}\) est strictement croissante sur \(\mathbb R\), donc \(r=1\) : contradiction.<br>
     <br>
     <b>Piège :</b> ne pas supposer les deux dés identiques ; les coefficients extrêmes ne suffisent pas, il faut celui du milieu.<br>
@@ -1831,41 +2019,55 @@
     <b>Arguments à écrire absolument :</b> \(\mathbb P(Z_1=1)\lt1\) (Q1) ; \(u_n\gt0\) avant de diviser ; \(u_n\to0\) avant de développer ; \(\varphi\) de classe \(\mathcal C^2\) jusqu'en 1 ; hypothèse de Cesàro : la suite converge ; séries à termes positifs (Q6).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    On note \(\sigma^2=\varphi''(1^-)\). C'est la variance : \(\mathrm{Var}(Z_1)=\varphi''(1)+\varphi'(1)-\varphi'(1)^2=\varphi''(1)\) (Prop. 1.3 et \(\varphi'(1)=1\)). Donc \(\sigma^2\gt0\) (hypothèse : variance non nulle).<br>
-    <b>Question 1.</b><br>
+    On note \(\sigma^2=\varphi''(1^-)\). C'est la variance (Prop. 1.3 et \(\varphi'(1)=1\)) :<br>
+    \[\mathrm{Var}(Z_1)=\varphi''(1)+\varphi'(1)-\varphi'(1)^2=\varphi''(1)\]<br>
+    Donc \(\sigma^2\gt0\) (hypothèse : variance non nulle).<br>
+    <b>Question 1 : \(\tau\) est fini p.s.</b><br>
     1. Si on avait \(\mathbb P(Z_1=1)=1\), \(Z_1\) serait constante p.s. et sa variance serait nulle. Donc \(\mathbb P(Z_1=1)\lt1\).<br>
     2. \(\mathbb P(\text{extinction})=1\) (Cor. 1.1 (2) : \(m=1\le1\) ✓, \(\mathbb P(Z_1=1)\lt1\) ✓).<br>
     3. L'extinction est l'événement « il existe \(n\) avec \(Z_n=0\) », c'est-à-dire \(\{\tau\lt\infty\}\) (définition de \(\tau\)) : \(\tau\) est fini p.s.<br>
-    <b>Question 2.</b><br>
-    4. Si \(Z_n=0\), alors \(Z_{n+1}=0\) (somme vide). Donc \(\tau\gt n\) équivaut à \(Z_n\neq0\) : si \(Z_n\neq0\), aucun \(Z_k\) avec \(k\le n\) n'est nul.<br>
+    <b>Question 2 : relation entre \(u_{n+1}\) et \(u_n\)</b><br>
+    4. Si \(Z_n=0\), alors \(Z_{n+1}=0\) (somme vide). Donc, si \(Z_n\neq0\), aucun \(Z_k\) avec \(k\le n\) n'est nul : \(\tau\gt n\) équivaut à \(Z_n\neq0\).<br>
     5. \(\mathbb P(Z_n=0)=G_n(0)\) (définition de la fonction génératrice), donc \(u_n=1-G_n(0)\).<br>
     6. \(G_{n+1}=\varphi\circ G_n\) (Prop. 1.5), donc \(G_{n+1}(0)=\varphi(G_n(0))\), soit \(1-u_{n+1}=\varphi(1-u_n)\) :<br>
-    \[u_{n+1}=1-\varphi(1-u_n),\qquad u_0=1-G_0(0)=1.\]<br>
-    <b>Question 3.</b><br>
-    7. Les événements \(\{\tau\gt n\}\) décroissent et leur intersection est \(\{\tau=\infty\}\). Donc \(u_n\to\mathbb P(\tau=\infty)=0\) (continuité monotone décroissante, puis question 1).<br>
-    8. \(u_n\gt0\) pour tout \(n\) : \(\mathbb E[Z_n]=m^n=1\) (Prop. 1.4), donc \(Z_n\) n'est pas nul p.s., et \(u_n=\mathbb P(Z_n\neq0)\gt0\).<br>
+    \[u_{n+1}=1-\varphi(1-u_n)\]<br>
+    avec \(u_0=1-G_0(0)=1\).<br>
+    <b>Question 3 : développement de \(u_{n+1}\)</b><br>
+    7. Les événements \(\{\tau\gt n\}\) décroissent et leur intersection est \(\{\tau=\infty\}\). Donc, par continuité monotone décroissante puis par la question 1,<br>
+    \[u_n\to\mathbb P(\tau=\infty)=0\]<br>
+    8. \(u_n\gt0\) pour tout \(n\). En effet \(\mathbb E[Z_n]=m^n=1\) (Prop. 1.4), donc \(Z_n\) n'est pas nul p.s., et \(u_n=\mathbb P(Z_n\neq0)\gt0\).<br>
     9. \(\varphi\) est de classe \(\mathcal C^2\) sur \([0,1]\) (Prop. 1.3 : \(Z_1\) a un moment d'ordre 2 ✓).<br>
     10. Taylor-Young en 1 à l'ordre 2 (\(\varphi\) de classe \(\mathcal C^2\) ✓), avec \(\varphi(1)=1\), \(\varphi'(1)=1\), \(\varphi''(1)=\sigma^2\). Quand \(h\to0^+\) :<br>
     \[\varphi(1-h)=1-h+\frac{\sigma^2}2h^2+o(h^2).\]<br>
     11. On prend \(h=u_n\), permis car \(u_n\to0\) et \(u_n\gt0\). Alors \(u_{n+1}=1-\varphi(1-u_n)\) donne :<br>
     \[u_{n+1}=u_n-\frac{\sigma^2}2u_n^2+o(u_n^2).\]<br>
-    <b>Question 4.</b><br>
-    12. On divise par \(u_n\gt0\) : \(\frac{u_{n+1}}{u_n}=1-\frac{\sigma^2}2u_n+o(u_n)\to1\) (car \(u_n\to0\)). Donc aussi \(\frac{u_n}{u_{n+1}}\to1\).<br>
+    <b>Question 4 : \(\frac1{u_{n+1}}-\frac1{u_n}\sim\frac{\sigma^2}2\)</b><br>
+    12. On divise par \(u_n\gt0\), et \(u_n\to0\) :<br>
+    \[\frac{u_{n+1}}{u_n}=1-\frac{\sigma^2}2u_n+o(u_n)\to1\]<br>
+    Donc aussi \(\frac{u_n}{u_{n+1}}\to1\).<br>
     13. On réduit au même dénominateur, puis on remplace \(u_n-u_{n+1}=\frac{\sigma^2}2u_n^2+o(u_n^2)\) (étape 11) :<br>
-    \[\frac1{u_{n+1}}-\frac1{u_n}=\frac{u_n-u_{n+1}}{u_nu_{n+1}}=\Big(\frac{\sigma^2}2+o(1)\Big)\frac{u_n}{u_{n+1}}.\]<br>
+    \[\begin{aligned}\frac1{u_{n+1}}-\frac1{u_n}&=\frac{u_n-u_{n+1}}{u_nu_{n+1}}\\&=\Big(\frac{\sigma^2}2+o(1)\Big)\frac{u_n}{u_{n+1}}\end{aligned}\]<br>
     14. Le membre de droite tend vers \(\frac{\sigma^2}2\) (étape 12). Cette limite est non nulle, donc c'est un équivalent : \(\frac1{u_{n+1}}-\frac1{u_n}\sim\frac{\sigma^2}2\).<br>
-    <b>Question 5.</b><br>
+    <b>Question 5 : équivalent de \(u_n\)</b><br>
     15. On pose \(v_k=\frac1{u_{k+1}}-\frac1{u_k}\). La suite \((v_k)\) converge vers \(\frac{\sigma^2}2\) (question 4) ✓, donc ses moyennes ont la même limite (théorème de Cesàro) :<br>
     \[\frac1n\sum_{k=0}^{n-1}v_k\to\frac{\sigma^2}2.\]<br>
-    16. La somme est télescopique : \(\sum_{k=0}^{n-1}v_k=\frac1{u_n}-\frac1{u_0}=\frac1{u_n}-1\) (car \(u_0=1\)).<br>
-    17. Donc \(\frac1{nu_n}-\frac1n\to\frac{\sigma^2}2\), et \(\frac1n\to0\) : \(\frac1{nu_n}\to\frac{\sigma^2}2\). La limite est non nulle, on passe à l'inverse : \(nu_n\to\frac2{\sigma^2}\), soit<br>
+    16. La somme est télescopique (\(u_0=1\)) :<br>
+    \[\sum_{k=0}^{n-1}v_k=\frac1{u_n}-\frac1{u_0}=\frac1{u_n}-1\]<br>
+    17. Donc \(\frac1{nu_n}-\frac1n\to\frac{\sigma^2}2\). Comme \(\frac1n\to0\), \(\frac1{nu_n}\to\frac{\sigma^2}2\).<br>
+    La limite est non nulle, on passe à l'inverse : \(nu_n\to\frac2{\sigma^2}\), soit<br>
     \[u_n\sim\frac2{\sigma^2n}=\frac2{\varphi''(1^-)\,n}.\]<br>
-    <b>Question 6.</b><br>
-    18. \(\tau\) est à valeurs dans \(\mathbb N\) p.s. (question 1), donc \(\tau=\sum_{n\ge0}\mathbf 1_{\{\tau\gt n\}}\) (il y a exactement \(\tau\) entiers \(n\ge0\) avec \(n\lt\tau\)). Les termes sont positifs, on intervertit somme et espérance :<br>
+    <b>Question 6 : \(\mathbb E[\tau]=+\infty\)</b><br>
+    18. \(\tau\) est à valeurs dans \(\mathbb N\) p.s. (question 1), donc \(\tau=\sum_{n\ge0}\mathbf 1_{\{\tau\gt n\}}\) : il y a exactement \(\tau\) entiers \(n\ge0\) avec \(n\lt\tau\).<br>
+    Les termes sont positifs, on intervertit somme et espérance :<br>
     \[\mathbb E[\tau]=\sum_{n\ge0}\mathbb P(\tau\gt n)=\sum_{n\ge0}u_n.\]<br>
-    19. \(u_n\sim\frac2{\sigma^2n}\) avec des termes positifs, et \(\sum\frac1n\) diverge : \(\sum u_n\) diverge (comparaison par équivalent des séries à termes positifs). Donc \(\mathbb E[\tau]=+\infty\).<br>
+    19. \(u_n\sim\frac2{\sigma^2n}\) avec des termes positifs, et \(\sum\frac1n\) diverge. Donc \(\sum u_n\) diverge (comparaison par équivalent des séries à termes positifs), et \(\mathbb E[\tau]=+\infty\).<br>
     <br>
-    <b>Autre méthode pour 1 (sans citer le corollaire) :</b> il existe \(k\ge2\) avec \(\mathbb P(Z_1=k)\gt0\) (sinon \(Z_1\in\{0,1\}\) p.s. avec \(\mathbb E[Z_1]=1\), donc \(Z_1=1\) p.s.). Alors \(\varphi'(s)=\sum_{j\ge1}j\,\mathbb P(Z_1=j)s^{j-1}\lt\varphi'(1)=1\) pour \(s\in[0,1[\) (le terme \(j=k\) diminue strictement). Donc \(s\mapsto\varphi(s)-s\), continue sur \([0,1]\), décroît strictement et vaut 0 en 1 : elle est \(\gt0\) sur \([0,1[\). La seule solution de \(\varphi(s)=s\) dans \([0,1]\) est 1, et c'est la probabilité d'extinction (Thm 1.1).<br>
+    <b>Autre méthode pour 1 (sans citer le corollaire) :</b><br>
+    a. Il existe \(k\ge2\) avec \(\mathbb P(Z_1=k)\gt0\). Sinon \(Z_1\in\{0,1\}\) p.s. avec \(\mathbb E[Z_1]=1\), donc \(Z_1=1\) p.s.<br>
+    b. Pour \(s\in[0,1[\), le terme \(j=k\) diminue strictement, donc<br>
+    \[\varphi'(s)=\sum_{j\ge1}j\,\mathbb P(Z_1=j)s^{j-1}\lt\varphi'(1)=1\]<br>
+    c. Donc \(s\mapsto\varphi(s)-s\), continue sur \([0,1]\), décroît strictement et vaut 0 en 1 : elle est \(\gt0\) sur \([0,1[\).<br>
+    d. La seule solution de \(\varphi(s)=s\) dans \([0,1]\) est 1, et c'est la probabilité d'extinction (Thm 1.1).<br>
     <br>
     <b>Piège :</b> sommer directement la relation sur \(u_n\) ne donne rien : ce sont les différences de \(1/u_n\) qui convergent.<br>
     <b>Coquilles / points d'attention :</b> en Q1, vérifier \(\mathbb P(Z_1=1)\lt1\) ; \(u_{n+1}=1-\varphi(1-u_n)\), pas \(1-\varphi(u_n)\) ; en Q3, faire le développement d'ordre 2 ; Cesàro : si \(v_k\to\ell\), alors \(\frac1n\sum_{k=0}^{n-1}v_k\to\ell\).
@@ -1888,25 +2090,33 @@
     <b>Arguments à écrire absolument :</b> l'hypothèse de modélisation (chaque relais ne dépend que de ce qu'il reçoit) ; l'hypothèse sur \(\alpha,\beta\) ; irréductible et apériodique avant de parler de limite ; pourquoi la limite vérifie \(\pi=\pi P\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel non disponible sur ce PC : vérifiée par Claude, à confirmer)<br>
-    <b>Question 1.</b><br>
-    1. \(X_k\in\{V,F\}\) est l'état de l'information chez l'individu \(k\). On suppose que ce qu'un relais transmet ne dépend que de ce qu'il a reçu, avec les mêmes probabilités à chaque étape : \((X_k)\) est une chaîne de Markov homogène (Déf. 2.3).<br>
-    2. L'énoncé donne \(\mathbb P(X_{k+1}=F\mid X_k=V)=\alpha\) et \(\mathbb P(X_{k+1}=V\mid X_k=F)=\beta\) ; chaque ligne a pour somme 1 (Déf. 2.1). Dans l'ordre \((V,F)\) :<br>
+    <b>Question 1 : la modélisation</b><br>
+    1. \(X_k\in\{V,F\}\) est l'état de l'information chez l'individu \(k\).<br>
+    On suppose que ce qu'un relais transmet ne dépend que de ce qu'il a reçu, avec les mêmes probabilités à chaque étape. Alors \((X_k)\) est une chaîne de Markov homogène (Déf. 2.3).<br>
+    2. L'énoncé donne<br>
+    \[\begin{aligned}\mathbb P(X_{k+1}=F\mid X_k=V)&=\alpha\\\mathbb P(X_{k+1}=V\mid X_k=F)&=\beta\end{aligned}\]<br>
+    Chaque ligne a pour somme 1 (Déf. 2.1). Dans l'ordre \((V,F)\) :<br>
     \[P=\begin{pmatrix}1-\alpha&\alpha\\ \beta&1-\beta\end{pmatrix}.\]<br>
     3. La loi de \(X_k\) est \(\mu_k=(a_k,b_k)\), avec \(a_k=\mathbb P(X_k=V)\) et \(b_k=1-a_k\). L'information est vraie au départ : \(\mu_0=(1,0)\).<br>
-    <b>Question 2.</b><br>
+    <b>Question 2 : la limite</b><br>
     4. On suppose \(0\lt\alpha\lt1\) et \(0\lt\beta\lt1\) (l'énoncé ne le dit pas : à écrire).<br>
-    5. Irréductible : \(P(V,F)=\alpha\gt0\) et \(P(F,V)=\beta\gt0\), donc \(V\to F\) et \(F\to V\) (Déf. 2.5). Apériodique (Prop. 2.4 : irréductible ✓, \(P(V,V)=1-\alpha\gt0\) ✓).<br>
+    5. Irréductible (Déf. 2.5) : \(P(V,F)=\alpha\gt0\) et \(P(F,V)=\beta\gt0\), donc \(V\to F\) et \(F\to V\).<br>
+    Apériodique (Prop. 2.4 : irréductible ✓, \(P(V,V)=1-\alpha\gt0\) ✓).<br>
     6. Donc \(\mu_k=\mu_0P^k\to\pi\), l'unique probabilité invariante (Thm 2.8 : \(E\) fini ✓, irréductible ✓, apériodique ✓).<br>
     7. Calcul de \(\pi\) : \(\pi=\pi P\) (Déf. 2.8), première coordonnée, avec \(\pi(F)=1-\pi(V)\) :<br>
-    \[\pi(V)=(1-\alpha)\,\pi(V)+\beta\,(1-\pi(V)),\quad\text{soit}\quad(\alpha+\beta)\,\pi(V)=\beta.\]<br>
+    \[\pi(V)=(1-\alpha)\,\pi(V)+\beta\,(1-\pi(V))\]<br>
+    soit \((\alpha+\beta)\,\pi(V)=\beta\).<br>
     8. Comme \(\alpha+\beta\gt0\) :<br>
-    \[\mathbb P(X_k=V)\to\pi(V)=\frac\beta{\alpha+\beta},\qquad\pi(F)=\frac\alpha{\alpha+\beta}.\]<br>
+    \[\mathbb P(X_k=V)\to\pi(V)=\frac\beta{\alpha+\beta}\]<br>
+    et \(\pi(F)=\frac\alpha{\alpha+\beta}\).<br>
     <br>
     <b>Autre méthode (suite arithmético-géométrique), avec \(r=1-\alpha-\beta\) :</b><br>
     a. Probabilités totales avec le système complet \(\{X_k=V\},\{X_k=F\}\) :<br>
-    \[a_{k+1}=(1-\alpha)\,a_k+\beta\,(1-a_k)=r\,a_k+\beta.\]<br>
-    b. Point fixe : on cherche \(\ell\) avec \(\ell=r\ell+\beta\), soit \((1-r)\ell=\beta\). Comme \(1-r=\alpha+\beta\gt0\), il y a une seule solution, \(\ell=\frac\beta{\alpha+\beta}\). On ne suppose pas ici que \((a_k)\) converge.<br>
-    c. Par soustraction, \(a_{k+1}-\ell=r(a_k-\ell)\) : suite géométrique, donc \(a_k=\ell+r^k(a_0-\ell)\), avec \(a_0=1\).<br>
+    \[\begin{aligned}a_{k+1}&=(1-\alpha)\,a_k+\beta\,(1-a_k)\\ &=r\,a_k+\beta.\end{aligned}\]<br>
+    b. Point fixe : on cherche \(\ell\) avec \(\ell=r\ell+\beta\), soit \((1-r)\ell=\beta\).<br>
+    Comme \(1-r=\alpha+\beta\gt0\), il y a une seule solution, \(\ell=\frac\beta{\alpha+\beta}\). On ne suppose pas ici que \((a_k)\) converge.<br>
+    c. Par soustraction, \(a_{k+1}-\ell=r(a_k-\ell)\) : c'est une suite géométrique. Donc, avec \(a_0=1\),<br>
+    \[a_k=\ell+r^k(a_0-\ell)\]<br>
     d. \(0\lt\alpha+\beta\lt2\), donc \(|r|\lt1\) et \(r^k\to0\) : \(a_k\to\ell\).<br>
     e. La limite \(\pi=(\ell,1-\ell)\) vérifie \(\pi=\pi P\) : dans \(\mu_{k+1}=\mu_kP\), le membre de gauche tend vers \(\pi\), celui de droite vers \(\pi P\) (chaque coordonnée est une somme finie), et la limite est unique.<br>
     <br>
@@ -1932,18 +2142,20 @@
     <b>Arguments à écrire absolument :</b> les probabilités le long du chemin sont strictement positives, les autres termes sont positifs ou nuls ; \(\sum_z\pi(z)=1\) donne un état \(x_0\) avec \(\pi(x_0)\gt0\) ; si \(\mu_0=\pi\), alors \(\mu_p=\pi\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel non disponible sur ce PC : vérifiée par Claude, à confirmer)<br>
-    <b>Question 1.</b><br>
-    1. Un chemin de \(x\) à \(y\) est une suite \(x=a_0,a_1,\dots,a_p=y\) avec \(P(a_{i-1},a_i)\gt0\) pour \(1\le i\le p\) (Déf. 2.4). Son nombre de flèches est \(p\) : c'est ce \(p\) qu'on prend. (Si \(y=x\), \(p=0\) convient aussi.)<br>
-    2. \(\mu_{n+p}=\mu_0P^{n+p}=(\mu_0P^n)P^p=\mu_nP^p\) (Thm 2.4 (1)). On garde le seul terme \(z=x\), les autres sont positifs ou nuls :<br>
-    \[\mu_{n+p}(y)=\sum_{z\in S}\mu_n(z)\,P^p(z,y)\ge\mu_n(x)\,P^p(x,y).\]<br>
+    <b>Question 1 : \(\mu_{n+p}(y)\gt0\)</b><br>
+    1. Un chemin de \(x\) à \(y\) est une suite \(x=a_0,a_1,\dots,a_p=y\) avec \(P(a_{i-1},a_i)\gt0\) pour \(1\le i\le p\) (Déf. 2.4).<br>
+    Son nombre de flèches est \(p\) : c'est ce \(p\) qu'on prend. (Si \(y=x\), \(p=0\) convient aussi.)<br>
+    2. Par le Thm 2.4 (1), \(\mu_{n+p}=\mu_0P^{n+p}=(\mu_0P^n)P^p=\mu_nP^p\). On garde le seul terme \(z=x\), les autres sont positifs ou nuls :<br>
+    \[\begin{aligned}\mu_{n+p}(y)&=\sum_{z\in S}\mu_n(z)\,P^p(z,y)\\ &\ge\mu_n(x)\,P^p(x,y).\end{aligned}\]<br>
     3. \(P^p(x,y)\) est la somme, sur toutes les suites de \(p\) flèches de \(x\) à \(y\), du produit des probabilités de transition (définition du produit de matrices). On garde le seul chemin de l'étape 1, les autres termes sont positifs ou nuls :<br>
-    \[P^p(x,y)\ge P(a_0,a_1)\,P(a_1,a_2)\cdots P(a_{p-1},a_p)\gt0.\]<br>
+    \[\begin{aligned}&P^p(x,y)\\&\ge P(a_0,a_1)\,P(a_1,a_2)\cdots P(a_{p-1},a_p)\gt0\end{aligned}\]<br>
     4. \(\mu_n(x)\gt0\) (hypothèse) et \(P^p(x,y)\gt0\) (étape 3), donc \(\mu_{n+p}(y)\gt0\).<br>
-    <b>Question 2.</b><br>
+    <b>Question 2 : \(\pi(y)\gt0\) pour tout \(y\)</b><br>
     5. Il existe \(x_0\in S\) avec \(\pi(x_0)\gt0\) : sinon \(\sum_z\pi(z)\) vaudrait 0, or elle vaut 1 (\(\pi\) est une probabilité).<br>
     6. On considère la chaîne de matrice \(P\) et de loi initiale \(\mu_0=\pi\). Comme \(\pi\) est invariante, \(\mu_n=\pi\) pour tout \(n\) (Prop. 2.5).<br>
     7. Soit \(y\in S\). Il existe un chemin de \(x_0\) à \(y\) (Déf. 2.5 : \(P\) irréductible, ce qui ne dépend pas de la loi initiale).<br>
-    8. La question 1 avec \(n=0\) et \(x=x_0\) (\(\mu_0(x_0)=\pi(x_0)\gt0\) ✓, chemin ✓) donne un \(p\) avec \(\mu_p(y)\gt0\). Or \(\mu_p=\pi\) (étape 6), donc \(\pi(y)\gt0\).<br>
+    8. On applique la question 1 avec \(n=0\) et \(x=x_0\) (\(\mu_0(x_0)=\pi(x_0)\gt0\) ✓, chemin ✓) : il existe \(p\) avec \(\mu_p(y)\gt0\).<br>
+    Or \(\mu_p=\pi\) (étape 6), donc \(\pi(y)\gt0\).<br>
     <br>
     <b>Autre méthode pour 1 (probabilités composées) :</b> l'événement \(\{X_n=x,X_{n+1}=a_1,\dots,X_{n+p}=y\}\) est inclus dans \(\{X_{n+p}=y\}\), donc, par la propriété de Markov,<br>
     \[\mu_{n+p}(y)\ge\mu_n(x)\,P(x,a_1)\cdots P(a_{p-1},y)\gt0.\]<br>
@@ -1969,26 +2181,35 @@
     <b>Arguments à écrire absolument :</b> système complet \(\{X_n=R\},\{X_n=B\}\) ; \(|\frac15|\lt1\) ; garder \(a_0\) quelconque en question 3.<br>
     <br>
     <b>Correction :</b> (corrigé officiel non disponible sur ce PC : vérifiée par Claude, à confirmer)<br>
-    <b>Question 1.</b><br>
+    <b>Question 1 : la chaîne</b><br>
     1. La couleur tirée à l'étape \(n\) donne l'urne de l'étape \(n+1\), et elle ne dépend que de l'urne \(X_n\) (la boule est remise) : \((X_n)\) est une chaîne de Markov homogène (Déf. 2.3).<br>
-    2. Depuis l'urne rouge (2 rouges, 3 bleues) : \(\frac25\) vers \(R\), \(\frac35\) vers \(B\). Depuis l'urne bleue (1 rouge, 4 bleues) : \(\frac15\) vers \(R\), \(\frac45\) vers \(B\). Dans l'ordre \((R,B)\) :<br>
+    2. Transitions, dans l'ordre \((R,B)\) :<br>
+    – depuis l'urne rouge (2 rouges, 3 bleues) : \(\frac25\) vers \(R\), \(\frac35\) vers \(B\) ;<br>
+    – depuis l'urne bleue (1 rouge, 4 bleues) : \(\frac15\) vers \(R\), \(\frac45\) vers \(B\).<br>
     \[P=\begin{pmatrix}2/5&3/5\\ 1/5&4/5\end{pmatrix}.\]<br>
-    3. Graphe : boucle \(\frac25\) en \(R\), flèche \(R\to B\) (\(\frac35\)), flèche \(B\to R\) (\(\frac15\)), boucle \(\frac45\) en \(B\).<br>
+    3. Graphe :<br>
+    – boucle \(\frac25\) en \(R\), boucle \(\frac45\) en \(B\) ;<br>
+    – flèche \(R\to B\) (\(\frac35\)), flèche \(B\to R\) (\(\frac15\)).<br>
     <b>Terme général, pour \(a_0\) quelconque.</b><br>
     4. Probabilités totales avec le système complet \(\{X_n=R\},\{X_n=B\}\), et \(\mathbb P(X_n=B)=1-a_n\) :<br>
     \[a_{n+1}=\frac25a_n+\frac15(1-a_n)=\frac15a_n+\frac15.\]<br>
     5. Point fixe : \(\ell=\frac15\ell+\frac15\), soit \(\frac45\ell=\frac15\), donc \(\ell=\frac14\).<br>
-    6. Par soustraction, \(a_{n+1}-\frac14=\frac15\big(a_n-\frac14\big)\) : suite géométrique de raison \(\frac15\), donc<br>
+    6. Par soustraction, \(a_{n+1}-\frac14=\frac15\big(a_n-\frac14\big)\) : c'est une suite géométrique de raison \(\frac15\), donc<br>
     \[a_n=\frac14+\Big(\frac15\Big)^n\Big(a_0-\frac14\Big).\]<br>
-    <b>Question 2.</b><br>
+    <b>Question 2 : \(n=3\) et \(n=100\)</b><br>
     7. On part de l'urne rouge : \(a_0=1\), donc \(a_n=\frac14+\frac34\big(\frac15\big)^n\).<br>
-    8. \(n=3\) : \(a_3=\frac14+\frac34\cdot\frac1{125}=\frac14+\frac3{500}=\frac{128}{500}=\frac{32}{125}=0{,}256\).<br>
-    9. \(n=100\) : \(a_{100}=\frac14+\frac34\cdot\frac1{5^{100}}\approx\frac14\).<br>
-    <b>Question 3.</b><br>
+    8. Pour \(n=3\) :<br>
+    \[\begin{aligned}a_3&=\frac14+\frac34\cdot\frac1{125}=\frac14+\frac3{500}\\&=\frac{128}{500}=\frac{32}{125}=0{,}256\end{aligned}\]<br>
+    9. Pour \(n=100\) :<br>
+    \[a_{100}=\frac14+\frac34\cdot\frac1{5^{100}}\approx\frac14\]<br>
+    <b>Question 3 : la limite</b><br>
     10. \(\big(\frac15\big)^n\to0\) car \(|\frac15|\lt1\). L'étape 6 donne donc \(a_n\to\frac14\), quel que soit \(a_0\in[0,1]\).<br>
     11. \(\mathbb P(X_n=B)=1-a_n\to\frac34\) (événement contraire).<br>
     <br>
-    <b>Autre méthode pour 3 (mesure invariante) :</b> tous les coefficients de \(P\) sont \(\gt0\), donc la chaîne est irréductible (Déf. 2.5) et apériodique (Prop. 2.4) ; \(E\) est fini, donc \(\mu_0P^n\to\pi\) pour toute loi \(\mu_0\) (Thm 2.8). Première coordonnée de \(\pi=\pi P\) : \(\pi(R)=\frac25\pi(R)+\frac15\pi(B)\), soit \(\pi(B)=3\pi(R)\). Avec \(\pi(R)+\pi(B)=1\) : \(\pi=(\frac14,\frac34)\).<br>
+    <b>Autre méthode pour 3 (mesure invariante) :</b><br>
+    a. Tous les coefficients de \(P\) sont \(\gt0\), donc la chaîne est irréductible (Déf. 2.5) et apériodique (Prop. 2.4). \(E\) est fini, donc \(\mu_0P^n\to\pi\) pour toute loi \(\mu_0\) (Thm 2.8).<br>
+    b. Première coordonnée de \(\pi=\pi P\) : \(\pi(R)=\frac25\pi(R)+\frac15\pi(B)\), soit \(\pi(B)=3\pi(R)\).<br>
+    c. Avec \(\pi(R)+\pi(B)=1\), \(\pi=(\frac14,\frac34)\).<br>
     <br>
     <b>Piège :</b> une ligne de \(P\) correspond à l'urne où l'on tire, pas à la couleur obtenue. C'est l'exercice mod-td2-ex10 avec \(\alpha=\frac35\) et \(\beta=\frac15\).<br>
     <b>Coquilles / points d'attention :</b> c'est \(a_n-\frac14\) qui tend vers 0, pas \(a_n\) ; prendre \(a_0=1\) seulement en question 2.
