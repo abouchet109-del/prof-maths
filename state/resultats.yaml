@@ -1372,3 +1372,49 @@
     Q1: 'léger : matrice non écrite par toi, lue dans la correction'
     Q2: 'calcul n=3 et n=100 lu : terme général avec a0=1'
     Q3: a_n-ℓ tend vers 0 (pas a_n), a0 quelconque
+- date: 2026-12-31
+  exercice: topo-td3-ex06
+  resultat: aide
+  palier_aide: 4
+  note: 'conversation parallèle : indice puis correction de Q2'
+  questions:
+    Q1: reussi
+    Q2: aide
+    Q3: reussi
+  points:
+    Q2: a cru l'intégrale strictement inférieure à 1 même en x=0
+- date: 2026-12-31
+  exercice: topo-td3-ex07
+  resultat: aide
+  palier_aide: 4
+  note: 'conversation parallèle : convexité au lieu des accroissements finis ; annonçait 1/3 au lieu de 2/3 ; méthode donnée puis correction'
+- date: 2026-12-31
+  exercice: topo-uvsq-cc2-2025-ex02q1
+  resultat: aide
+  palier_aide: 4
+  note: 'conversation parallèle : bonne équivalence et inégalité, théorème du point fixe non cité, F_y pris pour la réciproque de T ; correction lue'
+- date: 2026-12-31
+  exercice: topo-td3-ex05
+  resultat: aide
+  palier_aide: 4
+  note: 'conversation parallèle : fin des questions 2 et 3 avec aide'
+  questions:
+    Q1: reussi
+    Q2: aide
+    Q3: aide
+  points:
+    Q2: 'pas de point fixe : les x_n distincts suffisent'
+    Q3: 'diverge : montrer que la suite n''est pas de Cauchy'
+- date: 2026-12-31
+  exercice: topo-td3-ex09
+  resultat: aide
+  palier_aide: 1
+  note: 'conversation parallèle : indices'
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: aide
+  points:
+    Q1: ouverte et non dense ; indexer par un ensemble dénombrable
+    Q2: penser à Baire avec les complémentaires de points
+    Q3: 'densité : c''est là que sert l''absence de point isolé'

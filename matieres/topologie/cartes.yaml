@@ -5486,3 +5486,176 @@
   chapitre: 'Chapitre 2 - Espace complet'
   priorite: 1
   tags: [exercice]
+- id: ex-topo-td3-ex06
+  exercice: topo-td3-ex06
+  notion: topo-n-0067
+  recto: |-
+    <b>Exo topo-td3-ex06 : un opérateur intégral dont seul le carré contracte</b><br>
+    \(E=\mathcal C([0,1],\mathbb R)\), \(d_\infty(f,g)=\sup_{x\in[0,1]}|f(x)-g(x)|\), et \(\Phi:E\to E\) définie par \(\Phi f(x)=\int_0^1\frac{f(t)}{1+t^2x^2}\,dt\) pour \(x\in[0,1]\).<br>
+    1. Montrer que \(\Phi\) n'est pas contractante.<br>
+    2. Montrer que \(\Phi\circ\Phi\) est contractante.<br>
+    3. Montrer que \(\Phi\) possède un unique point fixe dans \(E\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> en \(x=0\), \(\Phi\) ne contracte pas ; en l'appliquant deux fois, on intègre la borne une seconde fois et on gagne une constante \(k\lt1\).<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> \(\Phi\) linéaire ; \(k\lt1\) indépendante de \(x\) et de \(f\) ; \(E\) complet et non vide ; \(\Phi h\) est point fixe de \(\Phi\circ\Phi\), puis unicité.<br>
+    <br>
+    <b>Correction :</b><br>
+    On note \(\|f\|=\sup_{[0,1]}|f|\), de sorte que \(d_\infty(f,g)=\|f-g\|\). \(\Phi\) est linéaire (linéarité de l'intégrale). L'énoncé donne \(\Phi:E\to E\).<br>
+    <b>Question 1</b><br>
+    1. On prend \(f=1\) (constante) et \(g=0\) : \(d_\infty(f,g)=1\) (définition de \(d_\infty\)).<br>
+    2. \(\Phi g=0\) et \(\Phi f(0)=\int_0^1 1\,dt=1\), donc \(d_\infty(\Phi f,\Phi g)\ge1=d_\infty(f,g)\) (le sup majore la valeur en \(0\)).<br>
+    3. Une constante \(k\lt1\) donnerait \(1\le k\) : impossible. Donc \(\Phi\) n'est pas contractante (Déf 27 : application contractante).<br>
+    <b>Question 2</b><br>
+    4. Soient \(f\in E\) et \(t\in[0,1]\). On pose \(a(t)=\int_0^1\frac{ds}{1+s^2t^2}\). Alors \(|\Phi f(t)|\le\|f\|\,a(t)\) (inégalité triangulaire pour l'intégrale et \(|f|\le\|f\|\)).<br>
+    5. Pour \(x\in[0,1]\) : \[|\Phi(\Phi f)(x)|\le\int_0^1\frac{|\Phi f(t)|}{1+t^2x^2}\,dt\le\int_0^1|\Phi f(t)|\,dt\le k\,\|f\|,\quad k=\int_0^1a(t)\,dt\] (car \(\frac1{1+t^2x^2}\le1\), puis étape 4). \(k\) ne dépend ni de \(x\) ni de \(f\).<br>
+    6. <i>(ajout)</i> Pour \(u\in[0,1]\), \(\frac1{1+u}\le1-\frac u2\), car \((1+u)\left(1-\frac u2\right)=1+\frac{u(1-u)}2\ge1\).<br>
+    7. Avec \(u=s^2t^2\) : \[k\le1-\frac12\int_0^1\!\!\int_0^1s^2t^2\,ds\,dt=1-\frac12\cdot\frac13\cdot\frac13=\frac{17}{18}\lt1\] (croissance de l'intégrale).<br>
+    8. Par linéarité, \(\|\Phi\Phi f-\Phi\Phi g\|=\|\Phi\Phi(f-g)\|\le\frac{17}{18}\|f-g\|\) (étapes 5 et 7 appliquées à \(f-g\)) : \(\Phi\circ\Phi\) est contractante.<br>
+    <b>Question 3</b><br>
+    9. \(E=\mathcal C_b([0,1],\mathbb R)\), car une fonction continue sur un segment est bornée ; \(\mathbb R\) est complet, donc \(E\) est complet pour \(d_\infty\) (Prop. 33 (2) : complétude de \(\mathcal C_b(X,Y)\)) ; \(E\) est non vide.<br>
+    10. Point fixe de Picard (Thm 2) pour \(\Phi\circ\Phi\) : \(E\) complet non vide ✓, \(\Phi\circ\Phi:E\to E\) ✓, contractante ✓. Il existe un unique \(h\in E\) tel que \(\Phi\Phi h=h\).<br>
+    11. \(\Phi\Phi(\Phi h)=\Phi(\Phi\Phi h)=\Phi h\), donc \(\Phi h\) est point fixe de \(\Phi\circ\Phi\) ; par unicité, \(\Phi h=h\) (existence).<br>
+    12. Si \(\Phi g=g\), alors \(\Phi\Phi g=\Phi g=g\), donc \(g=h\) (unicité). Remarque : \(\Phi0=0\), donc \(h=0\).<br>
+    <br>
+    <b>Autre méthode pour \(k\lt1\), en détail :</b><br>
+    a. \(a(0)=1\) : \(a\) n'est <b>pas</b> strictement inférieure à \(1\) partout. Ce n'est pas gênant : \(k\) est l'<b>intégrale</b> de \(a\), pas son maximum.<br>
+    b. \(\frac1{1+s^2t^2}\le1\), donc \(1-a\ge0\) sur \([0,1]\).<br>
+    c. \(a\) est continue : pour \(t,t'\in[0,1]\), \(\left|\frac1{1+s^2t^2}-\frac1{1+s^2t'^2}\right|\le2|t-t'|\) (même dénominateur, qui est \(\ge1\)), donc \(|a(t)-a(t')|\le2|t-t'|\).<br>
+    d. \(a(1)=\int_0^1\frac{ds}{1+s^2}=\arctan1=\frac\pi4\), donc \(1-a(1)=1-\frac\pi4\gt0\).<br>
+    e. Par continuité, \(1-a\ge\frac{1-\pi/4}2\) sur un intervalle \([1-\eta,1]\) avec \(\eta\gt0\), donc \(\int_0^1(1-a)\ge\eta\,\frac{1-\pi/4}2\gt0\).<br>
+    f. Donc \(k=1-\int_0^1(1-a(t))\,dt\lt1\).<br>
+    <br>
+    <b>Piège :</b> \(\frac1{1+s^2t^2}\lt1\) est faux si \(s=0\) ou \(t=0\) ; et une borne \(\lt1\) en chaque point ne donne pas à elle seule une constante \(k\lt1\).<br>
+    <b>Coquilles / points d'attention :</b> à la question 2, départ « \(\int_0^1\frac{dt}{1+x^2t^2}\lt1\) » faux en \(x=0\) (elle vaut \(1\)). À la question 3, justifier la complétude de \(E\), et écrire l'unicité en plus de l'existence.
+  source: 'Énoncé : topologie/td/td3.pdf p.2 (Ex 6). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.19, vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td3-ex07
+  exercice: topo-td3-ex07
+  notion: topo-n-0067
+  recto: |-
+    <b>Exo topo-td3-ex07 : un système non linéaire dans le plan</b><br>
+    Montrer que le système \(x_1=\frac13\sin(x_1-x_2)\), \(x_2=\frac13\cos(x_1+x_2)\) admet une unique solution dans \(\mathbb R^2\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> les solutions sont les points fixes d'une application de \(\mathbb R^2\), contractante pour \(d_1\).<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> la distance choisie ; \(\mathbb R^2\) complet ; \(F:\mathbb R^2\to\mathbb R^2\) ; accroissements finis ; rapport \(\frac23\lt1\).<br>
+    <br>
+    <b>Correction :</b><br>
+    1. On pose \(F(x)=\left(\frac13\sin(x_1-x_2),\ \frac13\cos(x_1+x_2)\right)\). Le système équivaut à \(F(x)=x\) (définition de \(F\)).<br>
+    2. On munit \(\mathbb R^2\) de \(d_1(x,y)=|x_1-y_1|+|x_2-y_2|\). \((\mathbb R^2,d_1)\) est complet et non vide (Prop. 32 : produit fini d'espaces complets).<br>
+    3. Pour tous réels \(a,b\) : \(|\sin a-\sin b|\le|a-b|\) et \(|\cos a-\cos b|\le|a-b|\) (inégalité des accroissements finis : dérivées bornées par \(1\) sur \(\mathbb R\)).<br>
+    4. Avec \(a=x_1-x_2\), \(b=y_1-y_2\) : \[|F_1(x)-F_1(y)|\le\tfrac13\,|(x_1-y_1)-(x_2-y_2)|\le\tfrac13\,d_1(x,y)\] (étape 3 puis inégalité triangulaire).<br>
+    5. Avec \(a=x_1+x_2\), \(b=y_1+y_2\) : \[|F_2(x)-F_2(y)|\le\tfrac13\,|(x_1-y_1)+(x_2-y_2)|\le\tfrac13\,d_1(x,y)\] (mêmes raisons).<br>
+    6. En additionnant : \(d_1(F(x),F(y))\le\frac23\,d_1(x,y)\) (définition de \(d_1\)).<br>
+    7. Point fixe de Picard (Thm 2) : espace complet non vide ✓, \(F:\mathbb R^2\to\mathbb R^2\) ✓, contractante de rapport \(\frac23\lt1\) ✓. \(F\) a un unique point fixe : le système a une unique solution.<br>
+    <br>
+    <b>Piège :</b> \(\frac13\) est la constante de <b>chaque composante</b> ; celle de \(F\) pour \(d_1\) est \(\frac23\). La constante dépend de la distance choisie.<br>
+    <b>Coquilles / points d'attention :</b> l'inégalité de convexité (valable par morceaux seulement) n'est pas le bon outil : prendre les accroissements finis, valables sur tout \(\mathbb R\). Ne pas annoncer \(\frac13\) pour \(F\).
+  source: 'Énoncé : topologie/td/td3.pdf p.2 (Ex 7). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.20, vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-uvsq-cc2-2025-ex02q1
+  exercice: topo-uvsq-cc2-2025-ex02q1
+  notion: topo-n-0067
+  recto: |-
+    <b>Exo topo-uvsq-cc2-2025-ex02q1 : T = Id + Φ est bijective (UVSQ, CC2 2025)</b><br>
+    \(T:\mathbb R^N\to\mathbb R^N\), \(T(x)=x+\Phi(x)\), où \(\Phi:\mathbb R^N\to\mathbb R^N\) est \(\frac12\)-lipschitzienne pour la distance euclidienne. Montrer que \(T\) est bijective.<br>
+    Indication de l'énoncé : à \(y\) fixé, considérer \(F_y(x)=y-\Phi(x)\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(T(x)=y\iff x=F_y(x)\) : l'antécédent de \(y\) est le point fixe de \(F_y\).<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> \(y\) fixé quelconque ; \(F_y:\mathbb R^N\to\mathbb R^N\) contractante de rapport \(\frac12\) ; \(\mathbb R^N\) complet ; existence <b>et</b> unicité, donc bijectivité.<br>
+    <br>
+    <b>Correction :</b> (corrigé officiel absent de ce PC : solution vérifiée par Claude, à confirmer)<br>
+    1. Soit \(y\in\mathbb R^N\) fixé, et \(F_y:\mathbb R^N\to\mathbb R^N\), \(F_y(x)=y-\Phi(x)\) (indication de l'énoncé).<br>
+    2. Pour tout \(x\) : \(T(x)=y\iff x+\Phi(x)=y\iff x=F_y(x)\) (définitions de \(T\) et de \(F_y\)).<br>
+    3. Pour tous \(x,x'\) : \(\|F_y(x)-F_y(x')\|=\|\Phi(x)-\Phi(x')\|\le\frac12\|x-x'\|\) (hypothèse sur \(\Phi\)).<br>
+    4. \(\mathbb R^N\) est complet pour la distance euclidienne et non vide (\(\mathbb R\) complet, Prop. 32 : produit fini d'espaces complets ; la distance euclidienne est équivalente à la distance somme).<br>
+    5. Point fixe de Picard (Thm 2) : espace complet non vide ✓, \(F_y\) de \(\mathbb R^N\) dans lui-même ✓, contractante de rapport \(\frac12\lt1\) ✓. \(F_y\) a un unique point fixe.<br>
+    6. Donc, pour tout \(y\in\mathbb R^N\), l'équation \(T(x)=y\) a une unique solution (étape 2) : \(T\) est bijective.<br>
+    <br>
+    <b>Piège :</b> \(F_y\) n'est pas \(T^{-1}\). \(F_y\) est une fonction de \(x\) à \(y\) fixé ; \(T^{-1}(y)\) est son point fixe.<br>
+    <b>Coquilles / points d'attention :</b> nommer le théorème du point fixe et vérifier la complétude ; conclure sur \(T\), pas sur \(F_y\). La continuité de \(T^{-1}\) est une autre question : le calcul sur \(F_y\) ne la donne pas.
+  source: 'Énoncé : uvsq/topologie/Topologie/CC2_Topologie_corrige_succinct.pdf p.1 (Ex 2.1). Corrigé officiel : même fichier p.2, absent de ce PC ; solution vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td3-ex05
+  exercice: topo-td3-ex05
+  notion: topo-n-0069
+  recto: |-
+    <b>Exo topo-td3-ex05 : inégalité stricte et point fixe</b><br>
+    \(X=\{x_n\}_{n\in\mathbb N^*}\) dénombrable (les \(x_n\) deux à deux distincts), \(d(x_m,x_n)=1+\frac1m+\frac1n\) si \(m\ne n\), et \(0\) si \(m=n\).<br>
+    1. Montrer que \(d\) est une distance et que \((X,d)\) est complet.<br>
+    2. \(f(x_n)=x_{n+1}\). Montrer que \(d(f(x),f(y))\lt d(x,y)\) si \(x\ne y\), mais que \(f\) n'a pas de point fixe.<br>
+    3. Construire \(g:X\to X\) avec la même inégalité stricte, ayant un point fixe \(a\), telle que \((g^n(x))_n\) diverge pour tout \(x\ne a\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> deux points distincts sont à distance \(\gt1\) : une suite de Cauchy est stationnaire. Décaler les indices diminue les distances.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> inégalité triangulaire par cas ; Cauchy donc stationnaire donc convergente ; le cas \(x_1\) dans \(g\) ; divergence par « pas de Cauchy ».<br>
+    <br>
+    <b>Correction :</b><br>
+    <b>Question 1</b><br>
+    1. \(d\ge0\), \(d\) est symétrique, et \(d(x_m,x_n)=0\iff m=n\), car \(d\gt1\) sinon (formule).<br>
+    2. Inégalité triangulaire \(d(x_m,x_n)\le d(x_m,x_p)+d(x_p,x_n)\) : immédiate si \(m=n\) (gauche nulle) ou si \(p\in\{m,n\}\) (égalité). Si \(m,n,p\) sont deux à deux distincts, la droite vaut \(2+\frac1m+\frac1n+\frac2p\ge1+\frac1m+\frac1n\) (calcul).<br>
+    3. Soit \((y_k)\) de Cauchy. Avec \(\varepsilon=1\), il existe \(N\) tel que \(d(y_p,y_q)\lt1\) pour \(p,q\ge N\) (Déf 21 : suite de Cauchy), donc \(y_p=y_q\).<br>
+    4. La suite est constante à partir du rang \(N\), donc converge dans \(X\) : \((X,d)\) est complet (Déf 22 : espace métrique complet).<br>
+    <b>Question 2</b><br>
+    5. Soient \(x=x_m\ne y=x_n\). Alors \(m+1\ne n+1\) et \[d(f(x),f(y))=1+\tfrac1{m+1}+\tfrac1{n+1}\lt1+\tfrac1m+\tfrac1n=d(x,y)\] (décroissance de \(k\mapsto\frac1k\)).<br>
+    6. \(f(x_n)=x_{n+1}\ne x_n\) (les \(x_n\) sont distincts) : \(f\) n'a pas de point fixe.<br>
+    <b>Question 3</b><br>
+    7. On pose \(g(x_1)=x_1\) et \(g(x_n)=x_{n+1}\) pour \(n\ge2\). Alors \(a=x_1\) est un point fixe.<br>
+    8. Si \(m,n\ge2\) sont distincts : même calcul qu'à l'étape 5.<br>
+    9. Si \(m=1\) et \(n\ge2\) : \(d(g(x_1),g(x_n))=2+\frac1{n+1}\lt2+\frac1n=d(x_1,x_n)\) (\(n+1\ne1\)).<br>
+    10. Si \(x=x_n\) avec \(n\ge2\) : \(g^k(x_n)=x_{n+k}\) (récurrence : les indices restent \(\ge2\)).<br>
+    11. Deux termes consécutifs sont à distance \(\gt1\) (étape 1) : la suite n'est pas de Cauchy, donc elle diverge (Prop. 28 : toute suite convergente est de Cauchy).<br>
+    <br>
+    <b>Piège :</b> \(d(f(x),f(y))\lt d(x,y)\) n'est pas « contractante » : le rapport tend vers \(1\) quand \(m,n\to+\infty\), le théorème de Picard (Thm 2) ne s'applique pas.<br>
+    <b>Coquilles / points d'attention :</b> nommer une suite quelconque \((y_k)\), pas \((x_p)\), et conclure la complétude ; \(x_{p+1}=x_p\) est déjà la contradiction ; traiter \(x_1\) à part ; diverger se montre par « pas de Cauchy ».
+  source: 'Énoncé : topologie/td/td3.pdf p.1 (Ex 5). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.18, vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+- id: ex-topo-td3-ex09
+  exercice: topo-td3-ex09
+  notion: topo-n-0070
+  recto: |-
+    <b>Exo topo-td3-ex09 : Baire, dénombrabilité et point isolé</b><br>
+    On rappelle que, dans un espace métrique \(X\), \(X\setminus\{x\}\) est ouvert.<br>
+    1. Une intersection dénombrable d'ouverts denses est-elle ouverte ?<br>
+    2. Montrer que \(\mathbb R\) n'est pas dénombrable.<br>
+    3. Montrer qu'un espace métrique complet dénombrable <b>non vide</b> a au moins un point isolé.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> les complémentaires de points sont des ouverts, denses quand le point n'est pas isolé ; s'il y en a un nombre dénombrable, Baire empêche leur intersection d'être vide.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> ouverts ; denses ; famille dénombrable ; \(X\) complet ; \(X\ne\emptyset\).<br>
+    <br>
+    <b>Correction :</b><br>
+    <b>Question 1 : non.</b><br>
+    1. Dans \(\mathbb R\), pour \(q\in\mathbb Q\), \(O_q=\mathbb R\setminus\{q\}\) est ouvert (rappel) et dense, car \(q=\lim(q+\frac1n)\) avec \(q+\frac1n\in O_q\).<br>
+    2. \(\mathbb Q\) est dénombrable et \(\bigcap_{q\in\mathbb Q}O_q=\mathbb R\setminus\mathbb Q\) n'est pas ouvert : tout intervalle ouvert non vide contient un rationnel (densité de \(\mathbb Q\)).<br>
+    <b>Question 2</b><br>
+    3. Supposons \(\mathbb R=\{x_n:n\in\mathbb N\}\). Les \(O_n=\mathbb R\setminus\{x_n\}\) sont des ouverts denses (rappel ; aucun point de \(\mathbb R\) n'est isolé).<br>
+    4. \(\mathbb R\) est complet, la famille est dénombrable : \(\bigcap_nO_n\) est dense dans \(\mathbb R\) (Thm 3 : théorème de Baire).<br>
+    5. Or \(\bigcap_nO_n=\emptyset\), qui n'est pas dense dans \(\mathbb R\ne\emptyset\). Contradiction.<br>
+    <b>Question 3</b><br>
+    6. Soit \(X=\{x_n:n\in\mathbb N\}\) complet non vide (répétitions permises si \(X\) est fini). Supposons qu'il n'ait aucun point isolé.<br>
+    7. \(O_n=X\setminus\{x_n\}\) est ouvert (rappel : un singleton est fermé).<br>
+    8. \(O_n\) est dense : \(x_n\) n'est pas isolé, donc tout voisinage de \(x_n\) contient un point différent de \(x_n\), c'est-à-dire un point de \(O_n\) (Déf : point isolé).<br>
+    9. \(X\) complet, famille dénombrable d'ouverts denses : \(\bigcap_nO_n\) est dense (Thm 3), donc non vide car \(X\ne\emptyset\). Or \(\bigcap_nO_n=\emptyset\). Contradiction : \(X\) a un point isolé.<br>
+    <br>
+    <b>Piège :</b> \(X\setminus\{x\}\) est <b>toujours</b> ouvert ; il est dense <b>si et seulement si</b> \(x\) n'est pas isolé.<br>
+    <b>Coquilles / points d'attention :</b> la question 1 demande « ouverte », pas « dense » ; l'intersection doit porter sur un ensemble dénombrable (\(\mathbb Q\), pas \(\mathbb R\)) ; \(x\) est isolé s'il <b>existe</b> un voisinage \(V\) de \(x\) égal à \(\{x\}\), et non « pour tout voisinage » ; préciser \(X\ne\emptyset\).
+  source: 'Énoncé : topologie/td/td3.pdf p.2 (Ex 9). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.22, vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]

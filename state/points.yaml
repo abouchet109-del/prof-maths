@@ -198,3 +198,40 @@
   cree: '2026-12-28'
   statut: ouvert
   essais: []
+- id: pt-024
+  exercice: topo-td3-ex07
+  matiere: topologie
+  point: 'Montrer qu''une application avec sin ou cos est contractante : accroissements finis, valables sur tout R, pas la convexité'
+  cree: '2027-01-01'
+  statut: ouvert
+  essais: []
+- id: pt-025
+  exercice: topo-td3-ex07
+  matiere: topologie
+  point: 'Application à plusieurs composantes : choisir la distance (d_1) et additionner les constantes des composantes'
+  cree: '2027-01-01'
+  statut: ouvert
+  essais: []
+- id: pt-026
+  exercice: topo-uvsq-cc2-2025-ex02q1
+  matiere: topologie
+  point: 'Résoudre x + Phi(x) = y : la réciproque en y est le point fixe de F_y(x) = y - Phi(x), pas la fonction F_y'
+  cree: '2027-01-01'
+  statut: ouvert
+  essais: []
+- id: pt-027
+  exercice: topo-td3-ex05
+  matiere: topologie
+  question: Q3
+  point: 'Montrer qu''une suite diverge : les termes consécutifs restent loin, donc elle n''est pas de Cauchy'
+  cree: '2027-01-01'
+  statut: ouvert
+  essais: []
+- id: pt-028
+  exercice: topo-td3-ex06
+  matiere: topologie
+  question: Q2
+  point: 'Opérateur intégral contractant : trouver k plus petit que 1, indépendant de x ; vérifier les points où la borne vaut 1'
+  cree: '2027-01-01'
+  statut: ouvert
+  essais: []

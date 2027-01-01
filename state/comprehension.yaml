@@ -2708,7 +2708,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'Déf. juste ; R privé de 1 : suite et Cauchy justes, unicité de la limite oubliée ; argument complet ensuite juste sur ]0,1] avec 1/n'
-    maj: '2026-12-27'
+    - date: '2027-01-01'
+      source: annexe
+      verdict: juste
+      extrait: 'td3 ex5 Q1 : suite de Cauchy stationnaire car points distants de plus de 1'
+    maj: '2027-01-01'
     confusions:
     - date: '2026-12-26'
       texte: 'non complet : il faut montrer que la suite de Cauchy ne converge vers aucun point de l''espace, pas qu''elle tend vers un point du dehors'
@@ -2730,7 +2734,11 @@ notions:
       source: cours
       extrait: 'voit seul que x^n : convergence simple n''implique pas uniforme ; preuve de complétude seulement écoutée'
       verdict: partiel
-    maj: 2026-12-12
+    - date: '2027-01-01'
+      source: annexe
+      verdict: juste
+      extrait: 'td3 ex6 : C([0,1]) complet pour d infini car R complet'
+    maj: '2027-01-01'
   topo-n-0065:
     niveau: fragile
     vision: Utilise d(f(a), f(b)) ≤ k d(a, b) une fois la définition donnée.
@@ -2743,7 +2751,11 @@ notions:
       source: cours
       extrait: 'unicité : écrit d(a1,a2) ≤ k d(a1,a2) avec une indication, puis conclut'
       verdict: partiel
-    maj: 2026-12-12
+    - date: '2027-01-01'
+      source: annexe
+      verdict: juste
+      extrait: 'td3 ex6 Q1 : contre-exemple constant, Phi non contractante'
+    maj: '2027-01-01'
   topo-n-0067:
     niveau: fragile
     vision: 'X complet, f contractante de X dans X : f a un point fixe.'
@@ -2761,7 +2773,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'Énoncé juste à froid (complet non vide, contractante, unique) ; preuve : partait du point fixe ; après l''idée clé, refait triangle, somme, limite, unicité'
-    maj: '2026-12-27'
+    - date: '2027-01-01'
+      source: annexe
+      verdict: partiel
+      extrait: 'td3 ex6 Q3 juste (point fixe de Phi²) ; CC2 ex2 : conclut sans citer le théorème et confond F_y avec la réciproque'
+    maj: '2027-01-01'
     confusions:
     - date: '2026-12-26'
       texte: 'énoncé de Picard : complet (pas compact), non vide, et point fixe unique ; déjà oublié le 12/12'
@@ -3066,6 +3082,9 @@ notions:
     - date: '2026-12-25'
       texte: 'point d''accumulation : oublie qu''il peut être hors de A (0 pour ]0,1])'
       statut: ouverte
+    - date: '2027-01-01'
+      texte: X privé de {x} est toujours ouvert ; dense si et seulement si x n'est pas isolé (avait mélangé ouvert et dense)
+      statut: ouverte
     preuves:
     - date: '2026-12-24'
       source: annexe
@@ -3083,7 +3102,12 @@ notions:
       source: annexe
       verdict: partiel
       extrait: 'En passant : accumulation et adhérence = accumulation + isolés, justes ; ne savait pas si Q a des points isolés.'
-    maj: '2026-12-26'
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-td3-ex09
+      verdict: partiel
+      extrait: 'td3 ex9 : a dit que X privé de x n''est pas forcément ouvert (toujours ouvert ; dense seulement si x non isolé)'
+    maj: '2027-01-01'
   topo-n-0005:
     niveau: tenue
     vision: 'à froid : intersection quelconque et union finie de fermés, par De Morgan ; contre-exemple union des {x}, x dans ]0,1['
@@ -3621,6 +3645,30 @@ notions:
       verdict: partiel
       extrait: 'Ex10/Ex3 : arithmético-géométrique seul ; point fixe et pi=pi P lus dans la correction à l''ex10'
     maj: '2026-12-28'
+  topo-n-0070:
+    niveau: fragile
+    vision: 'td3 ex9 : Baire retrouvé après indice, puis bien utilisé (ouverts denses, famille dénombrable)'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2027-01-01'
+      source: annexe
+      verdict: partiel
+      extrait: 'td3 ex9 : Baire retrouvé après indice, puis bien utilisé (ouverts denses, famille dénombrable)'
+    maj: '2027-01-01'
+  topo-n-0069:
+    niveau: fragile
+    vision: 'td3 ex5 Q2 : inégalité stricte montrée sans constante plus petite que 1'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2027-01-01'
+      source: annexe
+      verdict: juste
+      extrait: 'td3 ex5 Q2 : inégalité stricte montrée sans constante plus petite que 1'
+    maj: '2027-01-01'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'
 - 'abandonne la méthode quand le résultat paraît absurde au lieu de revérifier la dernière étape ; demande la réponse pour finir un calcul : ne créditer que ce qui est écrit'
