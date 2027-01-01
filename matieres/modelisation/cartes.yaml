@@ -1345,6 +1345,7 @@
   tags: [prerequis-l1l2, theoreme]
 - id: ex-mod-td1-ex01
   exercice: mod-td1-ex01
+  relue: '2027-01-01'
   notion: mod-n-0002
   recto: |-
     <b>Exo mod-td1-ex01 : Fonctions génératrices des lois usuelles</b><br>
@@ -1369,18 +1370,19 @@
     <i>4) Géométrique</i> (\(q=1-p\)).<br>
     7. La loi est portée par \(\mathbb N^*\) : la somme commence à \(k=1\). On sort \(pz\) et on pose \(j=k-1\) :<br>
     \[\varphi_X(z)=\sum_{k\ge1}pq^{k-1}z^k=pz\sum_{j\ge0}(qz)^j.\]<br>
-    8. Série géométrique de raison \(qz\) : elle converge si et seulement si \(|qz|<1\), c'est-à-dire \(|z|<\frac1q\) (rayon \(R=\frac1q\ge1\), conforme à la Déf. : rayon \(\ge1\)). Alors \(\varphi_X(z)=\dfrac{pz}{1-qz}\) (somme d'une série géométrique).<br>
+    8. Série géométrique de raison \(qz\) : elle converge si et seulement si \(|qz|\lt 1\), c'est-à-dire \(|z|\lt \frac1q\) (rayon \(R=\frac1q\ge1\), conforme à la Déf. : rayon \(\ge1\)). Alors \(\varphi_X(z)=\dfrac{pz}{1-qz}\) (somme d'une série géométrique).<br>
     9. Cas \(p=1\) : \(q=0\), \(X=1\) p.s. et \(\varphi_X(z)=z\) pour tout \(z\in\mathbb R\).<br>
     <br>
     <b>Piège :</b> la loi géométrique est portée par \(\mathbb N^*\) (la somme commence à \(k=1\), d'où le facteur \(z\)) ; la formule de la géométrique n'est valable que sur \(]-\frac1q,\frac1q[\), pas sur \(\mathbb R\) ; en 2, c'est l'indépendance qui donne le produit.<br>
     <br>
-    <b>Coquilles / points d'attention :</b> Q2 : écrire « indépendantes » dès l'hypothèse ; écrire \(\mathbb E\big(\prod z^{X_i}\big)=\mathbb E\big(z^{\sum X_i}\big)\) (un produit, pas une somme) et conclure sur \(\varphi_Y\), pas \(\varphi_X\). Q4 : \(z=0\) convient (inégalité large \(0\le|z|\,q<1\)). Ne pas écrire « existe \(\iff z\in]-R,R[\) » : au bord, la série peut converger ; la bonne équivalence est la convergence absolue.
+    <b>Coquilles / points d'attention :</b> Q2 : écrire « indépendantes » dès l'hypothèse ; écrire \(\mathbb E\big(\prod z^{X_i}\big)=\mathbb E\big(z^{\sum X_i}\big)\) (un produit, pas une somme) et conclure sur \(\varphi_Y\), pas \(\varphi_X\). Q4 : \(z=0\) convient (inégalité large \(0\le|z|\,q\lt 1\)). Ne pas écrire « existe \(\iff z\in]-R,R[\) » : au bord, la série peut converger ; la bonne équivalence est la convergence absolue.
   source: 'Énoncé : modelisation/td/td1-galton-watson.pdf p.1 (Ex 1). Pas de corrigé officiel : vérifiée par Claude, à confirmer ; cohérent avec les cartes mod-a-002-*. Séance du 2026-11-11.'
   chapitre: 'Chapitre 1 - Modèle de Galton-Watson et séries génératrices'
   priorite: 1
   tags: [exercice]
 - id: ex-mod-td1-ex02
   exercice: mod-td1-ex02
+  relue: '2027-01-01'
   notion: mod-n-0005
   recto: |-
     <b>Exo mod-td1-ex02 : Espérance et variance par les fonctions génératrices</b><br>
@@ -1390,16 +1392,16 @@
     <b>Idée clé :</b> \(\mathbb E[X]=\varphi_X'(1)\), \(\mathrm{Var}(X)=\varphi_X''(1)+\varphi_X'(1)-\varphi_X'(1)^2\) (Prop. 1.3) : on dérive deux fois et on évalue en 1.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Outil (Prop. 1.3) : si \(\mathbb E[X^2]<+\infty\), \(\varphi_X\) est \(C^2\) sur \([0,1]\), \(\varphi_X'(1)=\mathbb E[X]\) et \(\varphi_X''(1)=\mathbb E[X(X-1)]=\mathbb E[X^2]-\mathbb E[X]\). D'où \(\mathrm{Var}(X)=\mathbb E[X^2]-\mathbb E[X]^2=\varphi_X''(1)+\varphi_X'(1)-\varphi_X'(1)^2\) (formule de König-Huygens). Hypothèse \(\mathbb E[X^2]<+\infty\) : ✓ pour les trois lois (binomiale bornée ; Poisson et géométrique : \(\varphi_X\) est \(C^2\) au voisinage de 1, car leur rayon est \(>1\), et Prop. 1.3 (ii)\(\Rightarrow\)(i)).<br>
+    1. Outil (Prop. 1.3) : si \(\mathbb E[X^2]\lt +\infty\), \(\varphi_X\) est \(C^2\) sur \([0,1]\), \(\varphi_X'(1)=\mathbb E[X]\) et \(\varphi_X''(1)=\mathbb E[X(X-1)]=\mathbb E[X^2]-\mathbb E[X]\). D'où \(\mathrm{Var}(X)=\mathbb E[X^2]-\mathbb E[X]^2=\varphi_X''(1)+\varphi_X'(1)-\varphi_X'(1)^2\) (formule de König-Huygens). Hypothèse \(\mathbb E[X^2]\lt +\infty\) : ✓ pour les trois lois (binomiale bornée ; Poisson et géométrique : \(\varphi_X\) est \(C^2\) au voisinage de 1, car leur rayon est \(\gt 1\), et Prop. 1.3 (ii)\(\Rightarrow\)(i)).<br>
     <i>Binomiale</i>, \(\varphi(z)=(pz+1-p)^n\) (ex. 1), polynôme.<br>
-    2. Dérivée de \(z\mapsto(az+b)^n\) : \(\varphi'(z)=np(pz+1-p)^{n-1}\), \(\varphi''(z)=n(n-1)p^2(pz+1-p)^{n-2}\).<br>
+    2. Dérivée de \(z\mapsto(az+b)^n\) : \(\varphi'(z)=np(pz+1-p)^{n-1}\), \(\varphi''(z)=n(n-1)p^2(pz+1-p)^{n-2}\) pour \(n\ge2\) (si \(n=1\), \(\varphi''=0\), et les formules en 1 restent vraies).<br>
     3. En \(z=1\), \(pz+1-p=1\) : \(\mathbb E[X]=\varphi'(1)=np\) et \(\varphi''(1)=n(n-1)p^2\) (Prop. 1.3).<br>
     4. \(\mathrm{Var}(X)=n(n-1)p^2+np-n^2p^2=np-np^2=np(1-p)\) (formule de l'étape 1).<br>
     <i>Poisson</i>, \(\varphi(z)=e^{\lambda(z-1)}\) (ex. 1), définie sur \(\mathbb R\).<br>
     5. \(\varphi'(z)=\lambda e^{\lambda(z-1)}\), \(\varphi''(z)=\lambda^2e^{\lambda(z-1)}\) ; en 1, \(e^0=1\) : \(\mathbb E[X]=\lambda\), \(\varphi''(1)=\lambda^2\) (Prop. 1.3).<br>
     6. \(\mathrm{Var}(X)=\lambda^2+\lambda-\lambda^2=\lambda\) (étape 1).<br>
     <i>Géométrique</i>, \(q=1-p\), \(\varphi(z)=\frac{pz}{1-qz}\) sur \(]-\frac1q,\frac1q[\) (ex. 1).<br>
-    7. \(1\in\,]-\frac1q,\frac1q[\) car \(q<1\) (cas \(p>0\)) : \(\varphi\) est dérivable en 1 (série entière dérivable sur son intervalle ouvert de convergence : Thm : dérivation terme à terme d'une série entière). Dérivée d'un quotient :<br>
+    7. Si \(p=1\), \(X=1\) p.s. : espérance 1, variance 0, conforme aux formules ci-dessous. Si \(0\lt p\lt 1\), \(1\in\,]-\frac1q,\frac1q[\) car \(0\lt q\lt 1\) : \(\varphi\) est dérivable en 1 (série entière dérivable sur son intervalle ouvert de convergence : Thm : dérivation terme à terme d'une série entière). Dérivée d'un quotient :<br>
     \[\varphi'(z)=\frac{p(1-qz)+pqz}{(1-qz)^2}=\frac p{(1-qz)^2},\qquad\varphi''(z)=\frac{2pq}{(1-qz)^3}.\]<br>
     8. En 1, \(1-q=p\) : \(\mathbb E[X]=\frac p{p^2}=\frac1p\) et \(\varphi''(1)=\frac{2pq}{p^3}=\frac{2q}{p^2}\) (Prop. 1.3).<br>
     9. Variance (étape 1), au dénominateur \(p^2\) :<br>
@@ -1414,6 +1416,7 @@
   tags: [exercice]
 - id: ex-mod-td1-ex03
   exercice: mod-td1-ex03
+  relue: '2027-01-01'
   notion: mod-n-0004
   recto: |-
     <b>Exo mod-td1-ex03 : Urne à quatre boules et score total</b><br>
@@ -1441,22 +1444,23 @@
   tags: [exercice]
 - id: ex-mod-td1-ex05
   exercice: mod-td1-ex05
+  relue: '2027-01-01'
   notion: mod-n-0011
   recto: |-
     <b>Exo mod-td1-ex05 : Espérance de Z_n dans un processus de Galton-Watson</b><br>
-    Soit \((Z_k)_{k\ge0}\) un processus de Galton-Watson (\(Z_0=1\), \(Z_{n+1}=\sum_{j=1}^{Z_n}X_{n,j}\), \(X_{i,j}\) i.i.d. à valeurs dans \(\mathbb N\)) tel que \(\mathbb E[Z_1]<+\infty\). Montrer, <b>en utilisant les fonctions génératrices</b>, que \(\mathbb E[Z_n]=\mathbb E[Z_1]^n\) pour tout \(n\ge1\).<br>
+    Soit \((Z_k)_{k\ge0}\) un processus de Galton-Watson (\(Z_0=1\), \(Z_{n+1}=\sum_{j=1}^{Z_n}X_{n,j}\), \(X_{i,j}\) i.i.d. à valeurs dans \(\mathbb N\)) tel que \(\mathbb E[Z_1]\lt +\infty\). Montrer, <b>en utilisant les fonctions génératrices</b>, que \(\mathbb E[Z_n]=\mathbb E[Z_1]^n\) pour tout \(n\ge1\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> \(\mathbb E[Z_n]=G_n'(1)\) (Prop. 1.3) et \(G_{n+1}=G_n\circ\varphi\) (Prop. 1.5) : on dérive la composée en 1, avec \(\varphi(1)=1\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Notations : \(\varphi\) est la f.g. commune des \(X_{i,j}\), \(G_n\) celle de \(Z_n\). \(Z_1=X_{0,1}\) (Déf. : processus de Galton-Watson), donc \(G_1=\varphi\) et \(m:=\mathbb E[Z_1]=\mathbb E[X_{0,1}]<+\infty\) (hypothèse).<br>
-    2. Prop. 1.3 avec \(p=1\), hypothèse \(\mathbb E[X_{0,1}]<+\infty\) ✓ : \(\varphi\) est \(C^1\) sur \([0,1]\) et \(\varphi'(1)=m\) (dérivée à gauche en 1).<br>
-    3. Récurrence sur \(n\ge1\), \(P(n)\) : « \(\mathbb E[Z_n]<+\infty\), \(G_n\) est \(C^1\) sur \([0,1]\) et \(G_n'(1)=\mathbb E[Z_n]=m^n\) ». \(P(1)\) : étape 2.<br>
+    1. Notations : \(\varphi\) est la f.g. commune des \(X_{i,j}\), \(G_n\) celle de \(Z_n\). \(Z_1=X_{0,1}\) (Déf. : processus de Galton-Watson), donc \(G_1=\varphi\) et \(m:=\mathbb E[Z_1]=\mathbb E[X_{0,1}]\lt +\infty\) (hypothèse).<br>
+    2. Prop. 1.3 avec \(p=1\), hypothèse \(\mathbb E[X_{0,1}]\lt +\infty\) ✓ : \(\varphi\) est \(C^1\) sur \([0,1]\) et \(\varphi'(1)=m\) (dérivée à gauche en 1).<br>
+    3. Récurrence sur \(n\ge1\), \(P(n)\) : « \(\mathbb E[Z_n]\lt +\infty\), \(G_n\) est \(C^1\) sur \([0,1]\) et \(G_n'(1)=\mathbb E[Z_n]=m^n\) ». \(P(1)\) : étape 2.<br>
     4. Hérédité. Prop. 1.5 : \(G_n=\varphi^{\circ n}\) sur \([0,1]\), donc \(G_{n+1}=G_n\circ\varphi\) sur \([0,1]\). De plus \(\varphi([0,1])\subset[0,1]\) (coefficients positifs de somme 1) et \(\varphi(1)=\sum_k\mathbb P(X=k)=1\).<br>
     5. Dérivée d'une composée de fonctions \(C^1\) sur \([0,1]\) (\(G_n\) par \(P(n)\), \(\varphi\) par l'étape 2), en 1 :<br>
     \[G_{n+1}'(1)=G_n'(\varphi(1))\cdot\varphi'(1)=G_n'(1)\cdot m=m^n\cdot m=m^{n+1}.\]<br>
-    6. \(G_{n+1}\) est \(C^1\) sur \([0,1]\), donc \(\mathbb E[Z_{n+1}]<+\infty\) et \(\mathbb E[Z_{n+1}]=G_{n+1}'(1)=m^{n+1}\) (Prop. 1.3, sens (ii)\(\Rightarrow\)(i), puis la formule) <i>(ajout : la finitude de \(\mathbb E[Z_{n+1}]\) est ce qui autorise la formule)</i>. \(P(n+1)\) est vraie : \(\mathbb E[Z_n]=\mathbb E[Z_1]^n\) pour tout \(n\ge1\) (c'est la Prop. 1.4 (1)).<br>
+    6. \(G_{n+1}\) est \(C^1\) sur \([0,1]\), donc \(\mathbb E[Z_{n+1}]\lt +\infty\) et \(\mathbb E[Z_{n+1}]=G_{n+1}'(1)=m^{n+1}\) (Prop. 1.3, sens (ii)\(\Rightarrow\)(i), puis la formule) <i>(ajout : la finitude de \(\mathbb E[Z_{n+1}]\) est ce qui autorise la formule)</i>. \(P(n+1)\) est vraie : \(\mathbb E[Z_n]=\mathbb E[Z_1]^n\) pour tout \(n\ge1\) (c'est la Prop. 1.4 (1)).<br>
     <br>
     <b>Piège :</b> la dérivée d'une composée n'est pas un produit de dérivées de facteurs, et la somme \(\sum_{j=1}^{Z_n}X_{n,j}\) a un nombre de termes aléatoire : on ne peut pas écrire un produit \(\prod_{i=1}^{Z_n}\varphi'\) ; c'est la composition \(G_n\circ\varphi\) qui gère cette borne aléatoire ; \(\varphi(1)=1\) est indispensable pour que \(G_n'(\varphi(1))=G_n'(1)\).<br>
     <br>
@@ -1467,6 +1471,7 @@
   tags: [exercice]
 - id: ex-mod-td1-ex06
   exercice: mod-td1-ex06
+  relue: '2027-01-01'
   notion: mod-n-0012
   recto: |-
     <b>Exo mod-td1-ex06 : Galton-Watson issu de N individus</b><br>
@@ -1477,12 +1482,13 @@
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer ; méthode des preuves de la Prop. 1.4 et de la Prop. 1.5 du cours)<br>
     <i>Espérance.</i><br>
-    1. \(Z_n\) est fonction de \((X_{i,j})_{i<n}\), donc indépendant de \((X_{n,j})_{j\ge1}\) (Rem. 1.1, qui vaut aussi avec \(Z_0=N\) déterministe). Sachant \(Z_n=k\), \(Z_{n+1}=\sum_{j=1}^kX_{n,j}\), somme de \(k\) v.a. d'espérance \(m\) : \(\mathbb E[Z_{n+1}\mathbf 1_{Z_n=k}]=\mathbb E\big[\sum_{j\le k}X_{n,j}\big]\mathbb P(Z_n=k)=km\,\mathbb P(Z_n=k)\) (indépendance ; linéarité).<br>
+    1. \(Z_n\) est fonction de \((X_{i,j})_{i\lt n}\), donc indépendant de \((X_{n,j})_{j\ge1}\) (Rem. 1.1, qui vaut aussi avec \(Z_0=N\) déterministe). Sachant \(Z_n=k\), \(Z_{n+1}=\sum_{j=1}^kX_{n,j}\), somme de \(k\) v.a. d'espérance \(m\) : \(\mathbb E[Z_{n+1}\mathbf 1_{Z_n=k}]=\mathbb E\big[\sum_{j\le k}X_{n,j}\big]\mathbb P(Z_n=k)=km\,\mathbb P(Z_n=k)\) (indépendance ; linéarité).<br>
     2. Les \(\{Z_n=k\}\), \(k\ge0\), forment un système complet : \(\mathbb E[Z_{n+1}]=\sum_{k\ge0}km\,\mathbb P(Z_n=k)=m\,\mathbb E[Z_n]\) (formule de l'espérance totale).<br>
     3. \(\mathbb E[Z_0]=N\) (hypothèse \(Z_0=N\)) ; par récurrence (suite géométrique) : \(\mathbb E[Z_n]=Nm^n\).<br>
     <i>Variance.</i><br>
-    4. Sachant \(Z_n=k\), \(\sum_{j\le k}X_{n,j}\) est une somme de \(k\) v.a. indépendantes : variance \(k\sigma^2\) (variance d'une somme de v.a. indépendantes), espérance \(km\), donc moment d'ordre 2 \(k\sigma^2+(km)^2\) (König-Huygens). En sommant contre \(\mathbb P(Z_n=k)\) (espérance totale, comme en 2) :<br>
+    4. Sachant \(Z_n=k\), \(\sum_{j\le k}X_{n,j}\) est une somme de \(k\) v.a. indépendantes : variance \(k\sigma^2\) (variance d'une somme de v.a. indépendantes), espérance \(km\), donc moment d'ordre 2 \(k\sigma^2+(km)^2\) (König-Huygens ; tout est fini, car \(X\) a un moment d'ordre 2). En sommant contre \(\mathbb P(Z_n=k)\) (espérance totale, comme en 2) :<br>
     \[\mathbb E[Z_{n+1}^2]=\sigma^2\,\mathbb E[Z_n]+m^2\,\mathbb E[Z_n^2].\]<br>
+    Comme \(\mathbb E[Z_0^2]=N^2\) est fini, on en déduit par récurrence que \(\mathbb E[Z_n^2]\lt +\infty\) pour tout \(n\) : la variance existe.<br>
     5. On retranche \(\mathbb E[Z_{n+1}]^2=m^2\mathbb E[Z_n]^2\) (étape 2) : \(\mathrm{Var}(Z_{n+1})=\sigma^2Nm^n+m^2\mathrm{Var}(Z_n)\) (étape 3), avec \(\mathrm{Var}(Z_0)=0\) (\(Z_0\) constant).<br>
     6. Récurrence : pour \(n\ge1\), \(\mathrm{Var}(Z_n)=N\sigma^2\sum_{k=n-1}^{2n-2}m^k\). Rang 1 : \(N\sigma^2m^0=N\sigma^2\) (étape 5 avec \(n=0\)). Hérédité (étape 5) :<br>
     \[N\sigma^2m^n+m^2N\sigma^2\sum_{k=n-1}^{2n-2}m^k=N\sigma^2\Big(m^n+\sum_{k=n+1}^{2n}m^k\Big)=N\sigma^2\sum_{k=n}^{2n}m^k.\]<br>
@@ -1502,6 +1508,7 @@
   tags: [exercice]
 - id: ex-mod-td1-ex07
   exercice: mod-td1-ex07
+  relue: '2027-01-01'
   notion: mod-n-0014
   recto: |-
     <b>Exo mod-td1-ex07 : Galton-Watson à loi géométrique, binomiale B(2,p) et B(3,p)</b><br>
@@ -1513,52 +1520,52 @@
     5. Mêmes questions avec une loi binomiale \(\mathcal B(3,p)\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \(Z_1\) a la loi de \(X\), et \(G_n=\varphi^{\circ n}\) (composition, jamais un produit). \(m=\varphi'(1)\) et \(\mathbb E[Z_n]=m^n\). Extinction : si \(m\le1\) (avec \(X\) non constante égale à 1), probabilité 1 ; si \(m>1\), plus petite racine dans \([0,1]\) de \(\varphi(s)=s\), où \(s=1\) est toujours racine : on factorise \((s-1)\).<br>
+    <b>Idée clé :</b> \(Z_1\) a la loi de \(X\), et \(G_n=\varphi^{\circ n}\) (composition, jamais un produit). \(m=\varphi'(1)\) et \(\mathbb E[Z_n]=m^n\). Extinction : si \(m\le1\) (avec \(X\) non constante égale à 1), probabilité 1 ; si \(m\gt 1\), plus petite racine dans \([0,1]\) de \(\varphi(s)=s\), où \(s=1\) est toujours racine : on factorise \((s-1)\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer ; formules recoupées numériquement en itérant \(\varphi\) depuis 0 et par la somme des probabilités de \(Z_2\))<br>
-    Outils : Prop. 1.5 (\(G_n=\varphi^{\circ n}\)), Prop. 1.4 (1) (\(\mathbb E[Z_n]=m^n\) si \(m<+\infty\)), Thm 1.1 (\(\mathbb P(E)\) = plus petite solution de \(\varphi(s)=s\) dans \([0,1]\)), Cor. 1.1 (2) (si \(m\le1\) et \(\mathbb P(X=1)<1\), \(\mathbb P(E)=1\)). On note \(q=1-p\).<br>
+    Outils : Prop. 1.5 (\(G_n=\varphi^{\circ n}\)), Prop. 1.4 (1) (\(\mathbb E[Z_n]=m^n\) si \(m\lt +\infty\)), Thm 1.1 (\(\mathbb P(E)\) = plus petite solution de \(\varphi(s)=s\) dans \([0,1]\)), Cor. 1.1 (2) (si \(m\le1\) et \(\mathbb P(X=1)\lt 1\), \(\mathbb P(E)=1\)). On note \(q=1-p\).<br>
     <b>1. Géométrique sur \(\mathbb N\).</b><br>
     1a. \(Z_0=1\), donc \(Z_1=X_{0,1}\) (Déf. : processus de Galton-Watson) : \(\mathbb P(Z_1=l)=p\,q^l\), \(l\ge0\).<br>
-    1b. Fonction génératrice (Déf. ; série géométrique de raison \(qs\), \(|qs|<1\) sur \([-1,1]\)) ; pas de facteur \(s\), car \(\mathbb P(X=0)=p\) :<br>
+    1b. Fonction génératrice (Déf. ; série géométrique de raison \(qs\), \(|qs|\lt 1\) sur \([-1,1]\)) ; pas de facteur \(s\), car \(\mathbb P(X=0)=p\) :<br>
     \[\varphi(s)=\sum_{l\ge0}p\,q^ls^l=\frac{p}{1-qs}.\]<br>
     1c. \(G_2=\varphi\circ\varphi\) (Prop. 1.5) :<br>
     \[G_2(s)=\frac{p}{1-q\frac{p}{1-qs}}=\frac{p(1-qs)}{(1-pq)-qs}.\]<br>
-    1d. On pose \(a=1-pq\), \(b=\frac qa\) (\(b<1\) car \(a-q=p^2>0\)), et on développe en série géométrique : \(G_2(s)=\frac pa(1-qs)\sum_{l\ge0}b^ls^l\). Les coefficients d'une série entière de rayon \(>0\) sont uniques (prérequis L1-L2 : unicité du développement en série entière ; c'est l'argument de la Prop. 1.1), et \(G_2(s)=\sum_l\mathbb P(Z_2=l)s^l\) (Déf. : fonction génératrice) : on lit la loi.<br>
+    1d. On pose \(a=1-pq\), \(b=\frac qa\) (\(b\lt 1\) car \(a-q=p^2\gt 0\)), et on développe en série géométrique (\(0\le bs\lt 1\) pour \(s\in[0,1]\)) : \(G_2(s)=\frac pa(1-qs)\sum_{l\ge0}b^ls^l\). Les coefficients d'une série entière de rayon \(\gt 0\) sont uniques (prérequis L1-L2 : unicité du développement en série entière ; c'est l'argument de la Prop. 1.1), et \(G_2(s)=\sum_l\mathbb P(Z_2=l)s^l\) (Déf. : fonction génératrice) : on lit la loi.<br>
     – \(\mathbb P(Z_2=0)=\frac pa=\frac{p}{1-pq}\) ;<br>
     – pour \(l\ge1\), \(\mathbb P(Z_2=l)=\frac pab^{l-1}(b-q)\), avec \(b-q=\frac{q(1-a)}a=\frac{pq^2}{a}\) :<br>
     \[\mathbb P(Z_2=l)=\frac{p^2q^2}{(1-pq)^2}\Big(\frac{q}{1-pq}\Big)^{l-1},\quad l\ge1.\]<br>
     1e. Ce n'est pas une géométrique : le terme en 0 est à part. Contrôle : la somme vaut \(\frac{p+q^2}{1-pq}=1\), car \(1-pq=p+q^2\).<br>
-    <b>2.</b> \(\varphi\) est dérivable en 1 (rayon \(\frac1q>1\)) et \(m=\varphi'(1)=\frac{pq}{(1-q)^2}=\frac qp\) (Prop. 1.3), fini. Prop. 1.4 (1), hypothèse \(X\) a un moment d'ordre 1 ✓ : \(\mathbb E[Z_n]=\big(\frac{1-p}{p}\big)^n\).<br>
+    <b>2.</b> \(\varphi\) est dérivable en 1 (rayon \(\frac1q\gt 1\)) et \(m=\varphi'(1)=\frac{pq}{(1-q)^2}=\frac qp\) (Prop. 1.3), fini. Prop. 1.4 (1), hypothèse \(X\) a un moment d'ordre 1 ✓ : \(\mathbb E[Z_n]=\big(\frac{1-p}{p}\big)^n\).<br>
     <b>3. Extinction.</b><br>
-    3a. \(m>1\iff q>p\iff p<\frac12\).<br>
-    3b. Si \(p\ge\frac12\) : Cor. 1.1 (2), hypothèses \(m\le1\) ✓, \(\mathbb P(X=1)=pq<1\) ✓ : \(\mathbb P(E)=1\).<br>
-    3c. Si \(p<\frac12\) : Thm 1.1. Sur \([0,1]\), \(1-qs>0\), donc<br>
+    3a. \(m\gt 1\iff q\gt p\iff p\lt \frac12\).<br>
+    3b. Si \(p\ge\frac12\) : Cor. 1.1 (2), hypothèses \(m\le1\) ✓, \(\mathbb P(X=1)=pq\lt 1\) ✓ : \(\mathbb P(E)=1\).<br>
+    3c. Si \(p\lt \frac12\) : Thm 1.1. Sur \([0,1]\), \(1-qs\gt 0\), donc<br>
     \[\frac{p}{1-qs}=s\iff qs^2-s+p=0.\]<br>
-    3d. \(s=1\) est racine (\(\varphi(1)=1\) ; ici \(q-1+p=0\)). On factorise, avec \(p+q=1\) : \(qs^2-s+p=(s-1)(qs-p)\). Racines \(1\) et \(\frac pq\) ; pour \(p<\frac12\), \(\frac pq<1\) : c'est la plus petite dans \([0,1]\).<br>
-    \[\mathbb P(\text{extinction})=\begin{cases}\frac{p}{1-p}&p<\frac12\\1&p\ge\frac12\end{cases}\]<br>
+    3d. \(s=1\) est racine (\(\varphi(1)=1\) ; ici \(q-1+p=0\)). On factorise, avec \(p+q=1\) : \(qs^2-s+p=(s-1)(qs-p)\). Racines \(1\) et \(\frac pq\) ; pour \(p\lt \frac12\), \(\frac pq\lt 1\) : c'est la plus petite dans \([0,1]\).<br>
+    \[\mathbb P(\text{extinction})=\begin{cases}\frac{p}{1-p}&p\lt \frac12\\1&p\ge\frac12\end{cases}\]<br>
     3e. Contrôles : raccord en \(p=\frac12\). Pour \(p=\frac13\), la probabilité vaut \(\frac12\), et \(\mathbb P(Z_2=0)=\frac37\approx0{,}43\) reste en dessous (\(\mathbb P(Z_n=0)=\varphi^{\circ n}(0)\) croît vers \(\mathbb P(E)\)).<br>
     <b>4. \(\mathcal B(2,p)\).</b> \(\varphi(s)=(q+ps)^2\) (Exemple : loi binomiale), \(m=\varphi'(1)=2p\) (Prop. 1.3).<br>
     4a. \(Z_1=X_{0,1}\sim\mathcal B(2,p)\) : \(\mathbb P(Z_1=k)=\binom2kp^kq^{2-k}\), \(k=0,1,2\).<br>
     4b. \(G_2(s)=\big(q+p(q+ps)^2\big)^2=(A+Bs+Cs^2)^2\) (Prop. 1.5), avec \(A=q+pq^2\), \(B=2p^2q\), \(C=p^3\). Les coefficients, donc les \(\mathbb P(Z_2=k)\) de \(k=0\) à \(4\) (unicité des coefficients) : \(A^2\), \(2AB\), \(B^2+2AC\), \(2BC\), \(C^2\). Contrôle : \(A+B+C=q+p(q+p)^2=1\).<br>
     4c. \(\mathbb E[Z_n]=(2p)^n\) (Prop. 1.4 (1) ; hypothèse : moment d'ordre 1 fini ✓, car \(X\in\{0,1,2\}\) est bornée).<br>
-    4d. \(m>1\iff p>\frac12\). Si \(p\le\frac12\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=2pq<1\) ✓ (vaut \(\frac12\) en \(p=\frac12\)) : \(\mathbb P(E)=1\).<br>
-    4e. Si \(p>\frac12\) (Thm 1.1) : \((q+ps)^2=s\iff p^2s^2+(2pq-1)s+q^2=0\iff(s-1)(p^2s-q^2)=0\) (car \(2pq-1=-(p^2+q^2)\), puisque \((p+q)^2=1\)). Racines \(1\) et \(\frac{q^2}{p^2}<1\) (car \(q<p\)) :<br>
-    \[\mathbb P(\text{extinction})=\begin{cases}\big(\frac{1-p}{p}\big)^2&p>\frac12\\1&p\le\frac12\end{cases}\]<br>
+    4d. \(m\gt 1\iff p\gt \frac12\). Si \(p\le\frac12\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=2pq\lt 1\) ✓ (vaut \(\frac12\) en \(p=\frac12\)) : \(\mathbb P(E)=1\).<br>
+    4e. Si \(p\gt \frac12\) (Thm 1.1) : \((q+ps)^2=s\iff p^2s^2+(2pq-1)s+q^2=0\iff(s-1)(p^2s-q^2)=0\) (car \(2pq-1=-(p^2+q^2)\), puisque \((p+q)^2=1\)). Racines \(1\) et \(\frac{q^2}{p^2}\lt 1\) (car \(q\lt p\)) :<br>
+    \[\mathbb P(\text{extinction})=\begin{cases}\big(\frac{1-p}{p}\big)^2&p\gt \frac12\\1&p\le\frac12\end{cases}\]<br>
     <b>5. \(\mathcal B(3,p)\).</b> \(\varphi(s)=(q+ps)^3\), \(m=3p\) (Prop. 1.3).<br>
     5a. \(Z_1\sim\mathcal B(3,p)\). \(G_2(s)=\big(q+p(q+ps)^3\big)^3=(A+Bs+Cs^2+Ds^3)^3\) (Prop. 1.5), \(A=q+pq^3\), \(B=3p^2q^2\), \(C=3p^3q\), \(D=p^4\). La loi de \(Z_2\) (valeurs \(0\) à \(9\)) est donnée par les coefficients (formule du multinôme) :<br>
     \[\mathbb P(Z_2=k)=\sum_{\substack{a+b+c+d=3\\ b+2c+3d=k}}\frac{3!}{a!\,b!\,c!\,d!}A^aB^bC^cD^d,\]<br>
     par exemple \(\mathbb P(Z_2=0)=A^3\), \(\mathbb P(Z_2=1)=3A^2B\) et \(\mathbb P(Z_2=9)=D^3=p^{12}\).<br>
     5b. \(\mathbb E[Z_n]=(3p)^n\) (Prop. 1.4 (1) ; moment d'ordre 1 fini ✓, \(X\in\{0,\dots,3\}\) bornée).<br>
-    5c. \(m>1\iff p>\frac13\). Si \(p\le\frac13\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=3pq^2<1\) ✓ (le maximum de \(p\mapsto3p(1-p)^2\) sur \([0,1]\) est \(\frac49\), atteint en \(p=\frac13\)) : \(\mathbb P(E)=1\).<br>
-    5d. Si \(p>\frac13\) (Thm 1.1) : on développe \((q+ps)^3=s\) et on factorise \((s-1)\) (coefficient en \(s\) vérifié avec \((p+q)^3=1\)) :<br>
+    5c. \(m\gt 1\iff p\gt \frac13\). Si \(p\le\frac13\) : Cor. 1.1 (2), \(m\le1\) ✓, \(\mathbb P(X=1)=3pq^2\lt 1\) ✓ (le maximum de \(p\mapsto3p(1-p)^2\) sur \([0,1]\) est \(\frac49\), atteint en \(p=\frac13\)) : \(\mathbb P(E)=1\).<br>
+    5d. Si \(p\gt \frac13\) (Thm 1.1) : on développe \((q+ps)^3=s\) et on factorise \((s-1)\) (coefficient en \(s\) vérifié avec \((p+q)^3=1\)) :<br>
     \[p^3s^3+3p^2qs^2+(3pq^2-1)s+q^3=0\iff(s-1)\big(p^3s^2+p^2(p+3q)s-q^3\big)=0.\]<br>
     5e. Le facteur de degré 2 a pour discriminant \(\Delta=p^3(4-3p)\) (avec \(p+3q=3-2p\)). Ses racines :<br>
     \[s_\pm=\frac{-p(3-2p)\pm\sqrt{p(4-3p)}}{2p^2}.\]<br>
-    5f. Le produit des racines vaut \(-\frac{q^3}{p^3}<0\) : \(s_-<0\) est hors de \([0,1]\), et \(s_+>0\). Le trinôme \(R(s)=p^3s^2+p^2(3-2p)s-q^3\) a un coefficient dominant \(>0\), donc il est \(<0\) entre ses racines et \(>0\) au-delà de \(s_+\) ; et \(R(1)=p^3+3p^2-2p^3-(1-p)^3=3p-1\). Donc \(s_+<1\iff R(1)>0\iff p>\frac13\). Donc<br>
-    \[\mathbb P(\text{extinction})=\begin{cases}\dfrac{-p(3-2p)+\sqrt{p(4-3p)}}{2p^2}&p>\frac13\\[2mm]1&p\le\frac13\end{cases}\]<br>
+    5f. Le produit des racines vaut \(-\frac{q^3}{p^3}\lt 0\) : \(s_-\lt 0\) est hors de \([0,1]\), et \(s_+\gt 0\). Le trinôme \(R(s)=p^3s^2+p^2(3-2p)s-q^3\) a un coefficient dominant \(\gt 0\), donc il est \(\lt 0\) entre ses racines et \(\gt 0\) au-delà de \(s_+\) ; et \(R(1)=p^3+3p^2-2p^3-(1-p)^3=3p-1\). Donc \(s_+\lt 1\iff R(1)\gt 0\iff p\gt \frac13\). Donc<br>
+    \[\mathbb P(\text{extinction})=\begin{cases}\dfrac{-p(3-2p)+\sqrt{p(4-3p)}}{2p^2}&p\gt \frac13\\[2mm]1&p\le\frac13\end{cases}\]<br>
     5g. Contrôles : en \(p=\frac13\), \(s_+=1\) (raccord). En \(p=\frac12\), \(s_+=\sqrt5-2\approx0{,}236\), et \((q+ps_+)^3=s_+\) (testé).<br>
     <br>
-    <b>Piège :</b> la géométrique « sur \(\mathbb N\) » (\(\mathbb P(X=l)=pq^l\), \(l\ge0\)) a pour fonction génératrice \(\frac{p}{1-qs}\), et non \(\frac{ps}{1-qs}\), qui est celle de la géométrique sur \(\mathbb N^*\). Test immédiat : \(\varphi(0)=\mathbb P(X=0)\) et \(\varphi(1)=1\). Autre piège : \(G_2=\varphi\circ\varphi\), pas \(\varphi\cdot\varphi\). Et dans les trois cas, séparer le cas \(m\le1\) (probabilité 1) du cas \(m>1\), puis factoriser \((s-1)\) dans l'équation \(\varphi(s)=s\).<br>
+    <b>Piège :</b> la géométrique « sur \(\mathbb N\) » (\(\mathbb P(X=l)=pq^l\), \(l\ge0\)) a pour fonction génératrice \(\frac{p}{1-qs}\), et non \(\frac{ps}{1-qs}\), qui est celle de la géométrique sur \(\mathbb N^*\). Test immédiat : \(\varphi(0)=\mathbb P(X=0)\) et \(\varphi(1)=1\). Autre piège : \(G_2=\varphi\circ\varphi\), pas \(\varphi\cdot\varphi\). Et dans les trois cas, séparer le cas \(m\le1\) (probabilité 1) du cas \(m\gt 1\), puis factoriser \((s-1)\) dans l'équation \(\varphi(s)=s\).<br>
     <br>
     <b>Coquilles / points d'attention :</b> (séance du 02/12/2026, d'après ses messages ; rédaction non relue) a d'abord pris \(\varphi(s)=\frac{ps}{1-qs}\) (convention de la géométrique sur \(\mathbb N^*\)) au lieu de \(\frac{p}{1-qs}\). La question 3 a été faite avec aide : méthode du théorème 1.1 donnée, puis solution complète. Les binomiales (questions 4 et 5) n'ont pas été rédigées ce soir ; il dit avoir compris la méthode (disjonction de cas, puis polynôme dont on factorise \(s-1\)).
   source: 'Énoncé : modelisation/td/td1-galton-watson.pdf p.2 (Ex 7). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Carte créée le 2026-12-02 pour un exercice fait le 2026-12-02.'
@@ -1567,6 +1574,7 @@
   tags: [exercice]
 - id: ex-mod-td1-ex08
   exercice: mod-td1-ex08
+  relue: '2027-01-01'
   notion: mod-n-0015
   recto: |-
     <b>Exo mod-td1-ex08 : Population de baleines</b><br>
@@ -1581,10 +1589,10 @@
     1. Modèle : on suppose les baleines indépendantes entre elles et d'une année à l'autre, et \(Z_0=1\) (hypothèses de modélisation) ; \(Z_n\), nombre de femelles l'année \(n\), est alors un processus de Galton-Watson (Déf. : processus de Galton-Watson).<br>
     2. Loi de \(X\) (mort et enfantement indépendants, hypothèse de l'énoncé) : \(\mathbb P(X=0)=p\), \(\mathbb P(X=1)=(1-p)(1-\mu)\), \(\mathbb P(X=2)=(1-p)\mu\).<br>
     3. \(m=\mathbb E[X]=(1-p)(1-\mu)+2(1-p)\mu=(1-p)(1+\mu)\).<br>
-    4. Question 1. Cor. 1.1 : si \(m\le1\) et \(\mathbb P(X=1)<1\), extinction presque sûre (point 2) ; si \(m>1\), \(\mathbb P(E)<1\) (point 1) ; si \(X=1\) p.s., \(\mathbb P(E)=0\) (point 3). L'extinction n'est donc pas certaine si et seulement si \(m>1\) ou \(X=1\) p.s., c'est-à-dire \((1-p)(1+\mu)>1\), ou \(p=\mu=0\).<br>
+    4. Question 1. Cor. 1.1 : si \(m\le1\) et \(\mathbb P(X=1)\lt 1\), extinction presque sûre (point 2) ; si \(m\gt 1\), \(\mathbb P(E)\lt 1\) (point 1) ; si \(X=1\) p.s., \(\mathbb P(E)=0\) (point 3). L'extinction n'est donc pas certaine si et seulement si \(m\gt 1\) ou \(X=1\) p.s., c'est-à-dire \((1-p)(1+\mu)\gt 1\), ou \(p=\mu=0\).<br>
     5. Question 2 (Thm 1.1 : \(\mathbb P(E)\) est la plus petite solution de \(\varphi(s)=s\) dans \([0,1]\)). \(\varphi(s)=p+(1-p)(1-\mu)s+(1-p)\mu s^2\) (Déf. : fonction génératrice). Comme \(\varphi(1)=1\), on factorise \(s-1\) (coefficient en \(s\) : \((1-p)(1-\mu)-1=-p-(1-p)\mu\)) :<br>
     \[\varphi(s)-s=(s-1)\big((1-p)\mu s-p\big).\]<br>
-    6. Racines \(1\) et \(\frac{p}{\mu(1-p)}\). Si \(m>1\), alors \((1-p)+(1-p)\mu>1\), soit \((1-p)\mu>p\), donc la seconde racine est dans \([0,1[\) : c'est la plus petite (Thm 1.1).<br>
+    6. Si \(m\gt 1\), alors \((1-p)+(1-p)\mu\gt 1\), soit \((1-p)\mu\gt p\ge0\) : on peut diviser par \((1-p)\mu\ne0\). Les racines sont \(1\) et \(\frac{p}{\mu(1-p)}\), et la seconde est dans \([0,1[\) : c'est la plus petite (Thm 1.1).<br>
     \[\mathbb P(\text{extinction})=\frac{p}{\mu(1-p)}.\]<br>
     7. Si \(p=\mu=0\) : chaque baleine a exactement un descendant, probabilité d'extinction \(0\) (Cor. 1.1 (3)).<br>
     <br>
@@ -1596,6 +1604,7 @@
   tags: [exercice]
 - id: ex-mod-td2-ex01
   exercice: mod-td2-ex01
+  relue: '2027-01-01'
   notion: mod-n-0020
   recto: |-
     <b>Exo mod-td2-ex01 : Matrice markovienne à paramètres</b><br>
@@ -1605,7 +1614,7 @@
   verso: |-
     <b>Idée clé :</b> une matrice markovienne a des coefficients positifs et la somme de chaque ligne vaut \(1\).<br>
     <br>
-    <b>Correction :</b> (pas de corrigé officiel ; méthode des notes de TD du 21/10/2026 ; vérifiée par Claude, à confirmer)<br>
+    <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé ; méthode des notes de TD du 21/10/2026 ; vérifiée par Claude, à confirmer)<br>
     1. Déf. 2.1 (matrice markovienne) : \(P(x,y)\ge0\) pour tous \(x,y\), et \(\sum_yP(x,y)=1\) pour tout \(x\).<br>
     2. Ligne 1 : \(0{,}5+0{,}1+a=1\), donc \(a=0{,}4\) (somme de la ligne égale à 1).<br>
     3. Ligne 2 : \(b+0{,}2+0{,}4=1\), donc \(b=0{,}4\).<br>
@@ -1614,16 +1623,17 @@
     <br>
     <b>Piège :</b> sommer les colonnes au lieu des lignes, oublier de vérifier la positivité.<br>
     <b>Coquilles / points d'attention :</b> aucune relevée (rédaction non reçue).
-  source: 'Énoncé : modelisation/td/td2-markov.pdf p.1 (Ex 1). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
+  source: 'Énoncé : modelisation/td/td2-markov.pdf p.1 (Ex 1). Corrigé officiel : modelisation/td/td2-markov-corrige.pdf p.1, absent de ce PC, non comparé ; solution vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
   priorite: 1
   tags: [exercice]
 - id: ex-mod-td2-ex02
   exercice: mod-td2-ex02
+  relue: '2027-01-01'
   notion: mod-n-0028
   recto: |-
     <b>Exo mod-td2-ex02 : Loi de \(X_n\) pour une chaîne à deux états</b><br>
-    \((X_n)\) est une chaîne de Markov sur \(E=\{1,2\}\) avec \(\mathbb P(X_1=j\mid X_0=i)=p_{ij}\). La loi initiale est \(\mu_0=(a,b)\), et \(P=(p_{ij})\).<br>
+    \((X_n)\) est une chaîne de Markov sur \(E=\{1,2\}\) avec \(\mathbb P(X_1=j\mid X_0=i)=p_{ij}\). La loi initiale est \(\mu_0=(a,b)\), c'est-à-dire \(\mathbb P(X_0=1)=a\), \(\mathbb P(X_0=2)=b\), et \(P=(p_{ij})\).<br>
     1. Donner la loi de \(X_1\).<br>
     2. On note \(\mu_n=(a_n,b_n)\) la loi de \(X_n\). Donner une récurrence pour \(a_n\) et \(b_n\).<br>
     3. Montrer par récurrence que \(\mu_n=\mu_0P^n\).<br>
@@ -1631,25 +1641,26 @@
   verso: |-
     <b>Idée clé :</b> probabilités totales sur le système complet \(\{X_n=1\},\{X_n=2\}\), puis homogénéité : \(\mu_{n+1}=\mu_nP\), et par récurrence \(\mu_n=\mu_0P^n\).<br>
     <br>
-    <b>Correction :</b> (pas de corrigé officiel ; méthode des notes de TD du 21/10/2026 ; vérifiée par Claude, à confirmer)<br>
+    <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé ; méthode des notes de TD du 21/10/2026 ; vérifiée par Claude, à confirmer)<br>
     1. Formule des probabilités totales sur le système complet \(\{X_0=1\},\{X_0=2\}\) (si un \(\mathbb P(X_0=i)\) est nul, le terme correspondant vaut 0), avec \(\mathbb P(X_1=j\mid X_0=i)=p_{ij}\) (hypothèse) :<br>
     \[\mathbb P(X_1=1)=\mathbb P(X_1=1\mid X_0=1)\mathbb P(X_0=1)+\mathbb P(X_1=1\mid X_0=2)\mathbb P(X_0=2)=p_{11}a+p_{21}b,\]<br>
     \[\mathbb P(X_1=2)=p_{12}a+p_{22}b.\]<br>
     Autrement dit \(\mu_1=\mu_0P\) (produit ligne par matrice).<br>
     2. Même calcul sur le système complet \(\{X_n=1\},\{X_n=2\}\), avec \(\mathbb P(X_{n+1}=j\mid X_n=i)=\mathbb P(X_1=j\mid X_0=i)=p_{ij}\) (Déf. 2.3 : la chaîne est homogène) :<br>
     \[a_{n+1}=p_{11}a_n+p_{21}b_n,\qquad b_{n+1}=p_{12}a_n+p_{22}b_n,\]<br>
-    soit \(\mu_{n+1}=(a_{n+1},b_{n+1})=(a_n,b_n)\begin{pmatrix}p_{11}&p_{12}\p_{21}&p_{22}\end{pmatrix}=\mu_nP\).<br>
+    soit \(\mu_{n+1}=(a_{n+1},b_{n+1})=(a_n,b_n)\begin{pmatrix}p_{11}&p_{12}\\p_{21}&p_{22}\end{pmatrix}=\mu_nP\).<br>
     3. Récurrence, \(H(n)\) : \(\mu_n=\mu_0P^n\). Initialisation : \(\mu_0P^0=\mu_0I=\mu_0\) (\(P^0=I\)).<br>
     4. Hérédité : si \(H(n)\), alors \(\mu_{n+1}=\mu_nP=(\mu_0P^n)P=\mu_0P^{n+1}\) (étape 2 ; associativité du produit matriciel). C'est le Thm 2.4 (1).<br>
     <br>
     <b>Piège :</b> \(\mu\) est un vecteur ligne, placé à gauche ; \(P^n\) est la puissance de la matrice, pas celle des coefficients.<br>
     <b>Coquilles / points d'attention :</b> en Q2, ne pas utiliser \(\mu_n=\mu_0P^n\) : c'est ce qu'on démontre en Q3. La récurrence vient des probabilités totales.
-  source: 'Énoncé : modelisation/td/td2-markov.pdf p.1 (Ex 2). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
+  source: 'Énoncé : modelisation/td/td2-markov.pdf p.1 (Ex 2). Corrigé officiel : modelisation/td/td2-markov-corrige.pdf p.1, absent de ce PC, non comparé ; solution vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
   priorite: 1
   tags: [exercice]
 - id: ex-mod-td2-ex04
   exercice: mod-td2-ex04
+  relue: '2027-01-01'
   notion: mod-n-0033
   recto: |-
     <b>Exo mod-td2-ex04 : Chaîne à 7 états</b><br>
@@ -1660,52 +1671,54 @@
   verso: |-
     <b>Idée clé :</b> lire le graphe sur les lignes de \(Q\), puis découper en classes ; un état est récurrent si tout état qu'il atteint le ramène à lui (Déf. 2.6). Probabilités à 2 pas : \(Q^2(x,y)=\sum_zQ(x,z)Q(z,y)\).<br>
     <br>
-    <b>Correction :</b> (pas de corrigé officiel ; questions 1 et 2 comme dans les notes de TD du 21/10/2026 ; vérifiée par Claude, à confirmer)<br>
-    1. Graphe (Déf. : graphe de transition, flèche \(x\to y\) si \(Q(x,y)>0\), poids lus sur la ligne de départ) : \(1\to1,2,4\) ; \(2\to1,7\) ; \(3\to3,5\) ; \(4\to1,7\) ; \(5\to2,3,6\) ; \(6\to6\) ; \(7\to4\).<br>
+    <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé ; questions 1 et 2 comme dans les notes de TD du 21/10/2026 ; vérifiée par Claude, à confirmer)<br>
+    1. Graphe (Déf. : graphe de transition, flèche \(x\to y\) si \(Q(x,y)\gt 0\), poids entre parenthèses, lus sur la ligne de départ) : \(1\to1\,(\frac12),\ 2\,(\frac14),\ 4\,(\frac14)\) ; \(2\to1\,(\frac12),\ 7\,(\frac12)\) ; \(3\to3\,(\frac18),\ 5\,(\frac78)\) ; \(4\to1\,(\frac14),\ 7\,(\frac34)\) ; \(5\to2\,(\frac19),\ 3\,(\frac79),\ 6\,(\frac19)\) ; \(6\to6\,(1)\) ; \(7\to4\,(1)\).<br>
     2. \(\{1,2,4,7\}\) : \(1\to2\to7\to4\to1\) (Déf. 2.4 : accessibilité par un chemin), donc ces quatre états communiquent ; et aucune flèche ne sort de \(\{1,2,4,7\}\) (étape 1). Tout état atteint depuis l'un d'eux est donc dans \(\{1,2,4,7\}\) et y ramène : ils sont récurrents (Déf. 2.6), et forment une classe récurrente (Lemme 2.2 (2, 3)).<br>
     3. \(\{6\}\) : \(Q(6,6)=1\), état absorbant (Déf. 2.10) ; le seul état atteint depuis 6 est 6 : récurrent (Déf. 2.6), classe récurrente.<br>
-    4. \(\{3,5\}\) : \(3\to5\) et \(5\to3\), mais \(5\to6\) et \(6\not\to5\) (étape 3) : 5 est transitoire (Déf. 2.6 : il existe \(y\) avec \(5\to y\), \(y\not\to5\)) ; de même \(3\to5\to6\) et \(6\not\to3\) : 3 est transitoire. <i>(Lemme 2.2 (1) le confirme : un état récurrent ne mène qu'à des états récurrents.)</i><br>
+    4. \(\{3,5\}\) : \(3\to5\) et \(5\to3\), mais \(5\to6\) et \(6\not\to5\) (étape 3) : 5 est transitoire (Déf. 2.6 : il existe \(y\) avec \(5\to y\), \(y\not\to5\)) ; de même \(3\to5\to6\) et \(6\not\to3\) : 3 est transitoire. Comme \(3\to5\) et \(5\to3\), \(\{3,5\}\) est la classe des états transitoires. <i>(Lemme 2.2 (1) le confirme : un état récurrent ne mène qu'à des états récurrents.)</i><br>
     5. La chaîne n'est pas irréductible : il y a des états transitoires et deux classes récurrentes (Rem. : irréductibilité, états transitoires et classes récurrentes ; Déf. 2.5 : par exemple \(6\not\to1\)).<br>
-    6. Thm 2.4 (2) avec \(n=0\), \(k=2\) (sous \(\mathbb P_x\), \(X_0=x\), donc \(\mathbb P_x(X_0=x)=1>0\) ✓) : \(\mathbb P_x(X_2=y)=Q^2(x,y)=\sum_zQ(x,z)Q(z,y)\) ; on somme sur les chemins de longueur 2 (états intermédiaires \(z\) avec \(Q(x,z)Q(z,y)>0\)) :<br>
+    6. Thm 2.4 (2) avec \(n=0\), \(k=2\) (sous \(\mathbb P_x\), \(X_0=x\), donc \(\mathbb P_x(X_0=x)=1\gt 0\) ✓) : \(\mathbb P_x(X_2=y)=Q^2(x,y)=\sum_zQ(x,z)Q(z,y)\) ; on somme sur les chemins de longueur 2 (états intermédiaires \(z\) avec \(Q(x,z)Q(z,y)\gt 0\)) :<br>
     \[\mathbb P_3(X_2=6)=Q(3,3)Q(3,6)+Q(3,5)Q(5,6)=\frac18\cdot0+\frac78\cdot\frac19=\frac7{72}.\]<br>
     \[\mathbb P_1(X_2=7)=Q(1,1)Q(1,7)+Q(1,2)Q(2,7)+Q(1,4)Q(4,7)=0+\frac14\cdot\frac12+\frac14\cdot\frac34=\frac5{16}.\]<br>
     <br>
     <b>Piège :</b> il y a deux classes récurrentes distinctes.<br>
     <b>Coquilles / points d'attention :</b> a répondu « tous récurrents sauf 5 et 3 » : écrire les classes, ce sont elles qui justifient.
-  source: 'Énoncé : modelisation/td/td2-markov.pdf p.1-2 (Ex 4). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
+  source: 'Énoncé : modelisation/td/td2-markov.pdf p.1-2 (Ex 4). Corrigé officiel : modelisation/td/td2-markov-corrige.pdf p.3, absent de ce PC, non comparé ; solution vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
   priorite: 1
   tags: [exercice]
 - id: ex-mod-td2-ex11
   exercice: mod-td2-ex11
+  relue: '2027-01-01'
   notion: mod-n-0039
   recto: |-
     <b>Exo mod-td2-ex11 : Processus de vie et de mort fini</b><br>
-    Soit \(0\lt p\lt1\). Chaîne sur \(\{0,\dots,N\}\) : en \(0\), il se crée un individu avec probabilité \(p\) ; en \(N\), l'un d'eux meurt avec probabilité \(1-p\) ; en \(k\) (\(0\lt k\lt N\)), naissance avec probabilité \(p\), mort avec probabilité \(1-p\).<br>
+    Soient \(N\ge1\) et \(0\lt p\lt1\). Chaîne sur \(\{0,\dots,N\}\) : en \(0\), il se crée un individu avec probabilité \(p\) ; en \(N\), l'un d'eux meurt avec probabilité \(1-p\) ; en \(k\) (\(0\lt k\lt N\)), naissance avec probabilité \(p\), mort avec probabilité \(1-p\).<br>
     1. Diagramme. 2. Matrice de transition. 3. Mesure invariante et comportement asymptotique. 4. Cas \(p\) très petit, \(p\) proche de \(1\), \(p=\frac12\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> chaîne en ligne : à l'équilibre, flux montant = flux descendant, \(\pi(k)\,p=\pi(k+1)(1-p)\), d'où \(\pi(k)\propto r^k\) avec \(r=\frac p{1-p}\).<br>
     <br>
-    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Diagramme (Déf. : graphe de transition) : de \(k\) vers \(k+1\) avec poids \(p\) (\(k<N\)), de \(k\) vers \(k-1\) avec poids \(1-p\) (\(k>0\)), boucle en \(0\) (poids \(1-p\) : pas de mort possible) et en \(N\) (poids \(p\) : pas de naissance possible).<br>
-    2. Matrice : \(P(k,k+1)=p\) (\(k<N\)), \(P(k,k-1)=1-p\) (\(k>0\)), \(P(0,0)=1-p\), \(P(N,N)=p\), le reste nul. Coefficients \(\ge0\) et chaque ligne de somme \(p+(1-p)=1\) : matrice markovienne (Déf. 2.1).<br>
-    3. Irréductible (Déf. 2.5) : \(0<p<1\) (hypothèse), donc \(P(k,k+1)=p>0\) pour \(k<N\) et \(P(k,k-1)=1-p>0\) pour \(k>0\) ; le chemin \(0\to1\to\dots\to N\) et le chemin retour \(N\to N-1\to\dots\to0\) relient tous les états : tout état est accessible depuis tout état (Déf. 2.4). Thm 2.6, hypothèse \(P\) irréductible ✓ : une unique probabilité invariante \(\pi\), avec \(\pi(k)>0\).<br>
+    <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé : vérifiée par Claude, à confirmer)<br>
+    1. Diagramme (Déf. : graphe de transition) : de \(k\) vers \(k+1\) avec poids \(p\) (\(k\lt N\)), de \(k\) vers \(k-1\) avec poids \(1-p\) (\(k\gt 0\)), boucle en \(0\) (poids \(1-p\) : pas de mort possible) et en \(N\) (poids \(p\) : pas de naissance possible).<br>
+    2. Matrice : \(P(k,k+1)=p\) (\(k\lt N\)), \(P(k,k-1)=1-p\) (\(k\gt 0\)), \(P(0,0)=1-p\), \(P(N,N)=p\), le reste nul. Coefficients \(\ge0\) et chaque ligne de somme \(p+(1-p)=1\) : matrice markovienne (Déf. 2.1).<br>
+    3. Irréductible (Déf. 2.5) : \(0\lt p\lt 1\) (hypothèse), donc \(P(k,k+1)=p\gt 0\) pour \(k\lt N\) et \(P(k,k-1)=1-p\gt 0\) pour \(k\gt 0\) ; le chemin \(0\to1\to\dots\to N\) et le chemin retour \(N\to N-1\to\dots\to0\) relient tous les états : tout état est accessible depuis tout état (Déf. 2.4). Thm 2.6, hypothèse \(P\) irréductible ✓ : une unique probabilité invariante \(\pi\), avec \(\pi(k)\gt 0\).<br>
     4. Équation de la colonne \(0\) de \(\pi P=\pi\) (Déf. 2.8) : \(\pi(0)=(1-p)\pi(0)+(1-p)\pi(1)\), soit \(p\,\pi(0)=(1-p)\,\pi(1)\).<br>
-    5. Colonne \(k\) (\(0<k<N\)) : \(\pi(k)=p\,\pi(k-1)+(1-p)\,\pi(k+1)\). Récurrence sur \(k\), initialisée par l'étape 4 : si \(p\,\pi(k-1)=(1-p)\,\pi(k)\), alors \(\pi(k)=(1-p)\pi(k)+(1-p)\pi(k+1)\), soit \(p\,\pi(k)=(1-p)\,\pi(k+1)\). (La colonne \(N\), \((1-p)\pi(N)=p\,\pi(N-1)\), est alors vérifiée.)<br>
+    5. Colonne \(k\) (\(0\lt k\lt N\)) : \(\pi(k)=p\,\pi(k-1)+(1-p)\,\pi(k+1)\). Récurrence sur \(k\), initialisée par l'étape 4 : si \(p\,\pi(k-1)=(1-p)\,\pi(k)\), alors \(\pi(k)=(1-p)\pi(k)+(1-p)\pi(k+1)\), soit \(p\,\pi(k)=(1-p)\,\pi(k+1)\). (La colonne \(N\), \((1-p)\pi(N)=p\,\pi(N-1)\), est alors vérifiée.)<br>
     6. Avec \(r=\frac{p}{1-p}\) : \(\pi(k)=\pi(0)r^k\). On normalise par \(\sum_k\pi(k)=1\) (somme géométrique si \(r\neq1\), c'est-à-dire \(p\neq\frac12\)) :<br>
     \[\pi(k)=\frac{(1-r)r^k}{1-r^{N+1}}\ (p\neq\tfrac12),\qquad\pi(k)=\frac1{N+1}\ (p=\tfrac12).\]<br>
-    7. Comportement asymptotique. Prop. 2.4, hypothèses : irréductible ✓ (étape 3), un \(P(x_0,x_0)>0\) ✓ (\(P(0,0)=1-p>0\)) : la chaîne est apériodique. Thm 2.8, hypothèses : irréductible ✓, apériodique ✓, \(E\) fini ✓ : \(\mu_0P^n\to\pi\) pour toute loi initiale \(\mu_0\).<br>
-    8. \(p\) très petit : \(r\to0\), \(\pi(0)\to1\) (population presque toujours vide). \(p\) proche de \(1\) : \(r\to+\infty\), \(\pi(N)\to1\) (population presque toujours pleine). \(p=\frac12\) : \(\pi\) uniforme (étape 6).<br>
+    7. Comportement asymptotique. Prop. 2.4, hypothèses : irréductible ✓ (étape 3), un \(P(x_0,x_0)\gt 0\) ✓ (\(P(0,0)=1-p\gt 0\)) : la chaîne est apériodique. Thm 2.8, hypothèses : irréductible ✓, apériodique ✓, \(E\) fini ✓ : \(\mu_0P^n\to\pi\) pour toute loi initiale \(\mu_0\).<br>
+    8. \(p\) très petit : \(r\to0\), \(\pi(0)=\frac{1-r}{1-r^{N+1}}\to1\) (population presque toujours vide). \(p\) proche de \(1\) : \(r\to+\infty\), \(\pi(N)=\frac{r^{N+1}-r^N}{r^{N+1}-1}=\frac{1-1/r}{1-1/r^{N+1}}\to1\) (population presque toujours pleine). \(p=\frac12\) : \(\pi\) uniforme (étape 6).<br>
     <br>
     <b>Piège :</b> traiter \(r=1\) à part ; c'est la loi de \(X_n\) qui converge, pas \(X_n\).<br>
     <b>Coquilles / points d'attention :</b> Q1 et Q2 réussies ; Q3 et Q4 non trouvées (méthode pour \(\pi P=\pi\)).
-  source: 'Énoncé : modelisation/td/td2-markov.pdf p.3 (Ex 11). Théorèmes : modelisation/cours/chap2-markov.pdf p.9, 10, 13. Pas de corrigé officiel : vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
+  source: 'Énoncé : modelisation/td/td2-markov.pdf p.3 (Ex 11). Théorèmes : modelisation/cours/chap2-markov.pdf p.9, 10, 13. Corrigé officiel : modelisation/td/td2-markov-corrige.pdf p.10, absent de ce PC, non comparé ; solution vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
   priorite: 1
   tags: [exercice]
 - id: ex-mod-td2-ex06
   exercice: mod-td2-ex06
+  relue: '2027-01-01'
   notion: mod-n-0039
   recto: |-
     <b>Exo mod-td2-ex06 : Trois chaînes</b><br>
@@ -1715,24 +1728,25 @@
   verso: |-
     <b>Idée clé :</b> d'abord les classes (poids nul sur les états transitoires), puis une équation de \(\pi P=\pi\) par colonne, avec la somme égale à \(1\).<br>
     <br>
-    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé : vérifiée par Claude, à confirmer)<br>
     1. Coefficients \(\ge0\) et chaque ligne de somme \(1\) (par exemple \(P_1\), ligne 2 : \(\frac15+\frac12+\frac3{10}=1\)) : trois matrices de transition (Déf. 2.1).<br>
-    2. Graphes (flèche \(x\to y\) si \(P(x,y)>0\)). \(P_1\) : \(1\leftrightarrow2\leftrightarrow3\), boucles en 1, 2, 3. \(P_2\) : \(1\leftrightarrow3\) avec boucles, \(2\to1\) et \(2\to3\), \(4\) absorbant (\(P_2(4,4)=1\), Déf. 2.10). \(P_3\) : cycle \(1\to2\to3\to1\).<br>
-    3. \(P_1\) et \(P_3\) : tout état est accessible depuis tout état (Déf. 2.4), donc irréductibles (Déf. 2.5) ; et tous les états sont récurrents : si \(x\to y\), alors \(y\to x\) par irréductibilité, ce qui est la Déf. 2.6. \(P_2\) : \(2\to1\) mais \(1\not\to2\) (colonne 2 nulle), donc 2 est transitoire (Déf. 2.6) ; \(\{1,3\}\) et \(\{4\}\) sont fermées, donc récurrentes (Déf. 2.6 ; Lemme 2.2 (2, 3)).<br>
-    4. \(P_1\) : Thm 2.6 (irréductible ✓) : une unique \(\pi\). Colonne 1 de \(\pi P_1=\pi\) (Déf. 2.8) : \(\pi_1=\frac25\pi_1+\frac15\pi_2\), donc \(\pi_2=3\pi_1\). Colonne 3 : \(\pi_3=\frac3{10}\pi_2+\frac35\pi_3\), donc \(\pi_3=\frac34\pi_2=\frac94\pi_1\). Avec \(\pi_1+\pi_2+\pi_3=1\), \(\pi_1\cdot\frac{25}4=1\) :<br>
+    2. Graphes (flèche \(x\to y\) si \(P(x,y)\gt 0\), avec pour poids \(P(x,y)\)). \(P_1\) : \(1\leftrightarrow2\leftrightarrow3\), boucles en 1, 2, 3. \(P_2\) : \(1\leftrightarrow3\) avec boucles, \(2\to1\) et \(2\to3\), \(4\) absorbant (\(P_2(4,4)=1\), Déf. 2.10). \(P_3\) : cycle \(1\to2\to3\to1\).<br>
+    3. \(P_1\) et \(P_3\) : tout état est accessible depuis tout état (Déf. 2.4), donc irréductibles (Déf. 2.5) ; et tous les états sont récurrents : si \(x\to y\), alors \(y\to x\) par irréductibilité, ce qui est la Déf. 2.6. \(P_2\) : \(2\to1\) mais \(1\not\to2\) (colonne 2 nulle), donc 2 est transitoire (Déf. 2.6) ; aucune flèche ne sort de \(\{1,3\}\), où \(1\to3\) et \(3\to1\), ni de \(\{4\}\) : tout état atteint depuis 1, 3 ou 4 y ramène, donc 1, 3 et 4 sont récurrents, en deux classes \(\{1,3\}\) et \(\{4\}\) (Déf. 2.6 ; Lemme 2.2 (2, 3)).<br>
+    4. \(P_1\) : Thm 2.6 (irréductible ✓) : il existe une unique \(\pi\), donc deux équations et la somme 1 suffisent à la trouver. Colonne 1 de \(\pi P_1=\pi\) (Déf. 2.8) : \(\pi_1=\frac25\pi_1+\frac15\pi_2\), donc \(\pi_2=3\pi_1\). Colonne 3 : \(\pi_3=\frac3{10}\pi_2+\frac35\pi_3\), donc \(\pi_3=\frac34\pi_2=\frac94\pi_1\). Avec \(\pi_1+\pi_2+\pi_3=1\), \(\pi_1\cdot\frac{25}4=1\) :<br>
     \[\pi=\Big(\frac4{25},\frac{12}{25},\frac9{25}\Big)\quad\text{(unique)}.\]<br>
-    5. \(P_2\) (non irréductible, le Thm 2.6 ne s'applique pas) : la colonne 2 est nulle, donc \(\pi_2=\sum_x\pi_xP_2(x,2)=0\) ; la colonne 1 donne \(\pi_1=\frac12\pi_1+\frac13\pi_3\), soit \(\pi_3=\frac32\pi_1\) ; la colonne 3 redonne la même relation ; la colonne 4 donne \(\pi_4=\pi_4\) (aucune contrainte). Avec \(\pi_1+\pi_3=\alpha\) et la somme \(1\), l'ensemble des mesures invariantes est<br>
+    5. \(P_2\) (non irréductible, le Thm 2.6 ne s'applique pas) : la colonne 2 est nulle, donc \(\pi_2=\sum_x\pi_xP_2(x,2)=0\) ; la colonne 1 donne \(\pi_1=\frac12\pi_1+\frac12\pi_2+\frac13\pi_3=\frac12\pi_1+\frac13\pi_3\), soit \(\pi_3=\frac32\pi_1\) ; la colonne 3 redonne la même relation ; la colonne 4 donne \(\pi_4=\pi_4\) (aucune contrainte). Avec \(\pi_1+\pi_3=\alpha\) et la somme \(1\), l'ensemble des mesures invariantes est<br>
     \[\Big\{\Big(\tfrac25\alpha,\,0,\,\tfrac35\alpha,\,1-\alpha\Big):\alpha\in[0,1]\Big\}.\]<br>
     6. \(P_3\) : Thm 2.6 (irréductible ✓). Colonne 1 : \(\pi_1=\pi_3\) ; colonne 2 : \(\pi_2=\pi_1\). Avec la somme \(1\) : \(\pi=\big(\frac13,\frac13,\frac13\big)\) (unique).<br>
     <br>
     <b>Piège :</b> plusieurs classes récurrentes donnent une infinité de mesures (combinaisons convexes) ; pour \(P_3\), mesure unique mais \(\mu_0P^n\) ne converge pas en général.<br>
     <b>Coquilles / points d'attention :</b> Q1 à Q3 réussies ; les mesures invariantes (Q4) non trouvées.
-  source: 'Énoncé : modelisation/td/td2-markov.pdf p.2 (Ex 6). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
+  source: 'Énoncé : modelisation/td/td2-markov.pdf p.2 (Ex 6). Corrigé officiel : modelisation/td/td2-markov-corrige.pdf p.4, absent de ce PC, non comparé ; solution vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
   priorite: 1
   tags: [exercice]
 - id: ex-mod-td2-ex05
   exercice: mod-td2-ex05
+  relue: '2027-01-01'
   notion: mod-n-0043
   recto: |-
     <b>Exo mod-td2-ex05 : Mesures invariantes d'une matrice \(2\times2\)</b><br>
@@ -1741,19 +1755,19 @@
   verso: |-
     <b>Idée clé :</b> écrire \(\pi=(\pi_1,\pi_2)\), prendre une seule équation de \(\pi P=\pi\) et ajouter \(\pi_1+\pi_2=1\).<br>
     <br>
-    <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    <b>Correction :</b> (corrigé officiel absent de ce PC, non comparé : vérifiée par Claude, à confirmer)<br>
     1. Une mesure invariante est une probabilité \(\pi\) avec \(\pi P=\pi\) (Déf. 2.8) : \(\pi_1,\pi_2\ge0\), \(\pi_1+\pi_2=1\). Il en existe toujours au moins une (Thm 2.5).<br>
     2. Colonne 1 de \(\pi P=\pi\) : \(\pi_1=p\,\pi_1+(1-q)\,\pi_2\), soit \((1-p)\,\pi_1=(1-q)\,\pi_2\). La colonne 2, \(\pi_2=(1-p)\pi_1+q\,\pi_2\), redonne la même équation.<br>
     3. Avec \(\pi_2=1-\pi_1\) : \((1-p)\pi_1=(1-q)(1-\pi_1)\), soit \((2-p-q)\,\pi_1=1-q\).<br>
     4. Si \(p=q=1\) : \(P=I_2\) et l'équation de l'étape 3 est \(0=0\) : toute loi \((\alpha,1-\alpha)\), \(\alpha\in[0,1]\), est invariante.<br>
-    5. Sinon \(2-p-q>0\) (car \(p,q\le1\) et l'un est \(<1\)), et<br>
+    5. Sinon \(2-p-q\gt 0\) (car \(p,q\le1\) et l'un est \(\lt 1\)), et<br>
     \[\pi=\Big(\frac{1-q}{2-p-q},\frac{1-p}{2-p-q}\Big),\]<br>
     dont les coordonnées sont \(\ge0\) : c'est la seule.<br>
-    6. Unicité si et seulement si \((p,q)\neq(1,1)\). <i>(Remarque : l'unicité ne vient pas ici du Thm 2.6 : pour \(p=1\), \(q<1\), la chaîne n'est pas irréductible mais \(\pi=(1,0)\) est unique.)</i><br>
+    6. Unicité si et seulement si \((p,q)\neq(1,1)\). <i>(Remarque : l'unicité ne vient pas ici du Thm 2.6 : pour \(p=1\), \(q\lt 1\), la chaîne n'est pas irréductible mais \(\pi=(1,0)\) est unique.)</i><br>
     <br>
     <b>Piège :</b> isoler \(p=q=1\) avant de diviser ; pour \(p=q=0\), mesure unique mais la loi ne converge pas en général.<br>
     <b>Coquilles / points d'attention :</b> rien réussi seul : c'est la méthode \(\pi P=\pi\) à refaire jusqu'à ce qu'elle soit automatique.
-  source: 'Énoncé : modelisation/td/td2-markov.pdf p.2 (Ex 5). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
+  source: 'Énoncé : modelisation/td/td2-markov.pdf p.2 (Ex 5). Corrigé officiel : modelisation/td/td2-markov-corrige.pdf p.4, absent de ce PC, non comparé ; solution vérifiée par Claude, à confirmer. Carte créée le 2026-12-07 pour un exercice fait le 2026-12-07.'
   chapitre: 'Chapitre 2 - Chaînes de Markov, des mouvements de particules à PageRank'
   priorite: 1
   tags: [exercice]
