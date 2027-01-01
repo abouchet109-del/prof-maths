@@ -948,7 +948,7 @@
     statut: officiel
     ref:
       fichier: proba/td/td4-corrige.pdf
-      page: 1
+      page: 4
   qualite_extraction: ok
 - id: pro-td4-ex04
   titre: Espérance et fonction de répartition d'une v.a. entière
@@ -1087,7 +1087,7 @@
     statut: officiel
     ref:
       fichier: proba/td/td4-corrige.pdf
-      page: 4
+      page: 2
   qualite_extraction: ok
 - id: pro-td4-ex08
   titre: Loi log-normale non caractérisée par ses moments
