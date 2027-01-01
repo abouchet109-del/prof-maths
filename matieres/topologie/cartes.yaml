@@ -5991,7 +5991,7 @@
     1. \(f_n\) tend vers \(g\) :<br>
     \[\int_{-1}^1|g-f_n|=\int_0^{1/n}(1-nt)\,dt=\frac1{2n}\to0\]<br>
     2. Supposons \(f_n\to h\) avec \(h\) continue. Par l'inégalité triangulaire,<br>
-    \[\int_{-1}^1|g-h|\le\int_{-1}^1|g-f_n|+\|f_n-h\|_1\to0\]<br>
+    \[\begin{aligned}\int_{-1}^1|g-h|&\le\int_{-1}^1|g-f_n|+\|f_n-h\|_1\\&\to0\end{aligned}\]<br>
     donc cette intégrale est nulle.<br>
     3. Elle est la somme de deux morceaux positifs, \(\int_{-1}^0|h|\) et \(\int_0^1|1-h|\) (\(g=1\) sur \([0,1]\) sauf en 0, et un point ne change pas l'intégrale). Ils sont donc nuls.<br>
     4. \(|h|\) et \(|1-h|\) sont continues et positives, donc \(h=0\) sur \([-1,0]\) et \(h=1\) sur \([0,1]\). Alors \(h(0)\) vaudrait 0 et 1 : impossible.<br>

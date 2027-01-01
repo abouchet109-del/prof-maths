@@ -4820,7 +4820,7 @@
     L'hypothèse de récurrence minore \(\mathbb P(U)\) : on obtient le rang \(n+1\).<br>
     <b>Deuxième inégalité</b><br>
     Pour \(n=2\), la somme triple est vide : égalité. Supposons-la au rang \(n\). La <b>1re inégalité</b>, appliquée aux \(A_i\cap A_{n+1}\), donne<br>
-    \[\begin{aligned}\mathbb P\Big(\bigcup_{i\le n}(A_i\cap A_{n+1})\Big)&\ge\sum_{i\le n}\mathbb P(A_i\cap A_{n+1})\\&\quad-\sum_{i\lt j\le n}\mathbb P(A_i\cap A_j\cap A_{n+1})\end{aligned}\]<br>
+    \[\begin{aligned}&\mathbb P\Big(\bigcup_{i\le n}(A_i\cap A_{n+1})\Big)\\&\ge\sum_{i\le n}\mathbb P(A_i\cap A_{n+1})\\&\quad-\sum_{i\lt j\le n}\mathbb P(A_i\cap A_j\cap A_{n+1})\end{aligned}\]<br>
     On reporte dans l'égalité de départ (signe moins : l'inégalité se retourne). Puis on majore \(\mathbb P(U)\) par l'hypothèse de récurrence : on obtient le rang \(n+1\).<br>
     <br>
     <b>Piège :</b> pour la majoration, il faut <b>minorer</b> le terme soustrait.<br>

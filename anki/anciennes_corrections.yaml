@@ -164,7 +164,8 @@
   (⇒) On pose \(w_n=\inf_{k\ge n}u_k\). Pour tout \(n\), \(w_n\le u_n\le a_n\). Or \(w_n\to\ell\) et \(a_n\to\ell\), donc \(u_n\to\ell\) (encadrement, vrai aussi si \(\ell=\pm\infty\)).<br>
   (⇐) Si \(u_n\to\ell\), toute suite extraite tend vers \(\ell\), donc \(\ell\) est la seule valeur d'adhérence. La plus petite et la plus grande sont égales à \(\ell\) (question 1).<br>
   <b>Question 3 : \(\limsup\) d'une somme</b><br>
-  On montre que \(\limsup(u_n+v_n)\le\limsup u_n+\limsup v_n\).<br>
+  On montre que<br>
+  \[\limsup(u_n+v_n)\le\limsup u_n+\limsup v_n\]<br>
   3a. On pose \(a_n=\sup_{k\ge n}u_k\) et \(b_n=\sup_{k\ge n}v_k\). Leurs limites sont réelles (hypothèse), donc \(a_n\) et \(b_n\) sont réels à partir d'un rang \(n_0\).<br>
   3b. Pour \(n\ge n_0\) et \(k\ge n\), \(u_k+v_k\le a_n+b_n\), et \(a_n+b_n\) ne dépend pas de \(k\). On passe au sup sur \(k\ge n\) :<br>
   \[\sup_{k\ge n}(u_k+v_k)\le a_n+b_n\]<br>
@@ -246,7 +247,7 @@
   <b>À quoi ça sert :</b> C'est l'inégalité triangulaire de la distance \(d_p\) (poly, ch. 1, p. 3). Avec les vecteurs \(x-y\) et \(y-z\), de somme \(x-z\), on obtient<br>
   \[d_p(x,z)\le d_p(x,y)+d_p(y,z)\]<br>
   <br>
-  <b>Piège :</b> diviser par \(S^{p-1}\) seulement si \(S\gt0\) ; traiter \(p=1\) à part (\(q\) n'existe pas). Pour \(p\lt1\), c'est faux : \(x=(1,0)\), \(y=(0,1)\) donnent \(\|x+y\|_p=2^{1/p}\gt2=\|x\|_p+\|y\|_p\).
+  <b>Piège :</b> diviser par \(S^{p-1}\) seulement si \(S\gt0\) ; traiter \(p=1\) à part (\(q\) n'existe pas). Pour \(p\lt1\), c'est faux : \(x=(1,0)\), \(y=(0,1)\) donnent \(\|x+y\|_p=2^{1/p}\gt2\), alors que \(\|x\|_p+\|y\|_p=2\).
 1786468772705: |-
   <b>Idée clé :</b> on note \(G=\bigcup_{n\ge1}F_n\). Son adhérence est \(F=G\cup A\) : \(F\) est un fermé qui contient \(G\), et chaque point de \(A\) est limite d'une suite de \(G\).<br>
   <br>
