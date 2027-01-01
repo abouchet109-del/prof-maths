@@ -5270,18 +5270,21 @@
   tags: [exercice]
 - id: ex-topo-uvsq-td3-ex01q1
   exercice: topo-uvsq-td3-ex01q1
+  relue: '2027-01-01'
   notion: topo-n-0053
   recto: |-
     <b>Exo topo-uvsq-td3-ex01q1 : Suite de Cauchy pour la norme L1 (UVSQ TD3)</b><br>
-    Dans \(\mathcal C([-1,1])\) avec \(\|f\|_1=\int_{-1}^1|f(t)|\,dt\), on pose \(f_n(x)=0\) si \(x\le0\), \(nx\) si \(0\le x\le\frac1n\), \(1\) sinon. Montrer que \((f_n)\) est de Cauchy.<br>
+    Dans \(\mathcal C([-1,1])\) avec \(\|f\|_1=\int_{-1}^1|f(t)|\,dt\), on pose, pour \(n\ge1\), \(f_n(x)=0\) si \(x\le0\), \(nx\) si \(0\le x\le\frac1n\), \(1\) sinon. Montrer que \((f_n)\) est de Cauchy.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> \(f_p\) et \(f_q\) ne diffèrent que sur un petit intervalle, avec un écart d'au plus 1.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    Soient \(q\ge p\ge1\). Si \(x\le0\), \(f_p(x)=f_q(x)=0\) ; si \(x\ge\frac1p\), \(f_p(x)=f_q(x)=1\) (définition, \(\frac1p\ge\frac1q\)). Sur \([0,\frac1p]\), \(|f_p-f_q|\le1\) (valeurs dans \([0,1]\)). Donc \(\|f_p-f_q\|_1\le\frac1p\) (croissance de l'intégrale).<br>
-    Soit \(\varepsilon\gt0\) et \(N\gt\frac1\varepsilon\). Pour \(q\ge p\ge N\), \(\|f_p-f_q\|_1\le\frac1N\lt\varepsilon\) : suite de Cauchy (définition).<br>
-    Valeur exacte : \(\frac1{2p}-\frac1{2q}\).<br>
+    1. Soient \(q\ge p\ge1\). Si \(x\le0\), \(f_p(x)=f_q(x)=0\) ; si \(x\ge\frac1p\), alors \(x\ge\frac1q\) aussi, donc \(f_p(x)=f_q(x)=1\) (définition).<br>
+    2. Sur \([0,\frac1p]\), \(|f_p-f_q|\le1\) (les deux fonctions sont à valeurs dans \([0,1]\)).<br>
+    3. \(|f_p-f_q|\) est continue et nulle hors de \([0,\frac1p]\), donc \[\|f_p-f_q\|_1=\int_0^{1/p}|f_p(t)-f_q(t)|\,dt\le\int_0^{1/p}1\,dt=\frac1p\] (Chasles, puis croissance de l'intégrale).<br>
+    4. Soit \(\varepsilon\gt0\) et un entier \(N\gt\frac1\varepsilon\). Soient \(p,q\ge N\) ; on peut supposer \(q\ge p\), car \(\|f_p-f_q\|_1=\|f_q-f_p\|_1\). Alors \(\|f_p-f_q\|_1\le\frac1p\le\frac1N\lt\varepsilon\) : suite de Cauchy (Déf 21).<br>
+    Valeur exacte : \(\frac1{2p}-\frac1{2q}\) (car \(f_q\ge f_p\) et \(\int_{-1}^1f_n=\frac1{2n}+1-\frac1n=1-\frac1{2n}\)).<br>
     <br>
     <b>Piège :</b> majorer pour <b>tous</b> \(p,q\ge N\), pas seulement \(\|f_{n+1}-f_n\|_1\).<br>
     <b>Coquilles / points d'attention :</b> pour « Cauchy », aucune limite à chercher (ici elle sort de l'espace).
@@ -5291,6 +5294,7 @@
   tags: [exercice]
 - id: ex-topo-td3-ex02
   exercice: topo-td3-ex02
+  relue: '2027-01-01'
   notion: topo-n-0056
   recto: |-
     <b>Exo topo-td3-ex02 : Deux distances sur N* (TD3)</b><br>
@@ -5307,18 +5311,18 @@
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
     <i>1.</i> \(d\) est la distance usuelle de \(\mathbb R\) restreinte à \(\mathbb N^*\) (distance induite).<br>
-    \(\delta(m,n)=\left|\frac1m-\frac1n\right|\) (on coupe la fraction). Elle est positive et symétrique (valeur absolue).<br>
+    \(\delta(m,n)=\frac{|m-n|}{mn}=\left|\frac1n-\frac1m\right|=\left|\frac1m-\frac1n\right|\) (on coupe la fraction, \(mn\gt0\)). Elle est positive et symétrique (valeur absolue).<br>
     \(\delta(m,n)=0\iff\frac1m=\frac1n\iff m=n\) (séparation).<br>
     \(\left|\frac1m-\frac1n\right|\le\left|\frac1m-\frac1k\right|+\left|\frac1k-\frac1n\right|\) (inégalité triangulaire dans \(\mathbb R\)).<br>
-    <i>2.</i> Pour \(d\) : si \(n\ne m\), \(d(m,n)\ge1\) (entiers), donc \(B_d(m,1)=\{m\}\).<br>
-    Pour \(\delta\) : le plus proche de \(\frac1m\) parmi les autres inverses est \(\frac1{m+1}\). Si \(n\ge m+1\), \(\delta(m,n)\ge\frac1m-\frac1{m+1}=\frac1{m(m+1)}\). Si \(n\le m-1\), \(\delta(m,n)\ge\frac1{m-1}-\frac1m=\frac1{m(m-1)}\gt\frac1{m(m+1)}\).<br>
+    <i>2.</i> On fixe \(m\in\mathbb N^*\). Pour \(d\) : si \(n\ne m\), \(d(m,n)\ge1\) (entiers), donc \(B_d(m,1)=\{m\}\).<br>
+    Pour \(\delta\) : le plus proche de \(\frac1m\) parmi les autres inverses est \(\frac1{m+1}\). Si \(n\ge m+1\), \(\delta(m,n)=\frac1m-\frac1n\ge\frac1m-\frac1{m+1}=\frac1{m(m+1)}\). Si \(n\le m-1\) (possible seulement si \(m\ge2\), donc \(m-1\ne0\)), \(\delta(m,n)=\frac1n-\frac1m\ge\frac1{m-1}-\frac1m=\frac1{m(m-1)}\gt\frac1{m(m+1)}\).<br>
     Donc \(B_\delta\left(m,\frac1{m(m+1)}\right)=\{m\}\).<br>
-    Dans les deux cas les singletons sont ouverts, donc toute partie l'est (réunion d'ouverts). Même topologie : \(d\) et \(\delta\) sont topologiquement équivalentes.<br>
+    Dans les deux cas les singletons sont ouverts (boules ouvertes, Prop. 5), donc toute partie l'est (réunion d'ouverts). Les deux distances ont la même topologie \(\mathcal P(\mathbb N^*)\) : elles sont topologiquement équivalentes (Prop. 17).<br>
     <i>3.</i> Pour \(d\) : non, \(d(n,n+1)=1\) pour tout \(n\) (la définition échoue avec \(\varepsilon=1\)).<br>
-    Pour \(\delta\) : oui. Si \(p,q\ge N\), \(\frac1p\) et \(\frac1q\) sont dans \(]0,\frac1N]\), donc \(\delta(p,q)\le\frac1N\), aussi petit qu'on veut.<br>
+    Pour \(\delta\) : oui. Soit \(\varepsilon\gt0\) et un entier \(N\gt\frac1\varepsilon\). Si \(p,q\ge N\), \(\frac1p\) et \(\frac1q\) sont dans \(]0,\frac1N]\), donc \(\delta(p,q)\le\frac1N\lt\varepsilon\).<br>
     <i>4.</i> \((\mathbb N^*,d)\) est complet : soit \((u_n)\) de Cauchy ; avec \(\varepsilon=\frac12\), il existe \(N\) tel que \(d(u_p,u_q)\le\frac12\) pour \(p,q\ge N\), donc \(u_p=u_q\) (deux entiers différents sont à distance au moins 1). La suite est constante à partir de \(N\), donc elle converge vers cette constante, qui est dans \(\mathbb N^*\).<br>
     \((\mathbb N^*,\delta)\) n'est pas complet : la suite \((n)\) est de Cauchy (question 3). Si elle convergeait vers \(a\in\mathbb N^*\), la suite <b>de réels</b> \(\delta(n,a)\) tendrait vers 0 (définition de la convergence). Or \(\delta(n,a)=\left|\frac1n-\frac1a\right|\to\frac1a\ne0\) : contradiction (unicité de la limite dans \(\mathbb R\)).<br>
-    <b>Autre méthode pour 2 (avec \(\varepsilon\) et \(\alpha\)) :</b> \(m\) et \(\varepsilon\) fixés, prendre \(\alpha\lt\frac1{m(m+1)}\) : \(\delta(m,n)\lt\alpha\Rightarrow n=m\Rightarrow d(m,n)=0\lt\varepsilon\). Dans l'autre sens, \(\delta\le d\), donc \(\alpha=\varepsilon\) convient.<br>
+    <b>Autre méthode pour 2 (avec \(\varepsilon\) et \(\alpha\)) :</b> \(m\) et \(\varepsilon\) fixés, prendre \(\alpha=\frac1{m(m+1)}\) : \(\delta(m,n)\lt\alpha\Rightarrow n=m\Rightarrow d(m,n)=0\lt\varepsilon\). Dans l'autre sens, \(\delta\le d\) (car \(mn\ge1\)), donc \(\alpha=\varepsilon\) convient.<br>
     <br>
     <b>Piège :</b> deux distances topologiquement équivalentes n'ont ni les mêmes suites de Cauchy, ni la même complétude.<br>
     <b>Coquilles / points d'attention :</b> le rayon \(\alpha\) dépend du centre et de \(\varepsilon\), jamais de l'autre point de la boule ; 1 est le minimum de \(|m-n|\), pas de \(\delta\) ; « la suite converge vers 0 » n'a pas de sens ici (\(0\notin\mathbb N^*\)) : dire qu'elle ne converge vers aucun entier non nul.
@@ -5328,10 +5332,11 @@
   tags: [exercice]
 - id: ex-topo-uvsq-td3-ex01q2
   exercice: topo-uvsq-td3-ex01q2
+  relue: '2027-01-01'
   notion: topo-n-0056
   recto: |-
     <b>Exo topo-uvsq-td3-ex01q2 : Les fonctions continues avec la norme 1 ne forment pas un espace complet (UVSQ TD3)</b><br>
-    \(\mathcal C([-1,1])\) est muni de \(\|f\|_1=\int_{-1}^1|f(t)|\,dt\). On pose \(f_n(x)=0\) si \(x\le0\), \(nx\) si \(0\le x\le\frac1n\), \(1\) sinon ; on sait que \((f_n)\) est de Cauchy. En déduire que l'espace n'est pas complet.<br>
+    \(\mathcal C([-1,1])\) est muni de \(\|f\|_1=\int_{-1}^1|f(t)|\,dt\). On pose, pour \(n\ge1\), \(f_n(x)=0\) si \(x\le0\), \(nx\) si \(0\le x\le\frac1n\), \(1\) sinon ; on sait que \((f_n)\) est de Cauchy. En déduire que l'espace n'est pas complet.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> si une limite continue existait, elle vaudrait 0 avant 0 et 1 après : impossible en 0.<br>
@@ -5340,11 +5345,11 @@
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
     1. Par l'absurde, l'espace est complet : la suite de Cauchy \((f_n)\) converge vers une fonction continue \(f\) pour \(\|\cdot\|_1\) (définition de complet).<br>
-    2. Sur \([-1,0]\), \(f_n=0\), donc \(\int_{-1}^0|f|=\int_{-1}^0|f-f_n|\le\|f-f_n\|_1\to0\). Donc \(\int_{-1}^0|f|=0\) (elle ne dépend pas de \(n\)).<br>
+    2. Sur \([-1,0]\), \(f_n=0\), donc \(\int_{-1}^0|f|=\int_{-1}^0|f-f_n|\le\|f-f_n\|_1\to0\). Donc \(\int_{-1}^0|f|=0\) (cette intégrale ne dépend pas de \(n\) et est majorée par une suite qui tend vers 0).<br>
     3. \(|f|\) est continue ✓ et positive ✓, d'intégrale nulle, donc \(f=0\) sur \([-1,0]\).<br>
-    4. Soit \(a\in\,]0,1[\). Pour \(n\ge\frac1a\), \(f_n=1\) sur \([a,1]\), donc \(\int_a^1|f-1|\le\|f-f_n\|_1\to0\). Donc \(f=1\) sur \([a,1]\) (même argument), pour tout \(a\) : \(f=1\) sur \(]0,1]\).<br>
+    4. Soit \(a\in\,]0,1[\). Pour \(n\ge\frac1a\), \(f_n=1\) sur \([a,1]\), donc \(\int_a^1|f-1|\le\|f-f_n\|_1\to0\). Donc \(\int_a^1|f-1|=0\), et \(f=1\) sur \([a,1]\) (\(|f-1|\) continue ✓, positive ✓, d'intégrale nulle). C'est vrai pour tout \(a\in\,]0,1[\) : \(f=1\) sur \(]0,1]\).<br>
     5. \(f(0)=0\) mais \(f(x)\to1\) quand \(x\to0^+\) : \(f\) n'est pas continue en 0. Contradiction.<br>
-    <b>Autre méthode (avec la limite devinée) :</b> \(g=0\) sur \([-1,0]\), \(g=1\) sur \(]0,1]\). \(\int_{-1}^1|g-f_n|=\int_0^{1/n}(1-nt)\,dt=\frac1{2n}\to0\). Si \(f_n\to h\) continue, \(\int_{-1}^1|g-h|\le\int_{-1}^1|g-f_n|+\|f_n-h\|_1\to0\) (inégalité triangulaire), donc cette intégrale est nulle. Les deux morceaux, sur \([-1,0]\) et \([0,1]\), sont positifs et de somme nulle, donc nuls. Par continuité de \(h\), \(h=0\) sur \([-1,0]\) et \(h=1\) sur \(]0,1]\) : \(h(0)\) vaudrait 0 et 1.<br>
+    <b>Autre méthode (avec la limite devinée) :</b> \(g=0\) sur \([-1,0]\), \(g=1\) sur \(]0,1]\). \(\int_{-1}^1|g-f_n|=\int_0^{1/n}(1-nt)\,dt=\frac1{2n}\to0\). Si \(f_n\to h\) continue, \(\int_{-1}^1|g-h|\le\int_{-1}^1|g-f_n|+\|f_n-h\|_1\to0\) (inégalité triangulaire), donc cette intégrale est nulle. Les deux morceaux, \(\int_{-1}^0|h|\) et \(\int_0^1|1-h|\) (\(g=1\) sur \([0,1]\) sauf en 0, un point ne change pas l'intégrale), sont positifs et de somme nulle, donc nuls. Comme \(|h|\) et \(|1-h|\) sont continues et positives, \(h=0\) sur \([-1,0]\) et \(h=1\) sur \([0,1]\) : \(h(0)\) vaudrait 0 et 1.<br>
     <br>
     <b>Piège :</b> « la limite \(g\) n'est pas continue » ne suffit pas : il faut montrer qu'aucune fonction continue \(h\) n'est limite.<br>
     <b>Coquilles / points d'attention :</b> \(g\) n'est pas dans l'espace, donc on ne peut invoquer ni l'unicité de la limite, ni « norme nulle donc \(g=h\) ».
@@ -5354,6 +5359,7 @@
   tags: [exercice]
 - id: ex-topo-td3-ex01
   exercice: topo-td3-ex01
+  relue: '2027-01-01'
   notion: topo-n-0056
   recto: |-
     <b>Exo topo-td3-ex01 : Intersection et réunion de parties complètes (TD3)</b><br>
@@ -5365,15 +5371,15 @@
     <b>Arguments à écrire absolument :</b> unicité de la limite pour \(A\cap B\) ; suite extraite à valeurs dans une seule partie pour \(A\cup B\) ; une suite de Cauchy qui a une suite extraite convergente converge.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>\(A\cap B\).</i> Soit \((u_n)\) une suite de Cauchy de \(A\cap B\). Elle est de Cauchy dans \(A\), complet, donc \(u_n\to a\in A\). De même \(u_n\to b\in B\). Donc \(a=b\) (unicité de la limite dans un espace métrique), et la limite est dans \(A\cap B\).<br>
+    <i>\(A\cap B\).</i> Si \(A\cap B=\emptyset\), il n'y a rien à vérifier (aucune suite). Sinon, soit \((u_n)\) une suite de Cauchy de \(A\cap B\). Elle est de Cauchy dans \(A\), complet, donc \(u_n\to a\in A\). De même \(u_n\to b\in B\). Donc \(a=b\) (unicité de la limite dans un espace métrique), et la limite est dans \(A\cap B\).<br>
     <i>\(A\cup B\).</i> Soit \((u_n)\) une suite de Cauchy de \(A\cup B\).<br>
-    1. \(\{n:u_n\in A\}\) ou \(\{n:u_n\in B\}\) est infini (leur réunion est \(\mathbb N\)). Disons le premier.<br>
-    2. On en tire une suite extraite \((u_{\varphi(n)})\) à valeurs dans \(A\). Elle est de Cauchy (\(\varphi(n)\ge n\)), donc \(u_{\varphi(n)}\to a\in A\) (\(A\) complet).<br>
+    1. \(\{n:u_n\in A\}\) ou \(\{n:u_n\in B\}\) est infini (leur réunion est \(\mathbb N\), qui est infini). Disons le premier ; sinon on échange \(A\) et \(B\).<br>
+    2. On en tire une suite extraite \((u_{\varphi(n)})\) à valeurs dans \(A\). Elle est de Cauchy (si \(p,q\ge N\), alors \(\varphi(p)\ge p\ge N\) et \(\varphi(q)\ge N\)), donc \(u_{\varphi(n)}\to a\in A\) (\(A\) complet).<br>
     3. Toute la suite converge vers \(a\) : soit \(\varepsilon\gt0\). Il existe \(N\) tel que \(d(u_p,u_q)\lt\frac\varepsilon2\) pour \(p,q\ge N\) (Cauchy), et \(k\ge N\) tel que \(d(u_{\varphi(k)},a)\lt\frac\varepsilon2\) (convergence de l'extraite). Comme \(\varphi(k)\ge k\ge N\), pour \(n\ge N\) : \(d(u_n,a)\le d(u_n,u_{\varphi(k)})+d(u_{\varphi(k)},a)\lt\varepsilon\) (inégalité triangulaire).<br>
     4. \(a\in A\subset A\cup B\) : \(A\cup B\) est complet.<br>
-    L'étape 3 est dans le cours : une suite de Cauchy qui a une valeur d'adhérence converge vers elle. On peut la citer.<br>
+    L'étape 3 est dans le cours : \(a\) est limite d'une suite extraite, donc valeur d'adhérence (Prop. 24), et une suite de Cauchy qui a une valeur d'adhérence converge vers elle (Prop. 29). On peut la citer.<br>
     <br>
-    <b>Piège :</b> une réunion <b>infinie</b> de parties complètes peut ne pas être complète : \(\mathbb Q=\bigcup_{q\in\mathbb Q}\{q\}\).<br>
+    <b>Piège :</b> une réunion <b>infinie</b> de parties complètes peut ne pas être complète : \(\mathbb Q=\bigcup_{q\in\mathbb Q}\{q\}\) n'est pas complet, alors que chaque \(\{q\}\) l'est (suites constantes).<br>
     <b>Coquilles / points d'attention :</b> « la suite est de Cauchy de \(A\) ou de Cauchy de \(B\) » est faux : ses termes peuvent alterner entre \(A\) et \(B\).
   source: 'Énoncé : topologie/td/td3.pdf p.1 (Ex 1). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.14).'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -5381,6 +5387,7 @@
   tags: [exercice]
 - id: ex-topo-td3-ex03
   exercice: topo-td3-ex03
+  relue: '2027-01-01'
   notion: topo-n-0050
   recto: |-
     <b>Exo topo-td3-ex03 : Homéomorphisme uniformément continu et complétude (TD3)</b><br>
@@ -5399,8 +5406,11 @@
     b) \(f(x_n)\to y\in Y\) (\(Y\) complet).<br>
     c) \(x_n=f^{-1}(f(x_n))\to f^{-1}(y)\in X\) (\(f^{-1}\) continue, car \(f\) est un homéomorphisme). Donc \(X\) est complet.<br>
     <i>2.</i> <b>Non.</b> \(X=(\mathbb N^*,d)\), \(Y=(\mathbb N^*,\delta)\) avec \(d(m,n)=|m-n|\), \(\delta(m,n)=\frac{|m-n|}{mn}\) (exercice 2 du TD3), et \(f=\mathrm{id}\).<br>
-    \(f\) est un homéomorphisme (\(d\) et \(\delta\) sont topologiquement équivalentes). Elle est uniformément continue : \(\delta\le d\), donc \(f\) est 1-lipschitzienne. \(X\) est complet, \(Y\) ne l'est pas.<br>
-    <b>Autre contre-exemple :</b> \(\arctan:\mathbb R\to\,]-\frac\pi2,\frac\pi2[\), homéomorphisme 1-lipschitzien ; \(\mathbb R\) est complet, l'intervalle ouvert non (pas fermé dans \(\mathbb R\)).<br>
+    a) \(f\) est un homéomorphisme : \(d\) et \(\delta\) sont topologiquement équivalentes (pour les deux, les singletons sont des boules, donc toute partie est ouverte ; Rem. 3 (i)).<br>
+    b) \(f\) est uniformément continue : \(\delta\le d\) (car \(mn\ge1\)), donc \(f\) est 1-lipschitzienne.<br>
+    c) \(X\) est complet : une suite de Cauchy pour \(d\) est constante à partir d'un certain rang (deux entiers différents sont à distance au moins 1), donc elle converge.<br>
+    d) \(Y\) n'est pas complet : \(\delta(p,q)=\left|\frac1p-\frac1q\right|\le\frac1N\) pour \(p,q\ge N\), donc la suite \((n)_{n\ge1}\) est de Cauchy ; mais pour tout \(a\in\mathbb N^*\), \(\delta(n,a)=\left|\frac1n-\frac1a\right|\to\frac1a\ne0\), donc elle ne converge vers aucun \(a\).<br>
+    <b>Autre contre-exemple :</b> \(\arctan:\mathbb R\to\,]-\frac\pi2,\frac\pi2[\), homéomorphisme (réciproque \(\tan\), continue) 1-lipschitzien (dérivée \(\frac1{1+x^2}\le1\), accroissements finis) ; \(\mathbb R\) est complet, l'intervalle ouvert non (pas fermé dans \(\mathbb R\), Prop. 31 (1)).<br>
     <br>
     <b>Piège :</b> la continuité simple de \(f\) ne garde pas les suites de Cauchy.<br>
     <b>Coquilles / points d'attention :</b> pour 2, refaire la preuve à l'envers montre ce qui manque : \(f^{-1}\) n'a aucune raison d'être uniformément continue. D'où le contre-exemple : même ensemble, même topologie, seule la distance change.
@@ -5410,6 +5420,7 @@
   tags: [exercice]
 - id: ex-topo-td3-ex04
   exercice: topo-td3-ex04
+  relue: '2027-01-01'
   notion: topo-n-0059
   recto: |-
     <b>Exo topo-td3-ex04 : Image d'une intersection décroissante de fermés (TD3)</b><br>
@@ -5427,9 +5438,9 @@
     2. <b>\((x_n)\) est de Cauchy.</b> Rappel : \(\operatorname{diam}(F)=\sup\{d(x,x'):x,x'\in F\}\), et l'hypothèse dit : pour tout \(\varepsilon\gt0\), il existe \(N\) tel que \(\operatorname{diam}(F_n)\lt\varepsilon\) pour tout \(n\ge N\).<br>
     Soit \(\varepsilon\gt0\) et ce \(N\). Soient \(p,q\ge N\). Alors \(x_p\in F_p\subset F_N\) et \(x_q\in F_q\subset F_N\) (suite décroissante). Les deux points sont dans le même \(F_N\), donc \(d(x_p,x_q)\le\operatorname{diam}(F_N)\lt\varepsilon\).<br>
     3. \(x_n\to L\in X\) (\(X\) complet).<br>
-    4. <b>\(L\) est dans chaque \(F_N\).</b> On fixe \(N\). Pour \(k\ge N\), \(x_k\in F_k\subset F_N\) (décroissance). Donc \((x_k)_{k\ge N}\) est une suite de \(F_N\) qui converge vers \(L\), et \(L\in F_N\) (\(F_N\) fermé, caractérisation séquentielle). C'est vrai pour tout \(N\) : \(L\in\bigcap_nF_n\).<br>
-    5. \(f(x_n)\to f(L)\) (\(f\) continue). Or \(f(x_n)=y\) pour tout \(n\), donc \(f(L)=y\) (unicité de la limite). Donc \(y\in f\left(\bigcap_nF_n\right)\).<br>
-    <b>Autre méthode :</b> si un \(F_n\) est vide, les deux membres sont vides. Sinon \(\bigcap_nF_n=\{a\}\) (théorème des fermés emboîtés : \(X\) complet ✓, fermés ✓, non vides ✓, décroissants ✓, diamètre vers 0 ✓). Comme \(x_n\) et \(a\) sont dans \(F_n\), \(d(x_n,a)\le\operatorname{diam}(F_n)\to0\), donc \(y=f(x_n)\to f(a)\) et \(y=f(a)\).<br>
+    4. <b>\(L\) est dans chaque \(F_N\).</b> On fixe \(N\). Pour \(k\ge N\), \(x_k\in F_k\subset F_N\) (décroissance). Donc \((x_k)_{k\ge N}\) est une suite de \(F_N\) qui converge vers \(L\), et \(L\in F_N\) (\(F_N\) fermé, caractérisation séquentielle, Prop. 22 (ii)). C'est vrai pour tout \(N\) : \(L\in\bigcap_nF_n\).<br>
+    5. \(f(x_n)\to f(L)\) (\(f\) continue, Prop. 26). Or \(f(x_n)=y\) pour tout \(n\), donc \(f(L)=y\) (unicité de la limite). Donc \(y\in f\left(\bigcap_nF_n\right)\).<br>
+    <b>Autre méthode :</b> si un \(F_n\) est vide, les deux membres sont vides. Sinon \(\bigcap_nF_n=\{a\}\) (théorème des fermés emboîtés, Prop. 30 : \(X\) complet ✓, fermés ✓, non vides ✓, décroissants ✓, diamètre vers 0 ✓). Comme \(x_n\) et \(a\) sont dans \(F_n\), \(d(x_n,a)\le\operatorname{diam}(F_n)\to0\), donc \(y=f(x_n)\to f(a)\) et \(y=f(a)\).<br>
     <br>
     <b>Piège :</b> \(x_n\) change avec \(n\) : on ne peut pas prendre le même antécédent pour tous les \(F_n\).<br>
     <b>Coquilles / points d'attention :</b> « l'intersection est fermée, donc \(L\) est dedans » est faux : les \(x_n\) ne sont pas dans l'intersection. On fixe \(N\) et on ne garde que la fin de la suite.
@@ -5439,6 +5450,7 @@
   tags: [exercice]
 - id: ex-topo-uvsq-cc2-2025-ex02q0
   exercice: topo-uvsq-cc2-2025-ex02q0
+  relue: '2027-01-01'
   notion: topo-n-0067
   recto: |-
     <b>Exo topo-uvsq-cc2-2025-ex02q0 : Énoncer rigoureusement le théorème du point fixe (UVSQ, CC2 2025)</b><br>
@@ -5462,6 +5474,7 @@
   tags: [exercice]
 - id: ex-topo-uvsq-cc2-2025-ex02q2
   exercice: topo-uvsq-cc2-2025-ex02q2
+  relue: '2027-01-01'
   notion: topo-n-0050
   recto: |-
     <b>Exo topo-uvsq-cc2-2025-ex02q2 : La réciproque est lipschitzienne (UVSQ, CC2 2025)</b><br>
