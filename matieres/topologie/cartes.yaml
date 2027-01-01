@@ -1091,19 +1091,20 @@
   tags: [exercice]
 - id: ex-topo-uvsq-td1-ex08
   exercice: topo-uvsq-td1-ex08
+  relue: '2027-01-01'
   notion: topo-n-0015
   recto: |-
     <b>Exo topo-uvsq-td1-ex08 : Fermé = intersection dénombrable d'ouverts</b><br>
     Montrer que dans un espace normé tout fermé est l'intersection dénombrable d'une famille d'ouverts, et que tout ouvert est la réunion dénombrable d'une famille de fermés.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> pour \(F\) fermé non vide, \(U_n=\{x:\ d(x,F)<1/n\}\) est un ouvert (réunion de boules de rayon \(1/n\) centrées sur \(F\)) et \(\bigcap_nU_n=\{d(x,F)=0\}=\bar F=F\) ; le deuxième énoncé s'en déduit par passage au complémentaire.<br>
+    <b>Idée clé :</b> pour \(F\) fermé non vide, \(U_n=\{x:\ d(x,F)\lt 1/n\}\) est un ouvert (réunion de boules de rayon \(1/n\) centrées sur \(F\)) et \(\bigcap_nU_n=\{d(x,F)=0\}=\bar F=F\) ; le deuxième énoncé s'en déduit par passage au complémentaire.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Soit \(F\) fermé non vide. Pour \(n\ge1\), \(U_n=\{x\in E:d(x,F)<\frac1n\}\) (\(d(x,F)\) : Déf. 6 avec \(A=\{x\}\)).<br>
-    2. \(U_n\) est ouvert : \(d(x,F)=\inf_{y\in F}d(x,y)<\frac1n\iff\exists y\in F,\ d(x,y)<\frac1n\) (caractérisation de la borne inférieure), donc \(U_n=\bigcup_{y\in F}B(y,\frac1n)\), réunion d'ouverts (Prop. 5, Déf. 1).<br>
+    1. Soit \(F\) fermé non vide. Pour \(n\ge1\), \(U_n=\{x\in E:d(x,F)\lt \frac1n\}\) (\(d(x,F)\) : Déf. 6 avec \(A=\{x\}\)).<br>
+    2. \(U_n\) est ouvert : \(d(x,F)=\inf_{y\in F}d(x,y)\lt \frac1n\iff\exists y\in F,\ d(x,y)\lt \frac1n\) (caractérisation de la borne inférieure), donc \(U_n=\bigcup_{y\in F}B(y,\frac1n)\), réunion d'ouverts (Prop. 5, Déf. 1).<br>
     3. \(F\subset U_n\) pour tout \(n\) (\(d(x,F)=0\) si \(x\in F\)), donc \(F\subset\bigcap_nU_n\).<br>
-    4. Réciproquement, si \(x\in\bigcap_nU_n\) : pour tout \(n\), il existe \(y_n\in F\) avec \(d(x,y_n)<\frac1n\). Donc \(y_n\to x\), et \(x\in F\) (Prop. 22 (ii) : \(F\) fermé contient les limites de ses suites convergentes).<br>
+    4. Réciproquement, si \(x\in\bigcap_nU_n\) : pour tout \(n\), il existe \(y_n\in F\) avec \(d(x,y_n)\lt \frac1n\). Donc \(y_n\to x\), et \(x\in F\) (Prop. 22 (ii) : \(F\) fermé contient les limites de ses suites convergentes).<br>
     5. Donc \(F=\bigcap_{n\ge1}U_n\). (Si \(F=\emptyset\) : c'est un ouvert, intersection de la famille constante \(\emptyset\).)<br>
     6. Soit \(O\) ouvert : \(F=O^c\) est fermé (Déf. 2), \(F=\bigcap_nU_n\), donc par De Morgan (Prop. 2) \(O=\bigcup_nU_n^c\), réunion dénombrable de fermés (complémentaires d'ouverts, Déf. 2).<br>
     <br>
@@ -1116,6 +1117,7 @@
   tags: [exercice]
 - id: ex-topo-uvsq-td1-ex09q2
   exercice: topo-uvsq-td1-ex09q2
+  relue: '2027-01-01'
   notion: topo-n-0043
   recto: |-
     <b>Exo topo-uvsq-td1-ex09q2 : \(F\) = réunion des \(F_n\) et \(A\) est fermé</b><br>
@@ -1128,9 +1130,9 @@
     1. \(F=K\times[0,1]\) avec \(K=\{0\}\cup\{\frac1n:n\ge1\}\) : chaque \(F_n=\{\frac1n\}\times[0,1]\) et \(A=\{0\}\times[0,1]\).<br>
     2. \(K\) est fermé dans \(\mathbb R\) : son complémentaire<br>
     \[\mathbb R\setminus K=]-\infty,0[\ \cup\ ]1,+\infty[\ \cup\ \bigcup_{n\ge1}\Big]\frac1{n+1},\frac1n\Big[\]<br>
-    est une réunion d'ouverts (Prop. 5, Déf. 1), donc \(K\) est fermé (Déf. 2).<br>
-    3. Caractérisation séquentielle (Prop. 22 (ii)). Soit \((x_j,y_j)\in F\) qui converge vers \((x,y)\) dans \(\mathbb R^2\). \(|x_j-x|\le d((x_j,y_j),(x,y))\to0\), donc \(x_j\to x\), et \(x\in K\) (\(K\) fermé, Prop. 22 (ii)).<br>
-    4. De même \(y_j\to y\), et \(y\in[0,1]\) (fermé).<br>
+    est une réunion d'ouverts (Prop. 5, Déf. 1), donc \(K\) est fermé (Déf. 2). L'égalité : un \(x\in\,]0,1[\) qui n'est pas un \(\frac1n\) est dans \(]\frac1{n+1},\frac1n[\) avec \(n=\lfloor\frac1x\rfloor\).<br>
+    3. Caractérisation séquentielle (Prop. 22 (ii)). Soit \(((x_j,y_j))_j\) une suite de \(F\) qui converge vers \((x,y)\) dans \(\mathbb R^2\). \(|x_j-x|\le d((x_j,y_j),(x,y))\to0\), donc \(x_j\to x\), et \(x\in K\) (\(K\) fermé, Prop. 22 (ii)).<br>
+    4. De même \(|y_j-y|\le d((x_j,y_j),(x,y))\to0\), donc \(y_j\to y\), et \(y\in[0,1]\) (fermé de \(\mathbb R\), Prop. 22 (ii)).<br>
     5. Donc \((x,y)\in K\times[0,1]=F\) : \(F\) est fermé (Prop. 22 (ii)).<br>
     <br>
     <b>Piège :</b> une réunion <b>infinie</b> de fermés n'est pas fermée en général : les \(F_n\) s'accumulent en \(\{0\}\times[0,1]\) et il faut ajouter \(A\). Le fait « un produit de fermés est fermé » n'est pas dans le poly de Paris Cité : il faut le redémontrer (preuve par suites ci-dessus). \(1/n\to0\) ne suffit pas : encore faut-il que \(0\in K\).<br>
@@ -1142,24 +1144,25 @@
   tags: [exercice]
 - id: ex-topo-uvsq-td1-ex15q2
   exercice: topo-uvsq-td1-ex15q2
+  relue: '2027-01-01'
   notion: topo-n-0022
   recto: |-
     <b>Exo topo-uvsq-td1-ex15q2 : Fonctions strictement positives</b><br>
-    Calculer l'adhérence et l'intérieur dans \((\mathcal C([0,1]),\|\cdot\|_\infty)\) de \(P=\{f\in\mathcal C([0,1]):\ f(x)>0\ \forall x\in[0,1]\}\).<br>
+    Calculer l'adhérence et l'intérieur dans \((\mathcal C([0,1]),\|\cdot\|_\infty)\) de \(P=\{f\in\mathcal C([0,1]):\ f(x)\gt 0\ \forall x\in[0,1]\}\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \(P\) est ouvert (une fonction continue strictement positive sur le compact \([0,1]\) a un minimum \(m>0\), et la boule \(B(f,m)\) reste dans \(P\)) ; son adhérence est \(\{f\ge0\}\) (on remonte \(f\ge0\) en \(f+\tfrac1n\)).<br>
+    <b>Idée clé :</b> \(P\) est ouvert (une fonction continue strictement positive sur le compact \([0,1]\) a un minimum \(m\gt 0\), et la boule \(B(f,m)\) reste dans \(P\)) ; son adhérence est \(\{f\ge0\}\) (on remonte \(f\ge0\) en \(f+\tfrac1n\)).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
     <i>1. Intérieur.</i><br>
-    1a. Soit \(f\in P\). \(f\) est continue sur le compact \([0,1]\), donc atteint son minimum \(m=\min f\) (Cor. 8 ; \([0,1]\) compact par Prop. 38), et \(m>0\) car \(f>0\) partout.<br>
-    1b. Si \(\|g-f\|_\infty<m\), alors pour tout \(x\), \(g(x)\ge f(x)-\|g-f\|_\infty>f(x)-m\ge0\) : \(g\in P\).<br>
+    1a. Soit \(f\in P\). \(f\) est continue sur le compact \([0,1]\), donc atteint son minimum \(m=\min f\) (Cor. 8 ; \([0,1]\) compact par Prop. 38), et \(m\gt 0\) car \(f\gt 0\) partout.<br>
+    1b. Si \(\|g-f\|_\infty\lt m\), alors pour tout \(x\), \(g(x)\ge f(x)-\|g-f\|_\infty\gt f(x)-m\ge0\) : \(g\in P\).<br>
     1c. Donc \(B(f,m)\subset P\) : \(P\) est ouvert (Prop. 4), \(\mathring P=P\) (Prop. 7 (ii)).<br>
     <i>2. Adhérence, \(\subset\).</i> \(\{f\ge0\}\) est fermé (Prop. 22 (ii)) : si \(f_n\to f\) uniformément avec \(f_n\ge0\), alors \(f_n(x)\to f(x)\) pour tout \(x\) (\(|f_n(x)-f(x)|\le\|f_n-f\|_\infty\)), donc \(f(x)\ge0\). Il contient \(P\), donc \(\bar P\subset\{f\ge0\}\) (Cor. 1 (v)).<br>
     <i>3. Adhérence, \(\supset\).</i> Si \(f\ge0\) : \(f+\frac1n\in P\) et \(\|(f+\frac1n)-f\|_\infty=\frac1n\to0\), donc \(f\in\bar P\) (Prop. 22 (i)).<br>
     Donc \(\bar P=\{f\in\mathcal C([0,1]):f\ge0\}\).<br>
     <br>
-    <b>Piège :</b> « strictement positive en chaque point » ne donne pas \(\inf f>0\) sans la compacité (sur \(]0,1]\), \(x\mapsto x\) est strictement positive d'infimum \(0\)) : c'est la continuité sur un <b>compact</b> qui fournit le minimum atteint. Ne pas confondre \(g(x)\ge f(x)-\|g-f\|\) (inégalité de bande) avec une égalité.<br>
+    <b>Piège :</b> « strictement positive en chaque point » ne donne pas \(\inf f\gt 0\) sans la compacité (sur \(]0,1]\), \(x\mapsto x\) est strictement positive d'infimum \(0\)) : c'est la continuité sur un <b>compact</b> qui fournit le minimum atteint. Ne pas confondre \(g(x)\ge f(x)-\|g-f\|\) (inégalité de bande) avec une égalité.<br>
     <br>
     <b>Coquilles / points d'attention :</b> rédaction perdue, non revue. Paliers 1 et 2 donnés (pistes \(B(f,\min f)\) et \(f+1/n\), puis l'inégalité de bande). À l'oral, il avait prouvé que \(\{f\ge0\}\) est fermé par caractérisation séquentielle et qu'il contient \(P\) (juste) ; il lui restait l'inclusion \(\supset\) (\(f+1/n\)) et la preuve que \(P\) est ouvert.
   source: 'Énoncé : uvsq/topologie/Topologie/TD1_Topologie.pdf p.3 (Ex 15.2). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Séance du 2026-11-21.'
@@ -1168,6 +1171,7 @@
   tags: [exercice]
 - id: ex-topo-uvsq-cc1-2024-ex03q3
   exercice: topo-uvsq-cc1-2024-ex03q3
+  relue: '2027-01-01'
   notion: topo-n-0025
   recto: |-
     <b>Exo topo-uvsq-cc1-2024-ex03q3 : Frontière de l'intérieur incluse dans la frontière</b><br>
@@ -4896,6 +4900,7 @@
   - definition
 - id: ex-topo-uvsq-td2-ex01q1
   exercice: topo-uvsq-td2-ex01q1
+  relue: '2027-01-01'
   notion: topo-n-0012
   recto: |-
     <b>Exo topo-uvsq-td2-ex01q1 : X+Y ouvert si X ouvert</b><br>
@@ -4910,7 +4915,7 @@
     3. \(X+Y=\bigcup_{y\in Y}(X+y)\) : si \(z=x+y\), \(z\in X+y\) ; réciproquement, \(z\in X+y\) avec \(y\in Y\) donne \(z\in X+Y\).<br>
     4. Réunion (quelconque) d'ouverts : \(X+Y\) est ouvert (Déf. 1). (Si \(Y=\emptyset\), \(X+Y=\emptyset\), ouvert.)<br>
     <br>
-    <b>Autre méthode (par les boules) :</b> soit \(z=x+y\in X+Y\) ; \(X\) ouvert donne \(r>0\) avec \(B(x,r)\subset X\) (Prop. 4). Si \(\|w-z\|<r\), alors \(\|(w-y)-x\|<r\), donc \(w-y\in X\) et \(w=(w-y)+y\in X+Y\) : \(B(z,r)\subset X+Y\).<br>
+    <b>Autre méthode (par les boules) :</b> soit \(z=x+y\in X+Y\) ; \(X\) ouvert donne \(r\gt 0\) avec \(B(x,r)\subset X\) (Prop. 4). Si \(\|w-z\|\lt r\), alors \(\|(w-y)-x\|\lt r\), donc \(w-y\in X\) et \(w=(w-y)+y\in X+Y\) : \(B(z,r)\subset X+Y\).<br>
     <br>
     <b>Piège :</b> ne pas chercher une condition sur \(Y\) : l'ouverture vient de \(X\) seul. Un ouvert n'est pas une boule : \(X+Y\) n'est pas une boule, c'est une réunion de translatés d'un ouvert (confusion ouvert / boule ouverte, notion topo-n-0012).<br>
     <br>
@@ -4921,10 +4926,11 @@
   tags: [exercice]
 - id: ex-topo-uvsq-cc1-2025-ex02q1
   exercice: topo-uvsq-cc1-2025-ex02q1
+  relue: '2027-01-01'
   notion: topo-n-0030
   recto: |-
     <b>Exo topo-uvsq-cc1-2025-ex02q1 : Intérieur, adhérence, frontière de ]0,1[ dans ]0,1[∪]2,3[</b><br>
-    On considère l'ensemble \(E=]0,1[\,\cup\,]2,3[\). Déterminer, en justifiant, l'intérieur, l'adhérence et la frontière du sous-ensemble \(]0,1[\) de \(E\).<br>
+    On considère l'ensemble \(E=]0,1[\,\cup\,]2,3[\), muni de la distance usuelle. Déterminer, en justifiant, l'intérieur, l'adhérence et la frontière du sous-ensemble \(]0,1[\) de \(E\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> l'espace ambiant est \(E\) avec la distance induite : \(]0,1[\) y est à la fois ouvert et fermé, donc égal à son intérieur et à son adhérence, et sa frontière est vide.<br>
@@ -4944,6 +4950,7 @@
   tags: [exercice]
 - id: ex-topo-uvsq-cc1-2024-ex03q2
   exercice: topo-uvsq-cc1-2024-ex03q2
+  relue: '2027-01-01'
   notion: topo-n-0025
   recto: |-
     <b>Exo topo-uvsq-cc1-2024-ex03q2 : Frontière de l'adhérence incluse dans la frontière</b><br>
@@ -4967,6 +4974,7 @@
   tags: [exercice]
 - id: ex-topo-uvsq-cc1-2025-ex03q1
   exercice: topo-uvsq-cc1-2025-ex03q1
+  relue: '2027-01-01'
   notion: topo-n-0025
   recto: |-
     <b>Exo topo-uvsq-cc1-2025-ex03q1 : Frontière de la frontière incluse dans la frontière</b><br>
@@ -4981,7 +4989,7 @@
     3. Un fermé est égal à son adhérence : \(\overline{\partial A}=\partial A\) (Cor. 1 (vi)).<br>
     4. Donc (Déf. 10 appliquée à \(\partial A\)) : \(\partial(\partial A)=\overline{\partial A}\setminus\mathrm{int}(\partial A)=\partial A\setminus\mathrm{int}(\partial A)\subset\partial A\).<br>
     <br>
-    <b>Piège :</b> l'égalité \(\partial(\partial A)=\partial A\) n'a lieu que si \(\partial A\) est d'intérieur vide (vrai si \(A\) est fermé). Contre-exemple : \(A=\mathbb Q\), \(\partial A=\mathbb R\), \(\partial(\partial A)=\emptyset\neq\mathbb R\).<br>
+    <b>Piège :</b> l'égalité \(\partial(\partial A)=\partial A\) n'a lieu que si \(\partial A\) est d'intérieur vide (vrai si \(A\) est fermé : alors \(\partial A=A\setminus\mathrm{int}\,A\), et un ouvert inclus dans \(\partial A\subset A\) est inclus dans \(\mathrm{int}\,A\), donc vide). Contre-exemple : \(A=\mathbb Q\), \(\partial A=\mathbb R\), \(\partial(\partial A)=\emptyset\neq\mathbb R\).<br>
     <b>Coquilles / points d'attention :</b> indice de palier 1 demandé (« la nature de \(\partial A\) : ouvert, fermé ? ») ; rédaction non reçue.
   source: 'Énoncé : uvsq/topologie/Topologie/Corrige_CC1_2025.pdf p.1 (Ex 3.1). Corrigé officiel : même fichier p.3-4. Séance du 2026-12-03.'
   chapitre: Chapitre 1 - Espace métrique
@@ -4989,6 +4997,7 @@
   tags: [exercice]
 - id: ex-topo-uvsq-td1-ex12
   exercice: topo-uvsq-td1-ex12
+  relue: '2027-01-01'
   notion: topo-n-0020
   recto: |-
     <b>Exo topo-uvsq-td1-ex12 : Douze propriétés adhérence / intérieur : lesquelles sont vraies ?</b><br>
@@ -5001,7 +5010,7 @@
     <b>Idée clé :</b> tout vient de la croissance (\(A\subset B\Rightarrow\mathring A\subset\mathring B\) et \(\overline A\subset\overline B\)), de \(\mathring A\) ouvert et \(\overline A\) fermé. Les égalités qui échouent sont celles qui mélangent intersection et adhérence (2, 3, 4) : contre-exemple avec deux ensembles qui se touchent.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer ; vraies : 1, 5, 6, 7, 8, 9, 10, 11, 12 ; fausses : 2, 3, 4)<br>
-    Outils : croissance de l'intérieur (Prop. 8 (i)) et de l'adhérence (Cor. 1 (i)) ; \(\mathring A\) est ouvert (Prop. 7 (i)), \(\overline A\) est fermé (Cor. 1 (v)).<br>
+    Outils : croissance de l'intérieur (Prop. 8 (i)) et de l'adhérence (Cor. 1 (i)) ; \(\mathring A\) est ouvert (Prop. 7 (i)), \(\overline A\) est fermé (Cor. 1 (v)). Les contre-exemples sont dans \(X=\mathbb R\) usuel.<br>
     1. Vraie (c'est le Cor. 1 (iii)). \(\supset\) par croissance (\(A,B\subset A\cup B\)). \(\subset\) : si \(x\notin\overline A\) et \(x\notin\overline B\), il existe \(\varepsilon_1,\varepsilon_2\) avec \(B(x,\varepsilon_i)\) disjointe de \(A\), de \(B\) (Déf. 9) ; avec \(\varepsilon=\min\), \(B(x,\varepsilon)\cap(A\cup B)=\emptyset\), donc \(x\notin\overline{A\cup B}\).<br>
     2. Fausse (seule l'inclusion \(\subset\) est vraie, Cor. 1 (iv)). \(A=]0,1[\), \(B=]1,2[\) : \(\overline{A\cap B}=\emptyset\), \(\overline A\cap\overline B=\{1\}\).<br>
     3. Fausse. \(A=\{0\}\), \(B=]0,1[\) : \(A\cap\overline B=\{0\}\), \(\overline{A\cap B}=\overline\emptyset=\emptyset\). (Vraie si \(A\) est ouvert.)<br>
@@ -5023,18 +5032,20 @@
   tags: [exercice]
 - id: ex-topo-td2-ex02
   exercice: topo-td2-ex02
+  relue: '2027-01-01'
   notion: topo-n-0034
   recto: |-
     <b>Exo topo-td2-ex02 : d_1 et d_∞ sur ℝ[X], la suite (Xⁿ)</b><br>\(E=\mathbb R[X]\), \(d_1(P,Q)=\int_0^1|P-Q|\,dt\), \(d_\infty(P,Q)=\sup_{[0,1]}|P-Q|\).<br>1. \(d_1\), \(d_\infty\) sont des distances. 2. \((X^n)\) est bornée pour \(d_\infty\). 3. \((X^n)\) converge pour \(d_1\).<br>4. Comparer \(d_1\) et \(d_\infty\) ; en déduire que \((X^n)\) n'a pas de valeur d'adhérence pour \(d_\infty\).<br>5. \(d_1\) et \(d_\infty\) sont-elles topologiquement équivalentes ?<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \((X^n)\) tend vers \(0\) pour \(d_1\) mais reste à distance \(1\) de \(0\) pour \(d_\infty\).<br><br><b>Q1.</b><br>1. \(d_1\), \(d_\infty\) sont bien définies (\(P-Q\) est continue sur le segment \([0,1]\) : intégrable, de sup fini).<br>2. Positivité et symétrie (\(|P-Q|=|Q-P|\ge0\)).<br>3. Inégalité triangulaire : \(|P-R|\le|P-Q|+|Q-R|\) en tout \(t\) ; on intègre (croissance de l'intégrale) ou on prend le sup.<br>4. Séparation : si \(d_\infty(P,Q)=0\), \(P-Q=0\) sur \([0,1]\) (définition du sup). Si \(d_1(P,Q)=0\), même conclusion (une fonction continue, positive, d'intégrale nulle est nulle).<br>5. \(P-Q\) a alors une <b>infinité de racines</b>, donc \(P=Q\) (un polynôme non nul n'a qu'un nombre fini de racines).<br><b>Autre méthode :</b> \(d_1,d_\infty\) viennent des normes \(\|\cdot\|_1,\|\cdot\|_\infty\) de \(\mathcal C([0,1],\mathbb R)\) (à savoir). \(P\mapsto P_{|[0,1]}\) est linéaire et <b>injective</b> (infinité de racines) : ces normes restent des normes sur \(\mathbb R[X]\).<br><br><b>Q2.</b> \(d_\infty(X^n,0)=\sup_{[0,1]}t^n=1\) (atteint en \(t=1\)). La suite est dans la boule fermée \(\bar B(0,1)\) : bornée.<br><br><b>Q3.</b> \(d_1(X^n,0)=\int_0^1t^n\,dt=\frac1{n+1}\to0\). Donc \(X^n\to0\) pour \(d_1\) (Prop. 20).<br><br><b>Q4.</b><br>1. \(d_1(P,Q)\le\int_0^1d_\infty(P,Q)\,dt=d_\infty(P,Q)\) (croissance de l'intégrale).<br>2. Par l'absurde : \(P\) valeur d'adhérence pour \(d_\infty\). Une extraite \(X^{\varphi(n)}\to P\) pour \(d_\infty\) (Prop. 24).<br>3. \(d_1(X^{\varphi(n)},P)\le d_\infty(X^{\varphi(n)},P)\to0\) (étape 1) : \(X^{\varphi(n)}\to P\) pour \(d_1\).<br>4. \(X^n\to0\) pour \(d_1\) (Q3), donc \(X^{\varphi(n)}\to0\) (Prop. 21 ; \(\varphi(n)\ge n\)).<br>5. \(P=0\) (unicité de la limite dans un espace métrique).<br>6. Or \(d_\infty(X^{\varphi(n)},0)=1\) : contradiction.<br><br><b>Q5.</b> Non. Si elles l'étaient, elles définiraient la même topologie (Prop. 17), donc les <b>mêmes voisinages</b> ; la <b>convergence ne dépend que des voisinages</b> (Déf. 16). On aurait \(X^n\to0\) pour \(d_\infty\), or \(d_\infty(X^n,0)=1\) : contradiction.<br><br><b>Vital à écrire :</b> « infinité de racines » ; « la convergence ne dépend que des voisinages » ; l'unicité de la limite.<br><b>Piège :</b> « bornée » ne donne pas de valeur d'adhérence en dimension infinie.<br><b>Coquilles / points d'attention :</b> argument des racines mal justifié au premier jet ; ligne oubliée en Q5 (mêmes voisinages).
+    <b>Idée clé :</b> \((X^n)\) tend vers \(0\) pour \(d_1\) mais reste à distance \(1\) de \(0\) pour \(d_\infty\).<br><br><b>Q1.</b><br>1. \(d_1\), \(d_\infty\) sont bien définies (\(P-Q\) est continue sur le segment \([0,1]\) : intégrable, de sup fini).<br>2. Positivité et symétrie (\(|P-Q|=|Q-P|\ge0\)).<br>3. Inégalité triangulaire : \(|P-R|\le|P-Q|+|Q-R|\) en tout \(t\) ; on intègre (croissance de l'intégrale) ou on prend le sup.<br>4. Séparation : si \(d_\infty(P,Q)=0\), \(P-Q=0\) sur \([0,1]\) (définition du sup). Si \(d_1(P,Q)=0\), même conclusion (une fonction continue, positive, d'intégrale nulle est nulle).<br>5. \(P-Q\) a alors une <b>infinité de racines</b>, donc \(P=Q\) (un polynôme non nul n'a qu'un nombre fini de racines).<br><b>Autre méthode :</b> \(d_1,d_\infty\) viennent des normes \(\|\cdot\|_1,\|\cdot\|_\infty\) de \(\mathcal C([0,1],\mathbb R)\) (à savoir). \(P\mapsto P_{|[0,1]}\) est linéaire et <b>injective</b> (infinité de racines) : ces normes restent des normes sur \(\mathbb R[X]\).<br><br><b>Q2.</b> \(d_\infty(X^n,0)=\sup_{[0,1]}t^n=1\) (atteint en \(t=1\)). La suite est dans la boule fermée \(\bar B(0,1)\) : bornée.<br><br><b>Q3.</b> \(d_1(X^n,0)=\int_0^1t^n\,dt=\frac1{n+1}\to0\). Donc \(X^n\to0\) pour \(d_1\) (Prop. 20).<br><br><b>Q4.</b><br>1. \(d_1(P,Q)\le\int_0^1d_\infty(P,Q)\,dt=d_\infty(P,Q)\) (croissance de l'intégrale).<br>2. Par l'absurde : \(P\) valeur d'adhérence pour \(d_\infty\). Une extraite \(X^{\varphi(n)}\to P\) pour \(d_\infty\) (Prop. 24).<br>3. \(d_1(X^{\varphi(n)},P)\le d_\infty(X^{\varphi(n)},P)\to0\) (étape 1) : \(X^{\varphi(n)}\to P\) pour \(d_1\).<br>4. \(X^n\to0\) pour \(d_1\) (Q3), donc \(X^{\varphi(n)}\to0\) (Prop. 21 ; \(\varphi(n)\ge n\)).<br>5. \(P=0\) (unicité de la limite dans un espace métrique).<br>6. Or \(d_\infty(X^{\varphi(n)},0)=1\) : contradiction.<br><br><b>Q5.</b> Non. Si elles l'étaient, elles définiraient la même topologie (Prop. 17), donc les <b>mêmes voisinages</b> ; la <b>convergence ne dépend que des voisinages</b> (Déf. 16). Or \(X^n\to0\) pour \(d_1\) (Q3), donc on aurait \(X^n\to0\) pour \(d_\infty\) ; mais \(d_\infty(X^n,0)=1\) : contradiction.<br><br><b>Vital à écrire :</b> « infinité de racines » ; « la convergence ne dépend que des voisinages » ; l'unicité de la limite.<br><b>Piège :</b> en dimension infinie, « bornée » ne suffit pas pour avoir une valeur d'adhérence.<br><b>Coquilles / points d'attention :</b> argument des racines mal justifié au premier jet ; ligne oubliée en Q5 (mêmes voisinages).
   source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 2). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Poly chap. 1 p.11-15.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
   tags: [exercice]
 - id: ex-topo-td2-ex05
   exercice: topo-td2-ex05
+  relue: '2027-01-01'
   notion: topo-n-0043
   recto: |-
     <b>Exo topo-td2-ex05 : Suites bornées croissantes dans ℓ^∞</b><br>\(\ell^\infty(\mathbb N)\) : suites réelles bornées, avec \(d_\infty(u,v)=\sup_n|u_n-v_n|\).<br>L'ensemble \(F\) des suites bornées croissantes est-il fermé ?<br>
@@ -5047,18 +5058,20 @@
   tags: [exercice]
 - id: ex-topo-uvsq-cc1-2025-ex00q1
   exercice: topo-uvsq-cc1-2025-ex00q1
+  relue: '2027-01-01'
   notion: topo-n-0043
   recto: |-
     <b>Exo topo-uvsq-cc1-2025-ex00q1 : Fermé et suites (preuve du cours)</b><br>\((X,d)\) métrique, \(A\subset X\). Énoncer et démontrer la caractérisation séquentielle des fermés.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Énoncé (Prop. 22 (ii)) :</b> \(A\) est fermé \(\iff\) toute suite convergente d'éléments de \(A\) a sa limite dans \(A\).<br><b>Idée clé :</b> passer par (i) : \(x\in\bar A\iff x\) est limite d'une suite de \(A\).<br><br><b>D'abord (i).</b><br>1. Si \(x\in\bar A\) : pour tout \(n\ge1\), \(B(x,\tfrac1n)\cap A\ne\emptyset\) (définition d'un point adhérent).<br>2. On y choisit \(u_n\) : \(u_n\in A\) et \(d(x,u_n)\lt\tfrac1n\), donc \(u_n\to x\) (Prop. 20).<br>3. Réciproquement, si \(u_n\in A\) et \(u_n\to x\) : pour tout \(\varepsilon\gt0\) il existe \(n\) avec \(d(x,u_n)\lt\varepsilon\) (Prop. 20), donc \(B(x,\varepsilon)\cap A\ne\emptyset\) : \(x\in\bar A\).<br><br><b>(ii), sens direct.</b><br>4. \(A\) fermé, \(u_n\in A\), \(u_n\to x\) : \(x\in\bar A\) (par (i)).<br>5. \(A\) fermé donne \(\bar A=A\), donc \(x\in A\).<br><br><b>(ii), réciproque.</b><br>6. Soit \(x\in\bar A\) : il existe \(u_n\in A\) avec \(u_n\to x\) (par (i)).<br>7. Par hypothèse \(x\in A\). Donc \(\bar A\subset A\) ; comme \(A\subset\bar A\), \(A=\bar A\) : \(A\) est fermé.<br><br><b>Vital à écrire :</b> « espace métrique » ; les deux sens ; \(u_n\in A\) ; \(A\) fermé \(\iff A=\bar A\).<br><b>Piège :</b> redémontrer (i), pas seulement le citer.<br><b>Coquilles / points d'attention :</b> preuve non retrouvée le 08/12 : la refaire à froid.
+    <b>Énoncé (Prop. 22 (ii)) :</b> \(A\) est fermé \(\iff\) toute suite convergente d'éléments de \(A\) a sa limite dans \(A\).<br><b>Idée clé :</b> passer par (i) : \(x\in\bar A\iff x\) est limite d'une suite de \(A\).<br><br><b>D'abord (i).</b><br>1. Si \(x\in\bar A\) : pour tout \(n\ge1\), \(B(x,\tfrac1n)\cap A\ne\emptyset\) (définition d'un point adhérent).<br>2. On y choisit \(u_n\) : \(u_n\in A\) et \(d(x,u_n)\lt\tfrac1n\), donc \(u_n\to x\) (Prop. 20).<br>3. Réciproquement, si \(u_n\in A\) et \(u_n\to x\) : pour tout \(\varepsilon\gt0\) il existe \(n\) avec \(d(x,u_n)\lt\varepsilon\) (Prop. 20), donc \(B(x,\varepsilon)\cap A\ne\emptyset\) : \(x\in\bar A\).<br><br><b>(ii), sens direct.</b><br>4. \(A\) fermé, \(u_n\in A\), \(u_n\to x\) : \(x\in\bar A\) (par (i)).<br>5. \(A\) fermé donne \(\bar A=A\) (Cor. 1 (vi)), donc \(x\in A\).<br><br><b>(ii), réciproque.</b><br>6. Soit \(x\in\bar A\) : il existe \(u_n\in A\) avec \(u_n\to x\) (par (i)).<br>7. Par hypothèse \(x\in A\). Donc \(\bar A\subset A\) ; comme \(A\subset\bar A\), \(A=\bar A\) : \(A\) est fermé (Cor. 1 (vi)).<br><br><b>Vital à écrire :</b> « espace métrique » ; les deux sens ; \(u_n\in A\) ; \(A\) fermé \(\iff A=\bar A\).<br><b>Piège :</b> redémontrer (i), pas seulement le citer.<br><b>Coquilles / points d'attention :</b> preuve non retrouvée le 08/12 : la refaire à froid.
   source: 'Énoncé : uvsq/topologie/Topologie/Corrige_CC1_2025.pdf p.1 (Ex 0.1), non corrigé dans ce fichier. Pas de corrigé officiel : preuve du poly chap. 1 p.14 (Prop. 22), vérifiée par Claude, à confirmer.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
   tags: [exercice]
 - id: ex-topo-td2-ex06
   exercice: topo-td2-ex06
+  relue: '2027-01-01'
   notion: topo-n-0009
   recto: |-
     <b>Exo topo-td2-ex06 : Continuité de la distance</b><br>\((X,d)\) métrique.<br>1. Montrer que pour tous \(x,y,z\) : \(|d(x,z)-d(x,y)|\le d(y,z)\).<br>2. Montrer que \(d:X\times X\to\mathbb R\) est continue (distance produit sur \(X\times X\), usuelle sur \(\mathbb R\)).<br>
@@ -5071,18 +5084,20 @@
   tags: [exercice]
 - id: ex-topo-td2-ex07
   exercice: topo-td2-ex07
+  relue: '2027-01-01'
   notion: topo-n-0015
   recto: |-
     <b>Exo topo-td2-ex07 : Distance à une partie, fonction d'Urysohn</b><br>\((X,d)\) métrique, \(A\ne\emptyset\), \(d(x,A)=\inf_{a\in A}d(x,a)\).<br>1. \(d(x,A)=0\iff x\in\bar A\). 2. \(x\mapsto d(x,A)\) est continue.<br>3. \(A,B\) fermés non vides disjoints : construire \(f:X\to[0,1]\) continue avec \(f(A)=\{0\}\), \(f(B)=\{1\}\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> utiliser les deux propriétés de l'inf (minorant ; plus grand minorant) ; puis \(f=\frac{d(\cdot,A)}{d(\cdot,A)+d(\cdot,B)}\).<br><br><b>Q1.</b> \(d(x,A)\) existe et vaut au moins \(0\) (\(A\ne\emptyset\), distances positives).<br>1. \(\Rightarrow\) : si \(d(x,A)=0\) et \(n\ge1\), \(\tfrac1n\) ne minore pas (plus grand minorant) : il existe \(a_n\in A\) avec \(d(x,a_n)\lt\tfrac1n\).<br>2. \(a_n\to x\) (Prop. 20), donc \(x\in\bar A\) (Prop. 22 (i)).<br>3. \(\Leftarrow\) : \(x\in\bar A\) donne \(a_n\in A\), \(a_n\to x\) (Prop. 22 (i)).<br>4. \(0\le d(x,A)\le d(x,a_n)\) (minorant) et \(d(x,a_n)\to0\), donc \(d(x,A)=0\).<br><br><b>Q2.</b><br>1. Pour tout \(a\in A\) : \(d(x,A)\le d(x,a)\le d(x,y)+d(y,a)\) (minorant, inégalité triangulaire).<br>2. \(d(x,A)-d(x,y)\le d(y,a)\) pour tout \(a\) : le membre de gauche, sans \(a\), est un minorant.<br>3. Donc \(d(x,A)-d(x,y)\le d(y,A)\) (l'inf est le plus grand minorant).<br>4. En échangeant \(x,y\) (symétrie) :<br>\[|d(x,A)-d(y,A)|\le d(x,y)\]<br>5. 1-lipschitzienne, donc continue (\(\alpha=\varepsilon\), Prop. 26 (ii)).<br><br><b>Q3.</b> \(f(x)=\dfrac{d(x,A)}{d(x,A)+d(x,B)}\).<br>1. Dénominateur nul \(\Rightarrow d(x,A)=d(x,B)=0\) (deux termes positifs) \(\Rightarrow x\in\bar A\cap\bar B\) (Q1).<br>2. \(\bar A\cap\bar B=A\cap B=\emptyset\) (<b>fermés</b>, <b>disjoints</b>) : \(f\) est définie partout.<br>3. \(f\) est continue (quotient de fonctions continues, dénominateur non nul ; Q2).<br>4. \(0\le d(x,A)\le d(x,A)+d(x,B)\), donc \(f(x)\in[0,1]\).<br>5. Sur \(A\) : \(d(x,A)=0\), \(f=0\). Sur \(B\) : \(d(x,B)=0\) et \(d(x,A)\gt0\), \(f=1\). \(A,B\ne\emptyset\) : \(f(A)=\{0\}\), \(f(B)=\{1\}\).<br><br><b>Vital à écrire :</b> \(A\ne\emptyset\) ; quelle propriété de l'inf à chaque fois ; dénominateur non nul.<br><b>Piège :</b> l'inf n'est pas forcément atteint (\(A=\,]0,1]\), \(x=0\)) : ne pas prendre « le point le plus proche ».<br><b>Coquilles / points d'attention :</b> rédaction non vue.
+    <b>Idée clé :</b> utiliser les deux propriétés de l'inf (minorant ; plus grand minorant) ; puis \(f=\frac{d(\cdot,A)}{d(\cdot,A)+d(\cdot,B)}\).<br><br><b>Q1.</b> \(d(x,A)\) existe et vaut au moins \(0\) (\(A\ne\emptyset\), distances positives).<br>1. \(\Rightarrow\) : si \(d(x,A)=0\) et \(n\ge1\), \(\tfrac1n\) ne minore pas (plus grand minorant) : il existe \(a_n\in A\) avec \(d(x,a_n)\lt\tfrac1n\).<br>2. \(a_n\to x\) (Prop. 20), donc \(x\in\bar A\) (Prop. 22 (i)).<br>3. \(\Leftarrow\) : \(x\in\bar A\) donne \(a_n\in A\), \(a_n\to x\) (Prop. 22 (i)).<br>4. \(0\le d(x,A)\le d(x,a_n)\) (minorant) et \(d(x,a_n)\to0\), donc \(d(x,A)=0\).<br><br><b>Q2.</b><br>1. Pour tout \(a\in A\) : \(d(x,A)\le d(x,a)\le d(x,y)+d(y,a)\) (minorant, inégalité triangulaire).<br>2. \(d(x,A)-d(x,y)\le d(y,a)\) pour tout \(a\) : le membre de gauche, sans \(a\), est un minorant.<br>3. Donc \(d(x,A)-d(x,y)\le d(y,A)\) (l'inf est le plus grand minorant).<br>4. En échangeant \(x,y\) (symétrie) :<br>\[|d(x,A)-d(y,A)|\le d(x,y)\]<br>5. 1-lipschitzienne, donc continue (\(\alpha=\varepsilon\), Prop. 26 (ii)).<br><br><b>Q3.</b> \(f(x)=\dfrac{d(x,A)}{d(x,A)+d(x,B)}\).<br>1. Dénominateur nul \(\Rightarrow d(x,A)=d(x,B)=0\) (deux termes positifs) \(\Rightarrow x\in\bar A\cap\bar B\) (Q1).<br>2. \(\bar A\cap\bar B=A\cap B=\emptyset\) (<b>fermés</b>, <b>disjoints</b>) : \(f\) est définie partout.<br>3. \(f\) est continue (quotient de fonctions continues, dénominateur non nul ; Q2).<br>4. \(0\le d(x,A)\le d(x,A)+d(x,B)\), donc \(f(x)\in[0,1]\).<br>5. Sur \(A\) : \(d(x,A)=0\), \(f=0\). Sur \(B\) : \(d(x,B)=0\) et \(d(x,A)\gt0\) (\(x\notin A=\bar A\), Q1), donc \(f=1\). \(A,B\ne\emptyset\) : \(f(A)=\{0\}\), \(f(B)=\{1\}\).<br><br><b>Vital à écrire :</b> \(A\ne\emptyset\) ; quelle propriété de l'inf à chaque fois ; dénominateur non nul.<br><b>Piège :</b> l'inf n'est pas forcément atteint (\(A=\,]0,1]\), \(x=0\)) : ne pas prendre « le point le plus proche ».<br><b>Coquilles / points d'attention :</b> rédaction non vue.
   source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 7). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Poly chap. 1 p.13-16.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
   tags: [exercice]
 - id: ex-topo-td2-ex11
   exercice: topo-td2-ex11
+  relue: '2027-01-01'
   notion: topo-n-0049
   recto: |-
     <b>Exo topo-td2-ex11 : Un ouvert de (C([0,1]), d_∞)</b><br>Sur \(\mathcal C([0,1],\mathbb R)\) avec \(d_\infty(f,g)=\sup_{[0,1]}|f-g|\), montrer que<br>\(\{f:\ \tfrac12\lt\sin\left(\int_0^{1/2}f\right)\lt\tfrac{\sqrt3}2\}\) est ouvert.<br>
@@ -5095,6 +5110,7 @@
   tags: [exercice]
 - id: ex-topo-uvsq-td2-ex10q1
   exercice: topo-uvsq-td2-ex10q1
+  relue: '2027-01-01'
   notion: topo-n-0049
   recto: |-
     <b>Exo topo-uvsq-td2-ex10q1 : f(adh A) inclus dans adh f(A)</b><br>\(f:X\to Y\) continue entre espaces métriques, \(A\subset X\). Montrer que \(f(\bar A)\subset\overline{f(A)}\).<br>
@@ -5107,12 +5123,13 @@
   tags: [exercice]
 - id: ex-topo-uvsq-cc1-2024-ex00q1
   exercice: topo-uvsq-cc1-2024-ex00q1
+  relue: '2027-01-01'
   notion: topo-n-0049
   recto: |-
     <b>Exo topo-uvsq-cc1-2024-ex00q1 : continuité et image réciproque des ouverts</b><br>\((X,d)\), \((Y,\delta)\) espaces métriques, \(f:X\to Y\). Énoncer et démontrer : \(f\) est continue si et seulement si l'image réciproque de tout ouvert de \(Y\) est un ouvert de \(X\) (le cas des fermés n'est pas demandé).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> la boule \(B(f(x),\varepsilon)\) est un ouvert : la continuité donne une boule autour de \(x\) envoyée dedans, et réciproquement.<br><br><b>Arguments à écrire absolument :</b> les deux sens ; \(f(x)\in U\) ouvert donne la boule de rayon \(\varepsilon\) ; \(B(f(x),\varepsilon)\) est ouverte et \(x\) appartient à son image réciproque.<br><br><b>Correction.</b> Énoncé : \(f\) continue \(\iff\) pour tout ouvert \(U\) de \(Y\), \(f^{-1}(U)\) est un ouvert de \(X\).<br><br><b>Sens direct</b> (\(f\) continue) :<br>1. Soient \(U\) un ouvert de \(Y\) et \(x\in f^{-1}(U)\) ; s'il n'y en a pas, \(f^{-1}(U)=\emptyset\) est ouvert (\(\emptyset\) est un ouvert).<br>2. \(f(x)\in U\), donc il existe \(\varepsilon>0\) avec \(B(f(x),\varepsilon)\subset U\) (\(U\) ouvert).<br>3. Il existe \(\alpha>0\) tel que \(d(x,x')<\alpha\Rightarrow\delta(f(x),f(x'))<\varepsilon\) (\(f\) continue en \(x\), Prop. 26 (ii)).<br>4. Donc \(B(x,\alpha)\subset f^{-1}(U)\) (étapes 2 et 3).<br>5. Donc \(f^{-1}(U)\) est ouvert (il contient une boule autour de chacun de ses points).<br><br><b>Réciproque</b> <i>(ajout : le poly passe par les fermés et l'adhérence)</i> :<br>1. Soient \(x\in X\) et \(\varepsilon>0\).<br>2. \(V=B(f(x),\varepsilon)\) est un ouvert de \(Y\) (une boule ouverte est un ouvert).<br>3. \(f^{-1}(V)\) est un ouvert de \(X\) (hypothèse) qui contient \(x\) (car \(f(x)\in V\)).<br>4. Il existe \(\alpha>0\) avec \(B(x,\alpha)\subset f^{-1}(V)\) (ouvert).<br>5. Donc \(d(x,x')<\alpha\Rightarrow\delta(f(x),f(x'))<\varepsilon\) : \(f\) est continue en \(x\) (Prop. 26 (ii)).<br>6. \(x\) est quelconque : \(f\) est continue (Déf. 19).<br><br><b>Piège :</b> ne pas citer Prop. 27, c'est ce qu'on démontre. C'est l'image <b>réciproque</b> : l'image directe d'un ouvert n'est pas forcément ouverte (\(x\mapsto x^2\), \(]-1,1[\)). \(\alpha\) dépend de \(x\) : pas d'uniformité.<br><b>Coquilles / points d'attention :</b> rédaction non vue ; pendant le cours, voisinage \(V\) placé autour de \(x\) au lieu de \(f(x)\).
+    <b>Idée clé :</b> la boule \(B(f(x),\varepsilon)\) est un ouvert : la continuité donne une boule autour de \(x\) envoyée dedans, et réciproquement.<br><br><b>Arguments à écrire absolument :</b> les deux sens ; \(f(x)\in U\) ouvert donne la boule de rayon \(\varepsilon\) ; \(B(f(x),\varepsilon)\) est ouverte et \(x\) appartient à son image réciproque.<br><br><b>Correction.</b> Énoncé : \(f\) continue \(\iff\) pour tout ouvert \(U\) de \(Y\), \(f^{-1}(U)\) est un ouvert de \(X\).<br><br><b>Sens direct</b> (\(f\) continue) :<br>1. Soient \(U\) un ouvert de \(Y\) et \(x\in f^{-1}(U)\) ; s'il n'y en a pas, \(f^{-1}(U)=\emptyset\) est ouvert (\(\emptyset\) est un ouvert).<br>2. \(f(x)\in U\), donc il existe \(\varepsilon\gt 0\) avec \(B(f(x),\varepsilon)\subset U\) (\(U\) ouvert).<br>3. Il existe \(\alpha\gt 0\) tel que \(d(x,x')\lt \alpha\Rightarrow\delta(f(x),f(x'))\lt \varepsilon\) (\(f\) continue en \(x\), Prop. 26 (ii)).<br>4. Donc \(B(x,\alpha)\subset f^{-1}(U)\) (étapes 2 et 3).<br>5. Donc \(f^{-1}(U)\) est ouvert (il contient une boule autour de chacun de ses points).<br><br><b>Réciproque</b> <i>(ajout : le poly passe par les fermés et l'adhérence)</i> :<br>1. Soient \(x\in X\) et \(\varepsilon\gt 0\).<br>2. \(V=B(f(x),\varepsilon)\) est un ouvert de \(Y\) (une boule ouverte est un ouvert).<br>3. \(f^{-1}(V)\) est un ouvert de \(X\) (hypothèse) qui contient \(x\) (car \(f(x)\in V\)).<br>4. Il existe \(\alpha\gt 0\) avec \(B(x,\alpha)\subset f^{-1}(V)\) (ouvert).<br>5. Donc \(d(x,x')\lt \alpha\Rightarrow\delta(f(x),f(x'))\lt \varepsilon\) : \(f\) est continue en \(x\) (Prop. 26 (ii)).<br>6. \(x\) est quelconque : \(f\) est continue (Déf. 19).<br><br><b>Piège :</b> ne pas citer Prop. 27, c'est ce qu'on démontre. C'est l'image <b>réciproque</b> : l'image directe d'un ouvert n'est pas forcément ouverte (\(x\mapsto x^2\), \(]-1,1[\)). \(\alpha\) dépend de \(x\) : pas d'uniformité.<br><b>Coquilles / points d'attention :</b> rédaction non vue ; pendant le cours, voisinage \(V\) placé autour de \(x\) au lieu de \(f(x)\).
   source: 'Énoncé : uvsq/topologie/Topologie/CC1_2024_2025_corrige.pdf p.1 (Ex 0.1). Pas de corrigé officiel pour cet exercice : d''après le poly chap. 1 (Def. 19, Prop. 26 et 27, p.16-17 du PDF), vérifiée par Claude, à confirmer.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
