@@ -94,7 +94,7 @@ def _morceaux(s: str) -> list[str]:
         fin_phrase = c == "." and re.match(r" (?:<[bi]>)?[A-ZÉÀÇ\x01«]", suite) and not re.search(
             r"(?:\b(?:Déf|Prop|Thm|Cor|Rem|Ex|cf|p|ex|resp|c-à-d|[A-Z]))$", s[:k])
         if pile <= 0 and ((c == ";" and suite.startswith(" ")) or fin_phrase) and _balance(s[debut:k]):
-            bouts.append(s[debut:k].strip() + ".")
+            bouts.append(s[debut:k].strip().rstrip(".") + ".")
             debut = k + 1
     return [b for b in [*bouts, s[debut:].strip()] if b]
 
