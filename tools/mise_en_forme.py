@@ -23,7 +23,7 @@ JETON = re.compile("\x01(\\d+)\x02")
 ENTETE = re.compile(r"<b>([^<]*)</b>\s*")
 ENCADRES = [(re.compile(r"Idée clé"), BLEU, "47,134,214"), (re.compile(r"Piège"), AMBRE, "208,122,0"),
             (re.compile(r"Coquilles"), VIOLET, "154,106,214")]
-SECTION = re.compile(r"Idée clé|Arguments|Vital|Correction|Autre|Piège|Coquilles|Bilan|Énoncé|En plus")
+SECTION = re.compile(r"Idée clé|Arguments|Vital|Correction|Autre|Piège|Coquilles|Bilan|Énoncé|En plus|Rappel")
 TITRE = re.compile(r"<i>([^<]*)</i>\s*|<b>([^<]*[.:]|(?:Question|Q)\s?\d[^<]*)</b>\s*|<b>([^<]*)</b>$")
 # Étiquette d'une étape : « 1. », « 2a. », « 3.1 », « a) », « (ii) », « (⇒) », un tiret ou une puce.
 NUMERO = r"(?:\d{1,2}(?:\.\d{1,2})?[a-z]?\d?'?[.)]|[a-f]\d?'?[.)]|\((?:[ivx]{1,4}|[a-f]|\d{1,2}|[⇒⇐⊂⊃≤≥])\))"
@@ -82,7 +82,7 @@ def _discret(s: str) -> str:
 
 
 def _majuscule(s: str) -> str:
-    return s[:1].upper() + s[1:]
+    return s if s[:1] in "αβγδελμνπστφω" else s[:1].upper() + s[1:]
 
 
 def _morceaux(s: str) -> list[str]:
@@ -220,21 +220,27 @@ def correction(verso: str, centre: bool = False) -> str:
         if encadre:
             couleur, fond = encadre
             if not nom.startswith("Idée"):
+                avant = len(ls)
                 ls = [x for l in ls for x in (_morceaux(l) if len(JETON.sub("xxxxxxxx", l)) > 130 and not ETIQUETTE.match(l)
                                               else [l])]
-                if sum(map(bool, ls)) > 1 and not any(ETIQUETTE.match(l) for l in ls):
+                coupe = len(ls) > avant
+                if sum(map(bool, ls)) > 1 and (coupe and not any(l[:1] in "–•—" for l in ls if l)
+                                               or not any(ETIQUETTE.match(l) for l in ls)):
                     ls = [f"• {l}" if l else l for l in ls]
             html.append(f'<div style="border-left:4px solid {couleur};background:rgba({fond},.11);padding:.5em .8em;'
                         f'margin:1.1em 0;border-radius:0 6px 6px 0"><div style="font-weight:bold;color:{couleur}">{nom}</div>'
-                        f'{corps([re.sub(r"^((?:[–•—] )?)(.)", lambda m: m[1] + m[2].upper(), l) for l in ls], True)}</div>')
+                        f'{corps([re.sub(r"^((?:[–•—] )?)(.)", lambda m: m[1] + _majuscule(m[2]), l) for l in ls], True)}</div>')
         elif nom:
             ls = [_majuscule(ls[0]), *ls[1:]]
-            if re.match("Arguments|Vital", nom) and len(points := [p for l in ls for p in _morceaux(l)]) > 1:
+            if re.match("Arguments|Vital", nom) and not any(l[:1] in "–•—" for l in ls if l) and len(points := [p for l in ls for p in _morceaux(l)]) > 1:
                 ls = [f"• {_majuscule(p)}" for p in points]
+            m = re.fullmatch(r"(Correction) (\(.*\))", nom)  # « (corrigé officiel) » en gras ou non : même rendu
+            nom, mention = (m[1], m[2]) if m else (nom, "")
             note = ls[0].rstrip(" \xa0:.") if re.fullmatch(r"(?:<i>)?\([^()]*(?:\([^()]*\)[^()]*)*\)(?:</i>)?[.:\xa0 ]*", ls[0]) else ""
+            entete = f"{mention} {note}".strip()
             html.append(f'<div style="font-weight:bold;font-size:1.08em;margin:1.4em 0 .5em;padding-bottom:.15em;'
                         f'border-bottom:1px solid rgba(128,128,128,.45)">{nom}'
-                        + (f' <span style="font-weight:normal;opacity:.62;font-size:.8em">{note}</span>' if note else "")
+                        + (f' <span style="font-weight:normal;opacity:.62;font-size:.8em">{entete}</span>' if entete else "")
                         + f'</div>{corps(ls[1:] if note else ls)}')
         else:
             html.append(corps(ls))

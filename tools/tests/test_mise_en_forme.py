@@ -58,3 +58,10 @@ def test_cartes_de_cours_inchangees():
             assert len(re.findall(r"\\\(|(?<!\\)\\\[", h)) == len(re.findall(r"\\\(|(?<!\\)\\\[", c["verso"])), c["id"]
         else:
             assert A.verso(c) is c["verso"]
+
+
+def test_listes():
+    h = M.correction("<b>Idée clé :</b> x<br><b>Arguments à écrire absolument :</b><br>• un ; deux<br>• trois<br>"
+                     "<b>Correction (corrigé officiel) :</b><br>1. oui")
+    assert h.count(">•</div>") == 2  # puces déjà écrites : ni doublées ni recoupées
+    assert ">(corrigé officiel)</span>" in h and "Correction <span" in h

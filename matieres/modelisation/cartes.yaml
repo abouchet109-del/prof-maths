@@ -1902,9 +1902,8 @@
     \[\pi=\Big(\frac4{25},\frac{12}{25},\frac9{25}\Big)\quad\text{(unique)}.\]<br>
     5. \(P_2\) n'est pas irréductible : le Thm 2.6 ne s'applique pas.<br>
     – Colonne 2 (nulle) : \(\pi_2=\sum_x\pi_xP_2(x,2)=0\).<br>
-    – Colonne 1 :<br>
+    – Colonne 1, avec \(\pi_2=0\), donne \(\pi_3=\frac32\pi_1\) :<br>
     \[\begin{aligned}\pi_1&=\tfrac12\pi_1+\tfrac12\pi_2+\tfrac13\pi_3\\&=\tfrac12\pi_1+\tfrac13\pi_3\end{aligned}\]<br>
-    soit \(\pi_3=\frac32\pi_1\).<br>
     – Colonne 3 : elle redonne la même relation.<br>
     – Colonne 4 : \(\pi_4=\pi_4\) (aucune contrainte).<br>
     Avec \(\pi_1+\pi_3=\alpha\) et la somme \(1\), l'ensemble des mesures invariantes est<br>
