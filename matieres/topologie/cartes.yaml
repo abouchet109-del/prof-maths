@@ -706,24 +706,61 @@
     <b>Idée clé :</b> « ouvert » et « fermé » se testent dans l'espace \(X\), et ne sont pas des contraires. Ouvert : chaque point de \(A\) a une boule de \(X\) incluse dans \(A\). Fermé : \(X\setminus A\) est ouvert, ou toute suite de \(A\) qui converge a sa limite dans \(A\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    Outils : <b>ouvert</b> = chaque point de \(A\) a une boule de \(X\) incluse dans \(A\) (Prop. 4 ; dans un sous-espace, \(B_X(x,r)=B(x,r)\cap X\), Prop. 14) ; <b>fermé</b> = \(X\setminus A\) ouvert (Déf. 2), ou toute suite de \(A\) convergente dans \(X\) a sa limite dans \(A\) (Prop. 22 (ii)). Pour « pas ouvert » : un point de \(A\) dont toute boule sort de \(A\). Pour « pas fermé » : une suite de \(A\) qui converge hors de \(A\).<br>
-    1. \(\emptyset\) : ouvert (la condition « pour tout \(x\in A\) » est vide ; Déf. 1 : \(\emptyset\) est dans toute topologie) et fermé (\(\mathbb R\setminus\emptyset=\mathbb R\) est ouvert, Déf. 2).<br>
-    2. \(]0,1]\) dans \(\mathbb R\). Pas ouvert : \(1\in A\) et pour tout \(r\gt 0\), \(1+\frac r2\in B(1,r)\setminus A\). Pas fermé : \(\frac1n\in A\), \(\frac1n\to0\notin A\) (Prop. 22 (ii)).<br>
-    3. \(]-\infty,1]\). Fermé : \(\mathbb R\setminus A=]1,+\infty[\) est ouvert (pour \(x\gt 1\), \(B(x,x-1)\subset]1,+\infty[\) ; Prop. 4), Déf. 2. Pas ouvert : \(1\in A\) et \(1+\frac r2\in B(1,r)\setminus A\).<br>
-    4. \([0,2[\cup]1,3]=[0,3]\) (les intervalles se recouvrent, \(1\lt 2\)). Fermé : \(\mathbb R\setminus A=]-\infty,0[\cup]3,+\infty[\), réunion de deux ouverts, donc ouvert (Déf. 1). Pas ouvert : \(0\in A\) et \(-\frac r2\in B(0,r)\setminus A\).<br>
-    5. \(]0,1]\) dans \(X=[-1,1]\).<br>
-    5a. Ouvert dans \(X\) : \(A=X\cap\,]0,2[\), trace sur \(X\) d'un ouvert de \(\mathbb R\) (Prop. 12, Prop. 15). (Ou : pour \(x\in A\), \(B_X(x,x)=]0,2x[\cap[-1,1]\subset A\).)<br>
-    5b. Pas fermé dans \(X\) : \(\frac1n\in A\) et \(\frac1n\to0\in X\), \(0\notin A\) (Prop. 22 (ii) dans \(X\)). (Ou : \(X\setminus A=[-1,0]\) n'est pas ouvert dans \(X\), car toute \(B_X(0,r)\) contient \(\frac{\min(r,1)}2\in A\).)<br>
-    6. \([1,2]\cup\{\frac1n\}\). Pas ouvert : \(2\in A\), \(2+\frac r2\in B(2,r)\setminus A\). Pas fermé : \(\frac1n\in A\), \(\frac1n\to0\), et \(0\notin A\) (\(0\notin[1,2]\), \(0\ne\frac1n\)) (Prop. 22 (ii)).<br>
-    7. \([-1,0]\cup\{\frac1n\}\). Pas ouvert : \(-1\in A\), \(-1-\frac r2\in B(-1,r)\setminus A\). Fermé : le complémentaire<br>
-    \[\mathbb R\setminus A=]-\infty,-1[\ \cup\ ]1,+\infty[\ \cup\ \bigcup_{n\ge1}\Big]\frac1{n+1},\frac1n\Big[\]<br>
-    est une réunion d'intervalles ouverts, donc ouvert (Prop. 5 et Déf. 1 : réunion quelconque d'ouverts) ; l'égalité vient de ce qu'un \(x\in]0,1[\) qui n'est pas un \(\frac1n\) est dans \(]\frac1{n+1},\frac1n[\) avec \(n=\lfloor1/x\rfloor\). Différence avec 6 : ici \(0\in A\).<br>
-    8. \(]0,+\infty[\times\{0\}\) dans \(\mathbb R^2\). Pas ouvert : \((1,\frac r2)\in B((1,0),r)\setminus A\). Pas fermé : \((\frac1n,0)\in A\), \(\to(0,0)\notin A\) (Prop. 22 (ii)).<br>
-    9. \([0,+\infty[\times\{0\}\). Fermé : \(\mathbb R^2\setminus A=p_2^{-1}(\mathbb R^*)\cup p_1^{-1}(]-\infty,0[)\), où \(p_1,p_2\) sont les projections, continues (1-lipschitziennes) : images réciproques d'ouverts par des applications continues, donc ouverts (Prop. 27 (ii)), et leur réunion est ouverte (Déf. 1). Pas ouvert : \((0,\frac r2)\in B((0,0),r)\setminus A\).<br>
-    10. \(A=p_1^{-1}(]0,+\infty[)\cap p_2^{-1}(]0,+\infty[)\cap m^{-1}(]-\infty,1[)\), avec \(m(x,y)=xy\) continue (produit de fonctions continues) : intersection finie d'ouverts (Prop. 27 (ii)), donc ouvert (Déf. 1). Pas fermé : \((\frac1{n+1},1)\in A\) pour \(n\ge1\) (car \(\frac1{n+1}\cdot1\lt 1\)), et cette suite tend vers \((0,1)\notin A\) (Prop. 22 (ii)).<br>
-    11. \(A=\{x\gt 0,\ y\ge0,\ xy\lt \frac12\}\). Pas ouvert : \((1,0)\in A\) (\(1\cdot0\lt \frac12\)) et, pour tout \(r\gt 0\), \((1,-\frac r2)\in B((1,0),r)\setminus A\) (\(y\lt 0\)). Pas fermé : \((\frac1n,0)\in A\), \(\to(0,0)\notin A\) (\(x=0\) n'est pas \(\gt 0\)) (Prop. 22 (ii)).<br>
+    Outils :<br>
+    – <b>Ouvert</b> : chaque point de \(A\) a une boule de \(X\) incluse dans \(A\) (Prop. 4). Dans un sous-espace, \(B_X(x,r)=B(x,r)\cap X\) (Prop. 14).<br>
+    – <b>Fermé</b> : \(X\setminus A\) est ouvert (Déf. 2), ou toute suite de \(A\) convergente dans \(X\) a sa limite dans \(A\) (Prop. 22 (ii)).<br>
+    – Pour « pas ouvert » : on donne un point de \(A\) dont toute boule sort de \(A\).<br>
+    – Pour « pas fermé » : on donne une suite de \(A\) qui converge hors de \(A\).<br>
+    <b>1. \(\emptyset\) :</b><br>
+    – Ouvert : la condition « pour tout \(x\in A\) » est vide (Déf. 1 : \(\emptyset\) est dans toute topologie).<br>
+    – Fermé : \(\mathbb R\setminus\emptyset=\mathbb R\) est ouvert (Déf. 2).<br>
+    <b>2. \(]0,1]\) dans \(\mathbb R\) :</b><br>
+    – Pas ouvert : \(1\in A\) et, pour tout \(r\gt 0\), \(1+\frac r2\in B(1,r)\setminus A\).<br>
+    – Pas fermé : \(\frac1n\in A\), mais \(\frac1n\to0\notin A\) (Prop. 22 (ii)).<br>
+    <b>3. \(]-\infty,1]\) :</b><br>
+    – Fermé : \(\mathbb R\setminus A=]1,+\infty[\) est ouvert (Déf. 2), car pour \(x\gt 1\), \(B(x,x-1)\subset]1,+\infty[\) (Prop. 4).<br>
+    – Pas ouvert : \(1\in A\) et \(1+\frac r2\in B(1,r)\setminus A\).<br>
+    <b>4. \([0,2[\cup]1,3]\) :</b><br>
+    Les intervalles se recouvrent (\(1\lt 2\)), donc \(A=[0,3]\).<br>
+    – Fermé : \(\mathbb R\setminus A=]-\infty,0[\cup]3,+\infty[\) est une réunion de deux ouverts, donc ouvert (Déf. 1).<br>
+    – Pas ouvert : \(0\in A\) et \(-\frac r2\in B(0,r)\setminus A\).<br>
+    <b>5. \(]0,1]\) dans \(X=[-1,1]\) :</b><br>
+    – Ouvert dans \(X\) : \(A=X\cap\,]0,2[\) est la trace sur \(X\) d'un ouvert de \(\mathbb R\) (Prop. 12, Prop. 15).<br>
+    Ou bien : pour \(x\in A\), \(B_X(x,x)=]0,2x[\cap[-1,1]\subset A\).<br>
+    – Pas fermé dans \(X\) : \(\frac1n\in A\) et \(\frac1n\to0\in X\), mais \(0\notin A\) (Prop. 22 (ii) dans \(X\)).<br>
+    Ou bien : \(X\setminus A=[-1,0]\) n'est pas ouvert dans \(X\), car toute boule \(B_X(0,r)\) contient \(\frac{\min(r,1)}2\in A\).<br>
+    <b>6. \([1,2]\cup\{\frac1n\}\) :</b><br>
+    – Pas ouvert : \(2\in A\) et \(2+\frac r2\in B(2,r)\setminus A\).<br>
+    – Pas fermé : \(\frac1n\in A\) et \(\frac1n\to0\), mais \(0\notin A\), car \(0\notin[1,2]\) et \(0\ne\frac1n\) (Prop. 22 (ii)).<br>
+    <b>7. \([-1,0]\cup\{\frac1n\}\) :</b><br>
+    – Pas ouvert : \(-1\in A\) et \(-1-\frac r2\in B(-1,r)\setminus A\).<br>
+    – Fermé : le complémentaire est<br>
+    \[\begin{aligned}\mathbb R\setminus A=\ &]-\infty,-1[\ \cup\ ]1,+\infty[\\&\cup\ \bigcup_{n\ge1}\Big]\frac1{n+1},\frac1n\Big[\end{aligned}\]<br>
+    C'est une réunion d'intervalles ouverts, donc un ouvert (Prop. 5 et Déf. 1 : réunion quelconque d'ouverts).<br>
+    Pour l'égalité : un \(x\in]0,1[\) qui n'est pas un \(\frac1n\) est dans \(]\frac1{n+1},\frac1n[\) avec \(n=\lfloor1/x\rfloor\).<br>
+    Différence avec 6 : ici \(0\in A\).<br>
+    <b>8. \(]0,+\infty[\times\{0\}\) dans \(\mathbb R^2\) :</b><br>
+    – Pas ouvert : \((1,0)\in A\) et \((1,\frac r2)\in B((1,0),r)\setminus A\).<br>
+    – Pas fermé : \((\frac1n,0)\in A\), mais \((\frac1n,0)\to(0,0)\notin A\) (Prop. 22 (ii)).<br>
+    <b>9. \([0,+\infty[\times\{0\}\) :</b><br>
+    – Fermé : avec les projections \(p_1,p_2\),<br>
+    \[\mathbb R^2\setminus A=p_2^{-1}(\mathbb R^*)\cup p_1^{-1}(]-\infty,0[)\]<br>
+    Les projections sont continues (1-lipschitziennes). Ces deux ensembles sont des images réciproques d'ouverts par des applications continues, donc ouverts (Prop. 27 (ii)), et leur réunion est ouverte (Déf. 1).<br>
+    – Pas ouvert : \((0,0)\in A\) et \((0,\frac r2)\in B((0,0),r)\setminus A\).<br>
+    <b>10. \(\{x\gt 0,\ y\gt 0,\ xy\lt 1\}\) :</b><br>
+    – Ouvert : avec \(m(x,y)=xy\), continue (produit de fonctions continues),<br>
+    \[\begin{aligned}A=\ &p_1^{-1}(]0,+\infty[)\cap p_2^{-1}(]0,+\infty[)\\&\cap m^{-1}(]-\infty,1[)\end{aligned}\]<br>
+    C'est une intersection finie d'ouverts (Prop. 27 (ii)), donc un ouvert (Déf. 1).<br>
+    – Pas fermé : \((\frac1{n+1},1)\in A\) pour \(n\ge1\), car \(\frac1{n+1}\cdot1\lt 1\), et cette suite tend vers \((0,1)\notin A\) (Prop. 22 (ii)).<br>
+    <b>11. \(A=\{x\gt 0,\ y\ge0,\ xy\lt \frac12\}\) :</b><br>
+    – Pas ouvert : \((1,0)\in A\), car \(1\cdot0\lt \frac12\). Pour tout \(r\gt 0\), \((1,-\frac r2)\in B((1,0),r)\setminus A\), car son \(y\) est \(\lt 0\).<br>
+    – Pas fermé : \((\frac1n,0)\in A\), mais \((\frac1n,0)\to(0,0)\notin A\), car \(x=0\) n'est pas \(\gt 0\) (Prop. 22 (ii)).<br>
     <br>
-    <b>Bilan :</b> ouvert et fermé : 1. Ouvert seulement : 5, 10. Fermé seulement : 3, 4, 7, 9. Ni l'un ni l'autre : 2, 6, 8, 11.<br>
+    <b>Bilan :</b><br>
+    – Ouvert et fermé : 1.<br>
+    – Ouvert seulement : 5, 10.<br>
+    – Fermé seulement : 3, 4, 7, 9.<br>
+    – Ni l'un ni l'autre : 2, 6, 8, 11.<br>
     <br>
     <b>Piège :</b> cas 3 : \(]-\infty,1]\) est fermé, pas ouvert. Cas 5 : l'ambiant est \([-1,1]\), pas \(\mathbb R\). Cas 6 contre 7 : tout tient à \(0\in A\) ou non. Cas 8-9 : une boule de \(\mathbb R^2\) sort toujours de l'axe \(y=0\).
   source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 4). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer. Erreurs de la séance du 2026-11-07 (cas 3, 5, 8-9).'
@@ -746,17 +783,32 @@
     <b>Idée clé :</b> \(x\in\mathring A\iff\exists r\gt 0,\ B(x,r)\subset A\). C'est la boule entière qui doit être dans \(A\), pas seulement son centre. Pour exclure un point : trouver, dans toute boule autour de lui, un point hors de \(A\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    Outil : dans un espace métrique, \(x\in\mathring A\iff\exists r\gt 0,\ B(x,r)\subset A\) (Déf. 8 et Rem. 2 de la Déf. 7 : voisinage dans un espace métrique).<br>
-    <i>1.</i> Soient \(x\in\mathbb R\), \(r\gt 0\). \(]x-r,x+r[\) contient un irrationnel (\(\mathbb R\setminus\mathbb Q\) est dense dans \(\mathbb R\), Déf. 12 et exemple du poly), donc n'est pas inclus dans \(\mathbb Q\). Aucun point n'est intérieur : \(\mathring{\mathbb Q}=\emptyset\).<br>
-    <i>2.</i> Résultat : \(\mathring A=B:=\{z:0\lt |z|\lt 1\}\).<br>
-    2a. \(B\subset\mathring A\) : pour \(z\in B\), \(r=\min(|z|,1-|z|)\gt 0\). Si \(|w-z|\lt r\), l'inégalité triangulaire (et la seconde inégalité triangulaire, Rem. 2 de la Déf. 4) donne \(|w|\ge|z|-|w-z|\gt 0\) et \(|w|\le|z|+|w-z|\lt 1\) : \(B(z,r)\subset B\subset A\).<br>
-    2b. \(0\notin A\), donc \(0\notin\mathring A\) (\(\mathring A\subset A\)).<br>
-    2c. Si \(|z|=1\) : pour tout \(r\gt 0\), \(w=(1+\frac r2)z\) vérifie \(|w-z|=\frac r2\lt r\) et \(|w|\gt 1\), donc \(w\in B(z,r)\setminus A\) : \(z\) n'est pas intérieur.<br>
-    <i>3.</i> \(F=\{\frac1n\}\), \(A=\mathbb R\setminus F\).<br>
+    Outil : dans un espace métrique (Déf. 8 et Rem. 2 de la Déf. 7 : voisinage dans un espace métrique),<br>
+    \[x\in\mathring A\iff\exists r\gt 0,\ B(x,r)\subset A\]<br>
+    <i>1. \(\mathring{\mathbb Q}\)</i><br>
+    Soient \(x\in\mathbb R\) et \(r\gt 0\).<br>
+    L'intervalle \(]x-r,x+r[\) contient un irrationnel, car \(\mathbb R\setminus\mathbb Q\) est dense dans \(\mathbb R\) (Déf. 12 et exemple du poly). Il n'est donc pas inclus dans \(\mathbb Q\).<br>
+    Aucun point n'est intérieur : \(\mathring{\mathbb Q}=\emptyset\).<br>
+    <i>2. Le disque épointé</i><br>
+    Résultat : \(\mathring A=B:=\{z:0\lt |z|\lt 1\}\).<br>
+    2a. \(B\subset\mathring A\). Soient \(z\in B\) et \(r=\min(|z|,1-|z|)\gt 0\). Si \(|w-z|\lt r\), l'inégalité triangulaire et la seconde inégalité triangulaire (Rem. 2 de la Déf. 4) donnent<br>
+    \[\begin{aligned}|w|&\ge|z|-|w-z|\gt 0\\|w|&\le|z|+|w-z|\lt 1\end{aligned}\]<br>
+    Donc \(B(z,r)\subset B\subset A\), et \(z\in\mathring A\).<br>
+    2b. \(0\notin A\), donc \(0\notin\mathring A\), car \(\mathring A\subset A\).<br>
+    2c. Soit \(z\) avec \(|z|=1\). Pour tout \(r\gt 0\), \(w=(1+\frac r2)z\) vérifie \(|w-z|=\frac r2\lt r\) et \(|w|\gt 1\).<br>
+    Donc \(w\in B(z,r)\setminus A\) : \(z\) n'est pas intérieur.<br>
+    <i>3. \(F=\{\frac1n\}\) et \(A=\mathbb R\setminus F\)</i><br>
     3a. \(\mathring A=\big(\overline{F}\big)^c\) (Prop. 9 : \((\overline F)^c=\mathrm{int}(F^c)\)).<br>
-    3b. \(\overline F=F\cup\{0\}\) : 0 est limite de \(\frac1n\), donc adhérent (Prop. 22 (i)) ; tout autre \(x\notin F\) a une boule sans point de \(F\) (Déf. 9), car \(F\subset\,]0,1]\) : si \(x\lt 0\), \(B(x,|x|)\) ; si \(x\gt 1\), \(B(x,x-1)\) ; si \(0\lt x\lt 1\), \(x\in]\frac1{n+1},\frac1n[\) avec \(n=\lfloor1/x\rfloor\) (\(\frac1x\) n'est pas entier), intervalle ouvert qui ne contient aucun \(\frac1m\).<br>
-    3c. Donc \(\mathring A=\mathbb R\setminus(\{0\}\cup F)\) : 0 est dans \(A\) mais n'est pas intérieur.<br>
-    <i>4.</i> Soient \(x=(x_1,f(x_1))\in A\) et \(r\gt 0\). \(y=(x_1,f(x_1)+\frac r2)\) vérifie \(d(x,y)=\frac r2\lt r\), mais \(y_2\ne f(y_1)\) (car \(y_1=x_1\) et \(f\) est une fonction : une seule image), donc \(y\in B(x,r)\setminus A\).<br>
+    3b. \(\overline F=F\cup\{0\}\).<br>
+    – \(0\) est limite de \(\frac1n\), donc adhérent (Prop. 22 (i)).<br>
+    – Tout autre \(x\notin F\) a une boule sans point de \(F\) (Déf. 9). Il y a trois cas, car \(F\subset\,]0,1]\) :<br>
+    – si \(x\lt 0\), c'est \(B(x,|x|)\) ;<br>
+    – si \(x\gt 1\), c'est \(B(x,x-1)\) ;<br>
+    – si \(0\lt x\lt 1\), on pose \(n=\lfloor1/x\rfloor\) (\(\frac1x\) n'est pas entier) : \(x\in]\frac1{n+1},\frac1n[\), intervalle ouvert qui ne contient aucun \(\frac1m\).<br>
+    3c. Donc \(\mathring A=\mathbb R\setminus(\{0\}\cup F)\) : \(0\) est dans \(A\) mais n'est pas intérieur.<br>
+    <i>4. Un graphe</i><br>
+    Soient \(x=(x_1,f(x_1))\in A\) et \(r\gt 0\). Le point \(y=(x_1,f(x_1)+\frac r2)\) vérifie \(d(x,y)=\frac r2\lt r\).<br>
+    Mais \(y_2\ne f(y_1)\), car \(y_1=x_1\) et \(f\) est une fonction (une seule image). Donc \(y\in B(x,r)\setminus A\).<br>
     Aucun point de \(A\) n'est intérieur, et \(\mathring A\subset A\) : \(\mathring A=\emptyset\), quelle que soit \(f\).<br>
     <br>
     <b>Piège :</b> conclure « \(\mathbb Q\) est ouvert » en ne regardant que les rationnels. Il faut penser à \(\mathbb R\setminus\mathbb Q\), dense.
@@ -856,15 +908,20 @@
     <b>Idée clé :</b> pour \(x\ne a\), la boule \(B(x,d(x,a))\) est dans \(X\setminus\{a\}\) (inégalité stricte). Ensuite, \(A=\bigcap_{a\notin A}(X\setminus\{a\})\) : on retire un à un les points qui ne sont pas dans \(A\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>1. \(X\setminus\{a\}\) est ouvert.</i> (Si \(X=\{a\}\), c'est \(\emptyset\), ouvert par la Déf. 1.)<br>
-    1a. Soit \(x\ne a\) et \(r=d(x,a)\) ; \(r\gt 0\) par séparation (Déf. 4 : \(d(x,a)=0\iff x=a\)).<br>
-    1b. Si \(y\in B(x,r)\), alors \(d(x,y)\lt r=d(x,a)\) (Déf. 5), donc \(y\ne a\) (sinon \(d(x,a)\lt d(x,a)\)). Ainsi \(B(x,r)\subset X\setminus\{a\}\) : c'est un ouvert (Prop. 4).<br>
-    <i>2.</i> \(\{a\}\) est fermé, car son complémentaire est ouvert (Déf. 2).<br>
-    <i>3. Tout \(A\subset X\) est une intersection d'ouverts.</i> Avec \(I=X\setminus A\), on montre :<br>
-    \[A=\bigcap_{a\in I}\big(X\setminus\{a\}\big),\quad\text{chaque }X\setminus\{a\}\text{ étant ouvert (point 1).}\]<br>
-    3a. \(\subset\) : si \(x\in A\) et \(a\in I\), alors \(x\ne a\) (\(x\in A\), \(a\notin A\)), donc \(x\in X\setminus\{a\}\).<br>
-    3b. \(\supset\) : si \(x\) est dans l'intersection et \(x\notin A\), alors \(x\in I\), donc \(x\in X\setminus\{x\}\) : absurde. Donc \(x\in A\).<br>
-    3c. Cas \(A=X\) : \(I=\emptyset\) ; l'intersection vide vaut \(X\) par convention, et de toute façon \(X\) est ouvert (Déf. 1).<br>
+    <i>1. \(X\setminus\{a\}\) est ouvert.</i><br>
+    Si \(X=\{a\}\), c'est \(\emptyset\), ouvert par la Déf. 1. Sinon :<br>
+    1a. Soit \(x\ne a\) et \(r=d(x,a)\). On a \(r\gt 0\) par séparation (Déf. 4 : \(d(x,a)=0\iff x=a\)).<br>
+    1b. Si \(y\in B(x,r)\), alors \(d(x,y)\lt r=d(x,a)\) (Déf. 5), donc \(y\ne a\) (sinon \(d(x,a)\lt d(x,a)\)).<br>
+    Ainsi \(B(x,r)\subset X\setminus\{a\}\) : \(X\setminus\{a\}\) est ouvert (Prop. 4).<br>
+    <i>2. \(\{a\}\) est fermé.</i><br>
+    Son complémentaire est ouvert (Déf. 2).<br>
+    <i>3. Tout \(A\subset X\) est une intersection d'ouverts.</i><br>
+    Avec \(I=X\setminus A\), on montre :<br>
+    \[A=\bigcap_{a\in I}\big(X\setminus\{a\}\big)\]<br>
+    où chaque \(X\setminus\{a\}\) est ouvert (point 1).<br>
+    3a. Inclusion \(\subset\). Si \(x\in A\) et \(a\in I\), alors \(x\ne a\), car \(x\in A\) et \(a\notin A\). Donc \(x\in X\setminus\{a\}\).<br>
+    3b. Inclusion \(\supset\). Soit \(x\) dans l'intersection. Si \(x\notin A\), alors \(x\in I\), donc \(x\in X\setminus\{x\}\) : absurde. Donc \(x\in A\).<br>
+    3c. Cas \(A=X\). Ici \(I=\emptyset\), et l'intersection vide vaut \(X\) par convention. De toute façon, \(X\) est ouvert (Déf. 1).<br>
     <br>
     <b>Piège :</b> ne pas oublier le cas \(A=X\) (famille d'indices vide), ni l'inclusion \(\bigcap\subset A\) (c'est elle qui utilise que \(x\) lui-même est exclu quand \(x\notin A\)). Une intersection <i>infinie</i> d'ouverts n'est pas ouverte en général : par exemple \(\{a\}=\bigcap_{b\ne a}(X\setminus\{b\})\) n'est pas ouvert dans \(\mathbb R\).
   source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 5). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-04.'
@@ -886,17 +943,28 @@
     <b>Idée clé :</b> les seules distances sont 0 et 1, donc tout se joue sur \(r\lt 1\), \(r=1\), \(r\gt 1\). Le singleton \(\{a\}=B(a,1)\) est ouvert, donc toute partie est ouverte et fermée.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>1.</i> On vérifie les axiomes de la Déf. 4.<br>
-    1a. Positivité, séparation (\(d(x,y)=0\iff x=y\), par définition) et symétrie (« \(x=y\) » équivaut à « \(y=x\) ») : immédiates, par définition de \(d\).<br>
-    1b. Inégalité triangulaire \(d(x,y)\le d(x,z)+d(z,y)\). Si \(x=y\) : le membre de gauche vaut 0. Si \(x\ne y\) : ou bien \(z\ne x\), et \(d(x,z)+d(z,y)\ge d(x,z)=1=d(x,y)\) (car \(d(z,y)\ge0\)) ; ou bien \(z=x\), et le membre de droite vaut \(0+d(x,y)\).<br>
-    <i>2.</i><br>
-    2a. Boules ouvertes (Déf. 5) : \(d(a,a)=0\lt r\), donc le centre est toujours dans sa boule ; si \(y\ne a\), \(d(a,y)=1\). Donc \(B(a,r)=\{a\}\) si \(0\lt r\le1\), \(B(a,r)=X\) si \(r\gt 1\).<br>
-    2b. Boules fermées (Déf. 5) : \(\bar B(a,r)=\{a\}\) si \(r\lt 1\), \(\bar B(a,r)=X\) si \(r\ge1\) (en particulier \(\bar B(a,1)=X\)).<br>
-    2c. Ouverts : \(\{x\}=B(x,1)\) est ouvert (Prop. 5 : une boule ouverte est ouverte) ; toute partie \(A=\bigcup_{x\in A}\{x\}\) est une réunion d'ouverts, donc ouverte (Déf. 1).<br>
-    2d. Fermés : le complémentaire d'une partie est une partie, donc ouvert : toute partie est fermée (Déf. 2).<br>
-    <i>3.</i> <b>Non</b> en général : c'est faux pour \(r=1\) dès que \(X\) a au moins deux points. Toute partie étant fermée, \(\overline{B(a,r)}=B(a,r)\) (Cor. 1 (vi)).<br>
-    3a. \(r\lt 1\) : \(B=\{a\}=\bar B\), égalité. \(r\gt 1\) : \(B=\bar B=X\), égalité.<br>
-    3b. \(r=1\) : \(\overline{B(a,1)}=\{a\}\) et \(\bar B(a,1)=X\). Égalité seulement si \(X=\{a\}\) ; si \(b\ne a\), \(b\in\bar B(a,1)\) mais \(b\notin\{a\}\).<br>
+    <i>1. \(d\) est une distance.</i><br>
+    On vérifie les axiomes de la Déf. 4.<br>
+    1a. Positivité, séparation (\(d(x,y)=0\iff x=y\)) et symétrie (« \(x=y\) » équivaut à « \(y=x\) ») : immédiates, par définition de \(d\).<br>
+    1b. Inégalité triangulaire : \(d(x,y)\le d(x,z)+d(z,y)\).<br>
+    – Si \(x=y\), le membre de gauche vaut \(0\).<br>
+    – Si \(x\ne y\) et \(z\ne x\), alors, comme \(d(z,y)\ge0\),<br>
+    \[\begin{aligned}d(x,z)+d(z,y)&\ge d(x,z)\\&=1=d(x,y)\end{aligned}\]<br>
+    – Si \(x\ne y\) et \(z=x\), le membre de droite vaut \(0+d(x,y)\).<br>
+    <i>2. Boules, ouverts, fermés</i><br>
+    2a. Boules ouvertes (Déf. 5). \(d(a,a)=0\lt r\), donc le centre est toujours dans sa boule. Si \(y\ne a\), \(d(a,y)=1\). Donc<br>
+    \[B(a,r)=\begin{cases}\{a\}&\text{si }0\lt r\le1\\X&\text{si }r\gt 1\end{cases}\]<br>
+    2b. Boules fermées (Déf. 5), de même :<br>
+    \[\bar B(a,r)=\begin{cases}\{a\}&\text{si }r\lt 1\\X&\text{si }r\ge1\end{cases}\]<br>
+    En particulier \(\bar B(a,1)=X\).<br>
+    2c. Ouverts : \(\{x\}=B(x,1)\) est ouvert (Prop. 5 : une boule ouverte est ouverte).<br>
+    Toute partie \(A=\bigcup_{x\in A}\{x\}\) est donc une réunion d'ouverts : elle est ouverte (Déf. 1).<br>
+    2d. Fermés : le complémentaire d'une partie est une partie, donc un ouvert. Toute partie est fermée (Déf. 2).<br>
+    <i>3. Adhérence de \(B(a,r)\) et boule fermée</i><br>
+    L'égalité est <b>fausse</b> en général : elle est fausse pour \(r=1\) dès que \(X\) a au moins deux points.<br>
+    Toute partie étant fermée, \(\overline{B(a,r)}=B(a,r)\) (Cor. 1 (vi)).<br>
+    3a. Si \(r\lt 1\) : \(B=\{a\}=\bar B\), il y a égalité. Si \(r\gt 1\) : \(B=\bar B=X\), il y a égalité.<br>
+    3b. Si \(r=1\) : \(\overline{B(a,1)}=\{a\}\) et \(\bar B(a,1)=X\). Il y a égalité seulement si \(X=\{a\}\) : si \(b\ne a\), \(b\in\bar B(a,1)\) mais \(b\notin\{a\}\).<br>
     <br>
     <b>Piège :</b> un ouvert n'est pas une boule ouverte (c'est une réunion de boules) : les ouverts sont toutes les parties, pas \(\{\{a\},X,\emptyset\}\). Le centre est toujours dans sa boule, donc une boule n'est jamais vide. \(\bar B(a,1)=X\), pas \(\{a\}\).
   source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 8). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-08.'
@@ -917,16 +985,24 @@
     <b>Idée clé :</b> une courbe et son asymptote (ou deux suites qui partent à l'infini sans s'accumuler). Pour \(\inf=0\), on n'a pas besoin de calculer l'inf : \(d\ge0\) donne \(\inf\ge0\), et on exhibe des couples à distance \(1/n\to0\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    Outil : pour montrer \(d(A,B)=0\) (Déf. 6) : \(d\ge0\) donne \(d(A,B)\ge0\) ; il suffit d'exhiber des couples \((a_n,b_n)\in A\times B\) avec \(d(a_n,b_n)\to0\) (caractérisation de la borne inférieure).<br>
-    <i>1.</i> \(A=\{(x,y):xy=1\}\), \(B=\{(x,0):x\in\mathbb R\}\).<br>
-    1a. Fermés : \(A\) est l'image réciproque du fermé \(\{1\}\) par \((x,y)\mapsto xy\), continue ; \(B\) celle de \(\{0\}\) par \((x,y)\mapsto y\), continue (Prop. 27 (iii)).<br>
+    Outil, pour montrer \(d(A,B)=0\) (Déf. 6) : \(d\ge0\) donne \(d(A,B)\ge0\). Il suffit donc d'exhiber des couples \((a_n,b_n)\in A\times B\) avec \(d(a_n,b_n)\to0\) (caractérisation de la borne inférieure).<br>
+    <i>1. \(A=\{(x,y):xy=1\}\) et \(B=\{(x,0):x\in\mathbb R\}\)</i><br>
+    1a. Fermés (Prop. 27 (iii) : image réciproque d'un fermé par une application continue).<br>
+    \(A\) est l'image réciproque du fermé \(\{1\}\) par \((x,y)\mapsto xy\), continue.<br>
+    \(B\) est celle du fermé \(\{0\}\) par \((x,y)\mapsto y\), continue.<br>
     1b. Disjoints : \(xy=1\) impose \(y\ne0\).<br>
-    1c. Distance : \((n,\frac1n)\in A\), \((n,0)\in B\), à distance \(\frac1n\) : \(0\le d(A,B)\le\frac1n\) pour tout \(n\), donc \(d(A,B)=0\).<br>
-    <i>2.</i> \(A=\mathbb N^*\), \(B=\{n+\frac1n:n\ge2\}\).<br>
+    1c. Distance : \((n,\frac1n)\in A\) et \((n,0)\in B\) sont à distance \(\frac1n\). Donc \(0\le d(A,B)\le\frac1n\) pour tout \(n\), et \(d(A,B)=0\).<br>
+    <i>2. \(A=\mathbb N^*\) et \(B=\{n+\frac1n:n\ge2\}\)</i><br>
     2a. Disjoints : \(0\lt \frac1n\lt 1\), donc \(n+\frac1n\in]n,n+1[\) n'est pas entier.<br>
-    2b. Points écartés : deux points distincts de \(A\) sont à distance \(\ge1\) ; deux points distincts de \(B\) à distance \(\ge\frac56\) : les plus proches sont deux consécutifs, d'écart \((n+1+\frac1{n+1})-(n+\frac1n)=1-\frac1{n(n+1)}\ge1-\frac16\) (car \(n\ge2\)). Soit \(\delta=\frac56\) cet écart minimal.<br>
-    2c. Fermés (Prop. 22 (ii)) : si \(x_k\to\ell\) avec \(x_k\) dans l'ensemble, la suite est de Cauchy (Prop. 28) : pour \(k,m\ge N\), \(|x_k-x_m|\lt \delta\), donc \(x_k=x_m\) (2b) : la suite est stationnaire et \(\ell\) est dans l'ensemble.<br>
-    2d. Distance : pour \(n\ge2\), \(n\in A\), \(n+\frac1n\in B\) et \(0\le d(A,B)\le d(n,n+\frac1n)=\frac1n\to0\), donc \(d(A,B)=0\).<br>
+    2b. Points écartés. Deux points distincts de \(A\) sont à distance \(\ge1\).<br>
+    Dans \(B\), les points les plus proches sont deux consécutifs, d'écart<br>
+    \[\begin{aligned}\Big(n+1+\frac1{n+1}\Big)&-\Big(n+\frac1n\Big)\\&=1-\frac1{n(n+1)}\\&\ge1-\frac16\quad(\text{car }n\ge2)\end{aligned}\]<br>
+    Deux points distincts de \(B\) sont donc à distance \(\ge\frac56\). Soit \(\delta=\frac56\) cet écart minimal.<br>
+    2c. Fermés (Prop. 22 (ii)). Soit \(x_k\to\ell\) avec \(x_k\) dans l'ensemble (\(A\) ou \(B\)). La suite est de Cauchy (Prop. 28) : il existe \(N\) tel que \(|x_k-x_m|\lt \delta\) pour \(k,m\ge N\).<br>
+    Alors \(x_k=x_m\) (2b) : la suite est stationnaire, et \(\ell\) est dans l'ensemble.<br>
+    2d. Distance : pour \(n\ge2\), \(n\in A\) et \(n+\frac1n\in B\), donc<br>
+    \[0\le d(A,B)\le d\Big(n,n+\frac1n\Big)=\frac1n\to0\]<br>
+    Donc \(d(A,B)=0\).<br>
     <br>
     <b>Piège :</b> \(\{(1/n,0)\}\) n'est pas fermé (\(0\) est dans l'adhérence mais pas dans l'ensemble) : les points qui se rapprochent ne doivent pas s'accumuler. Un fermé se prouve par image réciproque d'un fermé par une application continue, ou par suites. L'écart minimal \(\delta\gt 0\) fait défaut pour \(\{1/n\}\).
   source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 9). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-08.'
@@ -945,12 +1021,24 @@
     <b>Idée clé :</b> homogénéité et inégalité triangulaire sont vraies pour tout \(g\) ; seule la séparation (\(N(f)=0\Rightarrow f=0\)) impose une condition : \(\{g\ne0\}\) dense dans \([0,1]\), c'est-à-dire \(g\) n'est identiquement nulle sur aucun intervalle \(]a,b[\) (\(a\lt b\)).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Homogénéité et inégalité triangulaire (Déf. de norme) viennent de celles de \(\|\cdot\|_\infty\), qui est une norme : \(N(\lambda f)=\|\lambda fg\|_\infty=|\lambda|N(f)\), \(N(f+h)=\|fg+hg\|_\infty\le N(f)+N(h)\). Vrai pour tout \(g\), comme \(N\ge0\). (\(N\) est bien définie : \(fg\) est continue sur le compact \([0,1]\), donc bornée, Cor. 8.)<br>
-    2. Reste la séparation. Avec \(U=\{g\ne0\}\) : \(N(f)=0\iff fg=0\iff f=0\) sur \(U\) (\(\|\cdot\|_\infty\) est une norme).<br>
-    3. Si \(U\) est dense dans \([0,1]\) : pour \(t_0\in[0,1]\), il existe \(t_n\in U\) avec \(t_n\to t_0\) (Prop. 22 (i)). \(f(t_n)=0\) et \(f\) est continue (Prop. 26, caractérisation séquentielle), donc \(f(t_0)=0\) : \(f=0\). \(N\) est une norme.<br>
-    4. Si \(U\) n'est pas dense : il existe \(x\in[0,1]\) et \(r\gt 0\) avec \(B(x,r)\cap U=\emptyset\) (Déf. 9) ; <i>(ajout)</i> \(]x-r,x+r[\cap[0,1]\) contient un intervalle \(]a,b[\) avec \(a\lt b\), sur lequel \(g=0\). Alors \(f(t)=\max(0,\min(t-a,b-t))\) est continue, non nulle, nulle hors de \(]a,b[\), donc \(fg=0\) : \(N(f)=0\) avec \(f\ne0\). Pas une norme.<br>
-    5. CNS : \(\{g\ne0\}\) dense dans \([0,1]\), c'est-à-dire \(g\) n'est identiquement nulle sur aucun intervalle \(]a,b[\subset[0,1]\) avec \(a\lt b\) (si \(U\) n'est pas dense, un tel intervalle existe, étape 4 ; si \(g=0\) sur \(]a,b[\), une boule centrée au milieu de \(]a,b[\) ne rencontre pas \(U\), donc \(U\) n'est pas dense).<br>
-    Exemples : \(g(t)=t\), \((t-\frac12)^2\), \(\sin(2\pi t)\) donnent des normes ; \(g(t)=\max(0,t-\frac12)\) non.<br>
+    1. Homogénéité et inégalité triangulaire (Déf. de norme).<br>
+    \(N\) est bien définie : \(fg\) est continue sur le compact \([0,1]\), donc bornée (Cor. 8). Les deux propriétés viennent de celles de \(\|\cdot\|_\infty\), qui est une norme :<br>
+    \[\begin{aligned}N(\lambda f)&=\|\lambda fg\|_\infty\\&=|\lambda|N(f)\\[4pt]N(f+h)&=\|fg+hg\|_\infty\\&\le N(f)+N(h)\end{aligned}\]<br>
+    C'est vrai pour tout \(g\), comme \(N\ge0\).<br>
+    2. Reste la séparation. Avec \(U=\{g\ne0\}\), comme \(\|\cdot\|_\infty\) est une norme :<br>
+    \[\begin{aligned}N(f)=0&\iff fg=0\\&\iff f=0\text{ sur }U\end{aligned}\]<br>
+    3. Si \(U\) est dense dans \([0,1]\).<br>
+    Pour \(t_0\in[0,1]\), il existe \(t_n\in U\) avec \(t_n\to t_0\) (Prop. 22 (i)).<br>
+    Or \(f(t_n)=0\) et \(f\) est continue (Prop. 26, caractérisation séquentielle), donc \(f(t_0)=0\). Ainsi \(f=0\) : \(N\) est une norme.<br>
+    4. Si \(U\) n'est pas dense.<br>
+    Il existe \(x\in[0,1]\) et \(r\gt 0\) avec \(B(x,r)\cap U=\emptyset\) (Déf. 9).<br>
+    <i>(ajout)</i> \(]x-r,x+r[\cap[0,1]\) contient un intervalle \(]a,b[\) avec \(a\lt b\), sur lequel \(g=0\).<br>
+    La fonction \(f(t)=\max(0,\min(t-a,b-t))\) est continue, non nulle, et nulle hors de \(]a,b[\). Donc \(fg=0\) : \(N(f)=0\) avec \(f\ne0\). \(N\) n'est pas une norme.<br>
+    5. Conclusion. \(N\) est une norme si et seulement si \(\{g\ne0\}\) est dense dans \([0,1]\), c'est-à-dire si \(g\) n'est identiquement nulle sur aucun intervalle \(]a,b[\subset[0,1]\) avec \(a\lt b\).<br>
+    Les deux conditions sont bien équivalentes :<br>
+    – si \(U\) n'est pas dense, un tel intervalle existe (étape 4) ;<br>
+    – si \(g=0\) sur \(]a,b[\), une boule centrée au milieu de \(]a,b[\) ne rencontre pas \(U\), donc \(U\) n'est pas dense.<br>
+    Exemples : \(g(t)=t\), \((t-\frac12)^2\), \(\sin(2\pi t)\) donnent des normes. \(g(t)=\max(0,t-\frac12)\) n'en donne pas.<br>
     <br>
     <b>Piège :</b> la séparation est \(N(f)=0\Rightarrow f=0\) (pas \(f=0\Rightarrow N(f)=0\), vrai pour tout \(g\)). « \(g\) non nulle » ne suffit pas ; « \(g\) ne s'annule jamais » n'est pas nécessaire. La continuité de \(f\) sert à rattraper les points de l'adhérence de \(U\) où \(g=0\).
   source: 'Énoncé : uvsq/topologie/Topologie/TD1_Topologie.pdf p.2 (Ex 3.1). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-08.'
@@ -969,15 +1057,22 @@
     <b>Idée clé :</b> pour montrer \(x\in\bar A\), construire une suite d'éléments de \(A\) qui tend vers \(x\) (ou tester les boules : \(B(x,r)\cap A\ne\emptyset\) pour tout \(r\)).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    Outils : \(x\in\bar A\) si et seulement si \(x\) est limite d'une suite de \(A\) (Prop. 22 (i)) ; \(\bar A\) est le plus petit fermé contenant \(A\) (Cor. 1 (v)).<br>
-    <i>1.</i> \(\mathbb Q\) est dense dans \(\mathbb R\) (exemple du poly après la Déf. 12) : \(\bar A=\mathbb R\) (Déf. 12).<br>
-    <i>2.</i><br>
-    2a. \(A\subset D=\{|z|\le1\}\), et \(D\) est fermé <i>(ajout : \(D=|\cdot|^{-1}([0,1])\), image réciproque d'un fermé par le module, continu, Prop. 27 (iii))</i>, donc \(\bar A\subset D\) (Cor. 1 (v)).<br>
+    Outils :<br>
+    – \(x\in\bar A\) si et seulement si \(x\) est limite d'une suite de \(A\) (Prop. 22 (i)) ;<br>
+    – \(\bar A\) est le plus petit fermé contenant \(A\) (Cor. 1 (v)).<br>
+    <i>1. \(A=\mathbb Q\)</i><br>
+    \(\mathbb Q\) est dense dans \(\mathbb R\) (exemple du poly après la Déf. 12), donc \(\bar A=\mathbb R\) (Déf. 12).<br>
+    <i>2. Le disque fermé privé de \(0\)</i><br>
+    2a. \(A\subset D=\{|z|\le1\}\), et \(D\) est fermé, donc \(\bar A\subset D\) (Cor. 1 (v)).<br>
+    <i>(ajout : \(D=|\cdot|^{-1}([0,1])\) est l'image réciproque d'un fermé par le module, continu, Prop. 27 (iii))</i><br>
     2b. \(0=\lim\frac1n\) avec \(\frac1n\in A\), donc \(0\in\bar A\) (Prop. 22 (i)).<br>
     2c. \(D=A\cup\{0\}\subset\bar A\), car \(A\subset\bar A\) et \(0\in\bar A\). Avec 2a : \(\bar A=D\).<br>
-    <i>3.</i> \(\mathbb R=A\cup\bigcup_{n\ge1}\{\frac1n\}\).<br>
-    3a. \(A\subset\bar A\) (0 compris, car \(0\ne\frac1n\)). Reste les points \(\frac1n\notin A\).<br>
-    3b. Soit \(n\in\mathbb N^*\) <b>quelconque, fixé</b>. \(x_k=\frac1n+\frac{\sqrt2}k\) est irrationnel (rationnel plus irrationnel), donc différent de tous les \(\frac1m\) : \(x_k\in A\), et \(x_k\to\frac1n\). Donc \(\frac1n\in\bar A\) (Prop. 22 (i)). Cet argument vaut pour tous les \(n\) à la fois.<br>
+    <i>3. \(\mathbb R=A\cup\bigcup_{n\ge1}\{\frac1n\}\)</i><br>
+    3a. \(A\subset\bar A\) (\(0\) compris, car \(0\ne\frac1n\)). Restent les points \(\frac1n\notin A\).<br>
+    3b. Soit \(n\in\mathbb N^*\) <b>quelconque, fixé</b>. On pose<br>
+    \[x_k=\frac1n+\frac{\sqrt2}k\]<br>
+    \(x_k\) est irrationnel (rationnel plus irrationnel), donc différent de tous les \(\frac1m\) : \(x_k\in A\).<br>
+    De plus \(x_k\to\frac1n\), donc \(\frac1n\in\bar A\) (Prop. 22 (i)). Cet argument vaut pour tous les \(n\) à la fois.<br>
     3c. Ainsi \(\mathbb R=A\cup\bigcup_n\{\frac1n\}\subset\bar A\), et \(\bar A\subset\mathbb R\) trivialement. Donc \(\bar A=\mathbb R\).<br>
     <br>
     <b>Autre méthode pour 3 :</b> \(A\) contient \(\mathbb R\setminus\mathbb Q\), qui est dense (exemple après la Déf. 12) ; donc \(\mathbb R=\overline{\mathbb R\setminus\mathbb Q}\subset\bar A\) (Cor. 1 (i)).<br>
@@ -999,12 +1094,19 @@
     <b>Idée clé :</b> \(\mathring{(A^c)}=X\setminus\bar A\), donc \(S=A\cup(X\setminus\bar A)\) et \(\bar S\supset\bar A\cup(X\setminus\bar A)=X\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Intérieur du complémentaire : \(\mathring{(A^c)}=X\setminus\bar A\) (Prop. 9). (Directement : \(x\in\mathring{(A^c)}\iff\exists r\gt 0,\ B(x,r)\subset A^c\iff\exists r\gt 0,\ B(x,r)\cap A=\emptyset\iff x\notin\bar A\), Déf. 8 et Déf. 9 dans un espace métrique.)<br>
-    2. Posons \(S=A\cup(X\setminus\bar A)\). \(A\subset S\) donne \(\bar A\subset\bar S\) (Cor. 1 (i) : l'adhérence est croissante).<br>
-    3. \(X\setminus\bar A\subset S\subset\bar S\).<br>
-    4. Donc \(\bar S\supset\bar A\cup(X\setminus\bar A)=X\) : \(\bar S=X\), \(S\) est dense (Déf. 12).<br>
+    1. Intérieur du complémentaire : \(\mathring{(A^c)}=X\setminus\bar A\) (Prop. 9).<br>
+    On peut le revoir directement (Déf. 8 et Déf. 9 dans un espace métrique) :<br>
+    \[\begin{aligned}x\in\mathring{(A^c)}&\iff\exists r\gt 0,\ B(x,r)\subset A^c\\&\iff\exists r\gt 0,\ B(x,r)\cap A=\emptyset\\&\iff x\notin\bar A\end{aligned}\]<br>
+    2. Posons \(S=A\cup(X\setminus\bar A)\). Comme \(A\subset S\), on a \(\bar A\subset\bar S\) (Cor. 1 (i) : l'adhérence est croissante).<br>
+    3. De plus \(X\setminus\bar A\subset S\subset\bar S\).<br>
+    4. Donc \(\bar S\supset\bar A\cup(X\setminus\bar A)=X\).<br>
+    Ainsi \(\bar S=X\) : \(S\) est dense (Déf. 12).<br>
     <br>
-    <b>Autre méthode (par les boules) :</b> soient \(x\in X\), \(r\gt 0\). Si \(B(x,r)\cap A\ne\emptyset\), fini (\(A\subset S\)). Sinon \(B(x,r)\subset A^c\) ; la boule est ouverte (Prop. 5), donc \(B(x,r)\subset\mathring{(A^c)}\) (Prop. 7 (i)), et \(x\in B(x,r)\) : \(B(x,r)\cap S\ne\emptyset\). Donc \(x\in\bar S\).<br>
+    <b>Autre méthode (par les boules) :</b> soient \(x\in X\) et \(r\gt 0\).<br>
+    – Si \(B(x,r)\cap A\ne\emptyset\), c'est fini, car \(A\subset S\).<br>
+    – Sinon, \(B(x,r)\subset A^c\). La boule est ouverte (Prop. 5), donc \(B(x,r)\subset\mathring{(A^c)}\) (Prop. 7 (i)). Comme \(x\in B(x,r)\), on a \(B(x,r)\cap S\ne\emptyset\).<br>
+    <br>
+    Dans les deux cas \(B(x,r)\) rencontre \(S\), donc \(x\in\bar S\).<br>
     <br>
     <b>Piège :</b> le test de densité est \(B(x,r)\cap S\ne\emptyset\) (pas \(B(x,r)\cap\bar S\)). \(A\subset\bar A\) (jamais l'inverse). Un point d'une boule ouverte n'est pas intérieur à \(A\) pour autant : la boule n'est pas incluse dans \(A\).
   source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 13). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (aucune étape douteuse). Erreurs de la séance du 2026-11-08.'
@@ -1025,14 +1127,21 @@
     <b>Idée clé :</b> une partie \(D\) est dense si et seulement si elle rencontre tout ouvert non vide ; on enchaîne les deux densités, et l'ouverture de \(A\) permet de réutiliser la densité de \(B\) sur l'ouvert \(A\cap U\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>0. Lemme</i> : \(D\) dense dans \(X\) (Déf. 12 : \(\bar D=X\)) \(\iff\) \(D\) rencontre tout ouvert non vide.<br>
-    (\(\Rightarrow\)) Soit \(U\) ouvert non vide, \(x\in U\), \(B(x,r)\subset U\) (\(U\) ouvert, Prop. 4). \(x\in\bar D\) donne \(B(x,r)\cap D\ne\emptyset\) (Déf. 9 dans un espace métrique), donc \(U\cap D\ne\emptyset\).<br>
-    (\(\Leftarrow\)) Soient \(x\in X\), \(r\gt 0\) : \(B(x,r)\) est un ouvert (Prop. 5) non vide (il contient \(x\)), il rencontre \(D\) ; donc \(x\in\bar D\) (Déf. 9).<br>
-    <i>1.</i> Soit \(U\) un ouvert non vide.<br>
-    1a. \(A\) dense : \(A\cap U\ne\emptyset\) (lemme). Et \(A\cap U\) est ouvert (intersection finie d'ouverts, Déf. 1 ; c'est là que sert « \(A\) ouvert »).<br>
-    1b. \(B\) dense, appliqué à l'ouvert non vide \(A\cap U\) : \(B\cap(A\cap U)\ne\emptyset\), soit \((A\cap B)\cap U\ne\emptyset\).<br>
+    <i>0. Lemme : \(D\) est dense dans \(X\) si et seulement si \(D\) rencontre tout ouvert non vide.</i><br>
+    « Dense » veut dire \(\bar D=X\) (Déf. 12).<br>
+    (⇒) Soit \(U\) un ouvert non vide et \(x\in U\). Il existe \(r\gt 0\) avec \(B(x,r)\subset U\) (\(U\) ouvert, Prop. 4).<br>
+    Comme \(x\in\bar D\), \(B(x,r)\cap D\ne\emptyset\) (Déf. 9 dans un espace métrique), donc \(U\cap D\ne\emptyset\).<br>
+    (⇐) Soient \(x\in X\) et \(r\gt 0\). \(B(x,r)\) est un ouvert (Prop. 5) non vide (il contient \(x\)), donc il rencontre \(D\).<br>
+    C'est vrai pour tout \(r\), donc \(x\in\bar D\) (Déf. 9).<br>
+    <i>1. \(A\cap B\) est dense.</i><br>
+    Soit \(U\) un ouvert non vide.<br>
+    1a. \(A\) est dense, donc \(A\cap U\ne\emptyset\) (lemme).<br>
+    De plus \(A\cap U\) est ouvert (Déf. 1 : intersection finie d'ouverts). C'est là que sert « \(A\) ouvert ».<br>
+    1b. \(B\) est dense : on l'applique à l'ouvert non vide \(A\cap U\). Donc \(B\cap(A\cap U)\ne\emptyset\), soit \((A\cap B)\cap U\ne\emptyset\).<br>
     1c. \(A\cap B\) rencontre tout ouvert non vide : il est dense (lemme).<br>
-    <i>2.</i> Non. Dans \(\mathbb R\), \(A=\mathbb Q\) et \(B=\mathbb R\setminus\mathbb Q\) sont denses (exemple après la Déf. 12), mais \(A\cap B=\emptyset\), et \(\overline\emptyset=\emptyset\ne\mathbb R\).<br>
+    <i>2. Sans l'hypothèse « ouvert » : non.</i><br>
+    Dans \(\mathbb R\), \(A=\mathbb Q\) et \(B=\mathbb R\setminus\mathbb Q\) sont denses (exemple après la Déf. 12).<br>
+    Mais \(A\cap B=\emptyset\), et \(\overline\emptyset=\emptyset\ne\mathbb R\).<br>
     <br>
     <b>Piège :</b> « \(B\) dense » ne s'applique qu'à un <b>ouvert</b> non vide ; si \(A\) n'est pas ouvert (\(\mathbb Q\) ne l'est pas), \(A\cap U\) n'en est plus un et l'argument tombe. Dire que la densité de \(A\) rend \(A\cap U\) non vide avant d'invoquer celle de \(B\).<br>
     <br>
@@ -1053,10 +1162,24 @@
     <b>Idée clé :</b> \(A=\varphi^{-1}(\{0\})\) avec \(\varphi(x,y)=x-y\) continue : fermé ; aucune boule centrée sur \(A\) ne reste dans \(A\) : intérieur vide ; non borné donc non compact ; fermé dans le complet \(\mathbb R^2\), donc complet.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    1. \(A\) n'est pas ouvert. S'il l'était, pour tout \(u=(x,x)\in A\) il existerait \(\varepsilon\gt 0\) avec \(B(u,\varepsilon)\subset A\) (Prop. 4 : ouverts de la topologie associée à \(d\)). Or \((x,x+\frac\varepsilon2)\in B(u,\varepsilon)\) (il est à distance \(\frac\varepsilon2\lt \varepsilon\) de \(u\), Déf. 5) et \((x,x+\frac\varepsilon2)\notin A\). Cela montre en fait qu'aucun point de \(A\) n'est intérieur à \(A\) (Déf. 8 : aucune boule centrée en \(u\) n'est incluse dans \(A\)) : \(\mathring A=\emptyset\) (car \(\mathring A\subset A\)). Comme \(A\ne\emptyset\) (il contient \((0,0)\)), \(A\ne\mathring A\) : \(A\) n'est pas ouvert.<br>
-    2. \(A\) est fermé : \(A=\varphi^{-1}(\{0\})\) avec \(\varphi:\mathbb R^2\to\mathbb R\), \((x,y)\mapsto x-y\), continue <i>(ajout : pour \(u=(x,y)\) et \(v=(x',y')\), \(|\varphi(u)-\varphi(v)|\le|x-x'|+|y-y'|\le2\,d(u,v)\), donc \(\varphi\) est lipschitzienne)</i>, et \(\{0\}\) est fermé dans \(\mathbb R\). Prop. 27 (iii) : l'image réciproque d'un fermé par une application continue est fermée. Donc \(\bar A=A\) (Cor. 1 (vi)).<br>
-    3. \(A\) n'est pas borné : \(((n,n))_{n\in\mathbb N}\) est une suite de \(A\) et \(d((n,n),(0,0))=n\sqrt2\) n'est pas bornée <i>(corrigé officiel faux ici : il écrit \(=n\) ; c'est \(n\sqrt2\) pour la distance euclidienne, sans conséquence sur la conclusion)</i>. Donc \(A\) n'est pas compact (Prop. 37 : un compact d'un espace métrique est borné).<br>
-    4. \(A\) est un fermé (étape 2) du complet \(\mathbb R^2\), donc \(A\) est complet (Prop. 31 : si \(X\) est complet, \(Y\) est complet si et seulement s'il est fermé ; \(\mathbb R^2\) est complet <i>(ajout : produit fini de complets pour la distance somme, Prop. 32, et la distance euclidienne lui est équivalente au sens Lipschitz, donc mêmes suites de Cauchy et mêmes limites)</i>).<br>
+    <i>1. \(A\) n'est pas ouvert, et \(\mathring A=\emptyset\).</i><br>
+    1a. Supposons \(A\) ouvert. Pour tout \(u=(x,x)\in A\), il existerait \(\varepsilon\gt 0\) avec \(B(u,\varepsilon)\subset A\) (Prop. 4 : ouverts de la topologie associée à \(d\)).<br>
+    1b. Or \((x,x+\frac\varepsilon2)\in B(u,\varepsilon)\), car il est à distance \(\frac\varepsilon2\lt \varepsilon\) de \(u\) (Déf. 5), et \((x,x+\frac\varepsilon2)\notin A\).<br>
+    1c. Cela montre en fait qu'aucun point de \(A\) n'est intérieur à \(A\) (Déf. 8 : aucune boule centrée en \(u\) n'est incluse dans \(A\)). Donc \(\mathring A=\emptyset\), car \(\mathring A\subset A\).<br>
+    1d. Comme \(A\ne\emptyset\) (il contient \((0,0)\)), \(A\ne\mathring A\) : \(A\) n'est pas ouvert.<br>
+    <i>2. \(A\) est fermé.</i><br>
+    2a. \(A=\varphi^{-1}(\{0\})\) avec \(\varphi:\mathbb R^2\to\mathbb R\), \((x,y)\mapsto x-y\).<br>
+    2b. \(\varphi\) est continue.<br>
+    <i>(ajout : pour \(u=(x,y)\) et \(v=(x',y')\), \(|\varphi(u)-\varphi(v)|\le|x-x'|+|y-y'|\le2\,d(u,v)\), donc \(\varphi\) est lipschitzienne)</i><br>
+    2c. \(\{0\}\) est fermé dans \(\mathbb R\), donc \(A\) est fermé (Prop. 27 (iii) : image réciproque d'un fermé par une application continue). Donc \(\bar A=A\) (Cor. 1 (vi)).<br>
+    <i>3. \(A\) n'est pas compact.</i><br>
+    \(((n,n))_{n\in\mathbb N}\) est une suite de \(A\), et \(d((n,n),(0,0))=n\sqrt2\) n'est pas bornée : \(A\) n'est pas borné.<br>
+    <i>(corrigé officiel faux ici : il écrit \(=n\) ; c'est \(n\sqrt2\) pour la distance euclidienne, sans conséquence sur la conclusion)</i><br>
+    Donc \(A\) n'est pas compact (Prop. 37 : un compact d'un espace métrique est borné).<br>
+    <i>4. \(A\) est complet.</i><br>
+    4a. \(\mathbb R^2\) est complet.<br>
+    <i>(ajout : produit fini de complets pour la distance somme, Prop. 32 ; la distance euclidienne lui est équivalente au sens Lipschitz, donc mêmes suites de Cauchy et mêmes limites)</i><br>
+    4b. \(A\) est un fermé (question 2) du complet \(\mathbb R^2\), donc \(A\) est complet (Prop. 31 : si \(X\) est complet, \(Y\) est complet si et seulement s'il est fermé).<br>
     <br>
     <b>Piège :</b> « \(x\) est dans la boule » n'est pas « la boule est dans \(A\) » : pour montrer qu'un point n'est pas intérieur, on exhibe un point de la boule qui sort de \(A\). Ne pas dire que \((x,x)\) « se comporte comme \(x\) » pour la complétude sans le prouver : passer par « fermé dans un complet ».<br>
     <br>
@@ -1077,9 +1200,16 @@
     <b>Idée clé :</b> \(F\) est fermé car image réciproque de \(\{0\}\) par les évaluations \(f\mapsto f(0)\) et \(f\mapsto f(1)\), qui sont continues (1-lipschitziennes pour la norme sup) ; son intérieur est vide car on sort de \(F\) en ajoutant une petite constante.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Évaluations \(\varphi_0(f)=f(0)\), \(\varphi_1(f)=f(1)\). Pour \(f,g\in\mathcal C([0,1])\), \(|\varphi_0(f)-\varphi_0(g)|=|f(0)-g(0)|\le\|f-g\|_\infty\) : \(\varphi_0\) est 1-lipschitzienne, donc continue (Prop. 26 (ii) avec \(\alpha=\varepsilon\)). De même \(\varphi_1\).<br>
-    2. \(F=\varphi_0^{-1}(\{0\})\cap\varphi_1^{-1}(\{0\})\) : images réciproques du fermé \(\{0\}\) par des applications continues, donc fermées (Prop. 27 (iii)) ; leur intersection est fermée (Prop. 3). Ainsi \(\bar F=F\) (Cor. 1 (vi)).<br>
-    3. Intérieur : soient \(f\in F\), \(\varepsilon\gt 0\). \(g=f+\frac\varepsilon2\) (constante ajoutée) est continue et vérifie \(\|g-f\|_\infty=\frac\varepsilon2\lt \varepsilon\), donc \(g\in B(f,\varepsilon)\), mais \(g(0)=\frac\varepsilon2\ne0\), donc \(g\notin F\).<br>
+    1. Les évaluations \(\varphi_0(f)=f(0)\) et \(\varphi_1(f)=f(1)\) sont continues. Pour \(f,g\in\mathcal C([0,1])\),<br>
+    \[\begin{aligned}|\varphi_0(f)-\varphi_0(g)|&=|f(0)-g(0)|\\&\le\|f-g\|_\infty\end{aligned}\]<br>
+    Donc \(\varphi_0\) est 1-lipschitzienne, et continue (Prop. 26 (ii) avec \(\alpha=\varepsilon\)). De même pour \(\varphi_1\).<br>
+    2. \(F\) est fermé, car<br>
+    \[F=\varphi_0^{-1}(\{0\})\cap\varphi_1^{-1}(\{0\})\]<br>
+    Ce sont des images réciproques du fermé \(\{0\}\) par des applications continues, donc des fermés (Prop. 27 (iii)). Leur intersection est fermée (Prop. 3).<br>
+    Ainsi \(\bar F=F\) (Cor. 1 (vi)).<br>
+    3. Intérieur. Soient \(f\in F\) et \(\varepsilon\gt 0\). On pose \(g=f+\frac\varepsilon2\) (constante ajoutée).<br>
+    \(g\) est continue et \(\|g-f\|_\infty=\frac\varepsilon2\lt \varepsilon\), donc \(g\in B(f,\varepsilon)\).<br>
+    Mais \(g(0)=\frac\varepsilon2\ne0\), donc \(g\notin F\).<br>
     4. Aucune boule centrée en un point de \(F\) n'est incluse dans \(F\) : \(\mathring F=\emptyset\) (Déf. 8 et Rem. 2 de la Déf. 7).<br>
     <br>
     <b>Piège :</b> la boule de la norme sup autour de \(f\) est un « tube » de largeur \(\varepsilon\) : une fonction très proche de \(f\) peut ne pas s'annuler en \(0\). Même si \(F\) est un sous-espace, il n'est pas ouvert. La continuité entre espaces métriques se prouve par la définition \(\varepsilon\)-\(\alpha\) (poly p.16) : ici \(\alpha=\varepsilon\).<br>
@@ -1101,12 +1231,19 @@
     <b>Idée clé :</b> pour \(F\) fermé non vide, \(U_n=\{x:\ d(x,F)\lt 1/n\}\) est un ouvert (réunion de boules de rayon \(1/n\) centrées sur \(F\)) et \(\bigcap_nU_n=\{d(x,F)=0\}=\bar F=F\) ; le deuxième énoncé s'en déduit par passage au complémentaire.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Soit \(F\) fermé non vide. Pour \(n\ge1\), \(U_n=\{x\in E:d(x,F)\lt \frac1n\}\) (\(d(x,F)\) : Déf. 6 avec \(A=\{x\}\)).<br>
-    2. \(U_n\) est ouvert : \(d(x,F)=\inf_{y\in F}d(x,y)\lt \frac1n\iff\exists y\in F,\ d(x,y)\lt \frac1n\) (caractérisation de la borne inférieure), donc \(U_n=\bigcup_{y\in F}B(y,\frac1n)\), réunion d'ouverts (Prop. 5, Déf. 1).<br>
-    3. \(F\subset U_n\) pour tout \(n\) (\(d(x,F)=0\) si \(x\in F\)), donc \(F\subset\bigcap_nU_n\).<br>
-    4. Réciproquement, si \(x\in\bigcap_nU_n\) : pour tout \(n\), il existe \(y_n\in F\) avec \(d(x,y_n)\lt \frac1n\). Donc \(y_n\to x\), et \(x\in F\) (Prop. 22 (ii) : \(F\) fermé contient les limites de ses suites convergentes).<br>
-    5. Donc \(F=\bigcap_{n\ge1}U_n\). (Si \(F=\emptyset\) : c'est un ouvert, intersection de la famille constante \(\emptyset\).)<br>
-    6. Soit \(O\) ouvert : \(F=O^c\) est fermé (Déf. 2), \(F=\bigcap_nU_n\), donc par De Morgan (Prop. 2) \(O=\bigcup_nU_n^c\), réunion dénombrable de fermés (complémentaires d'ouverts, Déf. 2).<br>
+    <i>Tout fermé est une intersection dénombrable d'ouverts.</i><br>
+    1. Soit \(F\) un fermé non vide. Pour \(n\ge1\), on pose \(U_n=\{x\in E:d(x,F)\lt \frac1n\}\) (\(d(x,F)\) : Déf. 6 avec \(A=\{x\}\)).<br>
+    2. \(U_n\) est ouvert. Par caractérisation de la borne inférieure,<br>
+    \[\begin{aligned}d(x,F)\lt \frac1n&\iff\inf_{y\in F}d(x,y)\lt \frac1n\\&\iff\exists y\in F,\ d(x,y)\lt \frac1n\end{aligned}\]<br>
+    Donc \(U_n=\bigcup_{y\in F}B(y,\frac1n)\), réunion d'ouverts (Prop. 5, Déf. 1).<br>
+    3. Inclusion \(\subset\). Si \(x\in F\), \(d(x,F)=0\), donc \(x\in U_n\) pour tout \(n\). Ainsi \(F\subset\bigcap_nU_n\).<br>
+    4. Inclusion \(\supset\). Soit \(x\in\bigcap_nU_n\). Pour tout \(n\), il existe \(y_n\in F\) avec \(d(x,y_n)\lt \frac1n\).<br>
+    Donc \(y_n\to x\), et \(x\in F\) (Prop. 22 (ii) : \(F\) fermé contient les limites de ses suites convergentes).<br>
+    5. Donc \(F=\bigcap_{n\ge1}U_n\).<br>
+    Si \(F=\emptyset\) : c'est un ouvert, intersection de la famille constante \(\emptyset\).<br>
+    <i>Tout ouvert est une réunion dénombrable de fermés.</i><br>
+    6. Soit \(O\) un ouvert. \(F=O^c\) est fermé (Déf. 2), donc \(F=\bigcap_nU_n\) avec les \(U_n\) ouverts.<br>
+    Par De Morgan (Prop. 2), \(O=\bigcup_nU_n^c\), réunion dénombrable de fermés (complémentaires d'ouverts, Déf. 2).<br>
     <br>
     <b>Piège :</b> écrire \(F=\bigcap_{y\notin F}(E\setminus\{y\})\) est vrai mais l'intersection n'est pas dénombrable ; \(U_n\) n'est pas une boule centrée en \(x\) : c'est le « \(1/n\)-voisinage » de \(F\). Le résultat vaut dans tout espace métrique (pas seulement normé).<br>
     <br>
@@ -1127,13 +1264,19 @@
     <b>Idée clé :</b> \(F=K\times[0,1]\) avec \(K=\{0\}\cup\{1/n:n\ge1\}\) ; \(K\) est fermé dans \(\mathbb R\) (\(1/n\to0\) et \(0\in K\)), et un produit de fermés est fermé (par suites).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. \(F=K\times[0,1]\) avec \(K=\{0\}\cup\{\frac1n:n\ge1\}\) : chaque \(F_n=\{\frac1n\}\times[0,1]\) et \(A=\{0\}\times[0,1]\).<br>
-    2. \(K\) est fermé dans \(\mathbb R\) : son complémentaire<br>
-    \[\mathbb R\setminus K=]-\infty,0[\ \cup\ ]1,+\infty[\ \cup\ \bigcup_{n\ge1}\Big]\frac1{n+1},\frac1n\Big[\]<br>
-    est une réunion d'ouverts (Prop. 5, Déf. 1), donc \(K\) est fermé (Déf. 2). L'égalité : un \(x\in\,]0,1[\) qui n'est pas un \(\frac1n\) est dans \(]\frac1{n+1},\frac1n[\) avec \(n=\lfloor\frac1x\rfloor\).<br>
-    3. Caractérisation séquentielle (Prop. 22 (ii)). Soit \(((x_j,y_j))_j\) une suite de \(F\) qui converge vers \((x,y)\) dans \(\mathbb R^2\). \(|x_j-x|\le d((x_j,y_j),(x,y))\to0\), donc \(x_j\to x\), et \(x\in K\) (\(K\) fermé, Prop. 22 (ii)).<br>
-    4. De même \(|y_j-y|\le d((x_j,y_j),(x,y))\to0\), donc \(y_j\to y\), et \(y\in[0,1]\) (fermé de \(\mathbb R\), Prop. 22 (ii)).<br>
-    5. Donc \((x,y)\in K\times[0,1]=F\) : \(F\) est fermé (Prop. 22 (ii)).<br>
+    1. Écriture de \(F\). On pose \(K=\{0\}\cup\{\frac1n:n\ge1\}\). Comme \(F_n=\{\frac1n\}\times[0,1]\) et \(A=\{0\}\times[0,1]\), on a \(F=K\times[0,1]\).<br>
+    2. \(K\) est fermé dans \(\mathbb R\). Son complémentaire est<br>
+    \[\begin{aligned}\mathbb R\setminus K=\ &]-\infty,0[\ \cup\ ]1,+\infty[\\&\cup\ \bigcup_{n\ge1}\Big]\frac1{n+1},\frac1n\Big[\end{aligned}\]<br>
+    En effet, un \(x\in\,]0,1[\) qui n'est pas un \(\frac1n\) est dans \(]\frac1{n+1},\frac1n[\) avec \(n=\lfloor\frac1x\rfloor\).<br>
+    C'est une réunion d'ouverts (Prop. 5, Déf. 1), donc \(K\) est fermé (Déf. 2).<br>
+    3. \(F\) est fermé : on utilise la caractérisation séquentielle (Prop. 22 (ii)).<br>
+    Soit \(((x_j,y_j))_j\) une suite de \(F\) qui converge vers \((x,y)\) dans \(\mathbb R^2\). Alors<br>
+    \[|x_j-x|\le d((x_j,y_j),(x,y))\to0\]<br>
+    Donc \(x_j\to x\), et \(x\in K\) (\(K\) fermé, Prop. 22 (ii)).<br>
+    4. De même<br>
+    \[|y_j-y|\le d((x_j,y_j),(x,y))\to0\]<br>
+    Donc \(y_j\to y\), et \(y\in[0,1]\) (fermé de \(\mathbb R\), Prop. 22 (ii)).<br>
+    5. Conclusion : \((x,y)\in K\times[0,1]=F\), donc \(F\) est fermé (Prop. 22 (ii)).<br>
     <br>
     <b>Piège :</b> une réunion <b>infinie</b> de fermés n'est pas fermée en général : les \(F_n\) s'accumulent en \(\{0\}\times[0,1]\) et il faut ajouter \(A\). Le fait « un produit de fermés est fermé » n'est pas dans le poly de Paris Cité : il faut le redémontrer (preuve par suites ci-dessus). \(1/n\to0\) ne suffit pas : encore faut-il que \(0\in K\).<br>
     <br>
@@ -1154,13 +1297,18 @@
     <b>Idée clé :</b> \(P\) est ouvert (une fonction continue strictement positive sur le compact \([0,1]\) a un minimum \(m\gt 0\), et la boule \(B(f,m)\) reste dans \(P\)) ; son adhérence est \(\{f\ge0\}\) (on remonte \(f\ge0\) en \(f+\tfrac1n\)).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>1. Intérieur.</i><br>
-    1a. Soit \(f\in P\). \(f\) est continue sur le compact \([0,1]\), donc atteint son minimum \(m=\min f\) (Cor. 8 ; \([0,1]\) compact par Prop. 38), et \(m\gt 0\) car \(f\gt 0\) partout.<br>
-    1b. Si \(\|g-f\|_\infty\lt m\), alors pour tout \(x\), \(g(x)\ge f(x)-\|g-f\|_\infty\gt f(x)-m\ge0\) : \(g\in P\).<br>
-    1c. Donc \(B(f,m)\subset P\) : \(P\) est ouvert (Prop. 4), \(\mathring P=P\) (Prop. 7 (ii)).<br>
-    <i>2. Adhérence, \(\subset\).</i> \(\{f\ge0\}\) est fermé (Prop. 22 (ii)) : si \(f_n\to f\) uniformément avec \(f_n\ge0\), alors \(f_n(x)\to f(x)\) pour tout \(x\) (\(|f_n(x)-f(x)|\le\|f_n-f\|_\infty\)), donc \(f(x)\ge0\). Il contient \(P\), donc \(\bar P\subset\{f\ge0\}\) (Cor. 1 (v)).<br>
-    <i>3. Adhérence, \(\supset\).</i> Si \(f\ge0\) : \(f+\frac1n\in P\) et \(\|(f+\frac1n)-f\|_\infty=\frac1n\to0\), donc \(f\in\bar P\) (Prop. 22 (i)).<br>
-    Donc \(\bar P=\{f\in\mathcal C([0,1]):f\ge0\}\).<br>
+    <i>1. \(P\) est ouvert, donc \(\mathring P=P\).</i><br>
+    1a. Soit \(f\in P\). \(f\) est continue sur le compact \([0,1]\) (Prop. 38), donc elle atteint son minimum \(m=\min f\) (Cor. 8). Comme \(f\gt 0\) partout, \(m\gt 0\).<br>
+    1b. Si \(\|g-f\|_\infty\lt m\), alors pour tout \(x\),<br>
+    \[g(x)\ge f(x)-\|g-f\|_\infty\gt f(x)-m\ge0\]<br>
+    Donc \(g\in P\).<br>
+    1c. Ainsi \(B(f,m)\subset P\) : \(P\) est ouvert (Prop. 4), et \(\mathring P=P\) (Prop. 7 (ii)).<br>
+    <i>2. Adhérence : \(\bar P\subset\{f\ge0\}\).</i><br>
+    2a. \(\{f\ge0\}\) est fermé (Prop. 22 (ii)). En effet, soit \(f_n\to f\) uniformément avec \(f_n\ge0\). Pour tout \(x\), \(|f_n(x)-f(x)|\le\|f_n-f\|_\infty\), donc \(f_n(x)\to f(x)\), et \(f(x)\ge0\).<br>
+    2b. \(\{f\ge0\}\) contient \(P\), donc \(\bar P\subset\{f\ge0\}\) (Cor. 1 (v)).<br>
+    <i>3. Adhérence : \(\{f\ge0\}\subset\bar P\).</i><br>
+    Soit \(f\ge0\). Alors \(f+\frac1n\in P\) et \(\|(f+\frac1n)-f\|_\infty=\frac1n\to0\), donc \(f\in\bar P\) (Prop. 22 (i)).<br>
+    Conclusion : \(\bar P=\{f\in\mathcal C([0,1]):f\ge0\}\).<br>
     <br>
     <b>Piège :</b> « strictement positive en chaque point » ne donne pas \(\inf f\gt 0\) sans la compacité (sur \(]0,1]\), \(x\mapsto x\) est strictement positive d'infimum \(0\)) : c'est la continuité sur un <b>compact</b> qui fournit le minimum atteint. Ne pas confondre \(g(x)\ge f(x)-\|g-f\|\) (inégalité de bande) avec une égalité.<br>
     <br>
@@ -1181,11 +1329,16 @@
     <b>Idée clé :</b> \(\partial A=\bar A\setminus A^\circ\) et \(A^\circ\) est ouvert, donc \(\partial(A^\circ)=\overline{A^\circ}\setminus A^\circ\) ; comme \(A^\circ\subset A\), on a \(\overline{A^\circ}\subset\bar A\), d'où l'inclusion.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel, par l'absurde)<br>
-    1. Soit \(x\in\partial(A^\circ)=\overline{A^\circ}\setminus(A^\circ)^\circ=\overline{A^\circ}\setminus A^\circ\) (Déf. 10 de la frontière ; <i>ajout : \(A^\circ\) est ouvert, donc \((A^\circ)^\circ=A^\circ\), Prop. 8 (ii)</i>). En particulier \(x\notin A^\circ\) et \(x\in\overline{A^\circ}\).<br>
-    2. Supposons \(x\notin\partial A\).<br>
-    3. \(A^\circ\cup\partial A=\bar A\) <i>(ajout : \(A^\circ\subset A\subset\bar A\) et \(\partial A=\bar A\setminus A^\circ\), Déf. 10)</i>. Comme \(x\notin A^\circ\) et \(x\notin\partial A\), on a \(x\notin\bar A\).<br>
-    4. Or \(A^\circ\subset A\subset\bar A\) : \(\bar A\) est un fermé contenant \(A^\circ\), donc \(\overline{A^\circ}\subset\bar A\) (Cor. 1 (v) : l'adhérence est le plus petit fermé contenant). Donc \(x\in\overline{A^\circ}\subset\bar A\), contradiction avec 3.<br>
-    5. Donc \(x\in\partial A\) : \(\partial(A^\circ)\subset\partial A\).<br>
+    1. Soit \(x\in\partial(A^\circ)\). Par définition de la frontière (Déf. 10),<br>
+    \[\partial(A^\circ)=\overline{A^\circ}\setminus(A^\circ)^\circ=\overline{A^\circ}\setminus A^\circ\]<br>
+    <i>(ajout : \(A^\circ\) est ouvert, donc \((A^\circ)^\circ=A^\circ\), Prop. 8 (ii))</i><br>
+    En particulier \(x\notin A^\circ\) et \(x\in\overline{A^\circ}\).<br>
+    2. Supposons, par l'absurde, que \(x\notin\partial A\).<br>
+    3. On a \(A^\circ\cup\partial A=\bar A\) <i>(ajout : \(A^\circ\subset A\subset\bar A\) et \(\partial A=\bar A\setminus A^\circ\), Déf. 10)</i>.<br>
+    Comme \(x\notin A^\circ\) et \(x\notin\partial A\), on a \(x\notin\bar A\).<br>
+    4. Or \(A^\circ\subset A\subset\bar A\) : \(\bar A\) est un fermé contenant \(A^\circ\). Donc \(\overline{A^\circ}\subset\bar A\) (Cor. 1 (v) : l'adhérence est le plus petit fermé contenant).<br>
+    Ainsi \(x\in\overline{A^\circ}\subset\bar A\), ce qui contredit l'étape 3.<br>
+    5. Donc \(x\in\partial A\), et \(\partial(A^\circ)\subset\partial A\).<br>
     <br>
     <b>Autre méthode (directe) :</b> \(x\in\overline{A^\circ}\subset\bar A\) (étape 4) et \(x\notin A^\circ\) (étape 1), donc \(x\in\bar A\setminus A^\circ=\partial A\).<br>
     <br>
@@ -4910,12 +5063,21 @@
     <b>Idée clé :</b> \(X+Y=\bigcup_{y\in Y}(X+y)\) : une réunion de translatés de \(X\), et un translaté d'un ouvert est ouvert ; une réunion quelconque d'ouverts est ouverte. Aucune hypothèse sur \(Y\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Translation \(t_y:x\mapsto x+y\) : bijective, de réciproque \(t_{-y}\), isométrique (\(\|(x+y)-(x'+y)\|=\|x-x'\|\), distance associée à la norme, Prop. 54), donc \(t_y\) et \(t_{-y}\) sont continues (Prop. 26 (ii), \(\alpha=\varepsilon\)).<br>
-    2. \(X+y=t_y(X)=(t_{-y})^{-1}(X)\) : image réciproque d'un ouvert par une application continue, donc ouvert (Prop. 27 (ii)).<br>
-    3. \(X+Y=\bigcup_{y\in Y}(X+y)\) : si \(z=x+y\), \(z\in X+y\) ; réciproquement, \(z\in X+y\) avec \(y\in Y\) donne \(z\in X+Y\).<br>
-    4. Réunion (quelconque) d'ouverts : \(X+Y\) est ouvert (Déf. 1). (Si \(Y=\emptyset\), \(X+Y=\emptyset\), ouvert.)<br>
+    1. La translation \(t_y:x\mapsto x+y\) est continue.<br>
+    Elle est bijective, de réciproque \(t_{-y}\), et isométrique : \(\|(x+y)-(x'+y)\|=\|x-x'\|\) (distance associée à la norme, Prop. 54).<br>
+    Donc \(t_y\) et \(t_{-y}\) sont continues (Prop. 26 (ii), \(\alpha=\varepsilon\)).<br>
+    2. Chaque translaté \(X+y\) est ouvert. En effet<br>
+    \[X+y=t_y(X)=(t_{-y})^{-1}(X)\]<br>
+    C'est l'image réciproque d'un ouvert par une application continue, donc un ouvert (Prop. 27 (ii)).<br>
+    3. \(X+Y=\bigcup_{y\in Y}(X+y)\).<br>
+    – \(\subset\) : si \(z=x+y\) avec \(x\in X\) et \(y\in Y\), alors \(z\in X+y\).<br>
+    – \(\supset\) : si \(z\in X+y\) avec \(y\in Y\), alors \(z\in X+Y\).<br>
+    4. \(X+Y\) est donc une réunion (quelconque) d'ouverts : il est ouvert (Déf. 1).<br>
+    Si \(Y=\emptyset\), \(X+Y=\emptyset\) est ouvert aussi.<br>
     <br>
-    <b>Autre méthode (par les boules) :</b> soit \(z=x+y\in X+Y\) ; \(X\) ouvert donne \(r\gt 0\) avec \(B(x,r)\subset X\) (Prop. 4). Si \(\|w-z\|\lt r\), alors \(\|(w-y)-x\|\lt r\), donc \(w-y\in X\) et \(w=(w-y)+y\in X+Y\) : \(B(z,r)\subset X+Y\).<br>
+    <b>Autre méthode (par les boules) :</b> soit \(z=x+y\in X+Y\). Comme \(X\) est ouvert, il existe \(r\gt 0\) avec \(B(x,r)\subset X\) (Prop. 4).<br>
+    Si \(\|w-z\|\lt r\), alors \(\|(w-y)-x\|\lt r\), donc \(w-y\in X\), et \(w=(w-y)+y\in X+Y\).<br>
+    Ainsi \(B(z,r)\subset X+Y\).<br>
     <br>
     <b>Piège :</b> ne pas chercher une condition sur \(Y\) : l'ouverture vient de \(X\) seul. Un ouvert n'est pas une boule : \(X+Y\) n'est pas une boule, c'est une réunion de translatés d'un ouvert (confusion ouvert / boule ouverte, notion topo-n-0012).<br>
     <br>
@@ -4936,11 +5098,13 @@
     <b>Idée clé :</b> l'espace ambiant est \(E\) avec la distance induite : \(]0,1[\) y est à la fois ouvert et fermé, donc égal à son intérieur et à son adhérence, et sa frontière est vide.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    1. <i>(ajout)</i> On se place dans \(E\) muni de la distance induite par \(\mathbb R\) : intérieur, adhérence et frontière se calculent dans \(E\) (Prop. 14-15 : la distance induite donne la topologie induite).<br>
-    2. \(]0,1[\,=E\cap\,]0,1[\) : intersection de \(E\) avec l'ouvert \(]0,1[\) de \(\mathbb R\), donc ouvert de \(E\) (Prop. 12 : ouverts de la topologie induite). Donc \(\mathrm{int}_E\,]0,1[\,=\,]0,1[\) (Prop. 7 (ii)).<br>
-    3. \(]0,1[\,=E\cap[0,1]\) : intersection de \(E\) avec le fermé \([0,1]\) de \(\mathbb R\), donc fermé de \(E\) (Prop. 13 / Cor. 2 : fermés de la topologie induite). Donc \(\overline{]0,1[}^E=\,]0,1[\) (Cor. 1 (vi)).<br>
+    1. Cadre <i>(ajout)</i>. On se place dans \(E\) muni de la distance induite par \(\mathbb R\) : intérieur, adhérence et frontière se calculent dans \(E\) (Prop. 14-15 : la distance induite donne la topologie induite).<br>
+    2. Intérieur. \(]0,1[\,=E\cap\,]0,1[\) est l'intersection de \(E\) avec un ouvert de \(\mathbb R\), donc un ouvert de \(E\) (Prop. 12 : ouverts de la topologie induite). Donc, par la Prop. 7 (ii),<br>
+    \[\mathrm{int}_E\,]0,1[\ =\ ]0,1[\]<br>
+    3. Adhérence. \(]0,1[\,=E\cap[0,1]\) est l'intersection de \(E\) avec un fermé de \(\mathbb R\), donc un fermé de \(E\) (Prop. 13 / Cor. 2 : fermés de la topologie induite). Donc \(\overline{]0,1[}^E=\,]0,1[\) (Cor. 1 (vi)).<br>
     <i>(corrigé officiel faux ici : il écrit « donc \(]0,1[\cup]2,3[\) est identique à son intérieur et à son adhérence » ; c'est \(]0,1[\) qui l'est, coquille)</i><br>
-    4. Frontière : \(\partial_E\,]0,1[\,=\overline{]0,1[}^E\setminus\mathrm{int}_E\,]0,1[\,=\,]0,1[\setminus\,]0,1[\,=\emptyset\) (Déf. 10).<br>
+    4. Frontière (Déf. 10) :<br>
+    \[\begin{aligned}\partial_E\,]0,1[\ &=\ \overline{]0,1[}^E\setminus\mathrm{int}_E\,]0,1[\\&=\ ]0,1[\ \setminus\ ]0,1[\ =\ \emptyset\end{aligned}\]<br>
     <br>
     <b>Piège :</b> calculer dans \(\mathbb R\) (adhérence \([0,1]\), frontière \(\{0,1\}\)) : \(0\) et \(1\) ne sont pas dans \(E\), donc ne sont pas adhérents à \(]0,1[\) dans \(E\).<br>
     <b>Coquilles / points d'attention :</b> il a demandé dans quel espace on se place (\(E\), pas \(\mathbb R\)) : l'écrire en tête de rédaction ; rédaction non relue (résultat « réussi » d'après lui).
@@ -4960,11 +5124,16 @@
     <b>Idée clé :</b> \(\overline A\) est fermé, donc \(\partial(\overline A)=\overline A\setminus\mathrm{int}(\overline A)\) ; comme \(\mathrm{int}\,A\subset\mathrm{int}\,\overline A\) (croissance de l'intérieur, \(A\subset\overline A\)), on retire plus que pour \(\partial A\), d'où l'inclusion.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel, par l'absurde)<br>
-    1. Soit \(x\in\partial(\overline A)=\overline{\overline A}\setminus\mathrm{int}(\overline A)=\overline A\setminus\mathrm{int}(\overline A)\) (Déf. 10 ; <i>ajout : \(\overline{\overline A}=\overline A\), Cor. 1 (ii)</i>). En particulier \(x\in\overline A\) et \(x\notin\mathrm{int}(\overline A)\).<br>
-    2. Supposons \(x\notin\partial A\).<br>
-    3. \(\mathrm{int}\,A\cup\partial A=\overline A\) <i>(ajout : \(\mathrm{int}\,A\subset A\subset\overline A\) et \(\partial A=\overline A\setminus\mathrm{int}\,A\), Déf. 10)</i>. Comme \(x\in\overline A\) et \(x\notin\partial A\) : \(x\in\mathrm{int}\,A\).<br>
-    4. \(\mathrm{int}\,A\subset A\subset\overline A\) : \(\mathrm{int}\,A\) est un ouvert (Prop. 7 (i)) contenu dans \(\overline A\), donc \(\mathrm{int}\,A\subset\mathrm{int}(\overline A)\) (Prop. 7 (i) : l'intérieur est le plus grand ouvert inclus). Donc \(x\in\mathrm{int}(\overline A)\).<br>
-    5. Contradiction avec \(x\notin\mathrm{int}(\overline A)\) (étape 1). Donc \(x\in\partial A\) : \(\partial(\overline A)\subset\partial A\).<br>
+    1. Soit \(x\in\partial(\overline A)\). Par définition de la frontière (Déf. 10),<br>
+    \[\partial(\overline A)=\overline{\overline A}\setminus\mathrm{int}(\overline A)=\overline A\setminus\mathrm{int}(\overline A)\]<br>
+    <i>(ajout : \(\overline{\overline A}=\overline A\), Cor. 1 (ii))</i><br>
+    En particulier \(x\in\overline A\) et \(x\notin\mathrm{int}(\overline A)\).<br>
+    2. Supposons, par l'absurde, que \(x\notin\partial A\).<br>
+    3. On a \(\mathrm{int}\,A\cup\partial A=\overline A\) <i>(ajout : \(\mathrm{int}\,A\subset A\subset\overline A\) et \(\partial A=\overline A\setminus\mathrm{int}\,A\), Déf. 10)</i>.<br>
+    Comme \(x\in\overline A\) et \(x\notin\partial A\), on a \(x\in\mathrm{int}\,A\).<br>
+    4. Or \(\mathrm{int}\,A\subset A\subset\overline A\) : \(\mathrm{int}\,A\) est un ouvert (Prop. 7 (i)) contenu dans \(\overline A\). Donc \(\mathrm{int}\,A\subset\mathrm{int}(\overline A)\) (Prop. 7 (i) : l'intérieur est le plus grand ouvert inclus).<br>
+    Ainsi \(x\in\mathrm{int}(\overline A)\), ce qui contredit l'étape 1.<br>
+    5. Donc \(x\in\partial A\), et \(\partial(\overline A)\subset\partial A\).<br>
     <br>
     <b>Piège :</b> l'inclusion inverse est fausse (\(A=[0,1]\cap\mathbb Q\) : \(\partial A=[0,1]\) et \(\partial(\overline A)=\{0,1\}\)). Raisonner sur les points mène vite à \(\overline A\) au lieu de \(\mathrm{int}(\overline A)\) : passer par la croissance de l'intérieur sur les ensembles.<br>
     <b>Coquilles / points d'attention :</b> indice de palier 1 demandé (« réécrire \(\partial(\overline A)\) et comparer ; quelle inclusion entre \(\mathrm{int}\,A\) et \(\mathrm{int}\,\overline A\) ? ») ; rédaction non reçue.
@@ -4983,10 +5152,13 @@
     <b>Idée clé :</b> \(\partial A\) est fermé (intersection de deux fermés), donc \(\overline{\partial A}=\partial A\) et \(\partial(\partial A)=\partial A\setminus\mathrm{int}(\partial A)\subset\partial A\).<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    1. \(\partial A=\overline A\cap\overline{A^c}=\overline A\setminus\mathrm{int}\,A\) (Déf. 10 ; \(\overline{A^c}=(\mathrm{int}\,A)^c\) par Prop. 9).<br>
-    2. \(\partial A\) est fermé, comme intersection des deux fermés \(\overline A\) et \(\overline{A^c}\) (une adhérence est fermée, Cor. 1 (v) ; une intersection de fermés est fermée, Prop. 3).<br>
+    1. Par définition de la frontière (Déf. 10 ; \(\overline{A^c}=(\mathrm{int}\,A)^c\) par Prop. 9),<br>
+    \[\partial A=\overline A\cap\overline{A^c}=\overline A\setminus\mathrm{int}\,A\]<br>
+    2. \(\partial A\) est fermé : c'est l'intersection des deux fermés \(\overline A\) et \(\overline{A^c}\).<br>
+    (Une adhérence est fermée, Cor. 1 (v) ; une intersection de fermés est fermée, Prop. 3.)<br>
     3. Un fermé est égal à son adhérence : \(\overline{\partial A}=\partial A\) (Cor. 1 (vi)).<br>
-    4. Donc (Déf. 10 appliquée à \(\partial A\)) : \(\partial(\partial A)=\overline{\partial A}\setminus\mathrm{int}(\partial A)=\partial A\setminus\mathrm{int}(\partial A)\subset\partial A\).<br>
+    4. Donc, par la Déf. 10 appliquée à \(\partial A\),<br>
+    \[\begin{aligned}\partial(\partial A)&=\overline{\partial A}\setminus\mathrm{int}(\partial A)\\&=\partial A\setminus\mathrm{int}(\partial A)\subset\partial A\end{aligned}\]<br>
     <br>
     <b>Piège :</b> l'égalité \(\partial(\partial A)=\partial A\) n'a lieu que si \(\partial A\) est d'intérieur vide (vrai si \(A\) est fermé). Contre-exemple : \(A=\mathbb Q\), \(\partial A=\mathbb R\), \(\partial(\partial A)=\emptyset\neq\mathbb R\).<br>
     <b>Coquilles / points d'attention :</b> indice de palier 1 demandé (« la nature de \(\partial A\) : ouvert, fermé ? ») ; rédaction non reçue.
@@ -5009,19 +5181,46 @@
     <b>Idée clé :</b> tout vient de la croissance (\(A\subset B\Rightarrow\mathring A\subset\mathring B\) et \(\overline A\subset\overline B\)), de \(\mathring A\) ouvert et \(\overline A\) fermé. Les égalités qui échouent sont celles qui mélangent intersection et adhérence (2, 3, 4) : contre-exemple avec deux ensembles qui se touchent.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer ; vraies : 1, 5, 6, 7, 8, 9, 10, 11, 12 ; fausses : 2, 3, 4)<br>
-    Outils : croissance de l'intérieur (Prop. 8 (i)) et de l'adhérence (Cor. 1 (i)) ; \(\mathring A\) est ouvert (Prop. 7 (i)), \(\overline A\) est fermé (Cor. 1 (v)). Les contre-exemples sont dans \(X=\mathbb R\) usuel.<br>
-    1. Vraie (c'est le Cor. 1 (iii)). \(\supset\) par croissance (\(A,B\subset A\cup B\)). \(\subset\) : si \(x\notin\overline A\) et \(x\notin\overline B\), il existe \(\varepsilon_1,\varepsilon_2\) avec \(B(x,\varepsilon_i)\) disjointe de \(A\), de \(B\) (Déf. 9) ; avec \(\varepsilon=\min\), \(B(x,\varepsilon)\cap(A\cup B)=\emptyset\), donc \(x\notin\overline{A\cup B}\).<br>
-    2. Fausse (seule l'inclusion \(\subset\) est vraie, Cor. 1 (iv)). \(A=]0,1[\), \(B=]1,2[\) : \(\overline{A\cap B}=\emptyset\), \(\overline A\cap\overline B=\{1\}\).<br>
-    3. Fausse. \(A=\{0\}\), \(B=]0,1[\) : \(A\cap\overline B=\{0\}\), \(\overline{A\cap B}=\overline\emptyset=\emptyset\). (Vraie si \(A\) est ouvert.)<br>
-    4. Fausse, même contre-exemple : \(\overline{A\cap\overline B}=\{0\}\), \(\overline{A\cap B}=\emptyset\). (Vraie si \(A\) est ouvert ; l'inclusion \(\supset\) est toujours vraie, par croissance.)<br>
-    5. Vraie : \(\mathring A\) est ouvert, donc égal à son intérieur (Prop. 7 (ii) ; c'est la Prop. 8 (ii)).<br>
-    6. Vraie : \(\overline A\) est fermé, donc égal à son adhérence (Cor. 1 (vi) ; c'est le Cor. 1 (ii)).<br>
-    7. Vraie : \(A\) ouvert donne \(A=\mathring A\) (Prop. 7 (ii)), et \(A\subset\overline A\) donne \(\mathring A\subset\mathring{\overline A}\) (Prop. 8 (i)).<br>
-    8. Vraie : \(\mathring B\subset B\) donne \(\overline{\mathring B}\subset\overline B=B\) (Cor. 1 (i), puis (vi) : \(B\) fermé).<br>
-    9. Vraie. Posons \(U=\mathring{\overline A}\) (ouvert). \(\supset\) : par 7, \(U\subset\mathring{\overline U}\). \(\subset\) : \(U\subset\overline A\) donne \(\overline U\subset\overline{\overline A}=\overline A\) (Cor. 1 (i), (ii)), puis \(\mathring{\overline U}\subset\mathring{\overline A}=U\) (Prop. 8 (i)).<br>
-    10. Vraie. Posons \(F=\mathring B\) (ouvert) : il faut \(\overline{\mathring{\overline F}}=\overline F\). \(\subset\) : \(\mathring{\overline F}\subset\overline F\), donc \(\overline{\mathring{\overline F}}\subset\overline{\overline F}=\overline F\). \(\supset\) : par 7, \(F\subset\mathring{\overline F}\), donc \(\overline F\subset\overline{\mathring{\overline F}}\) (Cor. 1 (i)).<br>
-    11. Vraie (c'est la Prop. 8 (iii)). \(\subset\) par croissance. \(\supset\) : \(x\in\mathring A\cap\mathring B\), \(B(x,\varepsilon_1)\subset A\), \(B(x,\varepsilon_2)\subset B\) ; avec \(\varepsilon=\min\), \(B(x,\varepsilon)\subset A\cap B\).<br>
-    12. Vraie. \(x\in\partial(A\cap B)=\overline{A\cap B}\setminus\mathring{(A\cap B)}\) (Déf. 10). Par 2 (inclusion), \(x\in\overline A\cap\overline B\) ; par 11, \(x\notin\mathring A\) ou \(x\notin\mathring B\). Si \(x\notin\mathring A\) : \(x\in\overline A\setminus\mathring A=\partial A\) ; sinon \(x\in\partial B\).<br>
+    Outils :<br>
+    – croissance de l'intérieur (Prop. 8 (i)) et de l'adhérence (Cor. 1 (i)) ;<br>
+    – \(\mathring A\) est ouvert (Prop. 7 (i)), \(\overline A\) est fermé (Cor. 1 (v)).<br>
+    <br>
+    Les contre-exemples sont dans \(X=\mathbb R\) usuel.<br>
+    <b>1. Vraie.</b> (C'est le Cor. 1 (iii).)<br>
+    – \(\supset\) par croissance, car \(A,B\subset A\cup B\).<br>
+    – \(\subset\) : soit \(x\notin\overline A\) et \(x\notin\overline B\). Il existe \(\varepsilon_1,\varepsilon_2\gt 0\) avec \(B(x,\varepsilon_1)\) disjointe de \(A\) et \(B(x,\varepsilon_2)\) disjointe de \(B\) (Déf. 9). Avec \(\varepsilon=\min(\varepsilon_1,\varepsilon_2)\), \(B(x,\varepsilon)\cap(A\cup B)=\emptyset\), donc \(x\notin\overline{A\cup B}\).<br>
+    <b>2. Fausse.</b> (Seule l'inclusion \(\subset\) est vraie, Cor. 1 (iv).)<br>
+    Avec \(A=]0,1[\) et \(B=]1,2[\) : \(\overline{A\cap B}=\emptyset\), mais \(\overline A\cap\overline B=\{1\}\).<br>
+    <b>3. Fausse.</b> (Vraie si \(A\) est ouvert.)<br>
+    Avec \(A=\{0\}\) et \(B=]0,1[\) : \(A\cap\overline B=\{0\}\), mais \(\overline{A\cap B}=\overline\emptyset=\emptyset\).<br>
+    <b>4. Fausse.</b> (Vraie si \(A\) est ouvert ; l'inclusion \(\supset\) est toujours vraie, par croissance.)<br>
+    Même contre-exemple : \(\overline{A\cap\overline B}=\{0\}\), mais \(\overline{A\cap B}=\emptyset\).<br>
+    <b>5. Vraie.</b><br>
+    \(\mathring A\) est ouvert, donc égal à son intérieur (Prop. 7 (ii) ; c'est la Prop. 8 (ii)).<br>
+    <b>6. Vraie.</b><br>
+    \(\overline A\) est fermé, donc égal à son adhérence (Cor. 1 (vi) ; c'est le Cor. 1 (ii)).<br>
+    <b>7. Vraie.</b><br>
+    \(A\) est ouvert, donc \(A=\mathring A\) (Prop. 7 (ii)). Et \(A\subset\overline A\) donne \(\mathring A\subset\mathring{\overline A}\) (Prop. 8 (i)).<br>
+    <b>8. Vraie.</b><br>
+    \(\mathring B\subset B\) donne \(\overline{\mathring B}\subset\overline B=B\) (Cor. 1 (i), puis (vi) : \(B\) fermé).<br>
+    <b>9. Vraie.</b><br>
+    Posons \(U=\mathring{\overline A}\), ouvert. Il faut montrer \(\mathring{\overline U}=U\).<br>
+    – \(\supset\) : par 7, \(U\subset\mathring{\overline U}\).<br>
+    – \(\subset\) : \(U\subset\overline A\) donne \(\overline U\subset\overline{\overline A}=\overline A\) (Cor. 1 (i), (ii)), puis \(\mathring{\overline U}\subset\mathring{\overline A}=U\) (Prop. 8 (i)).<br>
+    <b>10. Vraie.</b><br>
+    Posons \(F=\mathring B\), ouvert. Il faut montrer \(\overline{\mathring{\overline F}}=\overline F\).<br>
+    – \(\subset\) : \(\mathring{\overline F}\subset\overline F\), donc \(\overline{\mathring{\overline F}}\subset\overline{\overline F}=\overline F\).<br>
+    – \(\supset\) : par 7, \(F\subset\mathring{\overline F}\), donc \(\overline F\subset\overline{\mathring{\overline F}}\) (Cor. 1 (i)).<br>
+    <b>11. Vraie.</b> (C'est la Prop. 8 (iii).)<br>
+    – \(\subset\) par croissance.<br>
+    – \(\supset\) : soit \(x\in\mathring A\cap\mathring B\), avec \(B(x,\varepsilon_1)\subset A\) et \(B(x,\varepsilon_2)\subset B\). Avec \(\varepsilon=\min(\varepsilon_1,\varepsilon_2)\), \(B(x,\varepsilon)\subset A\cap B\).<br>
+    <b>12. Vraie.</b><br>
+    Soit \(x\in\partial(A\cap B)=\overline{A\cap B}\setminus\mathring{(A\cap B)}\) (Déf. 10).<br>
+    Par 2 (inclusion), \(x\in\overline A\cap\overline B\). Par 11, \(x\notin\mathring A\) ou \(x\notin\mathring B\).<br>
+    – Si \(x\notin\mathring A\), alors \(x\in\overline A\setminus\mathring A=\partial A\).<br>
+    – Sinon \(x\notin\mathring B\), et \(x\in\overline B\setminus\mathring B=\partial B\).<br>
+    <br>
+    Donc \(\partial(A\cap B)\subset\partial A\cup\partial B\).<br>
     <br>
     <b>Piège :</b> croire fausses les 9 et 10 (elles sont vraies : \(\mathring{\overline{\ \cdot\ }}\) d'un ouvert contient l'ouvert). Un contre-exemple de 12 avec \(A\cap B=\emptyset\) ne marche pas : \(\partial\emptyset=\emptyset\).<br>
     <b>Coquilles / points d'attention :</b> « hors des deux » dit pour \(x\notin U\cap V\) (De Morgan : hors de l'un <b>ou</b> de l'autre) ; indices de palier 1 demandés sur 1, 4, 9, 11 et 12 ; rédaction non reçue.
@@ -5037,7 +5236,44 @@
     <b>Exo topo-td2-ex02 : d_1 et d_∞ sur ℝ[X], la suite (Xⁿ)</b><br>\(E=\mathbb R[X]\), \(d_1(P,Q)=\int_0^1|P-Q|\,dt\), \(d_\infty(P,Q)=\sup_{[0,1]}|P-Q|\).<br>1. \(d_1\), \(d_\infty\) sont des distances. 2. \((X^n)\) est bornée pour \(d_\infty\). 3. \((X^n)\) converge pour \(d_1\).<br>4. Comparer \(d_1\) et \(d_\infty\) ; en déduire que \((X^n)\) n'a pas de valeur d'adhérence pour \(d_\infty\).<br>5. \(d_1\) et \(d_\infty\) sont-elles topologiquement équivalentes ?<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \((X^n)\) tend vers \(0\) pour \(d_1\) mais reste à distance \(1\) de \(0\) pour \(d_\infty\).<br><br><b>Q1.</b><br>1. \(d_1\), \(d_\infty\) sont bien définies (\(P-Q\) est continue sur le segment \([0,1]\) : intégrable, de sup fini).<br>2. Positivité et symétrie (\(|P-Q|=|Q-P|\ge0\)).<br>3. Inégalité triangulaire : \(|P-R|\le|P-Q|+|Q-R|\) en tout \(t\) ; on intègre (croissance de l'intégrale) ou on prend le sup.<br>4. Séparation : si \(d_\infty(P,Q)=0\), \(P-Q=0\) sur \([0,1]\) (définition du sup). Si \(d_1(P,Q)=0\), même conclusion (une fonction continue, positive, d'intégrale nulle est nulle).<br>5. \(P-Q\) a alors une <b>infinité de racines</b>, donc \(P=Q\) (un polynôme non nul n'a qu'un nombre fini de racines).<br><b>Autre méthode :</b> \(d_1,d_\infty\) viennent des normes \(\|\cdot\|_1,\|\cdot\|_\infty\) de \(\mathcal C([0,1],\mathbb R)\) (à savoir). \(P\mapsto P_{|[0,1]}\) est linéaire et <b>injective</b> (infinité de racines) : ces normes restent des normes sur \(\mathbb R[X]\).<br><br><b>Q2.</b> \(d_\infty(X^n,0)=\sup_{[0,1]}t^n=1\) (atteint en \(t=1\)). La suite est dans la boule fermée \(\bar B(0,1)\) : bornée.<br><br><b>Q3.</b> \(d_1(X^n,0)=\int_0^1t^n\,dt=\frac1{n+1}\to0\). Donc \(X^n\to0\) pour \(d_1\) (Prop. 20).<br><br><b>Q4.</b><br>1. \(d_1(P,Q)\le\int_0^1d_\infty(P,Q)\,dt=d_\infty(P,Q)\) (croissance de l'intégrale).<br>2. Par l'absurde : \(P\) valeur d'adhérence pour \(d_\infty\). Une extraite \(X^{\varphi(n)}\to P\) pour \(d_\infty\) (Prop. 24).<br>3. \(d_1(X^{\varphi(n)},P)\le d_\infty(X^{\varphi(n)},P)\to0\) (étape 1) : \(X^{\varphi(n)}\to P\) pour \(d_1\).<br>4. \(X^n\to0\) pour \(d_1\) (Q3), donc \(X^{\varphi(n)}\to0\) (Prop. 21 ; \(\varphi(n)\ge n\)).<br>5. \(P=0\) (unicité de la limite dans un espace métrique).<br>6. Or \(d_\infty(X^{\varphi(n)},0)=1\) : contradiction.<br><br><b>Q5.</b> Non. Si elles l'étaient, elles définiraient la même topologie (Prop. 17), donc les <b>mêmes voisinages</b> ; la <b>convergence ne dépend que des voisinages</b> (Déf. 16). Or \(X^n\to0\) pour \(d_1\) (Q3), donc on aurait \(X^n\to0\) pour \(d_\infty\) ; mais \(d_\infty(X^n,0)=1\) : contradiction.<br><br><b>Vital à écrire :</b> « infinité de racines » ; « la convergence ne dépend que des voisinages » ; l'unicité de la limite.<br><b>Piège :</b> en dimension infinie, « bornée » ne suffit pas pour avoir une valeur d'adhérence.<br><b>Coquilles / points d'attention :</b> argument des racines mal justifié au premier jet ; ligne oubliée en Q5 (mêmes voisinages).
+    <b>Idée clé :</b> \((X^n)\) tend vers \(0\) pour \(d_1\) mais reste à distance \(1\) de \(0\) pour \(d_\infty\).<br>
+    <br>
+    <b>Q1. \(d_1\) et \(d_\infty\) sont des distances</b><br>
+    1. Elles sont bien définies : \(P-Q\) est continue sur le segment \([0,1]\), donc intégrable et de sup fini.<br>
+    2. Positivité et symétrie : \(|P-Q|=|Q-P|\ge0\).<br>
+    3. Inégalité triangulaire. En tout \(t\), \(|P-R|\le|P-Q|+|Q-R|\). On intègre (croissance de l'intégrale) ou on prend le sup.<br>
+    4. Séparation.<br>
+    Si \(d_\infty(P,Q)=0\), alors \(P-Q=0\) sur \([0,1]\) (définition du sup).<br>
+    Si \(d_1(P,Q)=0\), même conclusion, car une fonction continue, positive, d'intégrale nulle est nulle.<br>
+    5. \(P-Q\) a alors une <b>infinité de racines</b>, donc \(P=Q\) (un polynôme non nul n'a qu'un nombre fini de racines).<br>
+    <b>Autre méthode :</b> \(d_1,d_\infty\) viennent des normes \(\|\cdot\|_1,\|\cdot\|_\infty\) de \(\mathcal C([0,1],\mathbb R)\) (à savoir).<br>
+    \(P\mapsto P_{|[0,1]}\) est linéaire et <b>injective</b> (infinité de racines) : ces normes restent des normes sur \(\mathbb R[X]\).<br>
+    <br>
+    <b>Q2. \((X^n)\) est bornée pour \(d_\infty\)</b><br>
+    \[d_\infty(X^n,0)=\sup_{[0,1]}t^n=1\quad(\text{atteint en }t=1)\]<br>
+    La suite est dans la boule fermée \(\bar B(0,1)\), donc elle est bornée.<br>
+    <br>
+    <b>Q3. \(X^n\to0\) pour \(d_1\)</b><br>
+    \[d_1(X^n,0)=\int_0^1t^n\,dt=\frac1{n+1}\to0\]<br>
+    Donc \(X^n\to0\) pour \(d_1\) (Prop. 20).<br>
+    <br>
+    <b>Q4. Pas de valeur d'adhérence pour \(d_\infty\)</b><br>
+    1. Comparaison des distances (croissance de l'intégrale) :<br>
+    \[d_1(P,Q)\le\int_0^1d_\infty(P,Q)\,dt=d_\infty(P,Q)\]<br>
+    2. Par l'absurde, soit \(P\) une valeur d'adhérence pour \(d_\infty\). Une extraite vérifie \(X^{\varphi(n)}\to P\) pour \(d_\infty\) (Prop. 24).<br>
+    3. \(d_1(X^{\varphi(n)},P)\le d_\infty(X^{\varphi(n)},P)\to0\) (étape 1), donc \(X^{\varphi(n)}\to P\) pour \(d_1\).<br>
+    4. Or \(X^n\to0\) pour \(d_1\) (Q3), donc \(X^{\varphi(n)}\to0\) pour \(d_1\) (Prop. 21 ; \(\varphi(n)\ge n\)).<br>
+    5. Donc \(P=0\) (unicité de la limite dans un espace métrique).<br>
+    6. Mais \(d_\infty(X^{\varphi(n)},0)=1\) ne tend pas vers \(0\) : contradiction.<br>
+    <br>
+    <b>Q5. Les distances ne sont pas équivalentes</b><br>
+    1. Si elles l'étaient, elles définiraient la même topologie (Prop. 17), donc les <b>mêmes voisinages</b>.<br>
+    2. La <b>convergence ne dépend que des voisinages</b> (Déf. 16). Or \(X^n\to0\) pour \(d_1\) (Q3), donc on aurait \(X^n\to0\) pour \(d_\infty\).<br>
+    3. Mais \(d_\infty(X^n,0)=1\) : contradiction.<br>
+    <br>
+    <b>Vital à écrire :</b> « infinité de racines » ; « la convergence ne dépend que des voisinages » ; l'unicité de la limite.<br>
+    <b>Piège :</b> en dimension infinie, « bornée » ne suffit pas pour avoir une valeur d'adhérence.<br>
+    <b>Coquilles / points d'attention :</b> argument des racines mal justifié au premier jet ; ligne oubliée en Q5 (mêmes voisinages).
   source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 2). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Poly chap. 1 p.11-15.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5050,7 +5286,21 @@
     <b>Exo topo-td2-ex05 : Suites bornées croissantes dans ℓ^∞</b><br>\(\ell^\infty(\mathbb N)\) : suites réelles bornées, avec \(d_\infty(u,v)=\sup_n|u_n-v_n|\).<br>L'ensemble \(F\) des suites bornées croissantes est-il fermé ?<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> oui ; la convergence pour \(d_\infty\) entraîne la convergence terme à terme, et les inégalités larges passent à la limite.<br><br><b>Correction :</b><br>1. Soit \((u^k)_k\) une suite d'éléments de \(F\) (\(k\) numérote les suites, \(n\) les termes), avec \(u^k\to u\) dans \((\ell^\infty,d_\infty)\) (on vise la Prop. 22 (ii)).<br>2. \(u\) est bornée (la limite est prise dans \(\ell^\infty\)).<br>3. Fixons \(n\). \(|u^k_n-u_n|\le d_\infty(u^k,u)\) (le sup majore chaque terme).<br>4. Le majorant tend vers \(0\) quand \(k\to\infty\) (Prop. 20), donc \(u^k_n\to u_n\).<br>5. Pour tout \(k\), \(u^k_n\le u^k_{n+1}\) (\(u^k\in F\)).<br>6. En \(k\to\infty\) : \(u_n\le u_{n+1}\) (les inégalités larges passent à la limite).<br>7. Ceci vaut pour tout \(n\) : \(u\) est croissante, donc \(u\in F\).<br>8. \(F\) est fermé (Prop. 22 (ii) : toute suite convergente de \(F\) a sa limite dans \(F\), en espace métrique).<br><br><b>Vital à écrire :</b> les deux indices ; « \(n\) fixé, \(k\to\infty\) ».<br><b>Piège :</b> « fermé » n'est pas « complet » : aucune suite de Cauchy ici.<br><b>Coquilles / points d'attention :</b> confusion entre la suite \(u^k\) et son terme \(u^k_n\) (« bornée croissante converge » porte sur \(n\), pas sur \(k\)).
+    <b>Idée clé :</b> oui ; la convergence pour \(d_\infty\) entraîne la convergence terme à terme, et les inégalités larges passent à la limite.<br>
+    <br>
+    <b>Correction :</b><br>
+    1. Soit \((u^k)_k\) une suite d'éléments de \(F\) avec \(u^k\to u\) dans \((\ell^\infty,d_\infty)\). Ici \(k\) numérote les suites, \(n\) les termes. On vise la Prop. 22 (ii).<br>
+    2. \(u\) est bornée (la limite est prise dans \(\ell^\infty\)).<br>
+    3. Fixons \(n\). Le sup majore chaque terme, donc \(|u^k_n-u_n|\le d_\infty(u^k,u)\).<br>
+    4. Le majorant tend vers \(0\) quand \(k\to\infty\) (Prop. 20), donc \(u^k_n\to u_n\).<br>
+    5. Pour tout \(k\), \(u^k\in F\), donc \(u^k_n\le u^k_{n+1}\).<br>
+    6. On fait tendre \(k\) vers \(\infty\) : \(u_n\le u_{n+1}\) (les inégalités larges passent à la limite).<br>
+    7. Ceci vaut pour tout \(n\) : \(u\) est croissante, donc \(u\in F\).<br>
+    8. \(F\) est fermé (Prop. 22 (ii) : toute suite convergente de \(F\) a sa limite dans \(F\), en espace métrique).<br>
+    <br>
+    <b>Vital à écrire :</b> les deux indices ; « \(n\) fixé, \(k\to\infty\) ».<br>
+    <b>Piège :</b> « fermé » n'est pas « complet » : aucune suite de Cauchy ici.<br>
+    <b>Coquilles / points d'attention :</b> confusion entre la suite \(u^k\) et son terme \(u^k_n\) (« bornée croissante converge » porte sur \(n\), pas sur \(k\)).
   source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 5). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Poly chap. 1 p.13-14.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5063,7 +5313,27 @@
     <b>Exo topo-uvsq-cc1-2025-ex00q1 : Fermé et suites (preuve du cours)</b><br>\((X,d)\) métrique, \(A\subset X\). Énoncer et démontrer la caractérisation séquentielle des fermés.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Énoncé (Prop. 22 (ii)) :</b> \(A\) est fermé \(\iff\) toute suite convergente d'éléments de \(A\) a sa limite dans \(A\).<br><b>Idée clé :</b> passer par (i) : \(x\in\bar A\iff x\) est limite d'une suite de \(A\).<br><br><b>D'abord (i).</b><br>1. Si \(x\in\bar A\) : pour tout \(n\ge1\), \(B(x,\tfrac1n)\cap A\ne\emptyset\) (définition d'un point adhérent).<br>2. On y choisit \(u_n\) : \(u_n\in A\) et \(d(x,u_n)\lt\tfrac1n\), donc \(u_n\to x\) (Prop. 20).<br>3. Réciproquement, si \(u_n\in A\) et \(u_n\to x\) : pour tout \(\varepsilon\gt0\) il existe \(n\) avec \(d(x,u_n)\lt\varepsilon\) (Prop. 20), donc \(B(x,\varepsilon)\cap A\ne\emptyset\) : \(x\in\bar A\).<br><br><b>(ii), sens direct.</b><br>4. \(A\) fermé, \(u_n\in A\), \(u_n\to x\) : \(x\in\bar A\) (par (i)).<br>5. \(A\) fermé donne \(\bar A=A\) (Cor. 1 (vi)), donc \(x\in A\).<br><br><b>(ii), réciproque.</b><br>6. Soit \(x\in\bar A\) : il existe \(u_n\in A\) avec \(u_n\to x\) (par (i)).<br>7. Par hypothèse \(x\in A\). Donc \(\bar A\subset A\) ; comme \(A\subset\bar A\), \(A=\bar A\) : \(A\) est fermé (Cor. 1 (vi)).<br><br><b>Vital à écrire :</b> « espace métrique » ; les deux sens ; \(u_n\in A\) ; \(A\) fermé \(\iff A=\bar A\).<br><b>Piège :</b> redémontrer (i), pas seulement le citer.<br><b>Coquilles / points d'attention :</b> preuve non retrouvée le 08/12 : la refaire à froid.
+    <b>Énoncé (Prop. 22 (ii)) :</b> \(A\) est fermé \(\iff\) toute suite convergente d'éléments de \(A\) a sa limite dans \(A\).<br>
+    <b>Idée clé :</b> passer par (i) : \(x\in\bar A\iff x\) est limite d'une suite de \(A\).<br>
+    <br>
+    <b>D'abord (i) : \(x\in\bar A\iff x\) est limite d'une suite de \(A\).</b><br>
+    1. Soit \(x\in\bar A\). Pour tout \(n\ge1\), \(B(x,\tfrac1n)\cap A\ne\emptyset\) (définition d'un point adhérent).<br>
+    2. On y choisit \(u_n\) : \(u_n\in A\) et \(d(x,u_n)\lt\tfrac1n\), donc \(u_n\to x\) (Prop. 20).<br>
+    3. Réciproquement, soit \(u_n\in A\) avec \(u_n\to x\). Pour tout \(\varepsilon\gt0\), il existe \(n\) avec \(d(x,u_n)\lt\varepsilon\) (Prop. 20).<br>
+    Donc \(B(x,\varepsilon)\cap A\ne\emptyset\), et \(x\in\bar A\).<br>
+    <br>
+    <b>(ii), sens direct.</b><br>
+    4. Soit \(A\) fermé, \(u_n\in A\) et \(u_n\to x\). Par (i), \(x\in\bar A\).<br>
+    5. Comme \(A\) est fermé, \(\bar A=A\) (Cor. 1 (vi)). Donc \(x\in A\).<br>
+    <br>
+    <b>(ii), réciproque.</b><br>
+    6. Soit \(x\in\bar A\) : il existe \(u_n\in A\) avec \(u_n\to x\) (par (i)).<br>
+    7. Par hypothèse \(x\in A\). Donc \(\bar A\subset A\).<br>
+    Comme \(A\subset\bar A\), on a \(A=\bar A\) : \(A\) est fermé (Cor. 1 (vi)).<br>
+    <br>
+    <b>Vital à écrire :</b> « espace métrique » ; les deux sens ; \(u_n\in A\) ; \(A\) fermé \(\iff A=\bar A\).<br>
+    <b>Piège :</b> redémontrer (i), pas seulement le citer.<br>
+    <b>Coquilles / points d'attention :</b> preuve non retrouvée le 08/12 : la refaire à froid.
   source: 'Énoncé : uvsq/topologie/Topologie/Corrige_CC1_2025.pdf p.1 (Ex 0.1), non corrigé dans ce fichier. Pas de corrigé officiel : preuve du poly chap. 1 p.14 (Prop. 22), vérifiée par Claude, à confirmer.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5076,7 +5346,30 @@
     <b>Exo topo-td2-ex06 : Continuité de la distance</b><br>\((X,d)\) métrique.<br>1. Montrer que pour tous \(x,y,z\) : \(|d(x,z)-d(x,y)|\le d(y,z)\).<br>2. Montrer que \(d:X\times X\to\mathbb R\) est continue (distance produit sur \(X\times X\), usuelle sur \(\mathbb R\)).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \(d\) est 1-lipschitzienne pour la distance produit.<br><br><b>Q1.</b><br>1. \(d(x,z)\le d(x,y)+d(y,z)\) (inégalité triangulaire), donc \(d(x,z)-d(x,y)\le d(y,z)\).<br>2. \(d(x,y)\le d(x,z)+d(z,y)\) (inégalité triangulaire), donc \(d(x,y)-d(x,z)\le d(z,y)=d(y,z)\) (symétrie).<br>3. Les deux donnent la valeur absolue.<br><br><b>Q2</b> (méthode du corrigé UVSQ).<br>1. Distance produit : \(\delta((x,y),(x',y'))=d(x,x')+d(y,y')\) (Prop. 16).<br>2. \(d(x,y)\le d(x,x')+d(x',y')+d(y',y)\) (inégalité triangulaire deux fois).<br>3. Donc \(d(x,y)-d(x',y')\le\delta((x,y),(x',y'))\).<br>4. En échangeant les deux couples (symétrie), on obtient<br>\[|d(x,y)-d(x',y')|\le\delta((x,y),(x',y'))\]<br>5. <i>(ajout)</i> Soit \(\varepsilon\gt0\) et \(\alpha=\varepsilon\) : si \(\delta\lt\alpha\), alors \(|d(x,y)-d(x',y')|\lt\varepsilon\) : \(d\) est continue (Prop. 26 (ii)).<br><b>Autre méthode :</b> insérer \(d(x',y)\) et appliquer Q1 à chacun des deux écarts.<br><br><b>Vital à écrire :</b> la formule de la distance produit ; les deux sens de la valeur absolue.<br><b>Piège :</b> \(X\) est quelconque : pas de valeur absolue sur \(X\), pas de « polynômes continus ».<br><b>Coquilles / points d'attention :</b> raisonnement fait comme si \(X=\mathbb R\).
+    <b>Idée clé :</b> \(d\) est 1-lipschitzienne pour la distance produit.<br>
+    <br>
+    <b>Q1. Seconde inégalité triangulaire</b><br>
+    1. \(d(x,z)\le d(x,y)+d(y,z)\) (inégalité triangulaire), donc<br>
+    \[d(x,z)-d(x,y)\le d(y,z)\]<br>
+    2. \(d(x,y)\le d(x,z)+d(z,y)\) (inégalité triangulaire), donc, par symétrie,<br>
+    \[d(x,y)-d(x,z)\le d(z,y)=d(y,z)\]<br>
+    3. Les deux inégalités donnent la valeur absolue : \(|d(x,y)-d(x,z)|\le d(y,z)\).<br>
+    <br>
+    <b>Q2. \(d\) est continue</b> (méthode du corrigé UVSQ)<br>
+    1. La distance produit est (Prop. 16)<br>
+    \[\delta((x,y),(x',y'))=d(x,x')+d(y,y')\]<br>
+    2. Par l'inégalité triangulaire, deux fois,<br>
+    \[d(x,y)\le d(x,x')+d(x',y')+d(y',y)\]<br>
+    3. Donc \(d(x,y)-d(x',y')\le\delta((x,y),(x',y'))\).<br>
+    4. En échangeant les deux couples (symétrie), on obtient<br>
+    \[|d(x,y)-d(x',y')|\le\delta((x,y),(x',y'))\]<br>
+    5. <i>(ajout)</i> Soit \(\varepsilon\gt0\) et \(\alpha=\varepsilon\). Si \(\delta((x,y),(x',y'))\lt\alpha\), alors \(|d(x,y)-d(x',y')|\lt\varepsilon\).<br>
+    Donc \(d\) est continue (Prop. 26 (ii)).<br>
+    <b>Autre méthode :</b> insérer \(d(x',y)\) et appliquer Q1 à chacun des deux écarts.<br>
+    <br>
+    <b>Vital à écrire :</b> la formule de la distance produit ; les deux sens de la valeur absolue.<br>
+    <b>Piège :</b> \(X\) est quelconque : pas de valeur absolue sur \(X\), pas de « polynômes continus ».<br>
+    <b>Coquilles / points d'attention :</b> raisonnement fait comme si \(X=\mathbb R\).
   source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 6). Pas de corrigé officiel pour ce TD : vérifiée par Claude, à confirmer. Q2 suit le corrigé officiel uvsq/topologie/Topologie/Corrige_CC1_2025.pdf p.2 (Ex 1).'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5089,7 +5382,39 @@
     <b>Exo topo-td2-ex07 : Distance à une partie, fonction d'Urysohn</b><br>\((X,d)\) métrique, \(A\ne\emptyset\), \(d(x,A)=\inf_{a\in A}d(x,a)\).<br>1. \(d(x,A)=0\iff x\in\bar A\). 2. \(x\mapsto d(x,A)\) est continue.<br>3. \(A,B\) fermés non vides disjoints : construire \(f:X\to[0,1]\) continue avec \(f(A)=\{0\}\), \(f(B)=\{1\}\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> utiliser les deux propriétés de l'inf (minorant ; plus grand minorant) ; puis \(f=\frac{d(\cdot,A)}{d(\cdot,A)+d(\cdot,B)}\).<br><br><b>Q1.</b> \(d(x,A)\) existe et vaut au moins \(0\) (\(A\ne\emptyset\), distances positives).<br>1. \(\Rightarrow\) : si \(d(x,A)=0\) et \(n\ge1\), \(\tfrac1n\) ne minore pas (plus grand minorant) : il existe \(a_n\in A\) avec \(d(x,a_n)\lt\tfrac1n\).<br>2. \(a_n\to x\) (Prop. 20), donc \(x\in\bar A\) (Prop. 22 (i)).<br>3. \(\Leftarrow\) : \(x\in\bar A\) donne \(a_n\in A\), \(a_n\to x\) (Prop. 22 (i)).<br>4. \(0\le d(x,A)\le d(x,a_n)\) (minorant) et \(d(x,a_n)\to0\), donc \(d(x,A)=0\).<br><br><b>Q2.</b><br>1. Pour tout \(a\in A\) : \(d(x,A)\le d(x,a)\le d(x,y)+d(y,a)\) (minorant, inégalité triangulaire).<br>2. \(d(x,A)-d(x,y)\le d(y,a)\) pour tout \(a\) : le membre de gauche, sans \(a\), est un minorant.<br>3. Donc \(d(x,A)-d(x,y)\le d(y,A)\) (l'inf est le plus grand minorant).<br>4. En échangeant \(x,y\) (symétrie) :<br>\[|d(x,A)-d(y,A)|\le d(x,y)\]<br>5. 1-lipschitzienne, donc continue (\(\alpha=\varepsilon\), Prop. 26 (ii)).<br><br><b>Q3.</b> \(f(x)=\dfrac{d(x,A)}{d(x,A)+d(x,B)}\).<br>1. Dénominateur nul \(\Rightarrow d(x,A)=d(x,B)=0\) (deux termes positifs) \(\Rightarrow x\in\bar A\cap\bar B\) (Q1).<br>2. \(\bar A\cap\bar B=A\cap B=\emptyset\) (<b>fermés</b>, <b>disjoints</b>) : \(f\) est définie partout.<br>3. \(f\) est continue (quotient de fonctions continues, dénominateur non nul ; Q2).<br>4. \(0\le d(x,A)\le d(x,A)+d(x,B)\), donc \(f(x)\in[0,1]\).<br>5. Sur \(A\) : \(d(x,A)=0\), \(f=0\). Sur \(B\) : \(d(x,B)=0\) et \(d(x,A)\gt0\) (\(x\notin A=\bar A\), Q1), donc \(f=1\). \(A,B\ne\emptyset\) : \(f(A)=\{0\}\), \(f(B)=\{1\}\).<br><br><b>Vital à écrire :</b> \(A\ne\emptyset\) ; quelle propriété de l'inf à chaque fois ; dénominateur non nul.<br><b>Piège :</b> l'inf n'est pas forcément atteint (\(A=\,]0,1]\), \(x=0\)) : ne pas prendre « le point le plus proche ».<br><b>Coquilles / points d'attention :</b> rédaction non vue.
+    <b>Idée clé :</b> utiliser les deux propriétés de l'inf (minorant ; plus grand minorant) ; puis \(f=\frac{d(\cdot,A)}{d(\cdot,A)+d(\cdot,B)}\).<br>
+    <br>
+    <b>Q1. \(d(x,A)=0\iff x\in\bar A\)</b><br>
+    \(d(x,A)\) existe et vaut au moins \(0\), car \(A\ne\emptyset\) et les distances sont positives.<br>
+    1. (⇒) Soit \(d(x,A)=0\) et \(n\ge1\). \(d(x,A)\) est le plus grand minorant, donc \(\tfrac1n\) n'est pas un minorant : il existe \(a_n\in A\) avec \(d(x,a_n)\lt\tfrac1n\).<br>
+    2. Donc \(a_n\to x\) (Prop. 20), et \(x\in\bar A\) (Prop. 22 (i)).<br>
+    3. (⇐) Soit \(x\in\bar A\). Il existe \(a_n\in A\) avec \(a_n\to x\) (Prop. 22 (i)).<br>
+    4. Comme \(d(x,A)\) est un minorant, \(0\le d(x,A)\le d(x,a_n)\). Or \(d(x,a_n)\to0\), donc \(d(x,A)=0\).<br>
+    <br>
+    <b>Q2. \(x\mapsto d(x,A)\) est continue</b><br>
+    1. Pour tout \(a\in A\) (minorant, puis inégalité triangulaire) :<br>
+    \[d(x,A)\le d(x,a)\le d(x,y)+d(y,a)\]<br>
+    2. Donc \(d(x,A)-d(x,y)\le d(y,a)\) pour tout \(a\in A\). Le membre de gauche ne dépend pas de \(a\) : c'est un minorant.<br>
+    3. L'inf est le plus grand minorant, donc \(d(x,A)-d(x,y)\le d(y,A)\).<br>
+    4. En échangeant \(x,y\) (symétrie) :<br>
+    \[|d(x,A)-d(y,A)|\le d(x,y)\]<br>
+    5. La fonction est 1-lipschitzienne, donc continue (\(\alpha=\varepsilon\), Prop. 26 (ii)).<br>
+    <br>
+    <b>Q3. Séparer deux fermés disjoints</b><br>
+    On pose<br>
+    \[f(x)=\dfrac{d(x,A)}{d(x,A)+d(x,B)}\]<br>
+    1. Si le dénominateur est nul, \(d(x,A)=d(x,B)=0\) (deux termes positifs), donc \(x\in\bar A\cap\bar B\) (Q1).<br>
+    2. Or \(\bar A\cap\bar B=A\cap B=\emptyset\) (<b>fermés</b>, <b>disjoints</b>), donc \(f\) est définie partout.<br>
+    3. \(f\) est continue : quotient de fonctions continues (Q2), dénominateur non nul.<br>
+    4. \(0\le d(x,A)\le d(x,A)+d(x,B)\), donc \(f(x)\in[0,1]\).<br>
+    5. Valeurs sur \(A\) et \(B\).<br>
+    – Sur \(A\) : \(d(x,A)=0\), donc \(f=0\).<br>
+    – Sur \(B\) : \(d(x,B)=0\), et \(d(x,A)\gt0\) car \(x\notin A=\bar A\) (Q1). Donc \(f=1\).<br>
+    Comme \(A,B\ne\emptyset\), \(f(A)=\{0\}\) et \(f(B)=\{1\}\).<br>
+    <br>
+    <b>Vital à écrire :</b> \(A\ne\emptyset\) ; quelle propriété de l'inf à chaque fois ; dénominateur non nul.<br>
+    <b>Piège :</b> l'inf n'est pas forcément atteint (\(A=\,]0,1]\), \(x=0\)) : ne pas prendre « le point le plus proche ».<br>
+    <b>Coquilles / points d'attention :</b> rédaction non vue.
   source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 7). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Poly chap. 1 p.13-16.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5102,7 +5427,21 @@
     <b>Exo topo-td2-ex11 : Un ouvert de (C([0,1]), d_∞)</b><br>Sur \(\mathcal C([0,1],\mathbb R)\) avec \(d_\infty(f,g)=\sup_{[0,1]}|f-g|\), montrer que<br>\(\{f:\ \tfrac12\lt\sin\left(\int_0^{1/2}f\right)\lt\tfrac{\sqrt3}2\}\) est ouvert.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> image réciproque d'un ouvert par une application continue.<br><br><b>Correction :</b><br>1. On pose \(I(f)=\int_0^{1/2}f(t)\,dt\).<br>2. \(|I(f)-I(g)|\le\int_0^{1/2}|f-g|\le\tfrac12\,d_\infty(f,g)\) (linéarité, \(|\int h|\le\int|h|\), majoration par le sup).<br>3. \(I\) est \(\tfrac12\)-lipschitzienne, donc continue (\(\alpha=2\varepsilon\), Prop. 26 (ii)).<br>4. \(\varphi=\sin\circ I\) est continue (composée d'applications continues).<br>5. L'ensemble vaut \(\varphi^{-1}\left(\,]\tfrac12,\tfrac{\sqrt3}2[\,\right)\) (définition de l'image réciproque).<br>6. Il est ouvert (Prop. 27 (ii) : image réciproque d'un ouvert par une application continue ✓, intervalle ouvert ✓).<br><b>Autre méthode :</b> \(I^{-1}(U)\), où \(U=\{t:\ \tfrac12\lt\sin t\lt\tfrac{\sqrt3}2\}\) est une réunion d'intervalles ouverts (toute réunion d'ouverts est ouverte).<br><br><b>Vital à écrire :</b> la majoration qui prouve la continuité de \(I\) ; « intervalle <b>ouvert</b> ».<br><b>Piège :</b> la continuité de \(I\) se démontre pour \(d_\infty\), elle ne se déclare pas.<br><b>Coquilles / points d'attention :</b> « dénombrable » inutile ; écrire la majoration.
+    <b>Idée clé :</b> image réciproque d'un ouvert par une application continue.<br>
+    <br>
+    <b>Correction :</b><br>
+    1. On pose \(I(f)=\int_0^{1/2}f(t)\,dt\).<br>
+    2. \(I\) est \(\tfrac12\)-lipschitzienne (linéarité, \(|\int h|\le\int|h|\), majoration par le sup) :<br>
+    \[\begin{aligned}|I(f)-I(g)|&\le\int_0^{1/2}|f-g|\\ &\le\tfrac12\,d_\infty(f,g)\end{aligned}\]<br>
+    3. Donc \(I\) est continue (\(\alpha=2\varepsilon\), Prop. 26 (ii)).<br>
+    4. \(\varphi=\sin\circ I\) est continue (composée d'applications continues).<br>
+    5. L'ensemble de l'énoncé est \(\varphi^{-1}\left(\,]\tfrac12,\tfrac{\sqrt3}2[\,\right)\) (définition de l'image réciproque).<br>
+    6. Il est donc ouvert (Prop. 27 (ii) : image réciproque d'un ouvert par une application continue ✓, intervalle ouvert ✓).<br>
+    <b>Autre méthode :</b> \(I^{-1}(U)\), où \(U=\{t:\ \tfrac12\lt\sin t\lt\tfrac{\sqrt3}2\}\) est une réunion d'intervalles ouverts (toute réunion d'ouverts est ouverte).<br>
+    <br>
+    <b>Vital à écrire :</b> la majoration qui prouve la continuité de \(I\) ; « intervalle <b>ouvert</b> ».<br>
+    <b>Piège :</b> la continuité de \(I\) se démontre pour \(d_\infty\), elle ne se déclare pas.<br>
+    <b>Coquilles / points d'attention :</b> « dénombrable » inutile ; écrire la majoration.
   source: 'Énoncé : topologie/td/td2.pdf p.2 (Ex 11). Pas de corrigé officiel : vérifiée par Claude, à confirmer. Poly chap. 1 p.16.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5115,7 +5454,23 @@
     <b>Exo topo-uvsq-td2-ex10q1 : f(adh A) inclus dans adh f(A)</b><br>\(f:X\to Y\) continue entre espaces métriques, \(A\subset X\). Montrer que \(f(\bar A)\subset\overline{f(A)}\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \(f^{-1}\big(\overline{f(A)}\big)\) est un fermé qui contient \(A\).<br><br><b>Correction</b> (preuve du poly) :<br>1. \(A\subset f^{-1}(f(A))\subset f^{-1}\big(\overline{f(A)}\big)\) (une partie est dans son adhérence).<br>2. \(\overline{f(A)}\) est fermé et \(f\) continue : \(f^{-1}\big(\overline{f(A)}\big)\) est fermé (Prop. 27 (iii)).<br>3. \(\bar A\subset f^{-1}\big(\overline{f(A)}\big)\) (\(\bar A\) est le plus petit fermé contenant \(A\)).<br>4. Donc \(f(\bar A)\subset\overline{f(A)}\) (définition de l'image réciproque).<br><br><b>Autre méthode</b> (suites) :<br>1. \(y\in f(\bar A)\) : \(y=f(x)\) avec \(x\in\bar A\).<br>2. Il existe \(a_n\in A\) avec \(a_n\to x\) (Prop. 22 (i)).<br>3. \(f(a_n)\to f(x)=y\) (\(f\) continue en \(x\), Prop. 26 (iii)).<br>4. \(f(a_n)\in f(A)\), donc \(y\in\overline{f(A)}\) (Prop. 22 (i) dans \(Y\)).<br><br><b>Vital à écrire :</b> où sert la continuité ; \(a_n\in A\) puis \(f(a_n)\in f(A)\).<br><b>Piège :</b> ne pas citer Prop. 27 (iv), c'est ce qu'on démontre. L'inclusion peut être stricte (\(\exp\), \(A=\mathbb R\)).<br><b>Coquilles / points d'attention :</b> exercice non démarré le 08/12.
+    <b>Idée clé :</b> \(f^{-1}\big(\overline{f(A)}\big)\) est un fermé qui contient \(A\).<br>
+    <br>
+    <b>Correction</b> (preuve du poly) :<br>
+    1. Une partie est dans son adhérence, donc \(A\subset f^{-1}(f(A))\subset f^{-1}\big(\overline{f(A)}\big)\).<br>
+    2. \(\overline{f(A)}\) est fermé et \(f\) est continue, donc \(f^{-1}\big(\overline{f(A)}\big)\) est fermé (Prop. 27 (iii)).<br>
+    3. \(\bar A\) est le plus petit fermé contenant \(A\), donc \(\bar A\subset f^{-1}\big(\overline{f(A)}\big)\).<br>
+    4. Donc \(f(\bar A)\subset\overline{f(A)}\) (définition de l'image réciproque).<br>
+    <br>
+    <b>Autre méthode</b> (suites) :<br>
+    1. Soit \(y\in f(\bar A)\) : \(y=f(x)\) avec \(x\in\bar A\).<br>
+    2. Il existe \(a_n\in A\) avec \(a_n\to x\) (Prop. 22 (i)).<br>
+    3. \(f\) est continue en \(x\), donc \(f(a_n)\to f(x)=y\) (Prop. 26 (iii)).<br>
+    4. \(f(a_n)\in f(A)\), donc \(y\in\overline{f(A)}\) (Prop. 22 (i) dans \(Y\)).<br>
+    <br>
+    <b>Vital à écrire :</b> où sert la continuité ; \(a_n\in A\) puis \(f(a_n)\in f(A)\).<br>
+    <b>Piège :</b> ne pas citer Prop. 27 (iv), c'est ce qu'on démontre. L'inclusion peut être stricte (\(\exp\), \(A=\mathbb R\)).<br>
+    <b>Coquilles / points d'attention :</b> exercice non démarré le 08/12.
   source: 'Énoncé : uvsq/topologie/Topologie/TD2.pdf p.2 (Ex 10.1). Pas de corrigé officiel : preuve du poly chap. 1 p.16-17 (Prop. 27), vérifiée par Claude, à confirmer.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5128,7 +5483,36 @@
     <b>Exo topo-uvsq-cc1-2024-ex00q1 : continuité et image réciproque des ouverts</b><br>\((X,d)\), \((Y,\delta)\) espaces métriques, \(f:X\to Y\). Énoncer et démontrer : \(f\) est continue si et seulement si l'image réciproque de tout ouvert de \(Y\) est un ouvert de \(X\) (le cas des fermés n'est pas demandé).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> la boule \(B(f(x),\varepsilon)\) est un ouvert : la continuité donne une boule autour de \(x\) envoyée dedans, et réciproquement.<br><br><b>Arguments à écrire absolument :</b> les deux sens ; \(f(x)\in U\) ouvert donne la boule de rayon \(\varepsilon\) ; \(B(f(x),\varepsilon)\) est ouverte et \(x\) appartient à son image réciproque.<br><br><b>Correction.</b> Énoncé : \(f\) continue \(\iff\) pour tout ouvert \(U\) de \(Y\), \(f^{-1}(U)\) est un ouvert de \(X\).<br><br><b>Sens direct</b> (\(f\) continue) :<br>1. Soient \(U\) un ouvert de \(Y\) et \(x\in f^{-1}(U)\) ; s'il n'y en a pas, \(f^{-1}(U)=\emptyset\) est ouvert (\(\emptyset\) est un ouvert).<br>2. \(f(x)\in U\), donc il existe \(\varepsilon\gt 0\) avec \(B(f(x),\varepsilon)\subset U\) (\(U\) ouvert).<br>3. Il existe \(\alpha\gt 0\) tel que \(d(x,x')\lt \alpha\Rightarrow\delta(f(x),f(x'))\lt \varepsilon\) (\(f\) continue en \(x\), Prop. 26 (ii)).<br>4. Donc \(B(x,\alpha)\subset f^{-1}(U)\) (étapes 2 et 3).<br>5. Donc \(f^{-1}(U)\) est ouvert (il contient une boule autour de chacun de ses points).<br><br><b>Réciproque</b> <i>(ajout : le poly passe par les fermés et l'adhérence)</i> :<br>1. Soient \(x\in X\) et \(\varepsilon\gt 0\).<br>2. \(V=B(f(x),\varepsilon)\) est un ouvert de \(Y\) (une boule ouverte est un ouvert).<br>3. \(f^{-1}(V)\) est un ouvert de \(X\) (hypothèse) qui contient \(x\) (car \(f(x)\in V\)).<br>4. Il existe \(\alpha\gt 0\) avec \(B(x,\alpha)\subset f^{-1}(V)\) (ouvert).<br>5. Donc \(d(x,x')\lt \alpha\Rightarrow\delta(f(x),f(x'))\lt \varepsilon\) : \(f\) est continue en \(x\) (Prop. 26 (ii)).<br>6. \(x\) est quelconque : \(f\) est continue (Déf. 19).<br><br><b>Piège :</b> ne pas citer Prop. 27, c'est ce qu'on démontre. C'est l'image <b>réciproque</b> : l'image directe d'un ouvert n'est pas forcément ouverte (\(x\mapsto x^2\), \(]-1,1[\)). \(\alpha\) dépend de \(x\) : pas d'uniformité.<br><b>Coquilles / points d'attention :</b> rédaction non vue ; pendant le cours, voisinage \(V\) placé autour de \(x\) au lieu de \(f(x)\).
+    <b>Idée clé :</b> la boule \(B(f(x),\varepsilon)\) est un ouvert : la continuité donne une boule autour de \(x\) envoyée dedans, et réciproquement.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> les deux sens ; \(f(x)\in U\) ouvert donne la boule de rayon \(\varepsilon\) ; \(B(f(x),\varepsilon)\) est ouverte et \(x\) appartient à son image réciproque.<br>
+    <br>
+    <b>Correction.</b><br>
+    Énoncé : \(f\) est continue si et seulement si, pour tout ouvert \(U\) de \(Y\), \(f^{-1}(U)\) est un ouvert de \(X\).<br>
+    <br>
+    <b>Sens direct.</b><br>
+    On suppose \(f\) continue.<br>
+    1. Soient \(U\) un ouvert de \(Y\) et \(x\in f^{-1}(U)\).<br>
+    S'il n'y a pas de tel \(x\), \(f^{-1}(U)=\emptyset\) est ouvert (\(\emptyset\) est un ouvert).<br>
+    2. \(f(x)\in U\) et \(U\) est ouvert, donc il existe \(\varepsilon\gt 0\) avec \(B(f(x),\varepsilon)\subset U\).<br>
+    3. \(f\) est continue en \(x\) (Prop. 26 (ii)), donc il existe \(\alpha\gt 0\) tel que<br>
+    \[d(x,x')\lt \alpha\Rightarrow\delta(f(x),f(x'))\lt \varepsilon\]<br>
+    4. Donc \(B(x,\alpha)\subset f^{-1}(U)\) (étapes 2 et 3).<br>
+    5. \(f^{-1}(U)\) contient une boule autour de chacun de ses points : il est ouvert.<br>
+    <br>
+    <b>Réciproque.</b> <i>(ajout : le poly passe par les fermés et l'adhérence)</i><br>
+    On suppose que l'image réciproque de tout ouvert est ouverte.<br>
+    1. Soient \(x\in X\) et \(\varepsilon\gt 0\).<br>
+    2. \(V=B(f(x),\varepsilon)\) est un ouvert de \(Y\), car une boule ouverte est un ouvert.<br>
+    3. Par hypothèse, \(f^{-1}(V)\) est un ouvert de \(X\). Il contient \(x\), car \(f(x)\in V\).<br>
+    4. Comme il est ouvert, il existe \(\alpha\gt 0\) avec \(B(x,\alpha)\subset f^{-1}(V)\).<br>
+    5. Donc<br>
+    \[d(x,x')\lt \alpha\Rightarrow\delta(f(x),f(x'))\lt \varepsilon\]<br>
+    \(f\) est continue en \(x\) (Prop. 26 (ii)).<br>
+    6. \(x\) est quelconque : \(f\) est continue (Déf. 19).<br>
+    <br>
+    <b>Piège :</b> ne pas citer Prop. 27, c'est ce qu'on démontre. C'est l'image <b>réciproque</b> : l'image directe d'un ouvert n'est pas forcément ouverte (\(x\mapsto x^2\), \(]-1,1[\)). \(\alpha\) dépend de \(x\) : pas d'uniformité.<br>
+    <b>Coquilles / points d'attention :</b> rédaction non vue ; pendant le cours, voisinage \(V\) placé autour de \(x\) au lieu de \(f(x)\).
   source: 'Énoncé : uvsq/topologie/Topologie/CC1_2024_2025_corrige.pdf p.1 (Ex 0.1). Pas de corrigé officiel pour cet exercice : d''après le poly chap. 1 (Def. 19, Prop. 26 et 27, p.16-17 du PDF), vérifiée par Claude, à confirmer.'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5141,7 +5525,27 @@
     <b>Exo topo-td1-ex01 : comparer les parties</b><br>\(X\) ensemble non vide, \(A,B\) deux parties de \(X\), \(\mathcal P(E)\) l'ensemble des parties de \(E\). Comparer :<br>1. \(\mathcal P(A\cap B)\) et \(\mathcal P(A)\cap\mathcal P(B)\)<br>2. \(\mathcal P(A\cup B)\) et \(\mathcal P(A)\cup\mathcal P(B)\)<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> être une partie de \(A\cap B\), c'est être une partie de \(A\) et une partie de \(B\) ; pour la réunion, un seul sens marche.<br><br><b>Arguments à écrire absolument :</b> des équivalences pour 1 ; une inclusion et un contre-exemple pour 2.<br><br><b>Correction.</b><br>1. Pour toute partie \(C\) de \(X\) : \(C\in\mathcal P(A\cap B)\iff C\subset A\cap B\) (définition de \(\mathcal P\)).<br>2. \(\iff C\subset A\) et \(C\subset B\) (définition de l'intersection).<br>3. \(\iff C\in\mathcal P(A)\cap\mathcal P(B)\). Il y a donc <b>égalité</b>.<br>4. Si \(C\subset A\) ou \(C\subset B\), alors \(C\subset A\cup B\) (car \(A,B\subset A\cup B\)). Donc \(\mathcal P(A)\cup\mathcal P(B)\subset\mathcal P(A\cup B)\).<br>5. La réciproque est fausse : \(X=\{1,2\}\), \(A=\{1\}\), \(B=\{2\}\). La partie \(\{1,2\}\) est dans \(\mathcal P(A\cup B)\), ni dans \(\mathcal P(A)\) ni dans \(\mathcal P(B)\).<br><br><b>En plus :</b> égalité en 2 si et seulement si \(A\subset B\) ou \(B\subset A\). Si \(A\subset B\), \(A\cup B=B\), donc \(\mathcal P(A\cup B)=\mathcal P(B)\subset\mathcal P(A)\cup\mathcal P(B)\) (de même si \(B\subset A\)). Réciproquement, s'il y a égalité, \(A\cup B\in\mathcal P(A)\cup\mathcal P(B)\), donc \(A\cup B\subset A\), d'où \(B\subset A\), ou bien \(A\cup B\subset B\), d'où \(A\subset B\).<br><b>Piège :</b> « comparer » demande l'inclusion vraie <b>et</b> un contre-exemple pour l'autre.<br><b>Coquilles / points d'attention :</b> notation \(\mathcal P\) à connaître : \(C\in\mathcal P(A)\) veut dire \(C\subset A\).
+    <b>Idée clé :</b> être une partie de \(A\cap B\), c'est être une partie de \(A\) et une partie de \(B\) ; pour la réunion, un seul sens marche.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> des équivalences pour 1 ; une inclusion et un contre-exemple pour 2.<br>
+    <br>
+    <b>Correction.</b><br>
+    <b>1. Intersection : égalité</b><br>
+    Pour toute partie \(C\) de \(X\) (définition de \(\mathcal P\), puis de l'intersection) :<br>
+    \[\begin{aligned}C\in\mathcal P(A\cap B)&\iff C\subset A\cap B\\&\iff C\subset A\text{ et }C\subset B\\&\iff C\in\mathcal P(A)\cap\mathcal P(B)\end{aligned}\]<br>
+    Il y a donc <b>égalité</b> : \(\mathcal P(A\cap B)=\mathcal P(A)\cap\mathcal P(B)\).<br>
+    <b>2. Réunion : une seule inclusion</b><br>
+    Si \(C\subset A\) ou \(C\subset B\), alors \(C\subset A\cup B\), car \(A,B\subset A\cup B\). Donc<br>
+    \[\mathcal P(A)\cup\mathcal P(B)\subset\mathcal P(A\cup B)\]<br>
+    La réciproque est fausse. Prenons \(X=\{1,2\}\), \(A=\{1\}\), \(B=\{2\}\).<br>
+    La partie \(\{1,2\}\) est dans \(\mathcal P(A\cup B)\), mais ni dans \(\mathcal P(A)\) ni dans \(\mathcal P(B)\).<br>
+    <br>
+    <b>En plus :</b> il y a égalité en 2 si et seulement si \(A\subset B\) ou \(B\subset A\).<br>
+    (⇐) Si \(A\subset B\), \(A\cup B=B\), donc \(\mathcal P(A\cup B)=\mathcal P(B)\subset\mathcal P(A)\cup\mathcal P(B)\). De même si \(B\subset A\).<br>
+    (⇒) S'il y a égalité, \(A\cup B\in\mathcal P(A)\cup\mathcal P(B)\).<br>
+    Ou bien \(A\cup B\subset A\), d'où \(B\subset A\). Ou bien \(A\cup B\subset B\), d'où \(A\subset B\).<br>
+    <b>Piège :</b> « comparer » demande l'inclusion vraie <b>et</b> un contre-exemple pour l'autre.<br>
+    <b>Coquilles / points d'attention :</b> notation \(\mathcal P\) à connaître : \(C\in\mathcal P(A)\) veut dire \(C\subset A\).
   source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 1). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.2).'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5154,7 +5558,34 @@
     <b>Exo topo-td1-ex02 : topologies à 4 éléments</b><br>\(X=\{1,2,3\}\). Donner la liste des topologies sur \(X\) possédant 4 éléments.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> \(\tau=\{\emptyset,X,U,V\}\), tout se joue sur \(U\cap V\) et \(U\cup V\).<br><br><b>Arguments à écrire absolument :</b> deux cas (emboîtées ou non) ; la réciproque (ces familles sont des topologies) ; le décompte.<br><br><b>Correction.</b><br>1. \(\tau\) contient \(\emptyset\) et \(X\) (définition), donc \(\tau=\{\emptyset,X,U,V\}\) avec \(U\ne V\), différentes de \(\emptyset\) et de \(X\).<br>2. \(U\cap V\) et \(U\cup V\) sont dans \(\tau\) (stabilité par intersection finie et par réunion).<br>3. <b>Cas emboîté</b> \(U\subset V\) : \(U\cap V=U\), \(U\cup V=V\), qui sont dans \(\tau\) (les intersections et réunions avec \(\emptyset\) ou \(X\) aussi), donc \(\tau\) est bien une topologie.<br>4. Alors \(U\) a un élément et \(V\) en a deux (\(\emptyset\ne U\subset V\ne X\) et \(U\ne V\)) : 3 choix pour \(U\), puis 2 pour \(V\), soit <b>6</b>.<br>5. <b>Cas non emboîté</b> : \(U\cap V\) est différent de \(U\) (sinon \(U\subset V\)), de \(V\) (sinon \(V\subset U\)) et de \(X\) (sinon \(U=X\)), donc \(U\cap V=\emptyset\) (étape 2).<br>6. De même \(U\cup V\) est différent de \(U\), \(V\), \(\emptyset\), donc \(U\cup V=X\). Ainsi \(V=U^c\).<br>7. Réciproquement \(\{\emptyset,X,U,U^c\}\) est une topologie (\(U\cap U^c=\emptyset\), \(U\cup U^c=X\)) ; \(X\) a 3 éléments, donc une seule des deux parties est un singleton : <b>3</b>.<br>8. <b>Réponse : 9 topologies</b>, \(\{\emptyset,X,U,V\}\) avec :<br>emboîtées (6) : \(U=\{1\}\), \(V=\{1,2\}\) ou \(\{1,3\}\) ; \(U=\{2\}\), \(V=\{1,2\}\) ou \(\{2,3\}\) ; \(U=\{3\}\), \(V=\{1,3\}\) ou \(\{2,3\}\) ;<br>complémentaires (3) : \(U=\{1\}\), \(V=\{2,3\}\) ; \(U=\{2\}\), \(V=\{1,3\}\) ; \(U=\{3\}\), \(V=\{1,2\}\).<br><br><b>Piège :</b> \(\{\emptyset,X,\{1\},\{2\}\}\) n'en est pas une (il manque \(\{1,2\}\)).<br><b>Coquilles / points d'attention :</b> 3 trouvées d'abord (les emboîtées oubliées) ; « au plus 9 » ne suffit pas, il faut montrer que les 9 conviennent ; il y a 15 paires \(\{U,V\}\) possibles, pas 9.
+    <b>Idée clé :</b> \(\tau=\{\emptyset,X,U,V\}\), tout se joue sur \(U\cap V\) et \(U\cup V\).<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> deux cas (emboîtées ou non) ; la réciproque (ces familles sont des topologies) ; le décompte.<br>
+    <br>
+    <b>Correction.</b><br>
+    1. Par définition \(\tau\) contient \(\emptyset\) et \(X\). Donc \(\tau=\{\emptyset,X,U,V\}\) avec \(U\ne V\), différentes de \(\emptyset\) et de \(X\).<br>
+    2. \(U\cap V\) et \(U\cup V\) sont dans \(\tau\) (stabilité par intersection finie et par réunion).<br>
+    <b>Cas emboîté : \(U\subset V\)</b><br>
+    3. \(U\cap V=U\) et \(U\cup V=V\) sont dans \(\tau\). Les intersections et réunions avec \(\emptyset\) ou \(X\) aussi. Donc \(\tau\) est bien une topologie.<br>
+    4. Comme \(\emptyset\ne U\subset V\ne X\) et \(U\ne V\), \(U\) a un élément et \(V\) en a deux.<br>
+    Il y a 3 choix pour \(U\), puis 2 pour \(V\), soit <b>6</b> topologies.<br>
+    <b>Cas non emboîté</b><br>
+    5. \(U\cap V\) est différent de \(U\) (sinon \(U\subset V\)), de \(V\) (sinon \(V\subset U\)) et de \(X\) (sinon \(U=X\)). Donc \(U\cap V=\emptyset\) (étape 2).<br>
+    6. De même \(U\cup V\) est différent de \(U\), de \(V\) et de \(\emptyset\), donc \(U\cup V=X\). Ainsi \(V=U^c\).<br>
+    7. Réciproquement, \(\{\emptyset,X,U,U^c\}\) est une topologie, car \(U\cap U^c=\emptyset\) et \(U\cup U^c=X\).<br>
+    Comme \(X\) a 3 éléments, une seule des deux parties est un singleton : il y a <b>3</b> topologies.<br>
+    <b>Réponse : 9 topologies \(\{\emptyset,X,U,V\}\)</b><br>
+    8. Emboîtées (6) :<br>
+    – \(U=\{1\}\), \(V=\{1,2\}\) ou \(\{1,3\}\) ;<br>
+    – \(U=\{2\}\), \(V=\{1,2\}\) ou \(\{2,3\}\) ;<br>
+    – \(U=\{3\}\), \(V=\{1,3\}\) ou \(\{2,3\}\).<br>
+    9. Complémentaires (3) :<br>
+    – \(U=\{1\}\), \(V=\{2,3\}\) ;<br>
+    – \(U=\{2\}\), \(V=\{1,3\}\) ;<br>
+    – \(U=\{3\}\), \(V=\{1,2\}\).<br>
+    <br>
+    <b>Piège :</b> \(\{\emptyset,X,\{1\},\{2\}\}\) n'en est pas une (il manque \(\{1,2\}\)).<br>
+    <b>Coquilles / points d'attention :</b> 3 trouvées d'abord (les emboîtées oubliées) ; « au plus 9 » ne suffit pas, il faut montrer que les 9 conviennent ; il y a 15 paires \(\{U,V\}\) possibles, pas 9.
   source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 2). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.3).'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5167,8 +5598,55 @@
     <b>Exo topo-td1-ex03 : équidistance pour d_p</b><br>\(a=(1,0)\), \(b=(2,2)\) dans \(\mathbb R^2\). Déterminer \(\{x:\ d_p(a,x)=d_p(b,x)\}\) pour \(p=1\), \(p=2\), \(p=+\infty\), où \(d_p(x,y)=(|x_1-y_1|^p+|x_2-y_2|^p)^{1/p}\) et \(d_\infty(x,y)=\max(|x_1-y_1|,|x_2-y_2|)\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> enlever les valeurs absolues par cas ; pour \(p=+\infty\), se centrer au milieu \((\tfrac32,1)\) et utiliser la symétrie.<br><br><b>Arguments à écrire absolument :</b> distances positives (carrés) ; les cas pour les valeurs absolues ; qu'il n'y a pas d'autres solutions.<br><br><b>Correction, p = 2.</b><br>1. Les distances sont positives, on compare les carrés : \((x_1-1)^2+x_2^2=(x_1-2)^2+(x_2-2)^2\).<br>2. En développant : \(-2x_1+1=-4x_1+4-4x_2+4\), soit \(2x_1+4x_2=7\) : droite, la médiatrice de \([a,b]\).<br><br><b>p = 1.</b><br>3. L'équation s'écrit \(\varphi(x_1)=\psi(x_2)\), avec \(\varphi(s)=|s-1|-|s-2|\) et \(\psi(s)=|s-2|-|s|\).<br>4. \(\varphi\) vaut \(-1\) si \(s\le1\), \(2s-3\) sur \([1,2]\), \(1\) si \(s\ge2\). \(\psi\) vaut \(2\) si \(s\le0\), \(2-2s\) sur \([0,2]\), \(-2\) si \(s\ge2\).<br>5. \(\varphi\in[-1,1]\), donc \(\psi(x_2)=\pm2\) est impossible : \(x_2\in\,]0,2[\), où \(\psi(x_2)=2-2x_2\). L'équation équivaut à \(x_2=1-\tfrac12\varphi(x_1)\) (valeur toujours dans \([\tfrac12,\tfrac32]\)).<br>6. On obtient : \(x_2=\tfrac32\) si \(x_1\le1\) ; \(x_2=\tfrac52-x_1\) sur \([1,2]\) ; \(x_2=\tfrac12\) si \(x_1\ge2\).<br><br><b>p = ∞.</b><br>7. \(u=x_1-\tfrac32\), \(v=x_2-1\) : \(G=\max(|u+\tfrac12|,|v+1|)\), \(D=\max(|u-\tfrac12|,|v-1|)\), on veut \(G=D\).<br>8. \((u,v)\to(-u,-v)\) échange \(G\) et \(D\) : ensemble symétrique, il suffit de \(v\ge0\).<br>9. \(v=0\), \(u\ge0\) : \(G=\max(u+\tfrac12,1)\), \(D=\max(|u-\tfrac12|,1)\) ; si \(u\le\tfrac12\), \(G=D=1\) : solution ; si \(u\gt\tfrac12\), \(G=u+\tfrac12\gt1\) et \(G\gt|u-\tfrac12|\), donc \(G\gt D\). Par symétrie, les solutions avec \(v=0\) sont \(|u|\le\tfrac12\).<br>10. \(v\gt0\), \(u\ge0\) : \(G\ge v+1\gt|v-1|\). De plus \(G\gt|u-\tfrac12|\) : si \(u\gt0\), \(G\ge u+\tfrac12\gt|u-\tfrac12|\) ; si \(u=0\), \(G\ge v+1\gt\tfrac12\). Donc \(G\gt D\), aucune solution.<br>11. \(v\gt0\), \(u=-w\lt0\) : \(G=\max(|w-\tfrac12|,v+1)\), \(D=\max(w+\tfrac12,|v-1|)\), avec \(|w-\tfrac12|\lt w+\tfrac12\) et \(|v-1|\lt v+1\). Si \(v+1\gt w+\tfrac12\), \(G\gt D\) ; si \(v+1\lt w+\tfrac12\), \(D\gt G\) ; si \(v+1=w+\tfrac12\), \(G=D\). Donc les solutions sont \(u=-v-\tfrac12\).<br>
-    12. Par symétrie, pour \(v\lt0\) : \(u=-v+\tfrac12\). Retour à \(x\) : \(x_1+x_2=2\) si \(x_1\le1\) ; \(x_2=1\) sur \([1,2]\) ; \(x_1+x_2=3\) si \(x_1\ge2\).<br><br><b>Piège :</b> pour \(p=1\) et \(\infty\) ce n'est pas une droite.<br><b>Coquilles / points d'attention :</b> paramétrisation \((\tfrac72-2t,t)\) de la droite trouvée seul ; \(p=1\) et \(\infty\) non démarrés sans aide.
+    <b>Idée clé :</b> enlever les valeurs absolues par cas ; pour \(p=+\infty\), se centrer au milieu \((\tfrac32,1)\) et utiliser la symétrie.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> distances positives (carrés) ; les cas pour les valeurs absolues ; qu'il n'y a pas d'autres solutions.<br>
+    <br>
+    <b>Correction.</b><br>
+    <b>p = 2 : la médiatrice</b><br>
+    1. Les distances sont positives, donc on compare les carrés :<br>
+    \[(x_1-1)^2+x_2^2=(x_1-2)^2+(x_2-2)^2\]<br>
+    2. En développant :<br>
+    \[-2x_1+1=-4x_1+4-4x_2+4\]<br>
+    soit \(2x_1+4x_2=7\). C'est une droite, la médiatrice de \([a,b]\).<br>
+    <br>
+    <b>p = 1 : une ligne brisée</b><br>
+    3. L'équation s'écrit \(\varphi(x_1)=\psi(x_2)\), avec<br>
+    \[\begin{aligned}\varphi(s)&=|s-1|-|s-2|\\\psi(s)&=|s-2|-|s|\end{aligned}\]<br>
+    4. En enlevant les valeurs absolues :<br>
+    \[\varphi(s)=\begin{cases}-1&\text{si }s\le1\\2s-3&\text{sur }[1,2]\\1&\text{si }s\ge2\end{cases}\]<br>
+    \[\psi(s)=\begin{cases}2&\text{si }s\le0\\2-2s&\text{sur }[0,2]\\-2&\text{si }s\ge2\end{cases}\]<br>
+    5. \(\varphi\in[-1,1]\), donc \(\psi(x_2)=\pm2\) est impossible. Ainsi \(x_2\in\,]0,2[\), où \(\psi(x_2)=2-2x_2\).<br>
+    L'équation équivaut à \(x_2=1-\tfrac12\varphi(x_1)\), valeur toujours dans \([\tfrac12,\tfrac32]\).<br>
+    6. On obtient :<br>
+    \[x_2=\begin{cases}\tfrac32&\text{si }x_1\le1\\\tfrac52-x_1&\text{sur }[1,2]\\\tfrac12&\text{si }x_1\ge2\end{cases}\]<br>
+    <br>
+    <b>p = ∞ : une autre ligne brisée</b><br>
+    7. On pose \(u=x_1-\tfrac32\) et \(v=x_2-1\). On veut \(G=D\), avec<br>
+    \[\begin{aligned}G&=\max(|u+\tfrac12|,|v+1|)\\D&=\max(|u-\tfrac12|,|v-1|)\end{aligned}\]<br>
+    8. Le changement \((u,v)\to(-u,-v)\) échange \(G\) et \(D\) : l'ensemble est symétrique, et il suffit d'étudier \(v\ge0\).<br>
+    9. Cas \(v=0\), \(u\ge0\). Ici \(G=\max(u+\tfrac12,1)\) et \(D=\max(|u-\tfrac12|,1)\).<br>
+    – Si \(u\le\tfrac12\), \(G=D=1\) : c'est une solution.<br>
+    – Si \(u\gt\tfrac12\), \(G=u+\tfrac12\gt1\) et \(G\gt|u-\tfrac12|\), donc \(G\gt D\).<br>
+    Par symétrie, les solutions avec \(v=0\) sont \(|u|\le\tfrac12\).<br>
+    10. Cas \(v\gt0\), \(u\ge0\). On a \(G\ge v+1\gt|v-1|\). De plus \(G\gt|u-\tfrac12|\) :<br>
+    – si \(u\gt0\), \(G\ge u+\tfrac12\gt|u-\tfrac12|\) ;<br>
+    – si \(u=0\), \(G\ge v+1\gt\tfrac12\).<br>
+    Donc \(G\gt D\) : aucune solution.<br>
+    11. Cas \(v\gt0\), \(u=-w\lt0\). Ici<br>
+    \[\begin{aligned}G&=\max(|w-\tfrac12|,v+1)\\D&=\max(w+\tfrac12,|v-1|)\end{aligned}\]<br>
+    avec \(|w-\tfrac12|\lt w+\tfrac12\) et \(|v-1|\lt v+1\).<br>
+    – Si \(v+1\gt w+\tfrac12\), \(G\gt D\).<br>
+    – Si \(v+1\lt w+\tfrac12\), \(D\gt G\).<br>
+    – Si \(v+1=w+\tfrac12\), \(G=D\).<br>
+    Les solutions sont donc \(u=-v-\tfrac12\).<br>
+    12. Par symétrie, pour \(v\lt0\) : \(u=-v+\tfrac12\). En revenant à \(x\) :<br>
+    – \(x_1+x_2=2\) si \(x_1\le1\) ;<br>
+    – \(x_2=1\) sur \([1,2]\) ;<br>
+    – \(x_1+x_2=3\) si \(x_1\ge2\).<br>
+    <br>
+    <b>Piège :</b> pour \(p=1\) et \(\infty\) ce n'est pas une droite.<br>
+    <b>Coquilles / points d'attention :</b> paramétrisation \((\tfrac72-2t,t)\) de la droite trouvée seul ; \(p=1\) et \(\infty\) non démarrés sans aide.
   source: 'Énoncé : topologie/td/td1.pdf p.1 (Ex 3). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.4).'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5181,7 +5659,27 @@
     <b>Exo topo-td1-ex10 : distance des adhérences et des intérieurs</b><br>\(A,B\) parties non vides d'un espace métrique \((X,d)\), \(d(A,B)=\inf\{d(a,b):a\in A,b\in B\}\). Comparer avec \(d(A,B)\) :<br>1. \(d(\bar A,\bar B)\)<br>2. \(d(\mathring A,\mathring B)\) (intérieurs non vides)<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> un inf sur un ensemble plus grand est plus petit ; l'adhérence ne le change pas car on approche chaque point adhérent à \(\varepsilon\) près.<br><br><b>Arguments à écrire absolument :</b> les deux inégalités en 1 ; \(a,b\) à moins de \(\varepsilon\) ; inégalité triangulaire ; passage à l'inf ; un contre-exemple en 2.<br><br><b>Correction.</b><br>1. \(A\times B\subset\bar A\times\bar B\), donc \(d(\bar A,\bar B)\le d(A,B)\) (inf sur un ensemble plus grand).<br>2. Soient \(x\in\bar A\), \(y\in\bar B\), \(\varepsilon\gt0\). Il existe \(a\in A\), \(b\in B\) avec \(d(x,a)\lt\varepsilon\), \(d(y,b)\lt\varepsilon\) (point adhérent).<br>3. \(d(A,B)\le d(a,b)\le d(a,x)+d(x,y)+d(y,b)\le d(x,y)+2\varepsilon\) (inégalité triangulaire).<br>4. \(\varepsilon\to0\) : \(d(A,B)\le d(x,y)\) (vrai pour tout \(\varepsilon\)).<br>5. \(d(A,B)\) minore donc tous les \(d(x,y)\), \(x\in\bar A\), \(y\in\bar B\) : \(d(A,B)\le d(\bar A,\bar B)\) (l'inf est le plus grand minorant). Donc <b>égalité</b>.<br>6. \(\mathring A\times\mathring B\subset A\times B\), donc \(d(\mathring A,\mathring B)\ge d(A,B)\) (inf sur un ensemble plus petit).<br>7. Strict possible, dans \(\mathbb R\) : \(A=\{0\}\cup\,]2,3[\), \(B=\,]-1,0[\). \(d(A,B)=0\) car \(0\in A\), \(-\frac1n\in B\) pour \(n\ge2\), à distance \(\frac1n\to0\). Mais \(\mathring A=\,]2,3[\) (0 est un point isolé de \(A\)) et \(\mathring B=B\) : \(d(\mathring A,\mathring B)=2\) (si \(a\gt2\) et \(b\lt0\), \(a-b\gt2\) ; et \(a\to2\), \(b\to0\) donne 2).<br><br><b>Piège :</b> l'inf n'est pas forcément atteint : \(d(a,b)\gt m\) pour tous \(a,b\) ne donne que \(d(A,B)\ge m\).<br><b>Coquilles / points d'attention :</b> « \(d(a,b)\gt d(A,B)\) pour tous \(a,b\) » n'est pas absurde ; un exemple d'égalité ne prouve pas l'égalité en général.
+    <b>Idée clé :</b> un inf sur un ensemble plus grand est plus petit ; l'adhérence ne le change pas car on approche chaque point adhérent à \(\varepsilon\) près.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> les deux inégalités en 1 ; \(a,b\) à moins de \(\varepsilon\) ; inégalité triangulaire ; passage à l'inf ; un contre-exemple en 2.<br>
+    <br>
+    <b>Correction.</b><br>
+    <b>1. Adhérences : \(d(\bar A,\bar B)=d(A,B)\)</b><br>
+    1a. \(A\times B\subset\bar A\times\bar B\), donc \(d(\bar A,\bar B)\le d(A,B)\) (inf sur un ensemble plus grand).<br>
+    1b. Soient \(x\in\bar A\), \(y\in\bar B\) et \(\varepsilon\gt0\). Il existe \(a\in A\) et \(b\in B\) avec \(d(x,a)\lt\varepsilon\) et \(d(y,b)\lt\varepsilon\) (point adhérent).<br>
+    1c. Par l'inégalité triangulaire :<br>
+    \[\begin{aligned}d(A,B)&\le d(a,b)\\&\le d(a,x)+d(x,y)+d(y,b)\\&\le d(x,y)+2\varepsilon\end{aligned}\]<br>
+    1d. C'est vrai pour tout \(\varepsilon\). Avec \(\varepsilon\to0\) : \(d(A,B)\le d(x,y)\).<br>
+    1e. \(d(A,B)\) minore donc tous les \(d(x,y)\), \(x\in\bar A\), \(y\in\bar B\). L'inf est le plus grand minorant, donc \(d(A,B)\le d(\bar A,\bar B)\). Il y a <b>égalité</b>.<br>
+    <b>2. Intérieurs : \(d(\mathring A,\mathring B)\ge d(A,B)\), parfois strict</b><br>
+    2a. \(\mathring A\times\mathring B\subset A\times B\), donc \(d(\mathring A,\mathring B)\ge d(A,B)\) (inf sur un ensemble plus petit).<br>
+    2b. L'inégalité peut être stricte. Dans \(\mathbb R\), prenons \(A=\{0\}\cup\,]2,3[\) et \(B=\,]-1,0[\).<br>
+    – \(d(A,B)=0\), car \(0\in A\) et \(-\frac1n\in B\) pour \(n\ge2\), à distance \(\frac1n\to0\).<br>
+    – \(\mathring A=\,]2,3[\) (\(0\) est un point isolé de \(A\)) et \(\mathring B=B\).<br>
+    – \(d(\mathring A,\mathring B)=2\) : si \(a\gt2\) et \(b\lt0\), \(a-b\gt2\) ; et \(a\to2\), \(b\to0\) donne \(2\).<br>
+    <br>
+    <b>Piège :</b> l'inf n'est pas forcément atteint : \(d(a,b)\gt m\) pour tous \(a,b\) ne donne que \(d(A,B)\ge m\).<br>
+    <b>Coquilles / points d'attention :</b> « \(d(a,b)\gt d(A,B)\) pour tous \(a,b\) » n'est pas absurde ; un exemple d'égalité ne prouve pas l'égalité en général.
   source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 10). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.5).'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5194,11 +5692,33 @@
     <b>Exo topo-td1-ex11 : cinq ensembles distincts</b><br>Donner une partie \(A\) de \(\mathbb R\) (distance usuelle) telle que \(A\), \(\mathring A\), \(\bar A\), l'intérieur de \(\bar A\) et l'adhérence de \(\mathring A\) soient tous distincts.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> réunir un trou, un point isolé et des rationnels : chacun sépare deux des cinq ensembles.<br><br><b>Arguments à écrire absolument :</b> les cinq ensembles calculés ; la densité de \(\mathbb Q\) et de \(\mathbb R\setminus\mathbb Q\) ; des points témoins qui les distinguent.<br><br><b>Correction.</b><br>1. \(A=\,]0,1[\,\cup\,]1,2[\,\cup\{3\}\cup(\mathbb Q\cap[4,5])\).<br>2. \(\mathring A=\,]0,1[\,\cup\,]1,2[\) : c'est un ouvert inclus dans \(A\), et aucun autre point de \(A\) n'est intérieur (toute boule autour de 3 ou d'un rationnel de \([4,5]\) contient des irrationnels hors de \(A\), car \(\mathbb R\setminus\mathbb Q\) est dense).<br>
-    3. \(\bar A=[0,2]\cup\{3\}\cup[4,5]\) (adhérence d'une réunion finie, Cor. 1 (iii) ; \(\overline{]0,1[\,\cup\,]1,2[}=[0,1]\cup[1,2]\) ; \(\overline{\mathbb Q\cap[4,5]}=[4,5]\) par densité de \(\mathbb Q\)).<br>
-    4. Intérieur de \(\bar A\) : \(]0,2[\,\cup\,]4,5[\) (3 est isolé, les bords 0, 2, 4, 5 ne sont pas intérieurs).<br>
+    <b>Idée clé :</b> réunir un trou, un point isolé et des rationnels : chacun sépare deux des cinq ensembles.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> les cinq ensembles calculés ; la densité de \(\mathbb Q\) et de \(\mathbb R\setminus\mathbb Q\) ; des points témoins qui les distinguent.<br>
+    <br>
+    <b>Correction.</b><br>
+    1. On prend<br>
+    \[A=\,]0,1[\,\cup\,]1,2[\,\cup\,\{3\}\cup(\mathbb Q\cap[4,5])\]<br>
+    2. Intérieur : \(\mathring A=\,]0,1[\,\cup\,]1,2[\).<br>
+    C'est un ouvert inclus dans \(A\).<br>
+    Aucun autre point de \(A\) n'est intérieur : toute boule autour de \(3\) ou d'un rationnel de \([4,5]\) contient des irrationnels hors de \(A\), car \(\mathbb R\setminus\mathbb Q\) est dense.<br>
+    3. Adhérence : \(\bar A=[0,2]\cup\{3\}\cup[4,5]\).<br>
+    C'est l'adhérence d'une réunion finie (Cor. 1 (iii)), avec<br>
+    – \(\overline{]0,1[\,\cup\,]1,2[}=[0,1]\cup[1,2]\) ;<br>
+    – \(\overline{\mathbb Q\cap[4,5]}=[4,5]\) par densité de \(\mathbb Q\).<br>
+    4. Intérieur de \(\bar A\) : \(]0,2[\,\cup\,]4,5[\).<br>
+    En effet \(3\) est isolé, et les bords \(0\), \(2\), \(4\), \(5\) ne sont pas intérieurs.<br>
     5. Adhérence de \(\mathring A\) : \([0,1]\cup[1,2]=[0,2]\) (Cor. 1 (iii)).<br>
-    6. Les cinq points \(0\) ; \(1\) ; \(3\) ; \(\frac92\) ; \(\sqrt{17}\approx4{,}12\) (irrationnel) distinguent les cinq ensembles. Dans cet ordre, appartenances (non,non,oui,oui,non) pour \(A\) ; toutes « non » pour \(\mathring A\) ; toutes « oui » pour \(\bar A\) ; (non,oui,non,oui,oui) pour l'intérieur de \(\bar A\) ; (oui,oui,non,non,non) pour l'adhérence de \(\mathring A\). Ces cinq listes sont deux à deux différentes.<br><br><b>Piège :</b> donner \(A\) ne suffit pas, il faut calculer les cinq et montrer qu'ils diffèrent.<br><b>Coquilles / points d'attention :</b> un semi-ouvert seul ne donne que 3 ensembles distincts.
+    6. Ces cinq ensembles sont distincts. On teste les cinq points \(0\), \(1\), \(3\), \(\frac92\) et \(\sqrt{17}\approx4{,}12\) (irrationnel), dans cet ordre :<br>
+    – \(A\) : non, non, oui, oui, non ;<br>
+    – \(\mathring A\) : toutes « non » ;<br>
+    – \(\bar A\) : toutes « oui » ;<br>
+    – intérieur de \(\bar A\) : non, oui, non, oui, oui ;<br>
+    – adhérence de \(\mathring A\) : oui, oui, non, non, non.<br>
+    Ces cinq listes sont deux à deux différentes.<br>
+    <br>
+    <b>Piège :</b> donner \(A\) ne suffit pas, il faut calculer les cinq et montrer qu'ils diffèrent.<br>
+    <b>Coquilles / points d'attention :</b> un semi-ouvert seul ne donne que 3 ensembles distincts.
   source: 'Énoncé : topologie/td/td1.pdf p.2 (Ex 11). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.6).'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5211,7 +5731,25 @@
     <b>Exo topo-td2-ex03 : unicité de la limite</b><br>\((X,d)\) espace métrique.<br>1. Montrer que si \((x_n)\) converge vers \(l_1\) et vers \(l_2\), alors \(l_1=l_2\).<br>2. Est-ce vrai dans tout espace topologique ?<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> l'inégalité triangulaire coince \(d(l_1,l_2)\) entre 0 et une quantité qui tend vers 0.<br><br><b>Arguments à écrire absolument :</b> inégalité triangulaire ; \(d(l_1,l_2)=0\Rightarrow l_1=l_2\) ; pour 2, la convergence avec les voisinages.<br><br><b>Correction.</b><br>1. Pour tout \(n\) : \(0\le d(l_1,l_2)\le d(l_1,x_n)+d(x_n,l_2)\) (inégalité triangulaire).<br>2. Le membre de droite tend vers 0 (\(x_n\to l_1\) et \(x_n\to l_2\)).<br>3. Donc \(d(l_1,l_2)=0\), d'où \(l_1=l_2\) (axiome de séparation d'une distance).<br>4. Non : \(X\) à deux points au moins, topologie grossière \(\{\emptyset,X\}\).<br>5. Le seul voisinage d'un point \(x\) est \(X\), qui contient tous les \(x_n\), donc toute suite converge vers tout point (définition de la convergence avec les voisinages). Avec deux points différents, la limite n'est pas unique.<br><br><b>Autre méthode</b> (séparation) : si \(l_1\ne l_2\), il existe des ouverts disjoints \(U\ni l_1\), \(V\ni l_2\) (métrique donc séparé) ; à partir d'un rang \(x_n\in U\cap V=\emptyset\) : absurde.<br><br><b>Piège :</b> en topologie générale il faut « séparé ».<br><b>Coquilles / points d'attention :</b> pas de « plus petites boules » (il n'y en a pas) ; l'ordre : la séparation donne les boules disjointes, puis la convergence met \(x_n\) dans les deux.
+    <b>Idée clé :</b> l'inégalité triangulaire coince \(d(l_1,l_2)\) entre 0 et une quantité qui tend vers 0.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b> inégalité triangulaire ; \(d(l_1,l_2)=0\Rightarrow l_1=l_2\) ; pour 2, la convergence avec les voisinages.<br>
+    <br>
+    <b>Correction.</b><br>
+    <b>1. Espace métrique : la limite est unique</b><br>
+    1a. Pour tout \(n\), par l'inégalité triangulaire :<br>
+    \[0\le d(l_1,l_2)\le d(l_1,x_n)+d(x_n,l_2)\]<br>
+    1b. Le membre de droite tend vers \(0\), car \(x_n\to l_1\) et \(x_n\to l_2\).<br>
+    1c. Donc \(d(l_1,l_2)=0\), d'où \(l_1=l_2\) (axiome de séparation d'une distance).<br>
+    <b>2. Espace topologique quelconque : non</b><br>
+    2a. On prend \(X\) à deux points au moins, avec la topologie grossière \(\{\emptyset,X\}\).<br>
+    2b. Le seul voisinage d'un point \(x\) est \(X\), qui contient tous les \(x_n\). Donc toute suite converge vers tout point (définition de la convergence avec les voisinages).<br>
+    Avec deux points différents, la limite n'est pas unique.<br>
+    <br>
+    <b>Autre méthode pour 1 (séparation) :</b> si \(l_1\ne l_2\), il existe des ouverts disjoints \(U\ni l_1\) et \(V\ni l_2\) (métrique donc séparé). À partir d'un certain rang, \(x_n\in U\cap V=\emptyset\) : absurde.<br>
+    <br>
+    <b>Piège :</b> en topologie générale il faut « séparé ».<br>
+    <b>Coquilles / points d'attention :</b> pas de « plus petites boules » (il n'y en a pas) ; l'ordre : la séparation donne les boules disjointes, puis la convergence met \(x_n\) dans les deux.
   source: 'Énoncé : topologie/td/td2.pdf p.1 (Ex 3). Pas de corrigé officiel : solution vérifiée par Claude, à confirmer (matieres/topologie/corriges.pdf p.9).'
   chapitre: 'Chapitre 1 - Espace métrique'
   priorite: 1
@@ -5228,13 +5766,17 @@
     <b>Idée clé :</b> pour aller d'un voisinage de \(a\) à un voisinage de \(b\) à petits pas, la suite passe tout près de chaque \(c\) entre les deux.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    Soit \(V\) l'ensemble des valeurs d'adhérence, \(a\lt c\lt b\) avec \(a,b\in V\) ; il suffit de montrer \(c\in V\) (caractérisation des intervalles de \(\mathbb R\) ; si \(V\) est vide ou réduit à un point, c'est déjà un intervalle). Soient \(\varepsilon\gt0\) et \(N\in\mathbb N\) : on cherche \(n\ge N\) avec \(|u_n-c|\lt\varepsilon\) (Prop. 23).<br>
-    1. Il existe \(N_1\ge N\) tel que \(|u_{n+1}-u_n|\lt\varepsilon\) pour \(n\ge N_1\) (hypothèse).<br>
-    2. Il existe \(p\ge N_1\) avec \(|u_p-a|\lt c-a\), donc \(u_p\lt c\) (\(a\) valeur d'adhérence, \(c-a\gt0\)).<br>
-    3. Il existe \(q\gt p\) avec \(|u_q-b|\lt b-c\), donc \(u_q\gt c\) (\(b\) valeur d'adhérence, \(b-c\gt0\)).<br>
-    4. Soit \(n\) le plus petit entier \(\gt p\) avec \(u_n\ge c\) (il existe car \(q\) convient). Alors \(u_{n-1}\lt c\) (si \(n-1=p\), étape 2 ; sinon \(n-1\gt p\) et c'est la minimalité de \(n\)).<br>
-    5. \(n-1\ge p\ge N_1\), donc \(c\le u_n=u_{n-1}+(u_n-u_{n-1})\lt c+\varepsilon\) (étapes 1 et 4).<br>
-    Donc \(n\ge N\) et \(|u_n-c|\lt\varepsilon\) : \(c\in V\).<br>
+    Soit \(V\) l'ensemble des valeurs d'adhérence. Si \(V\) est vide ou réduit à un point, c'est déjà un intervalle.<br>
+    Sinon, soient \(a,b\in V\) et \(a\lt c\lt b\). Il suffit de montrer \(c\in V\) (caractérisation des intervalles de \(\mathbb R\)).<br>
+    Soient \(\varepsilon\gt0\) et \(N\in\mathbb N\) : on cherche \(n\ge N\) avec \(|u_n-c|\lt\varepsilon\) (Prop. 23).<br>
+    1. Par hypothèse, il existe \(N_1\ge N\) tel que \(|u_{n+1}-u_n|\lt\varepsilon\) pour \(n\ge N_1\).<br>
+    2. \(a\) est valeur d'adhérence et \(c-a\gt0\), donc il existe \(p\ge N_1\) avec \(|u_p-a|\lt c-a\). Ainsi \(u_p\lt c\).<br>
+    3. \(b\) est valeur d'adhérence et \(b-c\gt0\), donc il existe \(q\gt p\) avec \(|u_q-b|\lt b-c\). Ainsi \(u_q\gt c\).<br>
+    4. Soit \(n\) le plus petit entier \(\gt p\) avec \(u_n\ge c\) (il existe, car \(q\) convient).<br>
+    Alors \(u_{n-1}\lt c\) : si \(n-1=p\), c'est l'étape 2 ; sinon \(n-1\gt p\), et c'est la minimalité de \(n\).<br>
+    5. On a \(n-1\ge p\ge N_1\), donc (étapes 1 et 4)<br>
+    \[c\le u_n=u_{n-1}+(u_n-u_{n-1})\lt c+\varepsilon\]<br>
+    6. Donc \(n\ge N\) et \(|u_n-c|\lt\varepsilon\) : \(c\in V\).<br>
     <br>
     <b>Piège :</b> choisir \(N_1\) <b>avant</b> \(p\) et \(q\).<br>
     <b>Coquilles / points d'attention :</b> regarder le trajet entre deux rangs, pas un seul \(u_n\).
@@ -5254,9 +5796,11 @@
     <b>Idée clé :</b> dans un espace discret, un point assez proche de \(x\) est égal à \(x\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    Soient \(x\in X\), \(\varepsilon\gt0\) ; \(d\) est la distance discrète. On prend \(\alpha=1\) : si \(d(x,x')\lt1\), alors \(x'=x\) (distance discrète), donc \(\delta(f(x),f(x'))=0\lt\varepsilon\). Donc \(f\) est continue en \(x\) (définition), pour tout \(x\).<br>
+    Ici \(d\) est la distance discrète. Soient \(x\in X\) et \(\varepsilon\gt0\).<br>
+    On prend \(\alpha=1\). Si \(d(x,x')\lt1\), alors \(x'=x\) (distance discrète), donc \(\delta(f(x),f(x'))=0\lt\varepsilon\).<br>
+    Donc \(f\) est continue en \(x\) (définition), et cela pour tout \(x\).<br>
+    Si « discret » veut seulement dire que les singletons sont ouverts : il existe \(r_x\) avec \(B(x,r_x)=\{x\}\), et on prend \(\alpha=r_x\).<br>
     <b>Autre méthode :</b> toute partie de \(X\) est ouverte, donc l'image réciproque de tout ouvert de \(Y\) est ouverte (Prop. 27 (ii) : caractérisation de la continuité).<br>
-    Si « discret » veut seulement dire singletons ouverts : \(B(x,r_x)=\{x\}\), on prend \(\alpha=r_x\).<br>
     <br>
     <b>Piège :</b> avec la distance discrète, \(\alpha=1\) vaut partout : \(f\) est même uniformément continue.<br>
     <b>Coquilles / points d'attention :</b> aucune relevée (rédaction non vue).
@@ -5278,10 +5822,24 @@
     <b>Idée clé :</b> avec des ouverts la continuité est locale ; avec des fermés on prend l'image réciproque d'un fermé, et il faut une réunion finie.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>(i)</i> Soient \(x\in X\), \(\varepsilon\gt0\), et \(i\) avec \(x\in A_i\) (recouvrement). Il existe \(\alpha_1\gt0\) tel que pour \(x'\in A_i\), \(d(x,x')\lt\alpha_1\Rightarrow\delta(f(x),f(x'))\lt\varepsilon\) (\(f_{|A_i}\) continue). Il existe \(r\gt0\) avec \(B(x,r)\subset A_i\) (\(A_i\) ouvert). Soit \(\alpha=\min(\alpha_1,r)\) : si \(d(x,x')\lt\alpha\), alors \(x'\in A_i\) et \(d(x,x')\lt\alpha_1\), donc \(\delta(f(x),f(x'))\lt\varepsilon\). \(f\) est continue en \(x\), pour tout \(x\) (Prop. 26 (ii)).<br>
-    <i>(ii)</i> Soit \(F\) fermé de \(Y\). \(f^{-1}(F)=\bigcup_{i\in I}(f_{|A_i})^{-1}(F)\) (recouvrement). Chaque terme est un fermé de \(A_i\) (\(f_{|A_i}\) continue, Prop. 27 (iii)), donc \(B_i\cap A_i\) avec \(B_i\) fermé de \(X\) (fermés d'un sous-espace, Cor. 2), donc fermé de \(X\) (intersection de deux fermés, car \(A_i\) est fermé). Une réunion <b>finie</b> de fermés est fermée : \(f^{-1}(F)\) est fermé, pour tout fermé \(F\). Donc \(f\) est continue (Prop. 27 (iii)).<br>
-    <i>Contre-exemple.</i> \(X=Y=\mathbb R\), \(A_x=\{x\}\) (fermés), \(f(0)=1\) et \(f=0\) ailleurs. Chaque restriction est continue (un seul point), mais \(\frac1n\to0\) et \(f(\frac1n)=0\not\to f(0)=1\) : \(f\) n'est pas continue en 0 (Prop. 26 (iii)).<br>
-    <b>Autre méthode pour (i) :</b> pour \(O\) ouvert de \(Y\), \(f^{-1}(O)=\bigcup_i(f_{|A_i})^{-1}(O)\) ; chaque terme est un ouvert de \(A_i\), donc \(U_i\cap A_i\) avec \(U_i\) ouvert de \(X\), ouvert de \(X\) car \(A_i\) l'est.<br>
+    <b>(i) Les \(A_i\) sont ouverts</b><br>
+    1. Soient \(x\in X\) et \(\varepsilon\gt0\). Comme les \(A_i\) recouvrent \(X\), il existe \(i\) avec \(x\in A_i\).<br>
+    2. \(f_{|A_i}\) est continue : il existe \(\alpha_1\gt0\) tel que, pour \(x'\in A_i\),<br>
+    \[d(x,x')\lt\alpha_1\Rightarrow\delta(f(x),f(x'))\lt\varepsilon\]<br>
+    3. \(A_i\) est ouvert : il existe \(r\gt0\) avec \(B(x,r)\subset A_i\).<br>
+    4. Soit \(\alpha=\min(\alpha_1,r)\). Si \(d(x,x')\lt\alpha\), alors \(x'\in A_i\) et \(d(x,x')\lt\alpha_1\), donc \(\delta(f(x),f(x'))\lt\varepsilon\).<br>
+    5. \(f\) est continue en \(x\), pour tout \(x\) (Prop. 26 (ii)).<br>
+    <b>(ii) Les \(A_i\) sont fermés, en nombre fini</b><br>
+    1. Soit \(F\) un fermé de \(Y\). Comme les \(A_i\) recouvrent \(X\),<br>
+    \[f^{-1}(F)=\bigcup_{i\in I}(f_{|A_i})^{-1}(F)\]<br>
+    2. Chaque terme est un fermé de \(A_i\), car \(f_{|A_i}\) est continue (Prop. 27 (iii)). Il s'écrit donc \(B_i\cap A_i\) avec \(B_i\) fermé de \(X\) (fermés d'un sous-espace, Cor. 2).<br>
+    3. C'est un fermé de \(X\) : intersection de deux fermés, car \(A_i\) est fermé.<br>
+    4. Une réunion <b>finie</b> de fermés est fermée, donc \(f^{-1}(F)\) est fermé, pour tout fermé \(F\). Donc \(f\) est continue (Prop. 27 (iii)).<br>
+    <b>Contre-exemple avec une infinité de fermés</b><br>
+    On prend \(X=Y=\mathbb R\), \(A_x=\{x\}\) (fermés), \(f(0)=1\) et \(f=0\) ailleurs.<br>
+    Chaque restriction est continue (un seul point). Mais \(\frac1n\to0\) et \(f(\frac1n)=0\not\to f(0)=1\) : \(f\) n'est pas continue en \(0\) (Prop. 26 (iii)).<br>
+    <b>Autre méthode pour (i) :</b> pour \(O\) ouvert de \(Y\), \(f^{-1}(O)=\bigcup_i(f_{|A_i})^{-1}(O)\).<br>
+    Chaque terme est un ouvert de \(A_i\), donc de la forme \(U_i\cap A_i\) avec \(U_i\) ouvert de \(X\). C'est un ouvert de \(X\), car \(A_i\) l'est.<br>
     <br>
     <b>Piège :</b> un ouvert (fermé) de \(A_i\) n'est ouvert (fermé) de \(X\) que parce que \(A_i\) l'est.<br>
     <b>Coquilles / points d'attention :</b> écrire pourquoi un ouvert (fermé) de \(A_i\) est un ouvert (fermé) de \(X\).
@@ -5301,10 +5859,18 @@
     <b>Idée clé :</b> sens direct par les suites ; réciproque : si \(f\) n'est pas continue en \(x\), la suite qui le montre fournit la partie \(A\) qui contredit l'inclusion.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>\(\Rightarrow\)</i> Soient \(A\subset X\), \(x\in\overline A\). Il existe \((a_n)\) dans \(A\) avec \(a_n\to x\) (caractérisation séquentielle de l'adhérence, Prop. 22 (i)). Alors \(f(a_n)\to f(x)\) (\(f\) continue, Prop. 26 (iii)) et \(f(a_n)\in f(A)\), donc \(f(x)\in\overline{f(A)}\) (Prop. 22 (i)).<br>
-    <i>\(\Leftarrow\)</i> Par l'absurde, \(f\) non continue en \(x\). Il existe \(\varepsilon\gt0\) et, pour tout \(n\ge1\), \(x_n\) avec \(\|x_n-x\|\lt\frac1n\) et \(\|f(x_n)-f(x)\|\ge\varepsilon\) (négation avec \(\alpha=\frac1n\)). Posons \(A=\{x_n:n\ge1\}\).<br>
-    \(x_n\to x\), donc \(x\in\overline A\), donc \(f(x)\in\overline{f(A)}\) (hypothèse). Il existe alors \(n\) avec \(\|f(x_n)-f(x)\|\lt\varepsilon\) (point adhérent) : contradiction.<br>
-    <b>Autre méthode pour \(\Leftarrow\) :</b> \(F\) fermé, \(A=f^{-1}(F)\) : \(f(\overline A)\subset\overline{f(A)}\subset\overline F=F\) (\(f(A)\subset F\), croissance de l'adhérence), donc \(\overline A\subset f^{-1}(F)=A\) : \(f^{-1}(F)\) est fermé pour tout fermé \(F\), donc \(f\) est continue (Prop. 27 (iii)).<br>
+    <b>Sens direct (⇒)</b><br>
+    1. Soient \(A\subset X\) et \(x\in\overline A\). Il existe \((a_n)\) dans \(A\) avec \(a_n\to x\) (caractérisation séquentielle de l'adhérence, Prop. 22 (i)).<br>
+    2. \(f\) est continue, donc \(f(a_n)\to f(x)\) (Prop. 26 (iii)). Or \(f(a_n)\in f(A)\), donc \(f(x)\in\overline{f(A)}\) (Prop. 22 (i)).<br>
+    <b>Réciproque (⇐)</b><br>
+    1. Par l'absurde, supposons \(f\) non continue en \(x\). Il existe \(\varepsilon\gt0\) et, pour tout \(n\ge1\), un \(x_n\) avec (négation, \(\alpha=\frac1n\))<br>
+    \[\|x_n-x\|\lt\tfrac1n\quad\text{et}\quad\|f(x_n)-f(x)\|\ge\varepsilon\]<br>
+    2. Posons \(A=\{x_n:n\ge1\}\). Comme \(x_n\to x\), \(x\in\overline A\), donc \(f(x)\in\overline{f(A)}\) (hypothèse).<br>
+    3. Il existe alors \(n\) avec \(\|f(x_n)-f(x)\|\lt\varepsilon\) (point adhérent) : contradiction.<br>
+    <b>Autre méthode pour la réciproque :</b> soit \(F\) un fermé et \(A=f^{-1}(F)\). Alors<br>
+    \[f(\overline A)\subset\overline{f(A)}\subset\overline F=F\]<br>
+    car \(f(A)\subset F\) et l'adhérence est croissante. Donc \(\overline A\subset f^{-1}(F)=A\).<br>
+    Ainsi \(f^{-1}(F)\) est fermé pour tout fermé \(F\), donc \(f\) est continue (Prop. 27 (iii)).<br>
     <br>
     <b>Piège :</b> l'hypothèse vaut pour toutes les parties : c'est à toi de choisir \(A\).<br>
     <b>Coquilles / points d'attention :</b> rédiger le sens direct, même s'il paraît trivial ; penser à prendre pour \(A\) les points de la suite.
@@ -5324,11 +5890,16 @@
     <b>Idée clé :</b> \(f_p\) et \(f_q\) ne diffèrent que sur un petit intervalle, avec un écart d'au plus 1.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Soient \(q\ge p\ge1\). Si \(x\le0\), \(f_p(x)=f_q(x)=0\) ; si \(x\ge\frac1p\), alors \(x\ge\frac1q\) aussi, donc \(f_p(x)=f_q(x)=1\) (définition).<br>
-    2. Sur \([0,\frac1p]\), \(|f_p-f_q|\le1\) (les deux fonctions sont à valeurs dans \([0,1]\)).<br>
-    3. \(|f_p-f_q|\) est continue et nulle hors de \([0,\frac1p]\), donc \[\|f_p-f_q\|_1=\int_0^{1/p}|f_p(t)-f_q(t)|\,dt\le\int_0^{1/p}1\,dt=\frac1p\] (Chasles, puis croissance de l'intégrale).<br>
-    4. Soit \(\varepsilon\gt0\) et un entier \(N\gt\frac1\varepsilon\). Soient \(p,q\ge N\) ; on peut supposer \(q\ge p\), car \(\|f_p-f_q\|_1=\|f_q-f_p\|_1\). Alors \(\|f_p-f_q\|_1\le\frac1p\le\frac1N\lt\varepsilon\) : suite de Cauchy (Déf 21).<br>
-    Valeur exacte : \(\frac1{2p}-\frac1{2q}\) (car \(f_q\ge f_p\) et \(\int_{-1}^1f_n=\frac1{2n}+1-\frac1n=1-\frac1{2n}\)).<br>
+    1. Soient \(q\ge p\ge1\). Les deux fonctions coïncident hors de \([0,\frac1p]\) (définition) :<br>
+    – si \(x\le0\), \(f_p(x)=f_q(x)=0\) ;<br>
+    – si \(x\ge\frac1p\), alors \(x\ge\frac1q\) aussi, donc \(f_p(x)=f_q(x)=1\).<br>
+    2. Sur \([0,\frac1p]\), \(|f_p-f_q|\le1\), car les deux fonctions sont à valeurs dans \([0,1]\).<br>
+    3. \(|f_p-f_q|\) est continue et nulle hors de \([0,\frac1p]\). Par Chasles, puis croissance de l'intégrale :<br>
+    \[\begin{aligned}\|f_p-f_q\|_1&=\int_0^{1/p}|f_p(t)-f_q(t)|\,dt\\&\le\int_0^{1/p}1\,dt=\frac1p\end{aligned}\]<br>
+    4. Soit \(\varepsilon\gt0\) et un entier \(N\gt\frac1\varepsilon\). Soient \(p,q\ge N\). On peut supposer \(q\ge p\), car \(\|f_p-f_q\|_1=\|f_q-f_p\|_1\). Alors<br>
+    \[\|f_p-f_q\|_1\le\frac1p\le\frac1N\lt\varepsilon\]<br>
+    C'est donc une suite de Cauchy (Déf 21).<br>
+    Remarque : la valeur exacte est \(\frac1{2p}-\frac1{2q}\), car \(f_q\ge f_p\) et \(\int_{-1}^1f_n=\frac1{2n}+1-\frac1n=1-\frac1{2n}\).<br>
     <br>
     <b>Piège :</b> majorer pour <b>tous</b> \(p,q\ge N\), pas seulement \(\|f_{n+1}-f_n\|_1\).<br>
     <b>Coquilles / points d'attention :</b> pour « Cauchy », aucune limite à chercher (ici elle sort de l'espace).
@@ -5354,19 +5925,37 @@
     <b>Arguments à écrire absolument :</b> \(\delta\) est la distance entre les inverses ; un rayon qui ne dépend que du centre ; la définition de Cauchy sans parler de limite ; pour « non complet », aucun \(a\in\mathbb N^*\) n'est limite.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>1.</i> \(d\) est la distance usuelle de \(\mathbb R\) restreinte à \(\mathbb N^*\) (distance induite).<br>
-    \(\delta(m,n)=\frac{|m-n|}{mn}=\left|\frac1n-\frac1m\right|=\left|\frac1m-\frac1n\right|\) (on coupe la fraction, \(mn\gt0\)). Elle est positive et symétrique (valeur absolue).<br>
-    \(\delta(m,n)=0\iff\frac1m=\frac1n\iff m=n\) (séparation).<br>
-    \(\left|\frac1m-\frac1n\right|\le\left|\frac1m-\frac1k\right|+\left|\frac1k-\frac1n\right|\) (inégalité triangulaire dans \(\mathbb R\)).<br>
-    <i>2.</i> On fixe \(m\in\mathbb N^*\). Pour \(d\) : si \(n\ne m\), \(d(m,n)\ge1\) (entiers), donc \(B_d(m,1)=\{m\}\).<br>
-    Pour \(\delta\) : le plus proche de \(\frac1m\) parmi les autres inverses est \(\frac1{m+1}\). Si \(n\ge m+1\), \(\delta(m,n)=\frac1m-\frac1n\ge\frac1m-\frac1{m+1}=\frac1{m(m+1)}\). Si \(n\le m-1\) (possible seulement si \(m\ge2\), donc \(m-1\ne0\)), \(\delta(m,n)=\frac1n-\frac1m\ge\frac1{m-1}-\frac1m=\frac1{m(m-1)}\gt\frac1{m(m+1)}\).<br>
+    <i>1. \(d\) et \(\delta\) sont des distances.</i><br>
+    1a. \(d\) est la distance usuelle de \(\mathbb R\) restreinte à \(\mathbb N^*\) (distance induite).<br>
+    1b. On coupe la fraction (\(mn\gt0\)) :<br>
+    \[\begin{aligned}\delta(m,n)&=\frac{|m-n|}{mn}\\ &=\left|\frac1n-\frac1m\right|\\ &=\left|\frac1m-\frac1n\right|\end{aligned}\]<br>
+    \(\delta\) est donc positive et symétrique (valeur absolue).<br>
+    1c. Séparation : \(\delta(m,n)=0\) équivaut à \(\frac1m=\frac1n\), donc à \(m=n\).<br>
+    1d. Inégalité triangulaire (celle de \(\mathbb R\)) :<br>
+    \[\left|\frac1m-\frac1n\right|\le\left|\frac1m-\frac1k\right|+\left|\frac1k-\frac1n\right|\]<br>
+    <i>2. Elles sont topologiquement équivalentes.</i><br>
+    On fixe \(m\in\mathbb N^*\).<br>
+    2a. Pour \(d\) : si \(n\ne m\), \(d(m,n)\ge1\) (entiers), donc \(B_d(m,1)=\{m\}\).<br>
+    2b. Pour \(\delta\) : le plus proche de \(\frac1m\) parmi les autres inverses est \(\frac1{m+1}\).<br>
+    Si \(n\ge m+1\) :<br>
+    \[\begin{aligned}\delta(m,n)&=\frac1m-\frac1n\\&\ge\frac1m-\frac1{m+1}=\frac1{m(m+1)}\end{aligned}\]<br>
+    Si \(n\le m-1\) (possible seulement si \(m\ge2\), donc \(m-1\ne0\)) :<br>
+    \[\begin{aligned}\delta(m,n)&=\frac1n-\frac1m\ge\frac1{m-1}-\frac1m\\&=\frac1{m(m-1)}\gt\frac1{m(m+1)}\end{aligned}\]<br>
     Donc \(B_\delta\left(m,\frac1{m(m+1)}\right)=\{m\}\).<br>
-    Dans les deux cas les singletons sont ouverts (boules ouvertes, Prop. 5), donc toute partie l'est (réunion d'ouverts). Les deux distances ont la même topologie \(\mathcal P(\mathbb N^*)\) : elles sont topologiquement équivalentes (Prop. 17).<br>
-    <i>3.</i> Pour \(d\) : non, \(d(n,n+1)=1\) pour tout \(n\) (la définition échoue avec \(\varepsilon=1\)).<br>
-    Pour \(\delta\) : oui. Soit \(\varepsilon\gt0\) et un entier \(N\gt\frac1\varepsilon\). Si \(p,q\ge N\), \(\frac1p\) et \(\frac1q\) sont dans \(]0,\frac1N]\), donc \(\delta(p,q)\le\frac1N\lt\varepsilon\).<br>
-    <i>4.</i> \((\mathbb N^*,d)\) est complet : soit \((u_n)\) de Cauchy ; avec \(\varepsilon=\frac12\), il existe \(N\) tel que \(d(u_p,u_q)\le\frac12\) pour \(p,q\ge N\), donc \(u_p=u_q\) (deux entiers différents sont à distance au moins 1). La suite est constante à partir de \(N\), donc elle converge vers cette constante, qui est dans \(\mathbb N^*\).<br>
-    \((\mathbb N^*,\delta)\) n'est pas complet : la suite \((n)\) est de Cauchy (question 3). Si elle convergeait vers \(a\in\mathbb N^*\), la suite <b>de réels</b> \(\delta(n,a)\) tendrait vers 0 (définition de la convergence). Or \(\delta(n,a)=\left|\frac1n-\frac1a\right|\to\frac1a\ne0\) : contradiction (unicité de la limite dans \(\mathbb R\)).<br>
-    <b>Autre méthode pour 2 (avec \(\varepsilon\) et \(\alpha\)) :</b> \(m\) et \(\varepsilon\) fixés, prendre \(\alpha=\frac1{m(m+1)}\) : \(\delta(m,n)\lt\alpha\Rightarrow n=m\Rightarrow d(m,n)=0\lt\varepsilon\). Dans l'autre sens, \(\delta\le d\) (car \(mn\ge1\)), donc \(\alpha=\varepsilon\) convient.<br>
+    2c. Dans les deux cas les singletons sont ouverts (boules ouvertes, Prop. 5), donc toute partie l'est (réunion d'ouverts).<br>
+    Les deux distances ont la même topologie \(\mathcal P(\mathbb N^*)\) : elles sont topologiquement équivalentes (Prop. 17).<br>
+    <i>3. La suite \((n)\) est-elle de Cauchy ?</i><br>
+    3a. Pour \(d\) : non. \(d(n,n+1)=1\) pour tout \(n\), donc la définition échoue avec \(\varepsilon=1\).<br>
+    3b. Pour \(\delta\) : oui. Soit \(\varepsilon\gt0\) et un entier \(N\gt\frac1\varepsilon\). Si \(p,q\ge N\), \(\frac1p\) et \(\frac1q\) sont dans \(]0,\frac1N]\), donc \(\delta(p,q)\le\frac1N\lt\varepsilon\).<br>
+    <i>4. Complétude</i><br>
+    4a. \((\mathbb N^*,d)\) est complet. Soit \((u_n)\) de Cauchy. Avec \(\varepsilon=\frac12\), il existe \(N\) tel que \(d(u_p,u_q)\le\frac12\) pour \(p,q\ge N\). Donc \(u_p=u_q\) (deux entiers différents sont à distance au moins 1).<br>
+    La suite est constante à partir de \(N\) : elle converge vers cette constante, qui est dans \(\mathbb N^*\).<br>
+    4b. \((\mathbb N^*,\delta)\) n'est pas complet. La suite \((n)\) est de Cauchy (question 3). Si elle convergeait vers \(a\in\mathbb N^*\), la suite <b>de réels</b> \(\delta(n,a)\) tendrait vers 0 (définition de la convergence). Or<br>
+    \[\delta(n,a)=\left|\frac1n-\frac1a\right|\to\frac1a\ne0\]<br>
+    C'est une contradiction (unicité de la limite dans \(\mathbb R\)).<br>
+    <b>Autre méthode pour 2 (avec \(\varepsilon\) et \(\alpha\)) :</b> \(m\) et \(\varepsilon\) sont fixés.<br>
+    – Avec \(\alpha=\frac1{m(m+1)}\) : \(\delta(m,n)\lt\alpha\) donne \(n=m\), donc \(d(m,n)=0\lt\varepsilon\).<br>
+    – Dans l'autre sens, \(\delta\le d\) (car \(mn\ge1\)), donc \(\alpha=\varepsilon\) convient.<br>
     <br>
     <b>Piège :</b> deux distances topologiquement équivalentes n'ont ni les mêmes suites de Cauchy, ni la même complétude.<br>
     <b>Coquilles / points d'attention :</b> le rayon \(\alpha\) dépend du centre et de \(\varepsilon\), jamais de l'autre point de la boule ; 1 est le minimum de \(|m-n|\), pas de \(\delta\) ; « la suite converge vers 0 » n'a pas de sens ici (\(0\notin\mathbb N^*\)) : dire qu'elle ne converge vers aucun entier non nul.
@@ -5388,12 +5977,24 @@
     <b>Arguments à écrire absolument :</b> on suppose une limite \(f\) <b>dans l'espace</b> ; intégrale nulle d'une fonction continue positive, donc fonction nulle ; la contradiction en 0.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1. Par l'absurde, l'espace est complet : la suite de Cauchy \((f_n)\) converge vers une fonction continue \(f\) pour \(\|\cdot\|_1\) (définition de complet).<br>
-    2. Sur \([-1,0]\), \(f_n=0\), donc \(\int_{-1}^0|f|=\int_{-1}^0|f-f_n|\le\|f-f_n\|_1\to0\). Donc \(\int_{-1}^0|f|=0\) (cette intégrale ne dépend pas de \(n\) et est majorée par une suite qui tend vers 0).<br>
+    1. Par l'absurde, supposons l'espace complet. La suite de Cauchy \((f_n)\) converge alors vers une fonction continue \(f\) pour \(\|\cdot\|_1\) (définition de complet).<br>
+    2. Sur \([-1,0]\), \(f_n=0\), donc<br>
+    \[\int_{-1}^0|f|=\int_{-1}^0|f-f_n|\le\|f-f_n\|_1\to0\]<br>
+    Cette intégrale ne dépend pas de \(n\) et est majorée par une suite qui tend vers 0. Donc \(\int_{-1}^0|f|=0\).<br>
     3. \(|f|\) est continue ✓ et positive ✓, d'intégrale nulle, donc \(f=0\) sur \([-1,0]\).<br>
-    4. Soit \(a\in\,]0,1[\). Pour \(n\ge\frac1a\), \(f_n=1\) sur \([a,1]\), donc \(\int_a^1|f-1|\le\|f-f_n\|_1\to0\). Donc \(\int_a^1|f-1|=0\), et \(f=1\) sur \([a,1]\) (\(|f-1|\) continue ✓, positive ✓, d'intégrale nulle). C'est vrai pour tout \(a\in\,]0,1[\) : \(f=1\) sur \(]0,1]\).<br>
-    5. \(f(0)=0\) mais \(f(x)\to1\) quand \(x\to0^+\) : \(f\) n'est pas continue en 0. Contradiction.<br>
-    <b>Autre méthode (avec la limite devinée) :</b> \(g=0\) sur \([-1,0]\), \(g=1\) sur \(]0,1]\). \(\int_{-1}^1|g-f_n|=\int_0^{1/n}(1-nt)\,dt=\frac1{2n}\to0\). Si \(f_n\to h\) continue, \(\int_{-1}^1|g-h|\le\int_{-1}^1|g-f_n|+\|f_n-h\|_1\to0\) (inégalité triangulaire), donc cette intégrale est nulle. Les deux morceaux, \(\int_{-1}^0|h|\) et \(\int_0^1|1-h|\) (\(g=1\) sur \([0,1]\) sauf en 0, un point ne change pas l'intégrale), sont positifs et de somme nulle, donc nuls. Comme \(|h|\) et \(|1-h|\) sont continues et positives, \(h=0\) sur \([-1,0]\) et \(h=1\) sur \([0,1]\) : \(h(0)\) vaudrait 0 et 1.<br>
+    4. Soit \(a\in\,]0,1[\). Pour \(n\ge\frac1a\), \(f_n=1\) sur \([a,1]\), donc<br>
+    \[\int_a^1|f-1|\le\|f-f_n\|_1\to0\]<br>
+    Donc \(\int_a^1|f-1|=0\), et \(f=1\) sur \([a,1]\) (\(|f-1|\) continue ✓, positive ✓, d'intégrale nulle).<br>
+    C'est vrai pour tout \(a\in\,]0,1[\) : \(f=1\) sur \(]0,1]\).<br>
+    5. On a \(f(0)=0\), mais \(f(x)\to1\) quand \(x\to0^+\) : \(f\) n'est pas continue en 0. Contradiction.<br>
+    <b>Autre méthode (avec la limite devinée) :</b> on pose \(g=0\) sur \([-1,0]\) et \(g=1\) sur \(]0,1]\).<br>
+    1. \(f_n\) tend vers \(g\) :<br>
+    \[\int_{-1}^1|g-f_n|=\int_0^{1/n}(1-nt)\,dt=\frac1{2n}\to0\]<br>
+    2. Supposons \(f_n\to h\) avec \(h\) continue. Par l'inégalité triangulaire,<br>
+    \[\begin{aligned}\int_{-1}^1|g-h|&\le\int_{-1}^1|g-f_n|+\|f_n-h\|_1\\&\to0\end{aligned}\]<br>
+    donc cette intégrale est nulle.<br>
+    3. Elle est la somme de deux morceaux positifs, \(\int_{-1}^0|h|\) et \(\int_0^1|1-h|\) (\(g=1\) sur \([0,1]\) sauf en 0, et un point ne change pas l'intégrale). Ils sont donc nuls.<br>
+    4. \(|h|\) et \(|1-h|\) sont continues et positives, donc \(h=0\) sur \([-1,0]\) et \(h=1\) sur \([0,1]\). Alors \(h(0)\) vaudrait 0 et 1 : impossible.<br>
     <br>
     <b>Piège :</b> « la limite \(g\) n'est pas continue » ne suffit pas : il faut montrer qu'aucune fonction continue \(h\) n'est limite.<br>
     <b>Coquilles / points d'attention :</b> \(g\) n'est pas dans l'espace, donc on ne peut invoquer ni l'unicité de la limite, ni « norme nulle donc \(g=h\) ».
@@ -5415,13 +6016,23 @@
     <b>Arguments à écrire absolument :</b> unicité de la limite pour \(A\cap B\) ; suite extraite à valeurs dans une seule partie pour \(A\cup B\) ; une suite de Cauchy qui a une suite extraite convergente converge.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>\(A\cap B\).</i> Si \(A\cap B=\emptyset\), il n'y a rien à vérifier (aucune suite). Sinon, soit \((u_n)\) une suite de Cauchy de \(A\cap B\). Elle est de Cauchy dans \(A\), complet, donc \(u_n\to a\in A\). De même \(u_n\to b\in B\). Donc \(a=b\) (unicité de la limite dans un espace métrique), et la limite est dans \(A\cap B\).<br>
-    <i>\(A\cup B\).</i> Soit \((u_n)\) une suite de Cauchy de \(A\cup B\).<br>
-    1. \(\{n:u_n\in A\}\) ou \(\{n:u_n\in B\}\) est infini (leur réunion est \(\mathbb N\), qui est infini). Disons le premier ; sinon on échange \(A\) et \(B\).<br>
-    2. On en tire une suite extraite \((u_{\varphi(n)})\) à valeurs dans \(A\). Elle est de Cauchy (si \(p,q\ge N\), alors \(\varphi(p)\ge p\ge N\) et \(\varphi(q)\ge N\)), donc \(u_{\varphi(n)}\to a\in A\) (\(A\) complet).<br>
-    3. Toute la suite converge vers \(a\) : soit \(\varepsilon\gt0\). Il existe \(N\) tel que \(d(u_p,u_q)\lt\frac\varepsilon2\) pour \(p,q\ge N\) (Cauchy), et \(k\ge N\) tel que \(d(u_{\varphi(k)},a)\lt\frac\varepsilon2\) (convergence de l'extraite). Comme \(\varphi(k)\ge k\ge N\), pour \(n\ge N\) : \(d(u_n,a)\le d(u_n,u_{\varphi(k)})+d(u_{\varphi(k)},a)\lt\varepsilon\) (inégalité triangulaire).<br>
-    4. \(a\in A\subset A\cup B\) : \(A\cup B\) est complet.<br>
-    L'étape 3 est dans le cours : \(a\) est limite d'une suite extraite, donc valeur d'adhérence (Prop. 24), et une suite de Cauchy qui a une valeur d'adhérence converge vers elle (Prop. 29). On peut la citer.<br>
+    <i>1. \(A\cap B\) est complet.</i><br>
+    Si \(A\cap B=\emptyset\), il n'y a rien à vérifier (aucune suite).<br>
+    Sinon, soit \((u_n)\) une suite de Cauchy de \(A\cap B\). Elle est de Cauchy dans \(A\), complet, donc \(u_n\to a\in A\). De même \(u_n\to b\in B\).<br>
+    Donc \(a=b\) (unicité de la limite dans un espace métrique), et la limite est dans \(A\cap B\).<br>
+    <i>2. \(A\cup B\) est complet.</i><br>
+    Soit \((u_n)\) une suite de Cauchy de \(A\cup B\).<br>
+    2a. \(\{n:u_n\in A\}\) ou \(\{n:u_n\in B\}\) est infini, car leur réunion est \(\mathbb N\), qui est infini. Disons le premier ; sinon on échange \(A\) et \(B\).<br>
+    2b. On en tire une suite extraite \((u_{\varphi(n)})\) à valeurs dans \(A\).<br>
+    Elle est de Cauchy : si \(p,q\ge N\), alors \(\varphi(p)\ge p\ge N\) et \(\varphi(q)\ge N\).<br>
+    \(A\) est complet, donc \(u_{\varphi(n)}\to a\in A\).<br>
+    2c. Toute la suite converge vers \(a\). Soit \(\varepsilon\gt0\).<br>
+    Il existe \(N\) tel que \(d(u_p,u_q)\lt\frac\varepsilon2\) pour \(p,q\ge N\) (Cauchy).<br>
+    Il existe \(k\ge N\) tel que \(d(u_{\varphi(k)},a)\lt\frac\varepsilon2\) (convergence de l'extraite).<br>
+    Comme \(\varphi(k)\ge k\ge N\), pour \(n\ge N\), par l'inégalité triangulaire :<br>
+    \[d(u_n,a)\le d(u_n,u_{\varphi(k)})+d(u_{\varphi(k)},a)\lt\varepsilon\]<br>
+    2d. \(a\in A\subset A\cup B\), donc \(A\cup B\) est complet.<br>
+    L'étape 2c est dans le cours, on peut la citer : \(a\) est limite d'une suite extraite, donc valeur d'adhérence (Prop. 24), et une suite de Cauchy qui a une valeur d'adhérence converge vers elle (Prop. 29).<br>
     <br>
     <b>Piège :</b> une réunion <b>infinie</b> de parties complètes peut ne pas être complète : \(\mathbb Q=\bigcup_{q\in\mathbb Q}\{q\}\) n'est pas complet, alors que chaque \(\{q\}\) l'est (suites constantes).<br>
     <b>Coquilles / points d'attention :</b> « la suite est de Cauchy de \(A\) ou de Cauchy de \(B\) » est faux : ses termes peuvent alterner entre \(A\) et \(B\).
@@ -5445,16 +6056,30 @@
     <b>Arguments à écrire absolument :</b> l'ordre des quantificateurs (\(\varepsilon\), puis \(\alpha\) donné par \(f\), puis \(N\) donné par Cauchy avec cet \(\alpha\)) ; \(Y\) complet ; \(f^{-1}\) continue.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>1.</i> \(Y\) complet. Soit \((x_n)\) une suite de Cauchy de \(X\).<br>
-    a) \((f(x_n))\) est de Cauchy : soit \(\varepsilon\gt0\). Il existe \(\alpha\gt0\) tel que, pour <b>tous</b> \(x,x'\), \(d(x,x')\lt\alpha\Rightarrow\delta(f(x),f(x'))\lt\varepsilon\) (\(f\) uniformément continue). Il existe \(N\) tel que \(d(x_p,x_q)\lt\alpha\) pour \(p,q\ge N\) (définition de Cauchy, avec \(\alpha\) à la place de \(\varepsilon\)). Donc \(\delta(f(x_p),f(x_q))\lt\varepsilon\) pour \(p,q\ge N\).<br>
-    b) \(f(x_n)\to y\in Y\) (\(Y\) complet).<br>
-    c) \(x_n=f^{-1}(f(x_n))\to f^{-1}(y)\in X\) (\(f^{-1}\) continue, car \(f\) est un homéomorphisme). Donc \(X\) est complet.<br>
-    <i>2.</i> <b>Non.</b> \(X=(\mathbb N^*,d)\), \(Y=(\mathbb N^*,\delta)\) avec \(d(m,n)=|m-n|\), \(\delta(m,n)=\frac{|m-n|}{mn}\) (exercice 2 du TD3), et \(f=\mathrm{id}\).<br>
-    a) \(f\) est un homéomorphisme : \(d\) et \(\delta\) sont topologiquement équivalentes (pour les deux, les singletons sont des boules, donc toute partie est ouverte ; Rem. 3 (i)).<br>
-    b) \(f\) est uniformément continue : \(\delta\le d\) (car \(mn\ge1\)), donc \(f\) est 1-lipschitzienne.<br>
-    c) \(X\) est complet : une suite de Cauchy pour \(d\) est constante à partir d'un certain rang (deux entiers différents sont à distance au moins 1), donc elle converge.<br>
-    d) \(Y\) n'est pas complet : \(\delta(p,q)=\left|\frac1p-\frac1q\right|\le\frac1N\) pour \(p,q\ge N\), donc la suite \((n)_{n\ge1}\) est de Cauchy ; mais pour tout \(a\in\mathbb N^*\), \(\delta(n,a)=\left|\frac1n-\frac1a\right|\to\frac1a\ne0\), donc elle ne converge vers aucun \(a\).<br>
-    <b>Autre contre-exemple :</b> \(\arctan:\mathbb R\to\,]-\frac\pi2,\frac\pi2[\), homéomorphisme (réciproque \(\tan\), continue) 1-lipschitzien (dérivée \(\frac1{1+x^2}\le1\), accroissements finis) ; \(\mathbb R\) est complet, l'intervalle ouvert non (pas fermé dans \(\mathbb R\), Prop. 31 (1)).<br>
+    <i>1. Si \(Y\) est complet, \(X\) l'est.</i><br>
+    Soit \((x_n)\) une suite de Cauchy de \(X\).<br>
+    1a. \((f(x_n))\) est de Cauchy. Soit \(\varepsilon\gt0\).<br>
+    \(f\) est uniformément continue : il existe \(\alpha\gt0\) tel que, pour <b>tous</b> \(x,x'\),<br>
+    \[d(x,x')\lt\alpha\Rightarrow\delta(f(x),f(x'))\lt\varepsilon\]<br>
+    \((x_n)\) est de Cauchy (définition avec \(\alpha\) à la place de \(\varepsilon\)) : il existe \(N\) tel que \(d(x_p,x_q)\lt\alpha\) pour \(p,q\ge N\).<br>
+    Donc \(\delta(f(x_p),f(x_q))\lt\varepsilon\) pour \(p,q\ge N\).<br>
+    1b. \(Y\) est complet, donc \(f(x_n)\to y\in Y\).<br>
+    1c. \(f\) est un homéomorphisme, donc \(f^{-1}\) est continue, et \(x_n=f^{-1}(f(x_n))\to f^{-1}(y)\in X\). Donc \(X\) est complet.<br>
+    <i>2. La réciproque est fausse.</i><br>
+    On prend \(X=(\mathbb N^*,d)\), \(Y=(\mathbb N^*,\delta)\) et \(f=\mathrm{id}\), avec (exercice 2 du TD3)<br>
+    \[d(m,n)=|m-n|,\quad\delta(m,n)=\frac{|m-n|}{mn}\]<br>
+    2a. \(f\) est un homéomorphisme, car \(d\) et \(\delta\) sont topologiquement équivalentes : pour les deux, les singletons sont des boules, donc toute partie est ouverte (Rem. 3 (i)).<br>
+    2b. \(f\) est uniformément continue : \(\delta\le d\) (car \(mn\ge1\)), donc \(f\) est 1-lipschitzienne.<br>
+    2c. \(X\) est complet : une suite de Cauchy pour \(d\) est constante à partir d'un certain rang (deux entiers différents sont à distance au moins 1), donc elle converge.<br>
+    2d. \(Y\) n'est pas complet. Pour \(p,q\ge N\),<br>
+    \[\delta(p,q)=\left|\frac1p-\frac1q\right|\le\frac1N\]<br>
+    donc la suite \((n)_{n\ge1}\) est de Cauchy. Mais pour tout \(a\in\mathbb N^*\),<br>
+    \[\delta(n,a)=\left|\frac1n-\frac1a\right|\to\frac1a\ne0\]<br>
+    donc elle ne converge vers aucun \(a\).<br>
+    <b>Autre contre-exemple :</b> \(\arctan:\mathbb R\to\,]-\frac\pi2,\frac\pi2[\).<br>
+    – C'est un homéomorphisme : sa réciproque \(\tan\) est continue.<br>
+    – Il est 1-lipschitzien : sa dérivée est \(\frac1{1+x^2}\le1\) (accroissements finis).<br>
+    – \(\mathbb R\) est complet, l'intervalle ouvert ne l'est pas : il n'est pas fermé dans \(\mathbb R\) (Prop. 31 (1)).<br>
     <br>
     <b>Piège :</b> la continuité simple de \(f\) ne garde pas les suites de Cauchy.<br>
     <b>Coquilles / points d'attention :</b> pour 2, refaire la preuve à l'envers montre ce qui manque : \(f^{-1}\) n'a aucune raison d'être uniformément continue. D'où le contre-exemple : même ensemble, même topologie, seule la distance change.
@@ -5476,15 +6101,25 @@
     <b>Arguments à écrire absolument :</b> \(x_n\) dépend de \(n\) ; décroissance puis diamètre pour « de Cauchy » ; \(X\) complet ; à \(N\) fixé, \(F_N\) fermé ; \(f\) continue.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>Inclusion \(\subset\).</i> Soit \(x\in\bigcap_nF_n\). Pour tout \(n\), \(x\in F_n\), donc \(f(x)\in f(F_n)\). Donc \(f(x)\in\bigcap_nf(F_n)\) (aucune hypothèse n'est utilisée).<br>
-    <i>Inclusion \(\supset\).</i> Soit \(y\in\bigcap_nf(F_n)\).<br>
-    1. Pour tout \(n\), il existe \(x_n\in F_n\) avec \(f(x_n)=y\) (définition de l'image).<br>
-    2. <b>\((x_n)\) est de Cauchy.</b> Rappel : \(\operatorname{diam}(F)=\sup\{d(x,x'):x,x'\in F\}\), et l'hypothèse dit : pour tout \(\varepsilon\gt0\), il existe \(N\) tel que \(\operatorname{diam}(F_n)\lt\varepsilon\) pour tout \(n\ge N\).<br>
-    Soit \(\varepsilon\gt0\) et ce \(N\). Soient \(p,q\ge N\). Alors \(x_p\in F_p\subset F_N\) et \(x_q\in F_q\subset F_N\) (suite décroissante). Les deux points sont dans le même \(F_N\), donc \(d(x_p,x_q)\le\operatorname{diam}(F_N)\lt\varepsilon\).<br>
-    3. \(x_n\to L\in X\) (\(X\) complet).<br>
-    4. <b>\(L\) est dans chaque \(F_N\).</b> On fixe \(N\). Pour \(k\ge N\), \(x_k\in F_k\subset F_N\) (décroissance). Donc \((x_k)_{k\ge N}\) est une suite de \(F_N\) qui converge vers \(L\), et \(L\in F_N\) (\(F_N\) fermé, caractérisation séquentielle, Prop. 22 (ii)). C'est vrai pour tout \(N\) : \(L\in\bigcap_nF_n\).<br>
-    5. \(f(x_n)\to f(L)\) (\(f\) continue, Prop. 26). Or \(f(x_n)=y\) pour tout \(n\), donc \(f(L)=y\) (unicité de la limite). Donc \(y\in f\left(\bigcap_nF_n\right)\).<br>
-    <b>Autre méthode :</b> si un \(F_n\) est vide, les deux membres sont vides. Sinon \(\bigcap_nF_n=\{a\}\) (théorème des fermés emboîtés, Prop. 30 : \(X\) complet ✓, fermés ✓, non vides ✓, décroissants ✓, diamètre vers 0 ✓). Comme \(x_n\) et \(a\) sont dans \(F_n\), \(d(x_n,a)\le\operatorname{diam}(F_n)\to0\), donc \(y=f(x_n)\to f(a)\) et \(y=f(a)\).<br>
+    <i>1. Inclusion \(f\big(\bigcap_nF_n\big)\subset\bigcap_nf(F_n)\)</i><br>
+    Soit \(x\in\bigcap_nF_n\). Pour tout \(n\), \(x\in F_n\), donc \(f(x)\in f(F_n)\). Donc \(f(x)\in\bigcap_nf(F_n)\) (aucune hypothèse n'est utilisée).<br>
+    <i>2. Inclusion \(\bigcap_nf(F_n)\subset f\big(\bigcap_nF_n\big)\)</i><br>
+    Soit \(y\in\bigcap_nf(F_n)\).<br>
+    2a. Pour tout \(n\), il existe \(x_n\in F_n\) avec \(f(x_n)=y\) (définition de l'image).<br>
+    2b. <b>\((x_n)\) est de Cauchy.</b><br>
+    Rappel : \(\operatorname{diam}(F)=\sup\{d(x,x'):x,x'\in F\}\). L'hypothèse dit : pour tout \(\varepsilon\gt0\), il existe \(N\) tel que \(\operatorname{diam}(F_n)\lt\varepsilon\) pour tout \(n\ge N\).<br>
+    Soit \(\varepsilon\gt0\) et ce \(N\). Soient \(p,q\ge N\). La suite est décroissante, donc \(x_p\in F_p\subset F_N\) et \(x_q\in F_q\subset F_N\).<br>
+    Les deux points sont dans le même \(F_N\), donc \(d(x_p,x_q)\le\operatorname{diam}(F_N)\lt\varepsilon\).<br>
+    2c. \(X\) est complet, donc \(x_n\to L\in X\).<br>
+    2d. <b>\(L\) est dans chaque \(F_N\).</b><br>
+    On fixe \(N\). Pour \(k\ge N\), \(x_k\in F_k\subset F_N\) (décroissance). Donc \((x_k)_{k\ge N}\) est une suite de \(F_N\) qui converge vers \(L\).<br>
+    \(F_N\) est fermé, donc \(L\in F_N\) (caractérisation séquentielle, Prop. 22 (ii)).<br>
+    C'est vrai pour tout \(N\) : \(L\in\bigcap_nF_n\).<br>
+    2e. \(f\) est continue, donc \(f(x_n)\to f(L)\) (Prop. 26). Or \(f(x_n)=y\) pour tout \(n\), donc \(f(L)=y\) (unicité de la limite).<br>
+    Donc \(y\in f\left(\bigcap_nF_n\right)\).<br>
+    <b>Autre méthode :</b> si un \(F_n\) est vide, les deux membres sont vides.<br>
+    Sinon \(\bigcap_nF_n=\{a\}\) par le théorème des fermés emboîtés (Prop. 30 : \(X\) complet ✓, fermés ✓, non vides ✓, décroissants ✓, diamètre vers 0 ✓).<br>
+    Comme \(x_n\) et \(a\) sont dans \(F_n\), \(d(x_n,a)\le\operatorname{diam}(F_n)\to0\). Donc \(y=f(x_n)\to f(a)\), et \(y=f(a)\).<br>
     <br>
     <b>Piège :</b> \(x_n\) change avec \(n\) : on ne peut pas prendre le même antécédent pour tous les \(F_n\).<br>
     <b>Coquilles / points d'attention :</b> « l'intersection est fermée, donc \(L\) est dedans » est faux : les \(x_n\) ne sont pas dans l'intersection. On fixe \(N\) et on ne garde que la fin de la suite.
@@ -5505,10 +6140,12 @@
     <b>Arguments à écrire absolument :</b> complet ; non vide ; \(f:X\to X\) ; \(C\lt1\) qui ne dépend pas de \(x,y\) ; unique.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
+    <b>Théorème du point fixe (Picard).</b><br>
     Soient \((X,d)\) un espace métrique <b>complet non vide</b> et \(f:X\to X\) une application <b>contractante</b> : il existe \(C\in[0,1[\) tel que<br>
-    \[\forall x,y\in X,\quad d(f(x),f(y))\le C\,d(x,y).\]
+    \[\forall x,y\in X,\quad d(f(x),f(y))\le C\,d(x,y)\]<br>
     Alors \(f\) possède un <b>unique</b> point fixe : il existe un unique \(a\in X\) tel que \(f(a)=a\).<br>
-    Complément : pour tout \(u_0\in X\), la suite \(u_{n+1}=f(u_n)\) converge vers \(a\), et \(d(u_n,a)\le C^nd(u_0,a)\).<br>
+    <b>Complément.</b><br>
+    Pour tout \(u_0\in X\), la suite \(u_{n+1}=f(u_n)\) converge vers \(a\), et \(d(u_n,a)\le C^nd(u_0,a)\).<br>
     <br>
     <b>Piège :</b> \(d(f(x),f(y))\lt d(x,y)\) ne suffit pas : il faut une constante \(C\lt1\) commune à tous les points.<br>
     <b>Coquilles / points d'attention :</b> « complet », pas « compact » ; ne pas oublier « non vide » ni « unique ».
@@ -5530,12 +6167,17 @@
     <b>Arguments à écrire absolument :</b> \(T\) bijective, donc \(x=T^{-1}(y)\) a un sens ; inégalité triangulaire ; \(\Phi\) \(\frac12\)-lipschitzienne ; \(1-\frac12\gt0\).<br>
     <br>
     <b>Correction :</b> (corrigé officiel non relu : solution vérifiée par Claude, à confirmer)<br>
-    Soient \(y,y'\in\mathbb R^N\), \(x=T^{-1}(y)\) et \(x'=T^{-1}(y')\) (\(T\) bijective).<br>
-    1. \(y=x+\Phi(x)\) et \(y'=x'+\Phi(x')\) (définition de \(T\)), donc \(x-x'=(y-y')-(\Phi(x)-\Phi(x'))\). C'est une <b>égalité de vecteurs</b>.<br>
-    2. On prend la norme des deux côtés, puis on majore : \(\|x-x'\|\le\|y-y'\|+\|\Phi(x)-\Phi(x')\|\) (inégalité triangulaire \(\|a-b\|\le\|a\|+\|b\|\), car \(\|-b\|=\|b\|\)).<br>
-    3. \(\|\Phi(x)-\Phi(x')\|\le\frac12\|x-x'\|\) (hypothèse sur \(\Phi\)), donc \(\|x-x'\|\le\|y-y'\|+\frac12\|x-x'\|\).<br>
-    4. On passe à gauche : \(\frac12\|x-x'\|\le\|y-y'\|\), donc \(\|T^{-1}(y)-T^{-1}(y')\|\le2\|y-y'\|\).<br>
-    \(T^{-1}\) est <b>2-lipschitzienne</b>, donc continue.<br>
+    Soient \(y,y'\in\mathbb R^N\). \(T\) est bijective : on pose \(x=T^{-1}(y)\) et \(x'=T^{-1}(y')\).<br>
+    1. Par définition de \(T\), \(y=x+\Phi(x)\) et \(y'=x'+\Phi(x')\). Donc<br>
+    \[x-x'=(y-y')-(\Phi(x)-\Phi(x'))\]<br>
+    C'est une <b>égalité de vecteurs</b>.<br>
+    2. On prend la norme des deux côtés, puis on majore (inégalité triangulaire \(\|a-b\|\le\|a\|+\|b\|\), car \(\|-b\|=\|b\|\)) :<br>
+    \[\|x-x'\|\le\|y-y'\|+\|\Phi(x)-\Phi(x')\|\]<br>
+    3. Par hypothèse sur \(\Phi\), \(\|\Phi(x)-\Phi(x')\|\le\frac12\|x-x'\|\). Donc<br>
+    \[\|x-x'\|\le\|y-y'\|+\tfrac12\|x-x'\|\]<br>
+    4. On passe à gauche : \(\frac12\|x-x'\|\le\|y-y'\|\), donc<br>
+    \[\|T^{-1}(y)-T^{-1}(y')\|\le2\|y-y'\|\]<br>
+    5. Conclusion : \(T^{-1}\) est <b>2-lipschitzienne</b>, donc continue.<br>
     <br>
     <b>Piège :</b> on majore \(\|x-x'\|\) par \(\|y-y'\|\), pas l'inverse (l'inverse donne seulement que \(T\) est lipschitzienne).<br>
     <b>Coquilles / points d'attention :</b> d'abord l'égalité entre vecteurs, ensuite la norme, et seulement là l'inégalité triangulaire.
@@ -5561,28 +6203,44 @@
     <br>
     <b>Correction :</b><br>
     On note \(\|f\|=\sup_{[0,1]}|f|\), de sorte que \(d_\infty(f,g)=\|f-g\|\). \(\Phi\) est linéaire (linéarité de l'intégrale). L'énoncé donne \(\Phi:E\to E\).<br>
-    <b>Question 1</b><br>
+    <b>Question 1 : \(\Phi\) n'est pas contractante</b><br>
     1. On prend \(f=1\) (constante) et \(g=0\) : \(d_\infty(f,g)=1\) (définition de \(d_\infty\)).<br>
-    2. \(\Phi g=0\) et \(\Phi f(0)=\int_0^1 1\,dt=1\), donc \(d_\infty(\Phi f,\Phi g)\ge1=d_\infty(f,g)\) (le sup majore la valeur en \(0\)).<br>
+    2. \(\Phi g=0\) et \(\Phi f(0)=\int_0^1 1\,dt=1\). Le sup majore la valeur en \(0\), donc<br>
+    \[d_\infty(\Phi f,\Phi g)\ge1=d_\infty(f,g)\]<br>
     3. Une constante \(k\lt1\) donnerait \(1\le k\) : impossible. Donc \(\Phi\) n'est pas contractante (Déf 27 : application contractante).<br>
-    <b>Question 2</b><br>
-    4. Soient \(f\in E\) et \(t\in[0,1]\). On pose \(a(t)=\int_0^1\frac{ds}{1+s^2t^2}\). Alors \(|\Phi f(t)|\le\|f\|\,a(t)\) (inégalité triangulaire pour l'intégrale et \(|f|\le\|f\|\)). De plus \(a=\Phi(1)\in E\) : \(a\) est continue, on peut l'intégrer.<br>
-    5. Pour \(x\in[0,1]\) : \[|\Phi(\Phi f)(x)|\le\int_0^1\frac{|\Phi f(t)|}{1+t^2x^2}\,dt\le\int_0^1|\Phi f(t)|\,dt\le k\,\|f\|,\quad k=\int_0^1a(t)\,dt\] (car \(\frac1{1+t^2x^2}\le1\), puis étape 4). \(k\) ne dépend ni de \(x\) ni de \(f\).<br>
-    6. <i>(ajout)</i> Pour \(u\in[0,1]\), \(\frac1{1+u}\le1-\frac u2\), car \((1+u)\left(1-\frac u2\right)=1+\frac{u(1-u)}2\ge1\).<br>
-    7. Avec \(u=s^2t^2\) : \[k\le1-\frac12\int_0^1\!\!\int_0^1s^2t^2\,ds\,dt=1-\frac12\cdot\frac13\cdot\frac13=\frac{17}{18}\lt1\] (croissance de l'intégrale).<br>
-    8. Par linéarité, \(\|\Phi\Phi f-\Phi\Phi g\|=\|\Phi\Phi(f-g)\|\le\frac{17}{18}\|f-g\|\) (étapes 5 et 7 appliquées à \(f-g\)) : \(\Phi\circ\Phi\) est contractante.<br>
-    <b>Question 3</b><br>
-    9. \(E=\mathcal C_b([0,1],\mathbb R)\), car une fonction continue sur un segment est bornée ; \(\mathbb R\) est complet, donc \(E\) est complet pour \(d_\infty\) (Prop. 33 (2) : complétude de \(\mathcal C_b(X,Y)\)) ; \(E\) est non vide.<br>
-    10. Point fixe de Picard (Thm 2) pour \(\Phi\circ\Phi\) : \(E\) complet non vide ✓, \(\Phi\circ\Phi:E\to E\) ✓, contractante ✓. Il existe un unique \(h\in E\) tel que \(\Phi\Phi h=h\).<br>
-    11. \(\Phi\Phi(\Phi h)=\Phi(\Phi\Phi h)=\Phi h\), donc \(\Phi h\) est point fixe de \(\Phi\circ\Phi\) ; par unicité, \(\Phi h=h\) (existence).<br>
-    12. Si \(\Phi g=g\), alors \(\Phi\Phi g=\Phi g=g\), donc \(g=h\) (unicité). Remarque : \(\Phi0=0\), donc \(h=0\).<br>
+    <b>Question 2 : \(\Phi\circ\Phi\) est contractante</b><br>
+    4. Soient \(f\in E\) et \(t\in[0,1]\). On pose<br>
+    \[a(t)=\int_0^1\frac{ds}{1+s^2t^2}\]<br>
+    Alors \(|\Phi f(t)|\le\|f\|\,a(t)\) (inégalité triangulaire pour l'intégrale et \(|f|\le\|f\|\)).<br>
+    De plus \(a=\Phi(1)\in E\) : \(a\) est continue, on peut l'intégrer.<br>
+    5. Pour \(x\in[0,1]\), comme \(\frac1{1+t^2x^2}\le1\), puis par l'étape 4 :<br>
+    \[\begin{aligned}|\Phi(\Phi f)(x)|&\le\int_0^1\frac{|\Phi f(t)|}{1+t^2x^2}\,dt\\&\le\int_0^1|\Phi f(t)|\,dt\\&\le k\,\|f\|,\quad k=\int_0^1a(t)\,dt\end{aligned}\]<br>
+    \(k\) ne dépend ni de \(x\) ni de \(f\).<br>
+    6. <i>(ajout)</i> Pour \(u\in[0,1]\), \(\frac1{1+u}\le1-\frac u2\), car<br>
+    \[(1+u)\left(1-\frac u2\right)=1+\frac{u(1-u)}2\ge1\]<br>
+    7. Avec \(u=s^2t^2\) et la croissance de l'intégrale :<br>
+    \[\begin{aligned}k&\le1-\frac12\int_0^1\!\!\int_0^1s^2t^2\,ds\,dt\\&=1-\frac12\cdot\frac13\cdot\frac13=\frac{17}{18}\lt1\end{aligned}\]<br>
+    8. Par linéarité (étapes 5 et 7 appliquées à \(f-g\)) :<br>
+    \[\begin{aligned}\|\Phi\Phi f-\Phi\Phi g\|&=\|\Phi\Phi(f-g)\|\\&\le\tfrac{17}{18}\|f-g\|\end{aligned}\]<br>
+    Donc \(\Phi\circ\Phi\) est contractante.<br>
+    <b>Question 3 : \(\Phi\) a un unique point fixe</b><br>
+    9. \(E\) est complet et non vide.<br>
+    \(E=\mathcal C_b([0,1],\mathbb R)\), car une fonction continue sur un segment est bornée. Comme \(\mathbb R\) est complet, \(E\) est complet pour \(d_\infty\) (Prop. 33 (2) : complétude de \(\mathcal C_b(X,Y)\)).<br>
+    10. Point fixe de Picard (Thm 2) pour \(\Phi\circ\Phi\) : \(E\) complet non vide ✓, \(\Phi\circ\Phi:E\to E\) ✓, contractante ✓.<br>
+    Il existe un unique \(h\in E\) tel que \(\Phi\Phi h=h\).<br>
+    11. Existence. \(\Phi\Phi(\Phi h)=\Phi(\Phi\Phi h)=\Phi h\), donc \(\Phi h\) est point fixe de \(\Phi\circ\Phi\). Par unicité, \(\Phi h=h\).<br>
+    12. Unicité. Si \(\Phi g=g\), alors \(\Phi\Phi g=\Phi g=g\), donc \(g=h\).<br>
+    Remarque : \(\Phi0=0\), donc \(h=0\).<br>
     <br>
     <b>Autre méthode pour \(k\lt1\), en détail :</b><br>
     a. \(a(0)=1\) : \(a\) n'est <b>pas</b> strictement inférieure à \(1\) partout. Ce n'est pas gênant : \(k\) est l'<b>intégrale</b> de \(a\), pas son maximum.<br>
     b. \(\frac1{1+s^2t^2}\le1\), donc \(1-a\ge0\) sur \([0,1]\).<br>
-    c. \(a\) est continue : pour \(t,t'\in[0,1]\), \(\left|\frac1{1+s^2t^2}-\frac1{1+s^2t'^2}\right|\le2|t-t'|\) (même dénominateur, qui est \(\ge1\)), donc \(|a(t)-a(t')|\le2|t-t'|\).<br>
+    c. \(a\) est continue. Pour \(t,t'\in[0,1]\) (même dénominateur, qui est \(\ge1\)),<br>
+    \[\left|\frac1{1+s^2t^2}-\frac1{1+s^2t'^2}\right|\le2|t-t'|\]<br>
+    donc \(|a(t)-a(t')|\le2|t-t'|\).<br>
     d. \(a(1)=\int_0^1\frac{ds}{1+s^2}=\arctan1=\frac\pi4\), donc \(1-a(1)=1-\frac\pi4\gt0\).<br>
-    e. Par continuité, \(1-a\ge\frac{1-\pi/4}2\) sur un intervalle \([1-\eta,1]\) avec \(\eta\gt0\), donc \(\int_0^1(1-a)\ge\eta\,\frac{1-\pi/4}2\gt0\).<br>
+    e. Par continuité, \(1-a\ge\frac{1-\pi/4}2\) sur un intervalle \([1-\eta,1]\) avec \(\eta\gt0\). Donc<br>
+    \[\int_0^1(1-a)\ge\eta\,\frac{1-\pi/4}2\gt0\]<br>
     f. Donc \(k=1-\int_0^1(1-a(t))\,dt\lt1\).<br>
     <br>
     <b>Piège :</b> \(\frac1{1+s^2t^2}\lt1\) est faux si \(s=0\) ou \(t=0\) ; et une borne \(\lt1\) en chaque point ne donne pas à elle seule une constante \(k\lt1\).<br>
@@ -5605,13 +6263,20 @@
     <b>Arguments à écrire absolument :</b> la distance choisie ; \(\mathbb R^2\) complet ; \(F:\mathbb R^2\to\mathbb R^2\) ; accroissements finis ; rapport \(\frac23\lt1\).<br>
     <br>
     <b>Correction :</b><br>
-    1. On pose \(F(x)=\left(\frac13\sin(x_1-x_2),\ \frac13\cos(x_1+x_2)\right)\). Le système équivaut à \(F(x)=x\) (définition de \(F\)).<br>
-    2. On munit \(\mathbb R^2\) de \(d_1(x,y)=|x_1-y_1|+|x_2-y_2|\). \((\mathbb R^2,d_1)\) est complet et non vide (Prop. 32 : produit fini d'espaces complets).<br>
-    3. Pour tous réels \(a,b\) : \(|\sin a-\sin b|\le|a-b|\) et \(|\cos a-\cos b|\le|a-b|\) (inégalité des accroissements finis : dérivées bornées par \(1\) sur \(\mathbb R\)).<br>
-    4. Avec \(a=x_1-x_2\), \(b=y_1-y_2\) : \[|F_1(x)-F_1(y)|\le\tfrac13\,|(x_1-y_1)-(x_2-y_2)|\le\tfrac13\,d_1(x,y)\] (étape 3 puis inégalité triangulaire).<br>
-    5. Avec \(a=x_1+x_2\), \(b=y_1+y_2\) : \[|F_2(x)-F_2(y)|\le\tfrac13\,|(x_1-y_1)+(x_2-y_2)|\le\tfrac13\,d_1(x,y)\] (mêmes raisons).<br>
-    6. En additionnant : \(d_1(F(x),F(y))\le\frac23\,d_1(x,y)\) (définition de \(d_1\)).<br>
-    7. Point fixe de Picard (Thm 2) : espace complet non vide ✓, \(F:\mathbb R^2\to\mathbb R^2\) ✓, contractante de rapport \(\frac23\lt1\) ✓. \(F\) a un unique point fixe : le système a une unique solution.<br>
+    1. Le système équivaut à \(F(x)=x\), avec<br>
+    \[F(x)=\left(\tfrac13\sin(x_1-x_2),\ \tfrac13\cos(x_1+x_2)\right)\]<br>
+    2. On munit \(\mathbb R^2\) de \(d_1(x,y)=|x_1-y_1|+|x_2-y_2|\).<br>
+    \((\mathbb R^2,d_1)\) est complet et non vide (Prop. 32 : produit fini d'espaces complets).<br>
+    3. Pour tous réels \(a,b\) (inégalité des accroissements finis : dérivées bornées par \(1\) sur \(\mathbb R\)) :<br>
+    \[\begin{aligned}|\sin a-\sin b|&\le|a-b|\\|\cos a-\cos b|&\le|a-b|\end{aligned}\]<br>
+    4. Première composante, avec \(a=x_1-x_2\) et \(b=y_1-y_2\) (étape 3 puis inégalité triangulaire) :<br>
+    \[\begin{aligned}|F_1(x)-F_1(y)|&\le\tfrac13\,|(x_1-y_1)-(x_2-y_2)|\\&\le\tfrac13\,d_1(x,y)\end{aligned}\]<br>
+    5. Seconde composante, avec \(a=x_1+x_2\) et \(b=y_1+y_2\) (mêmes raisons) :<br>
+    \[\begin{aligned}|F_2(x)-F_2(y)|&\le\tfrac13\,|(x_1-y_1)+(x_2-y_2)|\\&\le\tfrac13\,d_1(x,y)\end{aligned}\]<br>
+    6. En additionnant (définition de \(d_1\)) :<br>
+    \[d_1(F(x),F(y))\le\tfrac23\,d_1(x,y)\]<br>
+    7. Point fixe de Picard (Thm 2) : espace complet non vide ✓, \(F:\mathbb R^2\to\mathbb R^2\) ✓, contractante de rapport \(\frac23\lt1\) ✓.<br>
+    \(F\) a un unique point fixe : le système a une unique solution.<br>
     <br>
     <b>Piège :</b> \(\frac13\) est la constante de <b>chaque composante</b> ; celle de \(F\) pour \(d_1\) est \(\frac23\). La constante dépend de la distance choisie.<br>
     <b>Coquilles / points d'attention :</b> l'inégalité de convexité (valable par morceaux seulement) n'est pas le bon outil : prendre les accroissements finis, valables sur tout \(\mathbb R\). Ne pas annoncer \(\frac13\) pour \(F\).
@@ -5634,12 +6299,20 @@
     <b>Arguments à écrire absolument :</b> \(y\) fixé quelconque ; \(F_y:\mathbb R^N\to\mathbb R^N\) contractante de rapport \(\frac12\) ; \(\mathbb R^N\) complet ; existence <b>et</b> unicité, donc bijectivité.<br>
     <br>
     <b>Correction :</b> (corrigé officiel absent de ce PC : solution vérifiée par Claude, à confirmer)<br>
-    1. Soit \(y\in\mathbb R^N\) fixé, et \(F_y:\mathbb R^N\to\mathbb R^N\), \(F_y(x)=y-\Phi(x)\) (indication de l'énoncé).<br>
-    2. Pour tout \(x\) : \(T(x)=y\iff x+\Phi(x)=y\iff x=F_y(x)\) (définitions de \(T\) et de \(F_y\)).<br>
-    3. Pour tous \(x,x'\) : \(\|F_y(x)-F_y(x')\|=\|\Phi(x)-\Phi(x')\|\le\frac12\|x-x'\|\) (hypothèse sur \(\Phi\)).<br>
-    4. \(\mathbb R^N\) est complet pour la distance euclidienne et non vide (\(\mathbb R\) est complet, donc \((\mathbb R^N,d_1)\) aussi, Prop. 32 : produit fini d'espaces complets ; et \(d_2\le d_1\le\sqrt N\,d_2\), avec \(d_1\) la distance somme et \(d_2\) la distance euclidienne : elles sont équivalentes au sens <b>Lipschitz</b>, donc elles ont les mêmes suites de Cauchy et les mêmes suites convergentes).<br>
-    5. Point fixe de Picard (Thm 2) : espace complet non vide ✓, \(F_y\) de \(\mathbb R^N\) dans lui-même ✓, contractante de rapport \(\frac12\lt1\) ✓. \(F_y\) a un unique point fixe.<br>
-    6. Donc, pour tout \(y\in\mathbb R^N\), l'équation \(T(x)=y\) a une unique solution (étape 2). Au moins une : \(T\) est surjective. Au plus une : \(T\) est injective. Donc \(T\) est bijective.<br>
+    1. Soit \(y\in\mathbb R^N\) fixé. On pose \(F_y:\mathbb R^N\to\mathbb R^N\), \(F_y(x)=y-\Phi(x)\) (indication de l'énoncé).<br>
+    2. Pour tout \(x\), par définition de \(T\) et de \(F_y\) :<br>
+    \[\begin{aligned}T(x)=y&\iff x+\Phi(x)=y\\&\iff x=F_y(x)\end{aligned}\]<br>
+    3. \(F_y\) est contractante. Pour tous \(x,x'\), par hypothèse sur \(\Phi\) :<br>
+    \[\begin{aligned}\|F_y(x)-F_y(x')\|&=\|\Phi(x)-\Phi(x')\|\\&\le\tfrac12\|x-x'\|\end{aligned}\]<br>
+    4. \(\mathbb R^N\) est non vide, et complet pour la distance euclidienne.<br>
+    En effet \(\mathbb R\) est complet, donc \((\mathbb R^N,d_1)\) aussi (Prop. 32 : produit fini d'espaces complets), avec \(d_1\) la distance somme.<br>
+    Avec \(d_2\) la distance euclidienne, \(d_2\le d_1\le\sqrt N\,d_2\). Ces distances sont équivalentes au sens <b>Lipschitz</b> : elles ont les mêmes suites de Cauchy et les mêmes suites convergentes.<br>
+    5. Point fixe de Picard (Thm 2) : espace complet non vide ✓, \(F_y\) de \(\mathbb R^N\) dans lui-même ✓, contractante de rapport \(\frac12\lt1\) ✓.<br>
+    \(F_y\) a un unique point fixe.<br>
+    6. Donc, pour tout \(y\in\mathbb R^N\), l'équation \(T(x)=y\) a une unique solution (étape 2).<br>
+    – Au moins une : \(T\) est surjective.<br>
+    – Au plus une : \(T\) est injective.<br>
+    Donc \(T\) est bijective.<br>
     <br>
     <b>Piège :</b> \(F_y\) n'est pas \(T^{-1}\). \(F_y\) est une fonction de \(x\) à \(y\) fixé ; \(T^{-1}(y)\) est son point fixe.<br>
     <b>Coquilles / points d'attention :</b> nommer le théorème du point fixe et vérifier la complétude ; conclure sur \(T\), pas sur \(F_y\). La continuité de \(T^{-1}\) est une autre question : le calcul sur \(F_y\) ne la donne pas.
@@ -5664,20 +6337,26 @@
     <b>Arguments à écrire absolument :</b> inégalité triangulaire par cas ; Cauchy donc stationnaire donc convergente ; le cas \(x_1\) dans \(g\) ; divergence par « pas de Cauchy ».<br>
     <br>
     <b>Correction :</b><br>
-    <b>Question 1</b><br>
-    1. \(d\ge0\), \(d\) est symétrique, et \(d(x_m,x_n)=0\iff m=n\), car \(d\gt1\) sinon (formule).<br>
-    2. Inégalité triangulaire \(d(x_m,x_n)\le d(x_m,x_p)+d(x_p,x_n)\) : immédiate si \(m=n\) (gauche nulle) ou si \(p\in\{m,n\}\) (égalité). Si \(m,n,p\) sont deux à deux distincts, la droite vaut \(2+\frac1m+\frac1n+\frac2p\ge1+\frac1m+\frac1n\) (calcul).<br>
-    3. Soit \((y_k)\) de Cauchy. Avec \(\varepsilon=1\), il existe \(N\) tel que \(d(y_p,y_q)\lt1\) pour \(p,q\ge N\) (Déf 21 : suite de Cauchy), donc \(y_p=y_q\).<br>
-    4. La suite est constante à partir du rang \(N\), donc converge dans \(X\) : \((X,d)\) est complet (Déf 22 : espace métrique complet).<br>
-    <b>Question 2</b><br>
-    5. Soient \(x=x_m\ne y=x_n\). Alors \(m+1\ne n+1\) et \[d(f(x),f(y))=1+\tfrac1{m+1}+\tfrac1{n+1}\lt1+\tfrac1m+\tfrac1n=d(x,y)\] (<b>stricte</b> décroissance de \(k\mapsto\frac1k\)).<br>
-    6. \(f(x_n)=x_{n+1}\ne x_n\) (les \(x_n\) sont distincts) : \(f\) n'a pas de point fixe.<br>
-    <b>Question 3</b><br>
+    <b>Question 1 : \((X,d)\) est un espace métrique complet</b><br>
+    1. \(d\ge0\) et \(d\) est symétrique (formule). De plus \(d(x_m,x_n)=0\iff m=n\), car \(d\gt1\) sinon.<br>
+    2. Inégalité triangulaire : \(d(x_m,x_n)\le d(x_m,x_p)+d(x_p,x_n)\).<br>
+    – Si \(m=n\), la gauche est nulle.<br>
+    – Si \(p\in\{m,n\}\), il y a égalité.<br>
+    – Si \(m,n,p\) sont deux à deux distincts, la droite vaut<br>
+    \[2+\frac1m+\frac1n+\frac2p\ge1+\frac1m+\frac1n\]<br>
+    3. Soit \((y_k)\) de Cauchy (Déf 21 : suite de Cauchy). Avec \(\varepsilon=1\), il existe \(N\) tel que \(d(y_p,y_q)\lt1\) pour \(p,q\ge N\). Donc \(y_p=y_q\).<br>
+    4. La suite est constante à partir du rang \(N\), donc elle converge dans \(X\) : \((X,d)\) est complet (Déf 22 : espace métrique complet).<br>
+    <b>Question 2 : \(f\) diminue les distances, sans point fixe</b><br>
+    5. Soient \(x=x_m\ne y=x_n\). Alors \(m+1\ne n+1\), et \(k\mapsto\frac1k\) est <b>strictement</b> décroissante :<br>
+    \[\begin{aligned}d(f(x),f(y))&=1+\tfrac1{m+1}+\tfrac1{n+1}\\&\lt1+\tfrac1m+\tfrac1n=d(x,y)\end{aligned}\]<br>
+    6. \(f(x_n)=x_{n+1}\ne x_n\), car les \(x_n\) sont distincts : \(f\) n'a pas de point fixe.<br>
+    <b>Question 3 : un point fixe, mais des itérées qui divergent</b><br>
     7. On pose \(g(x_1)=x_1\) et \(g(x_n)=x_{n+1}\) pour \(n\ge2\). Alors \(a=x_1\) est un point fixe.<br>
     8. Si \(m,n\ge2\) sont distincts : même calcul qu'à l'étape 5.<br>
-    9. Si \(m=1\) et \(n\ge2\) : \(d(g(x_1),g(x_n))=2+\frac1{n+1}\lt2+\frac1n=d(x_1,x_n)\) (\(n+1\ne1\)).<br>
+    9. Si \(m=1\) et \(n\ge2\) (\(n+1\ne1\)) :<br>
+    \[\begin{aligned}d(g(x_1),g(x_n))&=2+\tfrac1{n+1}\\&\lt2+\tfrac1n=d(x_1,x_n)\end{aligned}\]<br>
     10. Si \(x=x_n\) avec \(n\ge2\) : \(g^k(x_n)=x_{n+k}\) (récurrence : les indices restent \(\ge2\)).<br>
-    11. Deux termes consécutifs sont à distance \(\gt1\) (étape 1) : la suite n'est pas de Cauchy, donc elle diverge (Prop. 28 : toute suite convergente est de Cauchy).<br>
+    11. Deux termes consécutifs sont à distance \(\gt1\) (étape 1). La suite n'est donc pas de Cauchy, et elle diverge (Prop. 28 : toute suite convergente est de Cauchy).<br>
     <br>
     <b>Piège :</b> \(d(f(x),f(y))\lt d(x,y)\) n'est pas « contractante » : le rapport tend vers \(1\) quand \(m,n\to+\infty\), le théorème de Picard (Thm 2) ne s'applique pas.<br>
     <b>Coquilles / points d'attention :</b> nommer une suite quelconque \((y_k)\), pas \((x_p)\), et conclure la complétude ; \(x_{p+1}=x_p\) est déjà la contradiction ; traiter \(x_1\) à part ; diverger se montre par « pas de Cauchy ».
@@ -5702,18 +6381,26 @@
     <b>Arguments à écrire absolument :</b> ouverts ; denses ; famille dénombrable ; \(X\) complet ; \(X\ne\emptyset\).<br>
     <br>
     <b>Correction :</b><br>
-    <b>Question 1 : non.</b><br>
-    1. Dans \(\mathbb R\), pour \(q\in\mathbb Q\), \(O_q=\mathbb R\setminus\{q\}\) est ouvert (rappel) et dense, car \(q=\lim(q+\frac1n)\) avec \(q+\frac1n\in O_q\).<br>
-    2. \(\mathbb Q\) est dénombrable et \(\bigcap_{q\in\mathbb Q}O_q=\mathbb R\setminus\mathbb Q\). Cet ensemble n'est pas vide : il contient \(\sqrt2\). Il n'est pas ouvert : tout intervalle ouvert centré en \(\sqrt2\) contient un rationnel (densité de \(\mathbb Q\)), donc n'est pas inclus dans \(\mathbb R\setminus\mathbb Q\).<br>
-    <b>Question 2</b><br>
-    3. Supposons \(\mathbb R=\{x_n:n\in\mathbb N\}\). Les \(O_n=\mathbb R\setminus\{x_n\}\) sont ouverts (rappel) et denses (\(x_n=\lim_k(x_n+\frac1k)\), comme à l'étape 1).<br>
-    4. \(\mathbb R\) est complet, la famille est dénombrable : \(\bigcap_nO_n\) est dense dans \(\mathbb R\) (Thm 3 : théorème de Baire).<br>
+    <b>Question 1 : non</b><br>
+    1. Dans \(\mathbb R\), pour \(q\in\mathbb Q\), on pose \(O_q=\mathbb R\setminus\{q\}\).<br>
+    \(O_q\) est ouvert (rappel).<br>
+    \(O_q\) est dense, car \(q=\lim(q+\frac1n)\) avec \(q+\frac1n\in O_q\).<br>
+    2. \(\mathbb Q\) est dénombrable et \(\bigcap_{q\in\mathbb Q}O_q=\mathbb R\setminus\mathbb Q\).<br>
+    Cet ensemble n'est pas vide : il contient \(\sqrt2\).<br>
+    Il n'est pas ouvert : tout intervalle ouvert centré en \(\sqrt2\) contient un rationnel (densité de \(\mathbb Q\)), donc n'est pas inclus dans \(\mathbb R\setminus\mathbb Q\).<br>
+    <b>Question 2 : \(\mathbb R\) n'est pas dénombrable</b><br>
+    3. Supposons \(\mathbb R=\{x_n:n\in\mathbb N\}\). Les \(O_n=\mathbb R\setminus\{x_n\}\) sont ouverts (rappel) et denses : \(x_n=\lim_k(x_n+\frac1k)\), comme à l'étape 1.<br>
+    4. \(\mathbb R\) est complet et la famille est dénombrable, donc \(\bigcap_nO_n\) est dense dans \(\mathbb R\) (Thm 3 : théorème de Baire).<br>
     5. Or \(\bigcap_nO_n=\emptyset\), qui n'est pas dense dans \(\mathbb R\ne\emptyset\). Contradiction.<br>
-    <b>Question 3</b><br>
+    <b>Question 3 : un complet dénombrable non vide a un point isolé</b><br>
     6. Soit \(X=\{x_n:n\in\mathbb N\}\) complet non vide (répétitions permises si \(X\) est fini). Supposons qu'il n'ait aucun point isolé.<br>
     7. \(O_n=X\setminus\{x_n\}\) est ouvert (rappel : un singleton est fermé).<br>
-    8. \(O_n\) est dense : tout point autre que \(x_n\) est déjà dans \(O_n\) ; et \(x_n\) n'est pas isolé, donc tout voisinage de \(x_n\) contient un point différent de \(x_n\), c'est-à-dire un point de \(O_n\) (Déf : point isolé). Donc \(\overline{O_n}=X\).<br>
-    9. \(X\) complet, famille dénombrable d'ouverts denses : \(\bigcap_nO_n\) est dense (Thm 3), donc non vide car \(X\ne\emptyset\). Or \(\bigcap_nO_n=\emptyset\). Contradiction : \(X\) a un point isolé.<br>
+    8. \(O_n\) est dense.<br>
+    Tout point autre que \(x_n\) est déjà dans \(O_n\).<br>
+    Et \(x_n\) n'est pas isolé : tout voisinage de \(x_n\) contient un point différent de \(x_n\), c'est-à-dire un point de \(O_n\) (Déf : point isolé).<br>
+    Donc \(\overline{O_n}=X\).<br>
+    9. \(X\) est complet et les \(O_n\) forment une famille dénombrable d'ouverts denses : \(\bigcap_nO_n\) est dense (Thm 3), donc non vide car \(X\ne\emptyset\).<br>
+    Or \(\bigcap_nO_n=\emptyset\). Contradiction : \(X\) a un point isolé.<br>
     <br>
     <b>Piège :</b> \(X\setminus\{x\}\) est <b>toujours</b> ouvert ; il est dense <b>si et seulement si</b> \(x\) n'est pas isolé.<br>
     <b>Coquilles / points d'attention :</b> la question 1 demande « ouverte », pas « dense », et \(\emptyset\) est ouvert ; l'intersection doit porter sur un ensemble dénombrable (\(\mathbb Q\), pas \(\mathbb R\)) ; \(x\) est isolé s'il <b>existe</b> un voisinage \(V\) de \(x\) égal à \(\{x\}\), et non « pour tout voisinage » ; préciser \(X\ne\emptyset\).

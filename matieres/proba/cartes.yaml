@@ -2022,22 +2022,30 @@
     <b>Idée clé :</b> loi de \(g(X)\) par la fonction de répartition : \(\{A\le t\}=\{X\ge e^{-t}\}\), puis on intègre la densité. Pour la question 4, le discriminant ramène tout à un événement sur \(A\) seul.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    <i>1.</i> \(\mathbb P(X\in]0,1])=\int_0^1f_X(x)\,dx\) (Déf. 2.13 : loi à densité, \(\mathbb P(]a,b])=\int_a^bf\)), et \(f_X(x)=3x^2\) sur \([0,1]\) :<br>
+    <b>Question 1 : \(\mathbb P(X\in]0,1])\)</b><br>
+    On a \(\mathbb P(X\in]0,1])=\int_0^1f_X(x)\,dx\) (Déf. 2.13 : loi à densité, \(\mathbb P(]a,b])=\int_a^bf\)), et \(f_X(x)=3x^2\) sur \([0,1]\). Donc<br>
     \[\mathbb P(X\in]0,1])=\int_0^13x^2\,dx=\big[x^3\big]_0^1=1.\]<br>
-    <i>2.</i> Par la question 1, avec probabilité 1, \(0\lt X\le1\). Sur cet événement, \(\log X\) est défini (\(X\gt 0\)) et \(\log X\le0\) (\(X\le1\), \(\log\) croissante, \(\log1=0\)) : avec probabilité 1, \(A=-\log X\) est bien définie et \(A\ge0\).<br>
-    <i>3.</i><br>
+    <b>Question 2 : \(A\) est bien définie et positive</b><br>
+    Par la question 1, avec probabilité 1, \(0\lt X\le1\). Sur cet événement :<br>
+    – \(\log X\) est défini, car \(X\gt 0\) ;<br>
+    – \(\log X\le0\), car \(X\le1\), \(\log\) est croissante et \(\log1=0\).<br>
+    <br>
+    Donc, avec probabilité 1, \(A=-\log X\) est bien définie et \(A\ge0\).<br>
+    <b>Question 3 : loi de \(A\)</b><br>
     3a. Pour \(t\lt 0\) : \(F_A(t)=\mathbb P(A\le t)=0\) (Déf. 3.6 ; \(A\ge0\) p.s. par la question 2).<br>
-    3b. Pour \(t\ge0\) <i>(ajout : le corrigé écrit \(t\gt 0\) ; \(t=0\) se traite pareil)</i> : \(-\log X\le t\iff\log X\ge-t\iff X\ge e^{-t}\) (\(\exp\) croissante), donc \(\{A\le t\}=\{X\ge e^{-t}\}\), avec \(e^{-t}\in]0,1]\).<br>
-    3c. Donc (Déf. 2.13, et \(\mathbb P(X=e^{-t})=0\) par la Prop. 2.15)<br>
-    \[F_A(t)=\mathbb P(X\ge e^{-t})=\int_{e^{-t}}^13x^2\,dx=\big[x^3\big]_{e^{-t}}^1=1-e^{-3t}.\]<br>
-    3d. On reconnaît la fonction de répartition d'une loi exponentielle de paramètre \(\lambda=3\) ; la fonction de répartition caractérise la loi (Thm 3.13) : \(A\sim\mathcal E(3)\).<br>
-    <i>4.</i><br>
-    4a. \(P\) est un polynôme de degré 2 (coefficient de \(t^2\) égal à 1) : il n'a aucune racine réelle si et seulement si son discriminant est \(\lt 0\).<br>
-    \[\Delta=(3A)^2-4(2A^2+4)=9A^2-8A^2-16=A^2-16.\]<br>
-    4b. \(\Delta\lt 0\iff A^2\lt 16\iff A\in]-4,4[\).<br>
-    4c. \(A\ge0\) avec probabilité 1 (question 2) et \(A\) a une densité, donc \(\mathbb P(A=4)=0\) (Prop. 2.15) :<br>
-    \[\mathbb P(A\in]-4,4[)=\mathbb P(A\le4)=F_A(4)=1-e^{-12}\]<br>
-    (Déf. 3.6 ; question 3).<br>
+    3b. Pour \(t\ge0\), comme \(\exp\) est croissante,<br>
+    \[\begin{aligned}-\log X\le t&\iff\log X\ge-t\\&\iff X\ge e^{-t}\end{aligned}\]<br>
+    Donc \(\{A\le t\}=\{X\ge e^{-t}\}\), avec \(e^{-t}\in]0,1]\).<br>
+    <i>(ajout : le corrigé écrit \(t\gt 0\) ; \(t=0\) se traite pareil)</i><br>
+    3c. Ainsi (Déf. 2.13, et \(\mathbb P(X=e^{-t})=0\) par la Prop. 2.15)<br>
+    \[\begin{aligned}F_A(t)&=\mathbb P(X\ge e^{-t})\\&=\int_{e^{-t}}^13x^2\,dx\\&=\big[x^3\big]_{e^{-t}}^1=1-e^{-3t}\end{aligned}\]<br>
+    3d. On reconnaît la fonction de répartition d'une loi exponentielle de paramètre \(\lambda=3\). Or la fonction de répartition caractérise la loi (Thm 3.13). Donc \(A\sim\mathcal E(3)\).<br>
+    <b>Question 4 : probabilité que \(P\) n'ait pas de racine réelle</b><br>
+    4a. \(P\) est un polynôme de degré 2 (coefficient de \(t^2\) égal à 1). Il n'a aucune racine réelle si et seulement si son discriminant est \(\lt 0\). Or<br>
+    \[\begin{aligned}\Delta&=(3A)^2-4(2A^2+4)\\&=9A^2-8A^2-16=A^2-16\end{aligned}\]<br>
+    4b. Donc \(\Delta\lt 0\iff A^2\lt 16\), c'est-à-dire \(A\in]-4,4[\).<br>
+    4c. \(A\ge0\) avec probabilité 1 (question 2), et \(A\) a une densité, donc \(\mathbb P(A=4)=0\) (Prop. 2.15). Ainsi (Déf. 3.6 ; question 3)<br>
+    \[\begin{aligned}\mathbb P(A\in]-4,4[)&=\mathbb P(A\le4)\\&=F_A(4)=1-e^{-12}\end{aligned}\]<br>
     <br>
     <b>Piège :</b> ne pas oublier \(X=0\) (probabilité nulle, mais à dire) ; \(9A^2-8A^2=A^2\), pas \(-5A^2\) ; écrire le calcul de \(F_A\) avant d'annoncer « exponentielle de paramètre 3 » ; la question 4 va jusqu'au nombre \(1-e^{-12}\).
   source: 'Énoncé : proba/annales/partiel-2024-25.pdf p.1 (Ex 2). Corrigé officiel : proba/annales/partiel-2024-25-corrige.pdf p.1. Erreurs de la séance du 2026-11-07.'
@@ -2091,20 +2099,27 @@
     <b>Idée clé :</b> formule de transfert \(\mathbb E[g(X)]=\sum_kg(k)\mathbb P(X=k)\) ; pour \(\mathbb E(X)\), \(k/k!=1/(k-1)!\) puis série de \(e^\lambda\) ; pour \(\varphi_X\), \(e^{itk}\lambda^k=(\lambda e^{it})^k\) puis série de \(e^z\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel pour cet exercice : vérifiée par Claude, à confirmer)<br>
-    <i>1.</i> \(\mathbb P(X=k)=e^{-\lambda}\dfrac{\lambda^k}{k!}\) pour tout \(k\in\mathbb N\) (Déf. 2.6 : loi de Poisson).<br>
-    <i>2. Moments.</i><br>
-    2a. \(X\ge0\), donc pour \(p\in\mathbb N^*\), \(\mathbb E[|X|^p]=\mathbb E[X^p]=\sum_{k\ge0}k^pe^{-\lambda}\frac{\lambda^k}{k!}\in[0,+\infty]\) (Prop. 2.12 : formule de transfert, cas \(\psi\ge0\)). Il faut montrer que cette série à termes positifs converge (Déf. 3.14 : moment d'ordre \(p\)).<br>
-    2b. Pour \(k\ge1\), \(a_k=\frac{k^p\lambda^k}{k!}\gt 0\) et<br>
-    \[\frac{a_{k+1}}{a_k}=\Big(\frac{k+1}k\Big)^p\frac\lambda{k+1}\xrightarrow[k\to+\infty]{}1\cdot0=0\lt 1.\]<br>
-    2c. Règle de d'Alembert (série à termes positifs, rapport de limite \(\lt 1\)) : la série converge, \(\mathbb E[X^p]\lt +\infty\) pour tout \(p\) : \(X\) a des moments de tout ordre (Déf. 3.14).<br>
-    <i>Espérance.</i><br>
-    2d. \(\mathbb E(X)=\sum_kk\,e^{-\lambda}\frac{\lambda^k}{k!}\) (Prop. 2.12). Le terme \(k=0\) est nul ; pour \(k\ge1\), \(\frac k{k!}=\frac1{(k-1)!}\). On sort \(\lambda\) et on pose \(j=k-1\) :<br>
-    \[\mathbb E(X)=e^{-\lambda}\sum_{k\ge1}\frac{\lambda^k}{(k-1)!}=\lambda e^{-\lambda}\sum_{j\ge0}\frac{\lambda^j}{j!}=\lambda e^{-\lambda}e^\lambda=\lambda\]<br>
-    (série exponentielle).<br>
-    <i>3.</i><br>
-    3a. \(\varphi_X(t)=\mathbb E[e^{itX}]\) (Déf. 3.25). Par transfert (Prop. 2.12, cas \(\mathbb E[|\psi(X)|]\lt +\infty\) : ✓ car \(|e^{itk}|=1\), appliqué aux parties réelle et imaginaire), puis \(e^{itk}\lambda^k=(\lambda e^{it})^k\) :<br>
-    \[\varphi_X(t)=\sum_{k\ge0}e^{itk}e^{-\lambda}\frac{\lambda^k}{k!}=e^{-\lambda}\sum_{k\ge0}\frac{(\lambda e^{it})^k}{k!}.\]<br>
-    3b. \(\sum_{k\ge0}\frac{z^k}{k!}=e^z\) pour tout \(z\in\mathbb C\) (série exponentielle complexe) ; avec \(z=\lambda e^{it}\) : \(\varphi_X(t)=e^{-\lambda}e^{\lambda e^{it}}=e^{\lambda(e^{it}-1)}\) (comme dans le poly : Prop. : fonction caractéristique de la loi de Poisson).<br>
+    <b>Question 1 : loi de \(X\)</b><br>
+    Pour tout \(k\in\mathbb N\) (Déf. 2.6 : loi de Poisson),<br>
+    \[\mathbb P(X=k)=e^{-\lambda}\dfrac{\lambda^k}{k!}\]<br>
+    <b>Question 2 : moments et espérance</b><br>
+    2a. Soit \(p\in\mathbb N^*\). Comme \(X\ge0\), par la formule de transfert (Prop. 2.12 : cas \(\psi\ge0\)),<br>
+    \[\begin{aligned}\mathbb E[|X|^p]&=\mathbb E[X^p]\\&=\sum_{k\ge0}k^pe^{-\lambda}\frac{\lambda^k}{k!}\in[0,+\infty]\end{aligned}\]<br>
+    Il faut montrer que cette série à termes positifs converge (Déf. 3.14 : moment d'ordre \(p\)).<br>
+    2b. On pose, pour \(k\ge1\), \(a_k=\frac{k^p\lambda^k}{k!}\gt 0\). Alors<br>
+    \[\frac{a_{k+1}}{a_k}=\Big(\frac{k+1}k\Big)^p\frac\lambda{k+1}\to1\cdot0=0\lt 1\]<br>
+    2c. Par la règle de d'Alembert (série à termes positifs, rapport de limite \(\lt 1\)), la série converge : \(\mathbb E[X^p]\lt +\infty\) pour tout \(p\).<br>
+    Donc \(X\) a des moments de tout ordre (Déf. 3.14).<br>
+    2d. Espérance. On a \(\mathbb E(X)=\sum_kk\,e^{-\lambda}\frac{\lambda^k}{k!}\) (Prop. 2.12). Le terme \(k=0\) est nul et, pour \(k\ge1\), \(\frac k{k!}=\frac1{(k-1)!}\).<br>
+    On sort \(\lambda\), on pose \(j=k-1\) et on reconnaît la série exponentielle :<br>
+    \[\begin{aligned}\mathbb E(X)&=e^{-\lambda}\sum_{k\ge1}\frac{\lambda^k}{(k-1)!}\\ &=\lambda e^{-\lambda}\sum_{j\ge0}\frac{\lambda^j}{j!}\\ &=\lambda e^{-\lambda}e^\lambda\\ &=\lambda\end{aligned}\]<br>
+    <b>Question 3 : fonction caractéristique</b><br>
+    3a. Par définition \(\varphi_X(t)=\mathbb E[e^{itX}]\) (Déf. 3.25).<br>
+    On applique la formule de transfert (Prop. 2.12, cas \(\mathbb E[|\psi(X)|]\lt +\infty\) : ✓ car \(|e^{itk}|=1\)) aux parties réelle et imaginaire. Comme \(e^{itk}\lambda^k=(\lambda e^{it})^k\),<br>
+    \[\begin{aligned}\varphi_X(t)&=\sum_{k\ge0}e^{itk}e^{-\lambda}\frac{\lambda^k}{k!}\\&=e^{-\lambda}\sum_{k\ge0}\frac{(\lambda e^{it})^k}{k!}\end{aligned}\]<br>
+    3b. Or \(\sum_{k\ge0}\frac{z^k}{k!}=e^z\) pour tout \(z\in\mathbb C\) (série exponentielle complexe). Avec \(z=\lambda e^{it}\),<br>
+    \[\varphi_X(t)=e^{-\lambda}e^{\lambda e^{it}}=e^{\lambda(e^{it}-1)}\]<br>
+    (comme dans le poly : Prop. : fonction caractéristique de la loi de Poisson).<br>
     <br>
     <b>Piège :</b> le moment d'ordre \(p\) est \(\sum k^p\,\mathbb P(X=k)\) (la variable \(k\) est élevée à la puissance \(p\), pas \(x^k\)) ; ne pas oublier que le terme \(k=0\) est nul avant de simplifier \(k/k!\) (la simplification n'est valable que pour \(k\ge1\), d'où le changement d'indice). La définition \(\varphi_X(t)=\mathbb E[e^{itX}]\) et le résultat \(e^{\lambda(e^{it}-1)}\) sont à connaître (carte de cours : Prop. fonction caractéristique de la loi de Poisson).
   source: 'Énoncé : proba/annales/partiel-2024-25.pdf p.1 (Ex 1). Pas de corrigé officiel pour cet exercice (le corrigé proba/annales/partiel-2024-25-corrige.pdf p.1 commence à l''exercice 2) : solution vérifiée par Claude, à confirmer ; le résultat de la question 3 coïncide avec le poly (proba/cours/poly-probabilites-5.pdf p.36). Erreurs de la séance du 2026-11-04.'
@@ -2127,26 +2142,45 @@
     <b>Idée clé :</b> \(\omega\in\limsup A_i\iff\) pour tout \(i\), il existe \(j\ge i\) avec \(\omega\in A_j\) (« infiniment souvent » = \(\bigcap\bigcup\)) ; Fatou vient de la continuité décroissante de \(B_k=\bigcup_{j\ge k}A_j\).<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    <i>1.</i> \(\omega\) n'appartient qu'à un nombre fini de \(A_i\) si et seulement si, à partir d'un certain rang \(i\), \(\omega\) n'appartient plus à aucun des \(A_j\), \(j\ge i\). En niant : \(\omega\in\limsup A_i\iff\) pour tout \(i\ge1\), il existe \(j\ge i\) avec \(\omega\in A_j\) \(\iff\omega\in\bigcap_{i\ge1}\bigcup_{j\ge i}A_j\) (\(\forall\to\bigcap\), \(\exists\to\bigcup\)).<br>
-    <i>2.</i> Règles de Boole (De Morgan : le complémentaire échange \(\bigcap\) et \(\bigcup\)), appliquées deux fois :<br>
-    \[\Big(\bigcap_{i\ge1}\bigcup_{j\ge i}A_j\Big)^c=\bigcup_{i\ge1}\Big(\bigcup_{j\ge i}A_j\Big)^c=\bigcup_{i\ge1}\bigcap_{j\ge i}A_j^c=\liminf A_i^c.\]<br>
-    <i>3.1</i> Par la définition (question 1), et parce que pour tout \(i\) les indices \(\ge i\) contiennent des pairs et des impairs <i>(ajout)</i> :<br>
-    \[\limsup A_i=\bigcap_{i\ge1}\Big(\bigcup_{2j\ge i}A_{2j}\Big)\cup\Big(\bigcup_{2j+1\ge i}A_{2j+1}\Big)=\bigcap_{i\ge1}(F\cup G)=F\cup G.\]<br>
-    <i>3.2</i> \(a_i=\frac{(-1)^i}i\) : \(a_{2i+1}\lt 0\lt a_{2i}\) et \(a_{2i}\to0\). Double inclusion pour \(\limsup A_i=]-\infty,0]\) :<br>
-    – \(\subset\) : soit \(x\in\limsup A_i\), donc dans une infinité de \(A_i\) (définition). Si \(x\gt 0\) : \(x\notin A_{2i+1}\) pour tout \(i\) (car \(a_{2i+1}\lt 0\lt x\)), et comme \(a_{2i}\to0\lt x\), il existe \(i_0\) tel que \(x\notin A_{2i}\) pour \(i\ge i_0\) (définition de la limite) : \(x\) n'est que dans un nombre fini de \(A_i\), contradiction. Donc \(x\le0\).<br>
-    – \(\supset\) : si \(x\le0\), alors \(x\lt a_{2i}\), donc \(x\in A_{2i}\) pour tout \(i\ge1\) : une infinité de \(A_i\), \(x\in\limsup A_i\).<br>
-    <i>3.3</i> « De manière similaire » (corrigé) ; détail <i>(ajout)</i>, avec \(x\in A_i\iff x\ge a_i\), pour \(\limsup A_i=[0,+\infty[\) :<br>
-    – \(\supset\) : si \(x\ge0\), \(x\gt a_{2i+1}\) pour tout \(i\), donc \(x\) est dans une infinité de \(A_i\).<br>
-    – \(\subset\) : si \(x\lt 0\), pour \(i\) pair \(a_i=\frac1i\gt 0\gt x\), donc \(x\notin A_i\) ; pour \(i\) impair, \(x\ge-\frac1i\iff|x|\le\frac1i\iff i\le\frac1{|x|}\) : un nombre fini d'indices. Donc \(x\notin\limsup A_i\).<br>
-    <i>4.</i><br>
-    4a. \(B_k:=\bigcup_{j\ge k}A_j\) est décroissante pour l'inclusion (on réunit moins d'ensembles quand \(k\) grandit), et \(\bigcap_kB_k=\limsup A_i\) (question 1).<br>
-    4b. Continuité décroissante (Déf. 1.1 (iii), forme « continuité décroissante » ; hypothèse : \((B_k)\) décroissante ✓) : \(\lim_k\mathbb P(B_k)=\mathbb P(\bigcap_kB_k)=\mathbb P(\limsup A_i)\).<br>
-    4c. Pour \(j\ge k\), \(A_j\subset B_k\), donc \(\mathbb P(A_j)\le\mathbb P(B_k)\) (Prop. : monotonie de la probabilité), puis \(\sup_{j\ge k}\mathbb P(A_j)\le\mathbb P(B_k)\) (\(\mathbb P(B_k)\) majorant).<br>
-    4d. <i>(ajout)</i> \(k\mapsto\sup_{j\ge k}\mathbb P(A_j)\) décroît (sup sur moins d'indices) et est minorée par 0, donc converge ; l'inégalité large de 4c passe à la limite, et avec 4b : \(\lim_k\sup_{j\ge k}\mathbb P(A_j)\le\mathbb P(\limsup A_i)\).<br>
-    4e. Égalité : \(A_k=A\) pour tout \(k\) (les deux membres valent \(\mathbb P(A)\)).<br>
-    4f. Inégalité stricte : soit \(A\) avec \(0\lt \mathbb P(A)\lt 1\) (existe : \(A=\{X=1\}\), \(X\sim\mathcal B(\frac12)\)) ; \(A_{2i}=A\), \(A_{2i+1}=A^c\). Par 3.1, \(\limsup A_i=A\cup A^c=\Omega\), donc<br>
-    \[\lim_k\sup_{i\ge k}\mathbb P(A_i)=\max\{\mathbb P(A),1-\mathbb P(A)\}\lt 1=\mathbb P(\Omega)=\mathbb P(\limsup A_i).\]<br>
-    <b>Autre exemple (aussi dans le corrigé) :</b> \(A_i=\{X_i=1\}\), \(X_i\) i.i.d. \(\mathcal B(\frac12)\) : le membre de gauche vaut \(\frac12\), et \(\mathbb P(\limsup A_i)=1\) (Prop. 5.2 : Borel-Cantelli, 2ᵉ partie ; hypothèses : \(A_i\) indépendants ✓, \(\sum\mathbb P(A_i)=+\infty\) ✓).<br>
+    <b>Question 1 : \(\limsup A_i=\bigcap_{i\ge1}\bigcup_{j\ge i}A_j\)</b><br>
+    \(\omega\) n'appartient qu'à un nombre fini de \(A_i\) si et seulement si, à partir d'un certain rang \(i\), \(\omega\) n'appartient plus à aucun des \(A_j\), \(j\ge i\).<br>
+    En niant (\(\forall\to\bigcap\), \(\exists\to\bigcup\)) :<br>
+    \[\begin{aligned}&\omega\in\limsup A_i\\&\iff\text{pour tout }i\ge1,\text{ il existe }j\ge i\\&\qquad\text{ avec }\omega\in A_j\\&\iff\omega\in\bigcap_{i\ge1}\bigcup_{j\ge i}A_j\end{aligned}\]<br>
+    <b>Question 2 : \((\limsup A_i)^c=\liminf A_i^c\)</b><br>
+    On applique deux fois les règles de Boole (De Morgan : le complémentaire échange \(\bigcap\) et \(\bigcup\)) :<br>
+    \[\begin{aligned}\Big(\bigcap_{i\ge1}\bigcup_{j\ge i}A_j\Big)^c&=\bigcup_{i\ge1}\Big(\bigcup_{j\ge i}A_j\Big)^c\\&=\bigcup_{i\ge1}\bigcap_{j\ge i}A_j^c\\&=\liminf A_i^c\end{aligned}\]<br>
+    <b>Question 3.1 : \(A_i=F\) ou \(G\)</b><br>
+    Pour tout \(i\), les indices \(\ge i\) contiennent des pairs et des impairs <i>(ajout)</i>. Par la définition (question 1),<br>
+    \[\begin{aligned}\limsup A_i&=\bigcap_{i\ge1}\Big(\bigcup_{2j\ge i}A_{2j}\Big)\cup\Big(\bigcup_{2j+1\ge i}A_{2j+1}\Big)\\&=\bigcap_{i\ge1}(F\cup G)=F\cup G\end{aligned}\]<br>
+    <b>Question 3.2 : \(\limsup A_i=]-\infty,0]\)</b><br>
+    Ici \(a_i=\frac{(-1)^i}i\), donc \(a_{2i+1}\lt 0\lt a_{2i}\) et \(a_{2i}\to0\). On procède par double inclusion.<br>
+    (⊂) Soit \(x\in\limsup A_i\), donc \(x\) est dans une infinité de \(A_i\) (définition). Supposons \(x\gt 0\).<br>
+    – \(x\notin A_{2i+1}\) pour tout \(i\), car \(a_{2i+1}\lt 0\lt x\).<br>
+    – Comme \(a_{2i}\to0\lt x\), il existe \(i_0\) tel que \(x\notin A_{2i}\) pour \(i\ge i_0\) (définition de la limite).<br>
+    Alors \(x\) n'est que dans un nombre fini de \(A_i\) : contradiction. Donc \(x\le0\).<br>
+    (⊃) Si \(x\le0\), alors \(x\lt a_{2i}\), donc \(x\in A_{2i}\) pour tout \(i\ge1\). Ainsi \(x\) est dans une infinité de \(A_i\) : \(x\in\limsup A_i\).<br>
+    <b>Question 3.3 : \(\limsup A_i=[0,+\infty[\)</b><br>
+    « De manière similaire » (corrigé) ; détail <i>(ajout)</i>. Ici \(x\in A_i\iff x\ge a_i\).<br>
+    (⊃) Si \(x\ge0\), \(x\gt a_{2i+1}\) pour tout \(i\), donc \(x\) est dans une infinité de \(A_i\).<br>
+    (⊂) Soit \(x\lt 0\).<br>
+    – Pour \(i\) pair, \(a_i=\frac1i\gt 0\gt x\), donc \(x\notin A_i\).<br>
+    – Pour \(i\) impair, \(x\ge-\frac1i\iff|x|\le\frac1i\iff i\le\frac1{|x|}\) : un nombre fini d'indices.<br>
+    Donc \(x\notin\limsup A_i\).<br>
+    <b>Question 4 : inégalité de Fatou et exemples</b><br>
+    4a. On pose \(B_k:=\bigcup_{j\ge k}A_j\). Cette suite est décroissante pour l'inclusion (on réunit moins d'ensembles quand \(k\) grandit), et \(\bigcap_kB_k=\limsup A_i\) (question 1).<br>
+    4b. Continuité décroissante (Déf. 1.1 (iii), forme « continuité décroissante » ; hypothèse : \((B_k)\) décroissante ✓) :<br>
+    \[\begin{aligned}\lim_k\mathbb P(B_k)&=\mathbb P\Big(\bigcap_kB_k\Big)\\&=\mathbb P(\limsup A_i)\end{aligned}\]<br>
+    4c. Pour \(j\ge k\), \(A_j\subset B_k\), donc \(\mathbb P(A_j)\le\mathbb P(B_k)\) (Prop. : monotonie de la probabilité). \(\mathbb P(B_k)\) est donc un majorant :<br>
+    \[\sup_{j\ge k}\mathbb P(A_j)\le\mathbb P(B_k)\]<br>
+    4d. \(k\mapsto\sup_{j\ge k}\mathbb P(A_j)\) décroît (sup sur moins d'indices) et est minorée par 0, donc converge <i>(ajout)</i>. L'inégalité large de 4c passe à la limite, et avec 4b :<br>
+    \[\lim_k\sup_{j\ge k}\mathbb P(A_j)\le\mathbb P(\limsup A_i)\]<br>
+    4e. Exemple d'égalité : \(A_k=A\) pour tout \(k\) (les deux membres valent \(\mathbb P(A)\)).<br>
+    4f. Exemple d'inégalité stricte. Soit \(A\) avec \(0\lt \mathbb P(A)\lt 1\) (existe : \(A=\{X=1\}\), \(X\sim\mathcal B(\frac12)\)). On pose \(A_{2i}=A\) et \(A_{2i+1}=A^c\). Par 3.1, \(\limsup A_i=A\cup A^c=\Omega\), donc<br>
+    \[\begin{aligned}\lim_k\sup_{i\ge k}\mathbb P(A_i)&=\max\{\mathbb P(A),1-\mathbb P(A)\}\\&\lt 1=\mathbb P(\Omega)=\mathbb P(\limsup A_i)\end{aligned}\]<br>
+    <b>Autre exemple (aussi dans le corrigé) :</b><br>
+    On prend \(A_i=\{X_i=1\}\), avec \(X_i\) i.i.d. \(\mathcal B(\frac12)\).<br>
+    – Le membre de gauche vaut \(\frac12\).<br>
+    – \(\mathbb P(\limsup A_i)=1\) (Prop. 5.2 : Borel-Cantelli, 2ᵉ partie ; hypothèses : \(A_i\) indépendants ✓, \(\sum\mathbb P(A_i)=+\infty\) ✓).<br>
     <br>
     <b>Piège :</b> \(\limsup=\bigcap\bigcup\) (infiniment souvent) et \(\liminf=\bigcup\bigcap\) (à partir d'un rang) : ne pas inverser (inversé à la séance du 2026-11-10) ; la question 4 demande aussi les deux exemples, pas seulement la preuve.
   source: 'proba/td/td1-corrige.pdf p.3-4 (Ex 5), corrigé officiel (3.3 et le détail de la double inclusion complétés selon la méthode de 3.2). Erreurs de la séance du 2026-11-10.'
@@ -2167,15 +2201,27 @@
     <b>Idée clé :</b> tirages indépendants avec remise, probabilité de succès \(p=1/10\) : \(X\) suit une loi géométrique de paramètre \(p\) à valeurs dans \(\mathbb N^*\) ; pour la question 2, on passe par \(\mathbb P(X\gt n)=(1-p)^n\).<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    <i>1.</i><br>
-    1a. Chaque tirage est indépendant des autres (la clef est remise) et réussit avec probabilité \(p=\frac1{10}\) (une bonne clef sur 10, tirage au hasard). \(X\) est le rang du premier succès dans une suite d'épreuves de Bernoulli indépendantes : loi géométrique de paramètre \(p=0{,}1\) (Déf. 2.7 et Rem. 2.8) <i>(ajout : la formule)</i> :<br>
-    \[\mathbb P(X=k)=(1-p)^{k-1}p=0{,}9^{k-1}\times0{,}1,\qquad k\ge1.\]<br>
-    1b. Espérance et variance de la loi géométrique (résultat du cours, sans numéro dans le poly ; il vient de \(\sum_{k\ge1}kq^{k-1}=\frac1{(1-q)^2}\) et \(\sum_{k\ge2}k(k-1)q^{k-2}=\frac2{(1-q)^3}\), \(q=1-p\), dérivées de la série géométrique) : \(\mathbb E(X)=\frac1p=10\) et \(\mathrm{Var}(X)=\frac{1-p}{p^2}=\frac{0{,}9}{0{,}01}=90\).<br>
-    Détail <i>(ajout)</i> : \(\mathbb E(X)=p\cdot\frac1{p^2}=\frac1p\) ; \(\mathbb E(X(X-1))=pq\cdot\frac2{p^3}=\frac{2q}{p^2}\) ; \(\mathrm{Var}(X)=\mathbb E(X(X-1))+\mathbb E(X)-\mathbb E(X)^2=\frac{2q+p-1}{p^2}=\frac q{p^2}\).<br>
-    <i>2.</i><br>
-    2a. \(\{X\gt n\}\) = les \(n\) premiers tirages échouent, donc \(\mathbb P(X\gt n)=(1-p)^n=0{,}9^n\) (indépendance des tirages) <i>(ajout : la raison)</i>. D'où \(\mathbb P(X\le n)=1-0{,}9^n\) (probabilité du complémentaire).<br>
-    2b. \(\mathbb P(X\le n)\gt \frac12\iff(1-p)^n\lt \frac12\iff n\ln(1-p)\lt -\ln2\) (\(\ln\) croissante) \(\iff n\gt \frac{-\ln2}{\ln(1-p)}\) (division par \(\ln(1-p)\lt 0\), qui change le sens).<br>
-    2c. \(\frac{-\ln2}{\ln0{,}9}=\frac{\ln2}{\ln(10/9)}\approx6{,}58\) <i>(corrigé officiel faux ici : il écrit « \(=6.5\) » ; la valeur est \(\approx6{,}58\), et la conclusion reste \(n=7\))</i>. Le plus petit entier est \(n=7\).<br>
+    <b>Question 1 : loi, espérance, variance</b><br>
+    1a. Chaque tirage est indépendant des autres (la clef est remise) et réussit avec probabilité \(p=\frac1{10}\) (une bonne clef sur 10, tirage au hasard).<br>
+    \(X\) est donc le rang du premier succès dans une suite d'épreuves de Bernoulli indépendantes : il suit la loi géométrique de paramètre \(p=0{,}1\) (Déf. 2.7 et Rem. 2.8) <i>(ajout : la formule)</i> :<br>
+    \[\begin{aligned}\mathbb P(X=k)&=(1-p)^{k-1}p\\&=0{,}9^{k-1}\times0{,}1,\quad k\ge1\end{aligned}\]<br>
+    1b. Espérance et variance de la loi géométrique (résultat du cours, sans numéro dans le poly) :<br>
+    \[\mathbb E(X)=\frac1p=10\]<br>
+    \[\mathrm{Var}(X)=\frac{1-p}{p^2}=\frac{0{,}9}{0{,}01}=90\]<br>
+    1c. Détail <i>(ajout)</i>. On dérive la série géométrique, avec \(q=1-p\) :<br>
+    \[\sum_{k\ge1}kq^{k-1}=\frac1{(1-q)^2}\]<br>
+    \[\sum_{k\ge2}k(k-1)q^{k-2}=\frac2{(1-q)^3}\]<br>
+    Donc \(\mathbb E(X)=p\cdot\frac1{p^2}=\frac1p\) et \(\mathbb E(X(X-1))=pq\cdot\frac2{p^3}=\frac{2q}{p^2}\). Ainsi<br>
+    \[\begin{aligned}\mathrm{Var}(X)&=\mathbb E(X(X-1))+\mathbb E(X)-\mathbb E(X)^2\\&=\frac{2q+p-1}{p^2}=\frac q{p^2}\end{aligned}\]<br>
+    <b>Question 2 : le plus petit \(n\) avec \(\mathbb P(X\le n)\gt\frac12\)</b><br>
+    2a. \(\{X\gt n\}\) signifie que les \(n\) premiers tirages échouent <i>(ajout : la raison)</i>. Par indépendance des tirages, \(\mathbb P(X\gt n)=(1-p)^n=0{,}9^n\).<br>
+    D'où \(\mathbb P(X\le n)=1-0{,}9^n\) (probabilité du complémentaire).<br>
+    2b. \(\ln\) est croissante, et diviser par \(\ln(1-p)\lt 0\) change le sens. Donc<br>
+    \[\begin{aligned}\mathbb P(X\le n)\gt \tfrac12&\iff(1-p)^n\lt \tfrac12\\&\iff n\ln(1-p)\lt -\ln2\\&\iff n\gt \frac{-\ln2}{\ln(1-p)}\end{aligned}\]<br>
+    2c. Or<br>
+    \[\frac{-\ln2}{\ln0{,}9}=\frac{\ln2}{\ln(10/9)}\approx6{,}58\]<br>
+    Le plus petit entier est donc \(n=7\).<br>
+    <i>(corrigé officiel faux ici : il écrit « \(=6.5\) » ; la valeur est \(\approx6{,}58\), et la conclusion reste \(n=7\))</i><br>
     2d. Vérification <i>(ajout)</i> : \(0{,}9^6\approx0{,}531\gt \frac12\) et \(0{,}9^7\approx0{,}478\lt \frac12\).<br>
     <br>
     <b>Piège :</b> variance \((1-p)/p^2\) (et non \((1-p^2)/p^2\)) ; support \(\mathbb N^*\) ; signe de \(\ln(1-p)\) en divisant ; partir du bon événement \(\{X\gt n\}\). Le corrigé officiel écrit « 6.5 » : la valeur est \(\approx6{,}58\), le minimum entier est 7.
@@ -2195,15 +2241,31 @@
     <b>Idée clé :</b> chaque définition se donne avec son cadre (espaces mesurables, hypothèses d'intégrabilité) ; la convergence p.s. porte sur l'événement \(\{X_n\to X\}\), pas sur des probabilités d'écart.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer ; définitions du poly Probabilités 5 de Paris Cité)<br>
-    <i>a) Variable aléatoire</i> (Déf. 1.6 ; définition rigoureuse : Déf. 1.14 ; tribu : Déf. 1.10). Cadre : \((\Omega,\mathcal A,\mathbb P)\) espace de probabilité, \((E,\mathcal E)\) espace mesurable.<br>
-    \(X:\Omega\to E\) est une variable aléatoire si elle est mesurable : \(X^{-1}(B)\in\mathcal A\) pour tout \(B\in\mathcal E\). Réelle si \(E=\mathbb R\) (tribu borélienne), vecteur aléatoire si \(E=\mathbb R^d\).<br>
-    <i>b) Loi</i> (Déf. 1.7). C'est la mesure image \(\mathbb P_X(B)=\mathbb P(X\in B)=\mathbb P(\{\omega:X(\omega)\in B\})\), \(B\in\mathcal E\) : une probabilité sur \((E,\mathcal E)\). (Elle a un sens parce que \(\{X\in B\}\in\mathcal A\), par a.)<br>
-    <i>c) Espérance.</i><br>
-    c1. Si \(X\ge0\) (Déf. 2.26) : \(\mathbb E[X]=\lim_n\mathbb E[X_n]\in[0,+\infty]\), où \((X_n)\) est une suite croissante de variables étagées positives qui converge vers \(X\) (elle existe : Prop. 2.24 ; la limite ne dépend pas de la suite : Thm 2.25), avec \(\mathbb E\big[\sum a_i\mathbf 1_{A_i}\big]=\sum a_i\mathbb P(A_i)\).<br>
-    c2. En général (Déf. 2.27), \(X=X^+-X^-\). \(X\) est intégrable si \(\mathbb E[X^+]\lt +\infty\) et \(\mathbb E[X^-]\lt +\infty\) (soit \(\mathbb E|X|\lt +\infty\), car \(|X|=X^++X^-\)), et alors \(\mathbb E[X]=\mathbb E[X^+]-\mathbb E[X^-]\in\mathbb R\).<br>
-    <i>d) Théorème de transfert.</i> Hypothèse : \(\psi\) mesurable réelle, avec \(\psi\ge0\) ou \(\mathbb E[|\psi(X)|]\lt +\infty\). Conclusion : \(\mathbb E[\psi(X)]=\int\psi\,d\mathbb P_X\).<br>
-    Cas discret (Prop. 2.12) : \(\sum_x\psi(x)\mathbb P(X=x)\). Cas à densité (Prop. 2.21) : \(\int_{\mathbb R}\psi(x)f_X(x)\,dx\).<br>
-    <i>e) Convergence presque sûre</i> (Déf. 5.9). \(X_n\to X\) p.s. s'il existe un négligeable \(N\) (Déf. 1.4) tel que \(X_n(\omega)\to X(\omega)\) pour tout \(\omega\notin N\), c'est-à-dire \(\mathbb P(\{\omega:X_n(\omega)\to X(\omega)\})=1\).<br>
+    <b>a) Variable aléatoire</b><br>
+    (Déf. 1.6 ; définition rigoureuse : Déf. 1.14 ; tribu : Déf. 1.10)<br>
+    Cadre : \((\Omega,\mathcal A,\mathbb P)\) est un espace de probabilité et \((E,\mathcal E)\) un espace mesurable.<br>
+    \(X:\Omega\to E\) est une variable aléatoire si elle est mesurable :<br>
+    \[X^{-1}(B)\in\mathcal A\quad\text{pour tout }B\in\mathcal E\]<br>
+    Elle est réelle si \(E=\mathbb R\) (tribu borélienne) ; c'est un vecteur aléatoire si \(E=\mathbb R^d\).<br>
+    <b>b) Loi (Déf. 1.7)</b><br>
+    C'est la mesure image, définie pour \(B\in\mathcal E\) par<br>
+    \[\begin{aligned}\mathbb P_X(B)&=\mathbb P(X\in B)\\&=\mathbb P(\{\omega:X(\omega)\in B\})\end{aligned}\]<br>
+    C'est une probabilité sur \((E,\mathcal E)\). (Elle a un sens parce que \(\{X\in B\}\in\mathcal A\), par a.)<br>
+    <b>c) Espérance</b><br>
+    c1. Si \(X\ge0\) (Déf. 2.26) :<br>
+    \[\mathbb E[X]=\lim_n\mathbb E[X_n]\in[0,+\infty]\]<br>
+    où \((X_n)\) est une suite croissante de variables étagées positives qui converge vers \(X\) (elle existe : Prop. 2.24 ; la limite ne dépend pas de la suite : Thm 2.25), avec \(\mathbb E\big[\sum a_i\mathbf 1_{A_i}\big]=\sum a_i\mathbb P(A_i)\).<br>
+    c2. En général (Déf. 2.27), \(X=X^+-X^-\). \(X\) est intégrable si \(\mathbb E[X^+]\lt +\infty\) et \(\mathbb E[X^-]\lt +\infty\) (soit \(\mathbb E|X|\lt +\infty\), car \(|X|=X^++X^-\)). Alors<br>
+    \[\mathbb E[X]=\mathbb E[X^+]-\mathbb E[X^-]\in\mathbb R\]<br>
+    <b>d) Théorème de transfert</b><br>
+    Hypothèse : \(\psi\) est mesurable réelle, avec \(\psi\ge0\) ou \(\mathbb E[|\psi(X)|]\lt +\infty\).<br>
+    Conclusion :<br>
+    \[\mathbb E[\psi(X)]=\int\psi\,d\mathbb P_X\]<br>
+    – Cas discret (Prop. 2.12) : \(\sum_x\psi(x)\mathbb P(X=x)\).<br>
+    – Cas à densité (Prop. 2.21) : \(\int_{\mathbb R}\psi(x)f_X(x)\,dx\).<br>
+    <b>e) Convergence presque sûre (Déf. 5.9)</b><br>
+    \(X_n\to X\) p.s. s'il existe un négligeable \(N\) (Déf. 1.4) tel que \(X_n(\omega)\to X(\omega)\) pour tout \(\omega\notin N\), c'est-à-dire<br>
+    \[\mathbb P(\{\omega:X_n(\omega)\to X(\omega)\})=1\]<br>
     <br>
     <b>Piège :</b> la convergence presque sûre n'est pas la convergence en probabilité (\(\forall\varepsilon\gt 0,\ \mathbb P(|X_n-X|\gt \varepsilon)\to0\)), que l'on a écrite à la séance du 2026-11-10 ; en c), l'espérance générale est \(\int X\,d\mathbb P\) (à apprendre), pas seulement le cas discret ou à densité.
   source: 'Énoncé : uvsq/probas/Probas/Annales/Probas_L3_Examen_Session_1_2425_v4.pdf p.1 (Ex 1). Pas de corrigé officiel : vérifiée par Claude, à confirmer ; définitions d''après proba/cours/poly-probabilites-5.pdf p.8, 15, 18, 20, 70. Erreurs de la séance du 2026-11-10.'
@@ -2225,23 +2287,31 @@
     <b>Idée clé :</b> en sommant sur \(k\), le produit \(\lambda_X^k\lambda_Y^{n-k}/(k!(n-k)!)\) se réécrit avec \(\binom nk/n!\) : c'est la formule du binôme, qui donne à la fois la loi de \(X+Y\) (question 2) et la loi conditionnelle (question 3, binomiale).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    <i>1.</i> \(\mathbb P(X=k)=e^{-\lambda_X}\frac{\lambda_X^k}{k!}\), \(k\in\mathbb N\) (Déf. 2.6).<br>
-    1a. Espérance : \(X\ge0\) discrète, \(\mathbb E(X)=\sum_kk\,\mathbb P(X=k)\) (Déf. 2.10). Le terme \(k=0\) est nul, \(\frac k{k!}=\frac1{(k-1)!}\), on pose \(j=k-1\) :<br>
-    \[\mathbb E(X)=\lambda_Xe^{-\lambda_X}\sum_{j\ge0}\frac{\lambda_X^j}{j!}=\lambda_Xe^{-\lambda_X}e^{\lambda_X}=\lambda_X\]<br>
-    (série exponentielle).<br>
-    1b. \(\mathbb E[X(X-1)]\) : transfert discret (Prop. 2.12, \(\psi(x)=x(x-1)\ge0\) sur \(\mathbb N\)). Les termes \(k=0,1\) sont nuls, \(\frac{k(k-1)}{k!}=\frac1{(k-2)!}\) :<br>
-    \[\mathbb E[X(X-1)]=e^{-\lambda_X}\sum_{k\ge2}\frac{\lambda_X^k}{(k-2)!}=\lambda_X^2e^{-\lambda_X}\sum_{j\ge0}\frac{\lambda_X^j}{j!}=\lambda_X^2.\]<br>
-    1c. Donc \(\mathbb E[X^2]=\mathbb E[X(X-1)]+\mathbb E(X)\lt +\infty\) (linéarité, Thm 2.28), et (Déf. 3.18)<br>
-    \[\mathrm{Var}(X)=\mathbb E[X^2]-\mathbb E(X)^2=\lambda_X^2+\lambda_X-\lambda_X^2=\lambda_X.\]<br>
-    <i>2.</i> \(X+Y\) est à valeurs dans \(\mathbb N\). Pour \(n\in\mathbb N\), \(\{X+Y=n\}\) est la réunion disjointe des \(\{X=k,Y=n-k\}\), \(0\le k\le n\) (\(Y\ge0\) impose \(k\le n\)). Additivité, puis indépendance (Prop. 4.10 : \(\mathbb P(X=k,Y=n-k)=\mathbb P(X=k)\mathbb P(Y=n-k)\)) :<br>
-    \[\mathbb P(X+Y=n)=\sum_{k=0}^ne^{-\lambda_X}\frac{\lambda_X^k}{k!}e^{-\lambda_Y}\frac{\lambda_Y^{n-k}}{(n-k)!}=\frac{e^{-(\lambda_X+\lambda_Y)}}{n!}\sum_{k=0}^n\binom nk\lambda_X^k\lambda_Y^{n-k}\]<br>
-    (on a multiplié et divisé par \(n!\) : \(\frac{n!}{k!(n-k)!}=\binom nk\)).<br>
-    Binôme de Newton : \(\mathbb P(X+Y=n)=e^{-(\lambda_X+\lambda_Y)}\frac{(\lambda_X+\lambda_Y)^n}{n!}\), donc \(X+Y\sim\mathcal P(\lambda_X+\lambda_Y)\) (Déf. 2.6).<br>
-    <i>3.</i> \(\mathbb P(X+Y=n)\gt 0\) (question 2), donc la probabilité conditionnelle a un sens : \(\mathbb P(A\mid B)=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}\).<br>
-    3a. Si \(k\gt n\), \(\{X=k,X+Y=n\}\subset\{Y\lt 0\}\), de probabilité nulle.<br>
-    3b. Si \(0\le k\le n\) : \(\{X=k,X+Y=n\}=\{X=k,Y=n-k\}\) ; indépendance (Prop. 4.10) puis question 2 :<br>
-    \[\mathbb P(X=k\mid X+Y=n)=\frac{e^{-\lambda_X}\frac{\lambda_X^k}{k!}\,e^{-\lambda_Y}\frac{\lambda_Y^{n-k}}{(n-k)!}}{e^{-(\lambda_X+\lambda_Y)}\frac{(\lambda_X+\lambda_Y)^n}{n!}}=\binom nk\Big(\frac{\lambda_X}{\lambda_X+\lambda_Y}\Big)^k\Big(\frac{\lambda_Y}{\lambda_X+\lambda_Y}\Big)^{n-k}.\]<br>
-    3c. Sachant \(X+Y=n\), \(X\sim\mathcal B\big(n,\frac{\lambda_X}{\lambda_X+\lambda_Y}\big)\) (Déf. 2.5).<br>
+    <b>Question 1 : loi, espérance, variance de \(X\)</b><br>
+    Pour \(k\in\mathbb N\) (Déf. 2.6), \(\mathbb P(X=k)=e^{-\lambda_X}\frac{\lambda_X^k}{k!}\).<br>
+    1a. Espérance. \(X\ge0\) est discrète, donc \(\mathbb E(X)=\sum_kk\,\mathbb P(X=k)\) (Déf. 2.10). Le terme \(k=0\) est nul et \(\frac k{k!}=\frac1{(k-1)!}\). On pose \(j=k-1\) (série exponentielle) :<br>
+    \[\begin{aligned}\mathbb E(X)&=\lambda_Xe^{-\lambda_X}\sum_{j\ge0}\frac{\lambda_X^j}{j!}\\&=\lambda_Xe^{-\lambda_X}e^{\lambda_X}=\lambda_X\end{aligned}\]<br>
+    1b. Calcul de \(\mathbb E[X(X-1)]\) par transfert discret (Prop. 2.12, \(\psi(x)=x(x-1)\ge0\) sur \(\mathbb N\)). Les termes \(k=0,1\) sont nuls et \(\frac{k(k-1)}{k!}=\frac1{(k-2)!}\) :<br>
+    \[\begin{aligned}\mathbb E[X(X-1)]&=e^{-\lambda_X}\sum_{k\ge2}\frac{\lambda_X^k}{(k-2)!}\\&=\lambda_X^2e^{-\lambda_X}\sum_{j\ge0}\frac{\lambda_X^j}{j!}=\lambda_X^2\end{aligned}\]<br>
+    1c. Variance. Par linéarité (Thm 2.28), \(\mathbb E[X^2]=\mathbb E[X(X-1)]+\mathbb E(X)\lt +\infty\). Donc (Déf. 3.18)<br>
+    \[\begin{aligned}\mathrm{Var}(X)&=\mathbb E[X^2]-\mathbb E(X)^2\\&=\lambda_X^2+\lambda_X-\lambda_X^2=\lambda_X\end{aligned}\]<br>
+    <b>Question 2 : loi de \(X+Y\)</b><br>
+    2a. \(X+Y\) est à valeurs dans \(\mathbb N\). Pour \(n\in\mathbb N\), \(\{X+Y=n\}\) est la réunion disjointe des \(\{X=k,Y=n-k\}\), \(0\le k\le n\) (\(Y\ge0\) impose \(k\le n\)).<br>
+    2b. Par indépendance (Prop. 4.10),<br>
+    \[\begin{aligned}&\mathbb P(X=k,Y=n-k)\\&=\mathbb P(X=k)\mathbb P(Y=n-k)\end{aligned}\]<br>
+    Par additivité, puis en multipliant et divisant par \(n!\) (\(\frac{n!}{k!(n-k)!}=\binom nk\)),<br>
+    \[\begin{aligned}&\mathbb P(X+Y=n)\\&=\sum_{k=0}^ne^{-\lambda_X}\frac{\lambda_X^k}{k!}e^{-\lambda_Y}\frac{\lambda_Y^{n-k}}{(n-k)!}\\&=\frac{e^{-(\lambda_X+\lambda_Y)}}{n!}\sum_{k=0}^n\binom nk\lambda_X^k\lambda_Y^{n-k}\end{aligned}\]<br>
+    2c. Par le binôme de Newton,<br>
+    \[\mathbb P(X+Y=n)=e^{-(\lambda_X+\lambda_Y)}\frac{(\lambda_X+\lambda_Y)^n}{n!}\]<br>
+    Donc \(X+Y\sim\mathcal P(\lambda_X+\lambda_Y)\) (Déf. 2.6).<br>
+    <b>Question 3 : loi de \(X\) sachant \(X+Y=n\)</b><br>
+    \(\mathbb P(X+Y=n)\gt 0\) (question 2), donc la probabilité conditionnelle a un sens : \(\mathbb P(A\mid B)=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}\).<br>
+    3a. Si \(k\gt n\), \(\{X=k,X+Y=n\}\subset\{Y\lt 0\}\), de probabilité nulle. La probabilité conditionnelle est donc nulle.<br>
+    3b. Si \(0\le k\le n\),<br>
+    \[\{X=k,X+Y=n\}=\{X=k,Y=n-k\}\]<br>
+    Par indépendance (Prop. 4.10), puis par la question 2 :<br>
+    \[\begin{aligned}&\mathbb P(X=k\mid X+Y=n)\\&=\frac{e^{-\lambda_X}\frac{\lambda_X^k}{k!}\,e^{-\lambda_Y}\frac{\lambda_Y^{n-k}}{(n-k)!}}{e^{-(\lambda_X+\lambda_Y)}\frac{(\lambda_X+\lambda_Y)^n}{n!}}\\&=\binom nk\Big(\frac{\lambda_X}{\lambda_X+\lambda_Y}\Big)^k\Big(\frac{\lambda_Y}{\lambda_X+\lambda_Y}\Big)^{n-k}\end{aligned}\]<br>
+    3c. Conclusion : sachant \(X+Y=n\), \(X\sim\mathcal B\big(n,\frac{\lambda_X}{\lambda_X+\lambda_Y}\big)\) (Déf. 2.5).<br>
     <br>
     <b>Piège :</b> le facteur \(e^{-(\lambda_X+\lambda_Y)}\) (signe moins pour les deux paramètres) ; la sommation va de \(0\) à \(n\) (indépendance) ; ne pas oublier \(\binom nk\) en multipliant et divisant par \(n!\).
   source: 'Énoncé : uvsq/probas/Probas/TD/MA631_TD3_2023.pdf (Ex 14). Pas de corrigé officiel : vérifiée par Claude, à confirmer ; calculs revérifiés étape par étape. Erreurs de la séance du 2026-11-10.'
@@ -3337,38 +3407,67 @@
     <b>Idée clé :</b> fonction muette : \(\mathbb E[\varphi(g(U))]=\int_0^1\varphi(g(u))\,du\), changement de variable \(y=g(u)\) sur chaque morceau où \(g\) est \(C^1\) bijective, et la densité est ce qui multiplie \(\varphi(y)\,dy\). Ou bien \(F_Y(t)=\mathbb P(g(U)\le t)\) puis on dérive.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    Outil (Prop. 2.22 : fonction muette) : s'il existe \(h\ge0\) avec \(\mathbb E[\varphi(Y)]=\int\varphi(y)h(y)\,dy\) pour toute \(\varphi\) continue bornée, alors \(h\) est une densité de \(Y\). On calcule \(\mathbb E[\varphi(\cdot)]\) par la formule de transfert (Prop. 2.21).<br>
-    <i>1.</i><br>
-    1a. \(U\) est à valeurs dans \([0,1]\) p.s., donc bornée : ses deux premiers moments existent (\(|U|^n\le1\) est intégrable, Déf. 3.14). Transfert (Prop. 2.21) : \(\mathbb E[U]=\int_0^1u\,du=\frac12\), \(\mathbb E[U^2]=\int_0^1u^2du=\frac13\), donc \(\mathrm{Var}(U)=\mathbb E[U^2]-\mathbb E[U]^2=\frac1{12}\) (Déf. 3.18).<br>
-    1b. \(\mathbb E[X]=a\,\mathbb E[U]+b=\frac a2+b\) (linéarité) et \(\mathrm{Var}(X)=a^2\mathrm{Var}(U)=\frac{a^2}{12}\) (variance d'une transformation affine).<br>
-    1c. Densité : soit \(\varphi\) continue bornée ; \(\mathbb E[\varphi(X)]=\mathbb E[\varphi(aU+b)]=\int_0^1\varphi(au+b)\,du\) (Prop. 2.21).<br>
-    1d. Si \(a=0\), \(X=b\) est constante (sa loi n'a pas de densité, Prop. 2.15). Si \(a\neq0\), \(u\mapsto x=au+b\) est \(C^1\) et bijective de \([0,1]\) sur \([b,a+b]\) (\(a\gt 0\)) ou sur \([a+b,b]\) (\(a\lt 0\)), \(u=\frac{x-b}a\), \(du=\frac1a\,dx\) (changement de variable) :<br>
-    \[\int_0^1\varphi(au+b)\,du=\int_b^{a+b}\varphi(x)\frac1a\,dx=\int_{a+b}^b\varphi(x)\frac1{-a}\,dx.\]<br>
-    1e. Une densité de \(X\) est \(\frac1a\mathbf 1_{[b,a+b]}\) si \(a\gt 0\), \(\frac1{-a}\mathbf 1_{[a+b,b]}\) si \(a\lt 0\) (Prop. 2.22) : loi uniforme.<br>
-    <i>2.</i><br>
-    2a. Par 1 avec \(a=3\), \(b=-2\) : \(X\) a pour densité \(\frac13\mathbf 1_{[-2,1]}\) (loi uniforme sur \([-2,1]\)).<br>
-    2b. Pour \(\varphi\) continue bornée (Prop. 2.21 ; Chasles en 0, où \(|x|\) change d'expression) :<br>
-    \[\mathbb E[\varphi(|X|)]=\frac13\int_{-2}^1\varphi(|x|)dx=\frac13\int_{-2}^0\varphi(-x)dx+\frac13\int_0^1\varphi(x)dx=\frac13\int_0^2\varphi(x)dx+\frac13\int_0^1\varphi(x)dx\]<br>
-    (changement de variable \(x\to-x\) dans la première intégrale).<br>
-    2c. Une densité de \(|X|\) est \(\frac23\mathbf 1_{[0,1]}+\frac13\mathbf 1_{[1,2]}\) (Prop. 2.22 ; sur \([0,1]\) les deux intégrales comptent). Contrôle <i>(ajout)</i> : masse \(\frac23+\frac13=1\).<br>
-    <i>3.</i><br>
-    3a. \(Y\) est définie presque sûrement : \(\tan\) n'a pas de sens seulement si \(|2U-1|=1\), c'est-à-dire \(U\in\{0,1\}\), de probabilité nulle (Prop. 2.15) <i>(ajout)</i>. \(|2U-1|\frac\pi2=|\pi U-\frac\pi2|=|X|\) avec \(a=\pi\), \(b=-\frac\pi2\) : \(X\) a pour densité \(\frac1\pi\mathbf 1_{[-\pi/2,\pi/2]}\) (question 1). Pour \(\varphi\) continue bornée (Prop. 2.21) :<br>
-    \[\mathbb E[\varphi(Y)]=\mathbb E[\varphi(\tan|X|)]=\int_{-\pi/2}^{\pi/2}\varphi(\tan|x|)\frac1\pi dx.\]<br>
-    3b. \(x\mapsto|x|\) n'est pas bijective sur \([-\frac\pi2,\frac\pi2]\) : on coupe en 0 (Chasles) et on change \(x\to-x\) dans la première intégrale :<br>
-    \[\int_{-\pi/2}^0\varphi(\tan(-x))\frac1\pi dx+\int_0^{\pi/2}\varphi(\tan x)\frac1\pi dx=2\int_0^{\pi/2}\varphi(\tan x)\frac1\pi dx.\]<br>
-    3c. Sur \([0,\frac\pi2[\), \(\tan\) est \(C^1\) et bijective sur \(\mathbb R_+\), de réciproque \(\arctan\) : \(y=\tan x\), \(x=\arctan y\), \(dx=\frac{dy}{1+y^2}\), \(x\to0\) donne \(y\to0\), \(x\to\frac\pi2^-\) donne \(y\to+\infty\) :<br>
-    \[2\int_0^{\pi/2}\varphi(\tan x)\frac1\pi dx=\int_0^{+\infty}\varphi(y)\frac{2}{\pi(1+y^2)}dy.\]<br>
-    3d. Une densité de \(Y\) est \(y\mapsto\frac2{\pi(1+y^2)}\mathbf 1_{\mathbb R_+}(y)\) (Prop. 2.22) : la loi de la valeur absolue d'une variable de Cauchy.<br>
+    Outil (Prop. 2.22 : fonction muette) : s'il existe \(h\ge0\) avec \(\mathbb E[\varphi(Y)]=\int\varphi(y)h(y)\,dy\) pour toute \(\varphi\) continue bornée, alors \(h\) est une densité de \(Y\).<br>
+    On calcule \(\mathbb E[\varphi(\cdot)]\) par la formule de transfert (Prop. 2.21).<br>
+    <b>Question 1 : \(X=aU+b\)</b><br>
+    1a. Moments de \(U\). \(U\) est à valeurs dans \([0,1]\) p.s., donc bornée : ses deux premiers moments existent (\(|U|^n\le1\) est intégrable, Déf. 3.14). Par transfert (Prop. 2.21),<br>
+    \[\mathbb E[U]=\int_0^1u\,du=\frac12\]<br>
+    \[\mathbb E[U^2]=\int_0^1u^2du=\frac13\]<br>
+    Donc \(\mathrm{Var}(U)=\mathbb E[U^2]-\mathbb E[U]^2=\frac1{12}\) (Déf. 3.18).<br>
+    1b. Moments de \(X\).<br>
+    – Par linéarité, \(\mathbb E[X]=a\,\mathbb E[U]+b=\frac a2+b\).<br>
+    – \(\mathrm{Var}(X)=a^2\mathrm{Var}(U)=\frac{a^2}{12}\) (variance d'une transformation affine).<br>
+    1c. Densité de \(X\). Soit \(\varphi\) continue bornée. Par transfert (Prop. 2.21),<br>
+    \[\mathbb E[\varphi(X)]=\mathbb E[\varphi(aU+b)]=\int_0^1\varphi(au+b)\,du\]<br>
+    1d. Si \(a=0\), \(X=b\) est constante (sa loi n'a pas de densité, Prop. 2.15).<br>
+    Si \(a\neq0\), \(u\mapsto x=au+b\) est \(C^1\) et bijective de \([0,1]\) sur \([b,a+b]\) (\(a\gt 0\)) ou sur \([a+b,b]\) (\(a\lt 0\)).<br>
+    On change de variable, avec \(u=\frac{x-b}a\) et \(du=\frac1a\,dx\) :<br>
+    \[\begin{aligned}\int_0^1\varphi(au+b)\,du&=\int_b^{a+b}\varphi(x)\frac1a\,dx\\&=\int_{a+b}^b\varphi(x)\frac1{-a}\,dx\end{aligned}\]<br>
+    1e. Conclusion (Prop. 2.22) : \(X\) suit une loi uniforme, de densité<br>
+    – \(\frac1a\mathbf 1_{[b,a+b]}\) si \(a\gt 0\) ;<br>
+    – \(\frac1{-a}\mathbf 1_{[a+b,b]}\) si \(a\lt 0\).<br>
+    <b>Question 2 : densité de \(|X|\), \(X=3U-2\)</b><br>
+    2a. Par la question 1 avec \(a=3\), \(b=-2\), \(X\) a pour densité \(\frac13\mathbf 1_{[-2,1]}\) (loi uniforme sur \([-2,1]\)).<br>
+    2b. Soit \(\varphi\) continue bornée. On utilise le transfert (Prop. 2.21), puis Chasles en 0, où \(|x|\) change d'expression, puis le changement de variable \(x\to-x\) dans la première intégrale :<br>
+    \[\begin{aligned}&\mathbb E[\varphi(|X|)]=\frac13\int_{-2}^1\varphi(|x|)dx\\&=\frac13\int_{-2}^0\varphi(-x)dx+\frac13\int_0^1\varphi(x)dx\\&=\frac13\int_0^2\varphi(x)dx+\frac13\int_0^1\varphi(x)dx\end{aligned}\]<br>
+    2c. Sur \([0,1]\), les deux intégrales comptent. Une densité de \(|X|\) est donc (Prop. 2.22)<br>
+    \[\frac23\mathbf 1_{[0,1]}+\frac13\mathbf 1_{[1,2]}\]<br>
+    Contrôle <i>(ajout)</i> : masse \(\frac23+\frac13=1\).<br>
+    <b>Question 3 : loi de \(Y=\tan\big(|2U-1|\frac\pi2\big)\)</b><br>
+    3a. \(Y\) est définie presque sûrement : \(\tan\) n'a pas de sens seulement si \(|2U-1|=1\), c'est-à-dire \(U\in\{0,1\}\), de probabilité nulle (Prop. 2.15) <i>(ajout)</i>.<br>
+    On écrit \(|2U-1|\frac\pi2=|\pi U-\frac\pi2|=|X|\), avec \(a=\pi\) et \(b=-\frac\pi2\). Donc \(X\) a pour densité \(\frac1\pi\mathbf 1_{[-\pi/2,\pi/2]}\) (question 1).<br>
+    Pour \(\varphi\) continue bornée (Prop. 2.21) :<br>
+    \[\begin{aligned}\mathbb E[\varphi(Y)]&=\mathbb E[\varphi(\tan|X|)]\\&=\int_{-\pi/2}^{\pi/2}\varphi(\tan|x|)\frac1\pi dx\end{aligned}\]<br>
+    3b. \(x\mapsto|x|\) n'est pas bijective sur \([-\frac\pi2,\frac\pi2]\). On coupe en 0 (Chasles) et on change \(x\to-x\) dans la première intégrale :<br>
+    \[\begin{aligned}&\frac1\pi\int_{-\pi/2}^0\varphi(\tan(-x))dx\\&\quad+\frac1\pi\int_0^{\pi/2}\varphi(\tan x)dx\\&=\frac2\pi\int_0^{\pi/2}\varphi(\tan x)dx\end{aligned}\]<br>
+    3c. Sur \([0,\frac\pi2[\), \(\tan\) est \(C^1\) et bijective sur \(\mathbb R_+\), de réciproque \(\arctan\).<br>
+    On pose \(y=\tan x\), soit \(x=\arctan y\) et \(dx=\frac{dy}{1+y^2}\). Bornes : \(x\to0\) donne \(y\to0\), \(x\to\frac\pi2^-\) donne \(y\to+\infty\). Ainsi<br>
+    \[\begin{aligned}&\frac2\pi\int_0^{\pi/2}\varphi(\tan x)dx\\&=\int_0^{+\infty}\varphi(y)\frac{2}{\pi(1+y^2)}dy\end{aligned}\]<br>
+    3d. Une densité de \(Y\) est donc (Prop. 2.22)<br>
+    \[y\mapsto\frac2{\pi(1+y^2)}\mathbf 1_{\mathbb R_+}(y)\]<br>
+    C'est la loi de la valeur absolue d'une variable de Cauchy.<br>
     3e. \(Y\) a une espérance si et seulement si \(\mathbb E[|Y|]\lt +\infty\) (Déf. 2.20). Or (Prop. 2.21, \(|y|\ge0\))<br>
     \[\mathbb E[|Y|]=\int_0^{+\infty}\frac{2y}{\pi(1+y^2)}dy,\]<br>
-    intégrale d'une fonction positive équivalente à \(\frac2\pi\cdot\frac1y\) en \(+\infty\), dont l'intégrale diverge (Riemann, comparaison de fonctions positives). Donc \(\mathbb E[|Y|]=+\infty\) : \(Y\) n'a pas d'espérance.<br>
-    <i>4.</i><br>
-    4a. Fonction de répartition de \(U\) (Déf. 3.6 ; Déf. 2.13) : \(F_U(t)=0\) si \(t\lt 0\), \(t\) si \(t\in[0,1]\), \(1\) si \(t\gt 1\).<br>
-    4b. \(U\gt 0\) p.s. (Prop. 2.15), donc \(Z\) est définie p.s. <i>(ajout)</i>. Pour \(t\in\mathbb R\) : \(\mathbb P(Z\le t)=\mathbb P(-\frac1\lambda\ln U\le t)=\mathbb P(\ln U\ge-\lambda t)\) (on multiplie par \(-\lambda\lt 0\)) \(=\mathbb P(U\ge e^{-\lambda t})\) (\(\exp\) strictement croissante) \(=1-\mathbb P(U\lt e^{-\lambda t})=1-\mathbb P(U\le e^{-\lambda t})\) (complémentaire ; \(U\) à densité, Prop. 2.15).<br>
-    4c. Avec 4a : \(e^{-\lambda t}\in[0,1]\iff t\ge0\), et alors \(F_Z(t)=1-e^{-\lambda t}\) ; \(e^{-\lambda t}\gt 1\iff t\lt 0\), et alors \(F_Z(t)=0\).<br>
-    4d. \(F_Z\) est continue (il suffit de le vérifier en \(t=0\) : \(1-e^0=0\)) et \(C^1\) par morceaux : \(Z\) est à densité, de densité \(F_Z'\) (Prop. 3.11), soit \(t\mapsto\lambda e^{-\lambda t}\mathbf 1_{\mathbb R_+}(t)\) : loi exponentielle de paramètre \(\lambda\).<br>
+    C'est l'intégrale d'une fonction positive équivalente à \(\frac2\pi\cdot\frac1y\) en \(+\infty\), dont l'intégrale diverge (Riemann, comparaison de fonctions positives).<br>
+    Donc \(\mathbb E[|Y|]=+\infty\) : \(Y\) n'a pas d'espérance.<br>
+    <b>Question 4 : loi de \(Z=-\frac1\lambda\ln U\)</b><br>
+    4a. Fonction de répartition de \(U\) (Déf. 3.6 ; Déf. 2.13) :<br>
+    \[F_U(t)=\begin{cases}0&\text{si }t\lt 0\\t&\text{si }t\in[0,1]\\1&\text{si }t\gt 1\end{cases}\]<br>
+    4b. \(U\gt 0\) p.s. (Prop. 2.15), donc \(Z\) est définie p.s. <i>(ajout)</i>.<br>
+    Soit \(t\in\mathbb R\). On multiplie par \(-\lambda\lt 0\), puis on applique \(\exp\), strictement croissante :<br>
+    \[\begin{aligned}\mathbb P(Z\le t)&=\mathbb P(-\tfrac1\lambda\ln U\le t)\\&=\mathbb P(\ln U\ge-\lambda t)\\&=\mathbb P(U\ge e^{-\lambda t})\end{aligned}\]<br>
+    On passe au complémentaire, et \(U\) est à densité (Prop. 2.15) :<br>
+    \[\begin{aligned}\mathbb P(Z\le t)&=1-\mathbb P(U\lt e^{-\lambda t})\\&=1-\mathbb P(U\le e^{-\lambda t})\end{aligned}\]<br>
+    4c. On utilise 4a :<br>
+    – si \(t\ge0\), \(e^{-\lambda t}\in[0,1]\), donc \(F_Z(t)=1-e^{-\lambda t}\) ;<br>
+    – si \(t\lt 0\), \(e^{-\lambda t}\gt 1\), donc \(F_Z(t)=0\).<br>
+    4d. \(F_Z\) est continue (il suffit de le vérifier en \(t=0\) : \(1-e^0=0\)) et \(C^1\) par morceaux. Donc \(Z\) est à densité, de densité \(F_Z'\) (Prop. 3.11), soit<br>
+    \[t\mapsto\lambda e^{-\lambda t}\mathbf 1_{\mathbb R_+}(t)\]<br>
+    C'est la loi exponentielle de paramètre \(\lambda\).<br>
     <br>
-    <b>Autre méthode pour 4 (fonction muette) :</b> \(\mathbb E[\varphi(Z)]=\int_0^1\varphi(-\frac1\lambda\ln x)dx\) ; avec \(x=e^{-\lambda y}\), \(dx=-\lambda e^{-\lambda y}dy\), \(x:0\to1\) donne \(y:+\infty\to0\) : \(\int_0^{+\infty}\varphi(y)\lambda e^{-\lambda y}dy\).<br>
+    <b>Autre méthode pour 4 (fonction muette) :</b><br>
+    On a \(\mathbb E[\varphi(Z)]=\int_0^1\varphi(-\frac1\lambda\ln x)dx\). On pose \(x=e^{-\lambda y}\), \(dx=-\lambda e^{-\lambda y}dy\) ; \(x:0\to1\) donne \(y:+\infty\to0\). Donc<br>
+    \[\mathbb E[\varphi(Z)]=\int_0^{+\infty}\varphi(y)\lambda e^{-\lambda y}dy\]<br>
     <br>
     <b>Piège :</b> \(\mathbb E[U]=\frac12\), pas 1 ; avec \(|X|\) ou \(X^2\), le découpage de l'intervalle ; <u>contrôle systématique : la densité trouvée doit avoir une masse totale 1</u>.<br>
     <br>
@@ -3392,27 +3491,53 @@
     <b>Idée clé :</b> fonction muette : \(\mathbb E[\varphi(g(X))]=\int\varphi(g(x))f_X(x)\,dx\), puis changement de variable <u>sur chaque morceau où \(g\) est strictement monotone</u>, et lecture de la densité devant \(\varphi(y)\,dy\). Une fonction non monotone (\(x^2\), \(\sin\), \(e^{1/x}\) autour de 0) impose le découpage.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    Outil : Prop. 2.22 (fonction muette) avec la formule de transfert (Prop. 2.21) : pour \(f\) continue bornée, on écrit \(\mathbb E[f(Y)]=\int f(y)h(y)\,dy\) ; alors \(h\) est une densité de \(Y\).<br>
-    <i>1.</i> \(\mathbb E[f(Y)]=\mathbb E[f(aX+b)]=\int_0^1f(ax+b)\,dx\) (Prop. 2.21, densité \(\mathbf 1_{[0,1]}\)). Si \(a\gt 0\) : changement de variable \(y=ax+b\), \(dx=\frac{dy}a\), l'intégrale vaut \(\int_b^{a+b}f(y)\frac{dy}a\) <i>(coquille du corrigé officiel : il écrit \(\int_a^{a+b}\))</i> : \(Y\) suit la loi uniforme sur \([b,a+b]\) (Prop. 2.22). De même si \(a\lt 0\) : loi uniforme sur \([a+b,b]\) (les bornes s'inversent). Si \(a=0\) : \(Y=b\).<br>
-    <i>2.</i><br>
-    2a. Densité de \(X\) : \(\frac1{3/2-(-1)}=\frac25\) sur \([-1,\frac32]\) (loi uniforme). Pour \(f\) continue bornée (Prop. 2.21, puis Chasles en 0) :<br>
-    \[\mathbb E[f(X^2)]=\frac25\int_{-1}^{3/2}f(x^2)dx=\frac25\Big(\int_{-1}^0f(x^2)dx+\int_0^{3/2}f(x^2)dx\Big).\]<br>
-    2b. Changement de variable \(y=x^2\), strictement monotone et \(C^1\) sur chacun des deux intervalles <i>(corrigé officiel faux ici : il écrit « strictement croissant » ; sur \([-1,0]\), \(x\mapsto x^2\) est strictement décroissante, ce qui donne le même résultat en retournant les bornes)</i>, \(|dx|=\frac{dy}{2\sqrt y}\) ; \([-1,0]\) donne \(y\in[0,1]\), \([0,\frac32]\) donne \(y\in[0,\frac94]\) :<br>
-    \[\mathbb E[f(Y)]=\frac25\Big(\int_0^1f(y)\frac{dy}{2\sqrt y}+\int_0^{9/4}f(y)\frac{dy}{2\sqrt y}\Big).\]<br>
-    2c. \(Y\) a pour densité \(\frac1{5\sqrt y}\big(2\cdot\mathbf 1_{[0,1]}(y)+\mathbf 1_{[1,9/4]}(y)\big)\) (Prop. 2.22). Contrôle <i>(ajout)</i> : masses \(\frac45+\frac15=1\).<br>
-    <i>3.</i><br>
-    3a. \(X\) a pour densité \(\frac12\) sur \([-1,1]\) ; \(\{X=0\}\) est négligeable (Prop. 2.15), donc \(Y\) est définie p.s. Pour \(f\) continue bornée : \(\mathbb E[f(Y)]=\frac12\int_{-1}^1f(e^{1/x})dx\) (Prop. 2.21).<br>
-    3b. \(x\mapsto e^{1/x}\) est une bijection \(C^1\) décroissante de \([-1,0[\) sur \(]0,\frac1e]\) et de \(]0,1]\) sur \([e,+\infty[\) (composée de \(x\mapsto\frac1x\), décroissante sur chaque morceau, et de \(\exp\), croissante). Réciproque \(x=\frac1{\ln y}\), \(|dx|=\frac{dy}{y\ln^2y}\) <i>(ajout : le calcul de \(dx\))</i> :<br>
-    \[\mathbb E[f(Y)]=\frac12\Big(\int_0^{1/e}f(y)\frac{dy}{y\ln^2y}+\int_e^{+\infty}f(y)\frac{dy}{y\ln^2y}\Big).\]<br>
-    3c. \(Y\) a pour densité \(\dfrac1{2y\ln^2y}\big(\mathbf 1_{]0,1/e]}(y)+\mathbf 1_{[e,+\infty[}(y)\big)\) (Prop. 2.22). Contrôle <i>(ajout)</i> : une primitive de \(\frac1{y\ln^2y}\) est \(-\frac1{\ln y}\), chaque morceau a pour masse \(\frac12\cdot1\), total 1.<br>
-    <i>4.</i><br>
-    4a. \(Y=\sin X\in[0,1]\) (\(X\in[0,\pi]\)). Pour \(f\) continue bornée (Prop. 2.21, densité \(\frac1\pi\) sur \([0,\pi]\)), on coupe en \(\frac\pi2\) et on pose \(x=x'+\frac\pi2\) dans la seconde moitié (\(\sin(x'+\frac\pi2)=\cos x'\)) <i>(ajout : la justification du passage à \(\cos\))</i> :<br>
-    \[\mathbb E[f(Y)]=\frac1\pi\int_0^\pi f(\sin x)dx=\frac1\pi\int_0^{\pi/2}f(\sin x)dx+\frac1\pi\int_0^{\pi/2}f(\cos x)dx.\]<br>
-    4b. Changements de variable \(y=\sin x\) dans la première (\(C^1\) croissante de \([0,\frac\pi2]\) sur \([0,1]\), \(dy=\cos x\,dx=\sqrt{1-y^2}\,dx\)) et \(y=\cos x\) dans la seconde (\(C^1\) décroissante, \(|dy|=\sin x\,dx=\sqrt{1-y^2}\,dx\)) :<br>
+    Outil : Prop. 2.22 (fonction muette) avec la formule de transfert (Prop. 2.21). Pour \(f\) continue bornée, on écrit \(\mathbb E[f(Y)]=\int f(y)h(y)\,dy\) ; alors \(h\) est une densité de \(Y\).<br>
+    <b>Question 1 : \(Y=aX+b\)</b><br>
+    1a. Par transfert (Prop. 2.21, densité \(\mathbf 1_{[0,1]}\)),<br>
+    \[\mathbb E[f(Y)]=\mathbb E[f(aX+b)]=\int_0^1f(ax+b)\,dx\]<br>
+    1b. Si \(a\gt 0\), on pose \(y=ax+b\), \(dx=\frac{dy}a\). L'intégrale vaut \(\int_b^{a+b}f(y)\frac{dy}a\), donc \(Y\) suit la loi uniforme sur \([b,a+b]\) (Prop. 2.22).<br>
+    <i>(coquille du corrigé officiel : il écrit \(\int_a^{a+b}\))</i><br>
+    1c. Si \(a\lt 0\), de même : loi uniforme sur \([a+b,b]\) (les bornes s'inversent).<br>
+    1d. Si \(a=0\), \(Y=b\).<br>
+    <b>Question 2 : \(Y=X^2\)</b><br>
+    2a. \(X\) a pour densité \(\frac1{3/2-(-1)}=\frac25\) sur \([-1,\frac32]\) (loi uniforme). Pour \(f\) continue bornée (Prop. 2.21, puis Chasles en 0) :<br>
+    \[\begin{aligned}&\mathbb E[f(X^2)]=\frac25\int_{-1}^{3/2}f(x^2)dx\\&=\frac25\Big(\int_{-1}^0f(x^2)dx+\int_0^{3/2}f(x^2)dx\Big)\end{aligned}\]<br>
+    2b. On pose \(y=x^2\), strictement monotone et \(C^1\) sur chacun des deux intervalles, avec \(|dx|=\frac{dy}{2\sqrt y}\).<br>
+    <i>(corrigé officiel faux ici : il écrit « strictement croissant » ; sur \([-1,0]\), \(x\mapsto x^2\) est strictement décroissante, ce qui donne le même résultat en retournant les bornes)</i><br>
+    \([-1,0]\) donne \(y\in[0,1]\), et \([0,\frac32]\) donne \(y\in[0,\frac94]\). Donc<br>
+    \[\begin{aligned}&\mathbb E[f(Y)]\\&=\frac25\Big(\int_0^1f(y)\frac{dy}{2\sqrt y}+\int_0^{9/4}f(y)\frac{dy}{2\sqrt y}\Big)\end{aligned}\]<br>
+    2c. \(Y\) a donc pour densité (Prop. 2.22)<br>
+    \[\frac1{5\sqrt y}\big(2\cdot\mathbf 1_{[0,1]}(y)+\mathbf 1_{[1,9/4]}(y)\big)\]<br>
+    Contrôle <i>(ajout)</i> : masses \(\frac45+\frac15=1\).<br>
+    <b>Question 3 : \(Y=e^{1/X}\)</b><br>
+    3a. \(X\) a pour densité \(\frac12\) sur \([-1,1]\). \(\{X=0\}\) est négligeable (Prop. 2.15), donc \(Y\) est définie p.s. Pour \(f\) continue bornée (Prop. 2.21),<br>
+    \[\mathbb E[f(Y)]=\frac12\int_{-1}^1f(e^{1/x})dx\]<br>
+    3b. \(x\mapsto e^{1/x}\) est composée de \(x\mapsto\frac1x\), décroissante sur chaque morceau, et de \(\exp\), croissante. C'est donc une bijection \(C^1\) décroissante<br>
+    – de \([-1,0[\) sur \(]0,\frac1e]\) ;<br>
+    – de \(]0,1]\) sur \([e,+\infty[\).<br>
+    Sa réciproque est \(x=\frac1{\ln y}\), avec \(|dx|=\frac{dy}{y\ln^2y}\) <i>(ajout : le calcul de \(dx\))</i>. Donc<br>
+    \[\begin{aligned}\mathbb E[f(Y)]&=\frac12\int_0^{1/e}f(y)\frac{dy}{y\ln^2y}\\&\quad+\frac12\int_e^{+\infty}f(y)\frac{dy}{y\ln^2y}\end{aligned}\]<br>
+    3c. \(Y\) a donc pour densité (Prop. 2.22)<br>
+    \[\dfrac1{2y\ln^2y}\big(\mathbf 1_{]0,1/e]}(y)+\mathbf 1_{[e,+\infty[}(y)\big)\]<br>
+    Contrôle <i>(ajout)</i> : une primitive de \(\frac1{y\ln^2y}\) est \(-\frac1{\ln y}\), chaque morceau a pour masse \(\frac12\cdot1\), total 1.<br>
+    <b>Question 4 : \(Y=\sin X\)</b><br>
+    4a. \(Y=\sin X\in[0,1]\), car \(X\in[0,\pi]\). Soit \(f\) continue bornée (Prop. 2.21, densité \(\frac1\pi\) sur \([0,\pi]\)).<br>
+    On coupe en \(\frac\pi2\) et on pose \(x=x'+\frac\pi2\) dans la seconde moitié, où \(\sin(x'+\frac\pi2)=\cos x'\) <i>(ajout : la justification du passage à \(\cos\))</i> :<br>
+    \[\begin{aligned}&\mathbb E[f(Y)]=\frac1\pi\int_0^\pi f(\sin x)dx\\&=\frac1\pi\int_0^{\pi/2}f(\sin x)dx+\frac1\pi\int_0^{\pi/2}f(\cos x)dx\end{aligned}\]<br>
+    4b. On change de variable dans chaque intégrale :<br>
+    – \(y=\sin x\) dans la première (\(C^1\) croissante de \([0,\frac\pi2]\) sur \([0,1]\)), avec \(dy=\cos x\,dx=\sqrt{1-y^2}\,dx\) ;<br>
+    – \(y=\cos x\) dans la seconde (\(C^1\) décroissante), avec \(|dy|=\sin x\,dx=\sqrt{1-y^2}\,dx\).<br>
+    Donc<br>
     \[\mathbb E[f(Y)]=\frac2\pi\int_0^1f(y)\frac{dy}{\sqrt{1-y^2}}.\]<br>
-    4c. \(Y\) a pour densité \(\dfrac2{\pi\sqrt{1-y^2}}\mathbf 1_{]0,1[}(y)\) (Prop. 2.22). Contrôle <i>(ajout)</i> : masse \(\frac2\pi\big[\arcsin y\big]_0^1=1\).<br>
+    4c. \(Y\) a donc pour densité (Prop. 2.22)<br>
+    \[\dfrac2{\pi\sqrt{1-y^2}}\mathbf 1_{]0,1[}(y)\]<br>
+    Contrôle <i>(ajout)</i> : masse \(\frac2\pi\big[\arcsin y\big]_0^1=1\).<br>
     <br>
-    <b>Autre méthode pour 4 :</b> symétrie \(\sin(\pi-x)=\sin x\) : \(\frac1\pi\int_0^\pi f(\sin x)dx=\frac2\pi\int_0^{\pi/2}f(\sin x)dx\), puis \(y=\sin x\) seulement. (L'arcsinus apparaît dans la <u>fonction de répartition</u> \(F_Y(y)=\frac2\pi\arcsin y\), pas dans la densité.)<br>
+    <b>Autre méthode pour 4 :</b><br>
+    Par la symétrie \(\sin(\pi-x)=\sin x\),<br>
+    \[\frac1\pi\int_0^\pi f(\sin x)dx=\frac2\pi\int_0^{\pi/2}f(\sin x)dx\]<br>
+    puis on pose seulement \(y=\sin x\).<br>
+    (L'arcsinus apparaît dans la <u>fonction de répartition</u> \(F_Y(y)=\frac2\pi\arcsin y\), pas dans la densité.)<br>
     <br>
     <b>Piège :</b> avec \(X^2\) ou \(|X|\), l'intervalle \([-\sqrt y,\sqrt y]\) sort du support à gauche pour \(y\gt 1\) : trois zones (\(y\lt 0\), \(0\le y\le1\), \(1\le y\le\frac94\)). Toujours vérifier que la masse totale vaut 1.<br>
     <br>
@@ -3437,32 +3562,41 @@
     <b>Idée clé :</b> Riemann en 0 et en \(+\infty\) pour \(\Gamma\) ; IPP pour la récurrence ; \(u=\theta t\) pour ramener à \(\Gamma\) ; moments de \(X\) par \(\Gamma(p+1)\), \(\Gamma(p+2)\) ; pour \(Z^2\) : parité, fonction muette, \(u=z^2\) ; \(\Gamma(1/2)=\sqrt\pi\) par l'intégrale de Gauss.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel ; il numérote 1, 2, 3 ce qui est ici 1-2, 3, 4)<br>
-    <i>1.</i> \(t\mapsto t^{x-1}e^{-t}\) est continue sur \(]0,+\infty[\), donc localement intégrable, et positive : on étudie les deux bornes.<br>
-    1a. En 0 : \(t^{x-1}e^{-t}\sim\frac1{t^{1-x}}\) (car \(e^{-t}\to1\)), intégrable au voisinage de 0 car \(1-x\lt 1\) (\(x\gt 0\) ; Riemann, comparaison de fonctions positives).<br>
-    1b. En \(+\infty\) : \(t^{x-1}e^{-t}=O(1/t^2)\) (croissances comparées), intégrable (Riemann). Donc \(\Gamma\) est bien définie sur \(]0,+\infty[\).<br>
-    <i>2.</i><br>
-    2a. Intégration par parties (toutes les quantités convergent), \(u=t^x\), \(v'=e^{-t}\), \(v=-e^{-t}\) ; le crochet \(\big[-t^xe^{-t}\big]_0^{+\infty}\) est nul <i>(ajout : en 0 car \(x\gt 0\), en \(+\infty\) par croissances comparées)</i> :<br>
-    \[\Gamma(x+1)=\int_0^{+\infty}t^xe^{-t}dt=\int_0^{+\infty}x\,t^{x-1}e^{-t}dt=x\,\Gamma(x).\]<br>
-    2b. \(\Gamma(1)=\int_0^{+\infty}e^{-t}dt=1=0!\), puis récurrence, pour \(n\ge1\) : \(\Gamma(n+1)=n\Gamma(n)=n\cdot(n-1)!=n!\) (2a avec \(x=n\)).<br>
-    <i>3.</i><br>
-    3a. \(f_{p,\theta}\) est nulle sur \(]-\infty,0]\), continue sur \(]0,+\infty[\) et positive (\(\Gamma(p)\gt 0\)) ; si \(p\lt 1\) elle n'est pas bornée en 0, mais l'intégrale converge (question 1) <i>(ajout)</i>. Et (changement de variable \(u=\theta t\), \(dt=\frac{du}\theta\), \(t^{p-1}=\frac{u^{p-1}}{\theta^{p-1}}\))<br>
-    \[\int_0^{+\infty}f_{p,\theta}(t)dt=\frac{\theta^p}{\Gamma(p)}\int_0^{+\infty}e^{-\theta t}t^{p-1}dt=\frac1{\Gamma(p)}\int_0^{+\infty}e^{-u}u^{p-1}du=1.\]<br>
+    <b>Question 1 : \(\Gamma\) est bien définie</b><br>
+    \(t\mapsto t^{x-1}e^{-t}\) est continue sur \(]0,+\infty[\), donc localement intégrable, et positive. On étudie les deux bornes.<br>
+    1a. En 0 : \(e^{-t}\to1\), donc \(t^{x-1}e^{-t}\sim\frac1{t^{1-x}}\). C'est intégrable au voisinage de 0, car \(1-x\lt 1\) (\(x\gt 0\) ; Riemann, comparaison de fonctions positives).<br>
+    1b. En \(+\infty\) : \(t^{x-1}e^{-t}=O(1/t^2)\) (croissances comparées), intégrable (Riemann).<br>
+    Donc \(\Gamma\) est bien définie sur \(]0,+\infty[\).<br>
+    <b>Question 2 : \(\Gamma(x+1)=x\Gamma(x)\) et \(\Gamma(n+1)=n!\)</b><br>
+    2a. On intègre par parties (toutes les quantités convergent), avec \(u=t^x\), \(v'=e^{-t}\), \(v=-e^{-t}\).<br>
+    Le crochet \(\big[-t^xe^{-t}\big]_0^{+\infty}\) est nul <i>(ajout : en 0 car \(x\gt 0\), en \(+\infty\) par croissances comparées)</i>. Donc<br>
+    \[\begin{aligned}\Gamma(x+1)&=\int_0^{+\infty}t^xe^{-t}dt\\&=\int_0^{+\infty}x\,t^{x-1}e^{-t}dt=x\,\Gamma(x)\end{aligned}\]<br>
+    2b. Récurrence. \(\Gamma(1)=\int_0^{+\infty}e^{-t}dt=1=0!\). Puis, pour \(n\ge1\) (2a avec \(x=n\)),<br>
+    \[\Gamma(n+1)=n\Gamma(n)=n\cdot(n-1)!=n!\]<br>
+    <b>Question 3 : loi \(\gamma(p,\theta)\)</b><br>
+    3a. \(f_{p,\theta}\) est nulle sur \(]-\infty,0]\), continue sur \(]0,+\infty[\) et positive (\(\Gamma(p)\gt 0\)). Si \(p\lt 1\), elle n'est pas bornée en 0, mais l'intégrale converge (question 1) <i>(ajout)</i>.<br>
+    On pose \(u=\theta t\), \(dt=\frac{du}\theta\), \(t^{p-1}=\frac{u^{p-1}}{\theta^{p-1}}\) :<br>
+    \[\begin{aligned}\int_0^{+\infty}f_{p,\theta}(t)dt&=\frac{\theta^p}{\Gamma(p)}\int_0^{+\infty}e^{-\theta t}t^{p-1}dt\\&=\frac1{\Gamma(p)}\int_0^{+\infty}e^{-u}u^{p-1}du=1\end{aligned}\]<br>
     C'est donc une densité de probabilité (Prop. 3.3 : toute densité est la densité d'une loi).<br>
-    3b. \(X\ge0\), donc \(\mathbb E(X)\) a toujours un sens dans \([0,+\infty]\) (Déf. 2.20, cas positif). Transfert (Prop. 2.21) et même changement de variable :<br>
-    \[\mathbb E(X)=\frac{\theta^p}{\Gamma(p)}\int_0^{+\infty}e^{-\theta t}t^pdt=\frac1{\theta\,\Gamma(p)}\int_0^{+\infty}e^{-u}u^pdu=\frac{\Gamma(p+1)}{\theta\,\Gamma(p)}=\frac p\theta\]<br>
-    (question 2a avec \(x=p\)).<br>
-    3c. De même \(\mathbb E(X^2)=\frac{\Gamma(p+2)}{\theta^2\Gamma(p)}=\frac{p(p+1)}{\theta^2}\) (2a deux fois), donc \(\mathrm{Var}(X)=\mathbb E(X^2)-\mathbb E(X)^2=\frac p{\theta^2}\) (Déf. 3.18).<br>
-    <i>4.</i><br>
-    4a. Soit \(f\) continue bornée. Transfert (Prop. 2.21, densité \(\frac1{\sqrt{2\pi}}e^{-z^2/2}\), Prop. 4.49), puis parité de \(z\mapsto f(z^2)e^{-z^2/2}\) :<br>
-    \[\mathbb E(f(Z^2))=\frac1{\sqrt{2\pi}}\int_{-\infty}^{+\infty}f(z^2)e^{-z^2/2}dz=\frac2{\sqrt{2\pi}}\int_0^{+\infty}f(z^2)e^{-z^2/2}dz\]<br>
+    3b. Espérance. \(X\ge0\), donc \(\mathbb E(X)\) a toujours un sens dans \([0,+\infty]\) (Déf. 2.20, cas positif). Par transfert (Prop. 2.21), le même changement de variable, puis la question 2a avec \(x=p\) :<br>
+    \[\begin{aligned}\mathbb E(X)&=\frac{\theta^p}{\Gamma(p)}\int_0^{+\infty}e^{-\theta t}t^pdt\\&=\frac1{\theta\,\Gamma(p)}\int_0^{+\infty}e^{-u}u^pdu\\&=\frac{\Gamma(p+1)}{\theta\,\Gamma(p)}=\frac p\theta\end{aligned}\]<br>
+    3c. Variance. De même (2a deux fois),<br>
+    \[\mathbb E(X^2)=\frac{\Gamma(p+2)}{\theta^2\Gamma(p)}=\frac{p(p+1)}{\theta^2}\]<br>
+    Donc \(\mathrm{Var}(X)=\mathbb E(X^2)-\mathbb E(X)^2=\frac p{\theta^2}\) (Déf. 3.18).<br>
+    <b>Question 4 : loi de \(Z^2\)</b><br>
+    4a. Soit \(f\) continue bornée. On utilise le transfert (Prop. 2.21, densité \(\frac1{\sqrt{2\pi}}e^{-z^2/2}\), Prop. 4.49), puis la parité de \(z\mapsto f(z^2)e^{-z^2/2}\) :<br>
+    \[\begin{aligned}\mathbb E(f(Z^2))&=\frac1{\sqrt{2\pi}}\int_{-\infty}^{+\infty}f(z^2)e^{-z^2/2}dz\\&=\frac2{\sqrt{2\pi}}\int_0^{+\infty}f(z^2)e^{-z^2/2}dz\end{aligned}\]<br>
     <i>(coquille du corrigé officiel : il écrit \(\mathbb E(f(Z))\) à gauche)</i>.<br>
-    4b. \(u=z^2\) est une bijection \(C^1\) strictement croissante de \([0,+\infty[\) sur lui-même, \(dz=\frac{du}{2\sqrt u}\) :<br>
-    \[\mathbb E(f(Z^2))=\frac2{\sqrt{2\pi}}\int_0^{+\infty}f(u)e^{-u/2}\frac{du}{2\sqrt u}=\frac{(1/2)^{1/2}}{\Gamma(1/2)}\int_0^{+\infty}f(u)e^{-u/2}u^{1/2-1}du,\]<br>
-    la dernière égalité sous réserve que \(\Gamma(\frac12)=\sqrt\pi\) (car \(\frac{(1/2)^{1/2}}{\sqrt\pi}=\frac1{\sqrt{2\pi}}\)).<br>
-    4c. \(\Gamma(\frac12)=\int_0^{+\infty}\frac{e^{-t}}{\sqrt t}dt=2\int_0^{+\infty}e^{-u^2}du=\int_{-\infty}^{+\infty}e^{-u^2}du=\sqrt\pi\) (changement de variable \(t=u^2\), \(dt=2u\,du\) ; parité ; intégrale de Gauss).<br>
-    4d. Donc \(Z^2\) a pour densité \(f_{1/2,1/2}\) (Prop. 2.22 : fonction muette) : \(Z^2\sim\gamma(\frac12,\frac12)\), qui est aussi la loi du \(\chi^2\) à 1 degré de liberté.<br>
+    4b. \(u=z^2\) est une bijection \(C^1\) strictement croissante de \([0,+\infty[\) sur lui-même, avec \(dz=\frac{du}{2\sqrt u}\) :<br>
+    \[\begin{aligned}&\mathbb E(f(Z^2))\\&=\frac2{\sqrt{2\pi}}\int_0^{+\infty}f(u)e^{-u/2}\frac{du}{2\sqrt u}\\&=\frac{(1/2)^{1/2}}{\Gamma(1/2)}\int_0^{+\infty}f(u)e^{-u/2}u^{1/2-1}du\end{aligned}\]<br>
+    La dernière égalité est vraie sous réserve que \(\Gamma(\frac12)=\sqrt\pi\), car \(\frac{(1/2)^{1/2}}{\sqrt\pi}=\frac1{\sqrt{2\pi}}\).<br>
+    4c. Calcul de \(\Gamma(\frac12)\). On pose \(t=u^2\), \(dt=2u\,du\), puis on utilise la parité et l'intégrale de Gauss :<br>
+    \[\begin{aligned}\Gamma(\tfrac12)&=\int_0^{+\infty}\frac{e^{-t}}{\sqrt t}dt\\&=2\int_0^{+\infty}e^{-u^2}du\\&=\int_{-\infty}^{+\infty}e^{-u^2}du=\sqrt\pi\end{aligned}\]<br>
+    4d. Conclusion : \(Z^2\) a pour densité \(f_{1/2,1/2}\) (Prop. 2.22 : fonction muette), donc \(Z^2\sim\gamma(\frac12,\frac12)\). C'est aussi la loi du \(\chi^2\) à 1 degré de liberté.<br>
     <br>
-    <b>Autre méthode pour \(\Gamma(\frac12)\) :</b> la densité trouvée en 4b, \(\frac{e^{-u/2}u^{-1/2}}{\sqrt{2\pi}}\mathbf 1_{u\gt 0}\), est proportionnelle à \(f_{1/2,1/2}\) ; deux densités proportionnelles sont égales (intégrale 1), donc \(\frac{(1/2)^{1/2}}{\Gamma(1/2)}=\frac1{\sqrt{2\pi}}\), soit \(\Gamma(\frac12)=\sqrt\pi\).<br>
+    <b>Autre méthode pour \(\Gamma(\frac12)\) :</b><br>
+    La densité trouvée en 4b est \(\frac{e^{-u/2}u^{-1/2}}{\sqrt{2\pi}}\mathbf 1_{u\gt 0}\). Elle est proportionnelle à \(f_{1/2,1/2}\).<br>
+    Deux densités proportionnelles sont égales (intégrale 1), donc \(\frac{(1/2)^{1/2}}{\Gamma(1/2)}=\frac1{\sqrt{2\pi}}\), soit \(\Gamma(\frac12)=\sqrt\pi\).<br>
     <br>
     <b>Piège :</b> \(\mathbb P(Z^2\le z)=\mathbb P(-\sqrt z\le Z\le\sqrt z)\) (deux branches), pas \(\mathbb P(Z\le\sqrt z)\) ; ne pas utiliser un résultat à démontrer (la variance de la loi Gamma) pour le démontrer.<br>
     <br>
@@ -3485,13 +3619,18 @@
     <b>Idée clé :</b> \(X\) est le nombre de succès parmi \(n=12\cdot10^6\) joueurs indépendants de même probabilité \(p=7{,}2\cdot10^{-8}\) : \(X\sim\mathcal B(n,p)\) ; \(n\) grand, \(p\) petit, \(np\) de l'ordre de 1, donc on approche par une loi de Poisson de paramètre \(\lambda=np\).<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    <i>1.</i><br>
-    1a. Hypothèse implicite (le corrigé la dit) : les joueurs jouent de façon indépendante, chacun gagne avec probabilité \(p=7{,}2\cdot10^{-8}\). \(X\), nombre de succès en \(n=12\cdot10^6\) épreuves de Bernoulli indépendantes, suit la loi binomiale \(\mathcal B(n,p)\) (Déf. 2.5 et l'exemple qui la suit).<br>
-    1b. On pose \(\lambda=np=12\cdot10^6\times7{,}2\cdot10^{-8}=0{,}864\), de sorte que \(p=\frac\lambda n\). Comme \(n\) est grand, on approche \(\mathcal B(n,\frac\lambda n)\) par la loi de Poisson \(\mathcal P(\lambda)\) (Exemple après la Prop. 5.29 : \(\mathbb P(X_n=k)\to e^{-\lambda}\frac{\lambda^k}{k!}\) pour tout \(k\) si \(X_n\sim\mathcal B(n,\frac\lambda n)\)) <i>(ajout : la référence)</i>.<br>
-    <i>2.</i><br>
-    2a. Aucun gagnant (Déf. 2.6 avec \(k=0\)) : \(\mathbb P(X=0)\approx e^{-\lambda}=e^{-0{,}864}\approx0{,}42\) (0,4215). La probabilité d'avoir au moins un gagnant est loin d'être négligeable.<br>
-    2b. Le corrigé lit « plus de deux » comme \(X\ge2\). Probabilité du complémentaire, puis Déf. 2.6 avec \(k=0\) et \(k=1\) :<br>
-    \[\mathbb P(X\ge2)=1-\mathbb P(X=0)-\mathbb P(X=1)\approx1-e^{-\lambda}-\lambda e^{-\lambda}=1-e^{-\lambda}(1+\lambda)\approx0{,}21\ (0{,}2144).\]<br>
+    <b>Question 1 : loi de \(X\) et approximation</b><br>
+    1a. Hypothèse implicite (le corrigé la dit) : les joueurs jouent de façon indépendante, chacun gagne avec probabilité \(p=7{,}2\cdot10^{-8}\).<br>
+    \(X\) est le nombre de succès en \(n=12\cdot10^6\) épreuves de Bernoulli indépendantes. Donc \(X\) suit la loi binomiale \(\mathcal B(n,p)\) (Déf. 2.5 et l'exemple qui la suit).<br>
+    1b. On pose, de sorte que \(p=\frac\lambda n\),<br>
+    \[\begin{aligned}\lambda=np&=12\cdot10^6\times7{,}2\cdot10^{-8}\\&=0{,}864\end{aligned}\]<br>
+    Comme \(n\) est grand, on approche \(\mathcal B(n,\frac\lambda n)\) par la loi de Poisson \(\mathcal P(\lambda)\) (Exemple après la Prop. 5.29 : \(\mathbb P(X_n=k)\to e^{-\lambda}\frac{\lambda^k}{k!}\) pour tout \(k\) si \(X_n\sim\mathcal B(n,\frac\lambda n)\)) <i>(ajout : la référence)</i>.<br>
+    <b>Question 2 : probabilités demandées</b><br>
+    2a. Aucun gagnant (Déf. 2.6 avec \(k=0\)) :<br>
+    \[\mathbb P(X=0)\approx e^{-\lambda}=e^{-0{,}864}\approx0{,}42\ (0{,}4215)\]<br>
+    La probabilité d'avoir au moins un gagnant est loin d'être négligeable.<br>
+    2b. Le corrigé lit « plus de deux » comme \(X\ge2\). On passe au complémentaire, puis on utilise la Déf. 2.6 avec \(k=0\) et \(k=1\) :<br>
+    \[\begin{aligned}\mathbb P(X\ge2)&=1-\mathbb P(X=0)-\mathbb P(X=1)\\&\approx1-e^{-\lambda}-\lambda e^{-\lambda}\\&=1-e^{-\lambda}(1+\lambda)\\&\approx0{,}21\ (0{,}2144)\end{aligned}\]<br>
     <br>
     <b>Piège :</b> \(\lambda=np\), pas \(p\) ; passer par le complémentaire pour « au moins 2 » (\(1-\mathbb P(0)-\mathbb P(1)\)), sans sommer une infinité de termes. « Plus de deux » au sens strict (\(X\gt 2\)) donnerait \(1-e^{-\lambda}(1+\lambda+\lambda^2/2)\approx0{,}057\) : dire quelle lecture on prend (le corrigé prend \(X\ge2\)). L'indépendance des joueurs est une hypothèse implicite à écrire.<br>
     <br>
@@ -3514,16 +3653,27 @@
     <b>Idée clé :</b> \(a\) se trouve par \(\int f=1\) ; pour \(|X|\), on passe par la fonction de répartition : \(\mathbb P(|X|\le t)=\mathbb P(-t\le X\le t)\), en séparant \(t\in[0,1]\) (\([-t,t]\subset[-1,2]\)) et \(t\in[1,2]\) (\(f\) est nulle en dessous de \(-1\), la borne basse devient \(-1\)).<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel, qui ne donne que les résultats ; calculs détaillés en ajout)<br>
-    <i>1.</i> \(a=-\frac29\). Justification <i>(ajout)</i> : une densité est positive et d'intégrale 1 (Déf. 2.13). Or<br>
-    \[\int_{-1}^2(x-2)\,dx=\Big[\frac{(x-2)^2}2\Big]_{-1}^2=0-\frac92=-\frac92,\]<br>
-    donc \(-\frac92a=1\), \(a=-\frac29\) ; alors \(f\ge0\) sur \([-1,2]\), car \(x-2\le0\) et \(a\lt 0\).<br>
-    <i>2.</i><br>
-    2a. \(Y=|X|\) est à valeurs dans \([0,2]\) (car \(X\in[-1,2]\) p.s.) ; on calcule sa fonction de répartition (Déf. 3.6). <i>(ajout : \(F_Y(t)=0\) pour \(t\lt 0\) et \(F_Y(t)=1\) pour \(t\gt 2\).)</i><br>
-    2b. Pour \(t\in[0,1]\) : \([-t,t]\subset[-1,2]\), et \(\mathbb P(Y\le t)=\mathbb P(|X|\le t)=\mathbb P(-t\le X\le t)=-\frac29\int_{-t}^t(x-2)dx\) (Déf. 2.13 ; Cor. 2.16 : les bornes fermées ne changent rien). Avec \(\int_{-t}^t(x-2)dx=\big[\frac{x^2}2-2x\big]_{-t}^t=-4t\) <i>(ajout)</i> :<br>
+    <b>Question 1 : \(a=-\frac29\)</b><br>
+    Justification <i>(ajout)</i>. Une densité est positive et d'intégrale 1 (Déf. 2.13). Or<br>
+    \[\begin{aligned}\int_{-1}^2(x-2)\,dx&=\Big[\frac{(x-2)^2}2\Big]_{-1}^2\\&=0-\frac92=-\frac92\end{aligned}\]<br>
+    Donc \(-\frac92a=1\), soit \(a=-\frac29\). Alors \(f\ge0\) sur \([-1,2]\), car \(x-2\le0\) et \(a\lt 0\).<br>
+    <b>Question 2 : loi de \(Y=|X|\)</b><br>
+    2a. \(Y=|X|\) est à valeurs dans \([0,2]\), car \(X\in[-1,2]\) p.s. On calcule sa fonction de répartition (Déf. 3.6).<br>
+    <i>(ajout : \(F_Y(t)=0\) pour \(t\lt 0\) et \(F_Y(t)=1\) pour \(t\gt 2\).)</i><br>
+    2b. Pour \(t\in[0,1]\), \([-t,t]\subset[-1,2]\), donc (Déf. 2.13 ; Cor. 2.16 : les bornes fermées ne changent rien)<br>
+    \[\begin{aligned}\mathbb P(Y\le t)&=\mathbb P(|X|\le t)\\&=\mathbb P(-t\le X\le t)\\&=-\frac29\int_{-t}^t(x-2)dx\end{aligned}\]<br>
+    Or \(\int_{-t}^t(x-2)dx=\big[\frac{x^2}2-2x\big]_{-t}^t=-4t\) <i>(ajout)</i>. Donc<br>
     \[F_Y(t)=\frac89\,t.\]<br>
-    2c. Pour \(t\in[1,2]\) : \(f\) est nulle sous \(-1\), donc \(\mathbb P(-t\le X\le t)=\mathbb P(-1\le X\le t)=-\frac29\int_{-1}^t(x-2)dx\). Avec \(\int_{-1}^t(x-2)dx=\frac{t^2}2-2t-\frac52\) <i>(ajout)</i> :<br>
+    2c. Pour \(t\in[1,2]\), \(f\) est nulle sous \(-1\), donc<br>
+    \[\begin{aligned}\mathbb P(-t\le X\le t)&=\mathbb P(-1\le X\le t)\\&=-\frac29\int_{-1}^t(x-2)dx\end{aligned}\]<br>
+    Or \(\int_{-1}^t(x-2)dx=\frac{t^2}2-2t-\frac52\) <i>(ajout)</i>. Donc<br>
     \[F_Y(t)=\frac19\big(-t^2+4t+5\big).\]<br>
-    2d. <i>(ajout)</i> Contrôles : \(F_Y(1)=\frac89\) par les deux formules (continuité), \(F_Y(2)=\frac{-4+8+5}9=1\). \(F_Y\) est continue et \(C^1\) par morceaux, donc \(Y\) est à densité, de densité \(F_Y'\) (Prop. 3.11) : \(\frac89\) sur \([0,1]\), \(\frac{4-2t}9\) sur \([1,2]\), 0 ailleurs. La loi de \(Y\) est déterminée par \(F_Y\) (Thm 3.13).<br>
+    2d. Contrôles <i>(ajout)</i> :<br>
+    – \(F_Y(1)=\frac89\) par les deux formules (continuité) ;<br>
+    – \(F_Y(2)=\frac{-4+8+5}9=1\).<br>
+    2e. Densité <i>(ajout)</i>. \(F_Y\) est continue et \(C^1\) par morceaux, donc \(Y\) est à densité, de densité \(F_Y'\) (Prop. 3.11) :<br>
+    \[f_Y(t)=\begin{cases}\frac89&\text{sur }[0,1]\\\frac{4-2t}9&\text{sur }[1,2]\\0&\text{ailleurs}\end{cases}\]<br>
+    La loi de \(Y\) est déterminée par \(F_Y\) (Thm 3.13).<br>
     <br>
     <b>Piège :</b> pour \(t\gt 1\), ne pas intégrer de \(-t\) à \(t\) : \(f\) est nulle sur \(]-\infty,-1[\). Donner \(F_Y\) sur tout \(\mathbb R\) (0 avant 0, 1 après 2), pas seulement sur \([0,2]\), et vérifier la continuité en \(t=1\).<br>
     <br>
@@ -3555,37 +3705,75 @@
     <b>Idée clé :</b> le maximum se règle par la fonction de répartition (\(\{M_n\le t\}\) = tous les \(X_i\le t\)). La fonction caractéristique de \(M_n\) (intégrations par parties) est \(\prod_k\frac{k}{k-it}\), c'est aussi celle de la somme indépendante \(S_n\) : même loi. Le minimum des parties entières se règle par \(\mathbb P(I_n\ge k+1)\) (tous les \(X_i\ge k\)).<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    <b>1.a</b> Pour \(t\le0\), \(F_{M_n}(t)=0\) (les \(X_i\) sont \(\ge0\) p.s. et \(\mathbb P(X_i=0)=0\)). Pour \(t\ge0\), \(\{M_n\le t\}=\{X_1\le t,\dots,X_n\le t\}\) (le max est \(\le t\) ssi tous les termes le sont), donc (Déf. 3.6 ; indépendance, rappelée dans l'énoncé, avec \(A_i=]-\infty,t]\) ; \(F_{X_i}(t)=1-e^{-t}\))<br>
-    \[F_{M_n}(t)=\mathbb P(X_1\le t,\dots,X_n\le t)=\prod_{i=1}^n\mathbb P(X_i\le t)=(1-e^{-t})^n.\]<br>
-    <b>1.b</b> \(F_{M_n}\) est continue sur \(\mathbb R\) et \(C^1\) par morceaux (seul point singulier : 0), donc \(M_n\) est à densité, de densité \(F_{M_n}'\) (Prop. 3.11) :<br>
-    \[f_{M_n}(x)=n\,e^{-x}(1-e^{-x})^{n-1}\mathbf 1_{\mathbb R_+}(x).\]<br>
-    Moments : pour \(k\ge1\) et \(x\ge0\), \(0\le x^kf_{M_n}(x)\le n\,x^ke^{-x}=O\big(\frac1{1+x^2}\big)\) quand \(x\to+\infty\) (car \((1-e^{-x})^{n-1}\le1\) ; croissances comparées). Donc \(\int_0^{+\infty}x^kf_{M_n}(x)\,dx\lt +\infty\) (comparaison de fonctions positives), et \(\mathbb E[|M_n|^k]\lt +\infty\) (Prop. 2.21 : formule de transfert, \(M_n\ge0\)). \(M_n\) a des moments de tout ordre (Déf. 3.14).<br>
-    <b>1.c</b> Formule de transfert (Prop. 2.21, \(|e^{itx}|=1\)) puis intégration par parties, avec \(u=n(1-e^{-x})^{n-1}\), \(v'=e^{(it-1)x}\), \(v=\frac{e^{(it-1)x}}{it-1}\), \(u'=n(n-1)(1-e^{-x})^{n-2}e^{-x}\) (\(n\ge2\)) :<br>
-    \[\phi_{M_n}(t)=\int_0^{+\infty}n(1-e^{-x})^{n-1}e^{(it-1)x}dx=\Big[n(1-e^{-x})^{n-1}\frac{e^{(it-1)x}}{it-1}\Big]_0^{+\infty}+\frac{n(n-1)}{1-it}\int_0^{+\infty}(1-e^{-x})^{n-2}e^{(it-2)x}dx.\]<br>
-    Le crochet est nul <i>(ajout : en 0 car \((1-e^{0})^{n-1}=0\) pour \(n\ge2\) ; en \(+\infty\) car \(|e^{(it-1)x}|=e^{-x}\to0\) et \((1-e^{-x})^{n-1}\le1\))</i>. On recommence de même avec \(e^{(it-2)x}\), \(e^{(it-3)x}\), …, \(n-1\) fois en tout. L'étape générale est, pour \(m\ge1\) et \(j\ge1\) (même calcul, crochet nul pour les mêmes raisons) <i>(ajout)</i> :<br>
-    \[\int_0^{+\infty}(1-e^{-x})^me^{(it-j)x}dx=\frac m{j-it}\int_0^{+\infty}(1-e^{-x})^{m-1}e^{(it-(j+1))x}dx.\]<br>
-    On la prend pour \((m,j)=(n-1,1),(n-2,2),\dots,(1,n-1)\) :<br>
-    \[\phi_{M_n}(t)=\frac{n(n-1)\cdots1}{(1-it)(2-it)\cdots((n-1)-it)}\int_0^{+\infty}e^{(it-n)x}dx=\frac{n!}{\prod_{k=1}^n(k-it)},\]<br>
-    car \(\int_0^{+\infty}e^{(it-n)x}dx=\frac1{n-it}\) (primitive, \(|e^{(it-n)x}|=e^{-nx}\to0\)). <i>(ajout : pour \(n=1\), aucune intégration par parties, c'est directement \(\frac1{1-it}\).)</i><br>
-    <b>1.d</b> \(M_n\) est intégrable (1.b), donc \(\phi_{M_n}\) est dérivable et \(\phi_{M_n}'(0)=i\,\mathbb E[M_n]\) (Prop. 3.32 avec \(p=1\) ; hypothèse : moment d'ordre 1 ✓). Dérivée d'un produit de \(n\) facteurs \((k-it)^{-1}\), dont la dérivée est \(\frac{i}{(k-it)^2}\) :<br>
-    \[\phi_{M_n}'(t)=\sum_{j=1}^n\frac{n!\,i}{(j-it)^2\prod_{k\neq j}(k-it)},\qquad\phi_{M_n}'(0)=\sum_{j=1}^n\frac{n!\,i}{j^2\cdot\frac{n!}{j}}=i\sum_{j=1}^n\frac1j.\]<br>
-    Donc \(\mathbb E[M_n]=\sum_{j=1}^n\frac1j\).<br>
-    <b>1.e</b> Les \(X_k/k\) sont indépendantes (fonctions de variables indépendantes) : \(\phi_{S_n}=\prod_k\phi_{X_k/k}\) (Cor. 4.32, appliqué \(n-1\) fois). \(\phi_{X_k/k}(t)=\phi_{X_1}(t/k)\) (Prop. 3.26 (3) : \(\phi_{aX}(t)=\phi_X(at)\) ; même loi que \(X_1\)) et \(\phi_{X_1}(u)=\frac1{1-iu}\) (Prop. : f.c. de la loi exponentielle, ou 1.c avec \(n=1\)) :<br>
-    \[\phi_{S_n}(t)=\prod_{k=1}^n\phi_{X_1}\Big(\frac tk\Big)=\prod_{k=1}^n\frac{1}{1-i\frac tk}=\prod_{k=1}^n\frac{k}{k-it}=\frac{n!}{\prod_{k=1}^n(k-it)}=\phi_{M_n}(t).\]<br>
-    \(S_n\) et \(M_n\) ont la même fonction caractéristique, donc la même loi (Thm 3.28).<br>
-    <b>1.f</b> Même loi et intégrables, donc même espérance (l'espérance ne dépend que de la loi, Prop. 2.21) : \(\mathbb E[M_n]=\mathbb E[S_n]=\sum_k\frac1k\mathbb E[X_k]=1+\frac12+\dots+\frac1n\) (linéarité ; \(\mathbb E[X_k]=1\)).<br>
-    Même loi et de carré intégrable (1.b), donc même variance. Par bilinéarité de la covariance (Prop. 4.36 ; Cor. 4.37) :<br>
-    \[\mathrm{Var}(M_n)=\mathrm{Var}(S_n)=\sum_{i=1}^n\sum_{j=1}^n\frac1{ij}\mathrm{Cov}(X_i,X_j)=\sum_{i=1}^n\frac1{i^2},\]<br>
-    car \(\mathrm{Cov}(X_i,X_j)=0\) pour \(i\neq j\) (Cor. 4.35 (3) : indépendance) et \(\mathrm{Cov}(X_i,X_i)=\mathrm{Var}(X_i)=1\) (Prop. 4.34 (1) ; variance de \(\mathcal E(1)\)).<br>
-    <b>2.a</b> Pour \(k\in\mathbb N\) (probabilité du complémentaire ; \(I_n\) entier) :<br>
-    \[\mathbb P(I_n\le k)=1-\mathbb P(I_n\ge k+1)=1-\mathbb P([X_1]\ge k,\dots,[X_n]\ge k)=1-\mathbb P(X_1\ge k,\dots,X_n\ge k)=1-e^{-kn}.\]<br>
-    Justifications : \(I_n\ge k+1\iff\min_i[X_i]\ge k\iff\) tous les \([X_i]\ge k\) ; pour \(k\) entier, \([x]\ge k\iff x\ge k\) (définition de la partie entière) ; puis indépendance et \(\mathbb P(X_i\ge k)=\int_k^{+\infty}e^{-x}dx=e^{-k}\) <i>(ajout)</i>.<br>
-    <b>2.b</b> Pour \(k\ge1\) (Cor. 3.8 : \(\mathbb P(]k-1,k])=F(k)-F(k-1)\), et \(I_n\) entier) :<br>
-    \[\mathbb P(I_n=k)=\mathbb P(I_n\le k)-\mathbb P(I_n\le k-1)=e^{-(k-1)n}-e^{-kn}=(1-p_n)^{k-1}p_n,\quad p_n=1-e^{-n}.\]<br>
-    \(I_n\) suit la loi géométrique de paramètre \(p_n\in]0,1[\) (Déf. 2.7).<br>
-    <b>2.c</b> Espérance et variance de la loi géométrique (résultat du cours, sans numéro dans le poly ; il vient de \(\sum_{k\ge1}kq^{k-1}=\frac1{(1-q)^2}\) et \(\sum_{k\ge2}k(k-1)q^{k-2}=\frac2{(1-q)^3}\), \(q=1-p\), dérivées de la série géométrique) : \(\mathbb E[I_n]=\frac1{p_n}\) et \(\mathrm{Var}(I_n)=\frac{1-p_n}{p_n^2}\).<br>
+    <b>Question 1.a : fonction de répartition de \(M_n\)</b><br>
+    – Pour \(t\le0\), \(F_{M_n}(t)=0\) (les \(X_i\) sont \(\ge0\) p.s. et \(\mathbb P(X_i=0)=0\)).<br>
+    – Pour \(t\ge0\), \(\{M_n\le t\}=\{X_1\le t,\dots,X_n\le t\}\) : le max est \(\le t\) ssi tous les termes le sont.<br>
     <br>
-    <b>Autre méthode pour 1.d :</b> dérivée logarithmique, \(\frac{\phi_{M_n}'}{\phi_{M_n}}=\sum_k\frac{i}{k-it}\) (\(\phi_{M_n}\) ne s'annule pas), puis \(\phi_{M_n}(0)=1\).<br>
+    Pour \(t\ge0\), par indépendance (Déf. 3.6 ; indépendance, rappelée dans l'énoncé, avec \(A_i=]-\infty,t]\)) et comme \(F_{X_i}(t)=1-e^{-t}\),<br>
+    \[\begin{aligned}F_{M_n}(t)&=\mathbb P(X_1\le t,\dots,X_n\le t)\\&=\prod_{i=1}^n\mathbb P(X_i\le t)\\&=(1-e^{-t})^n\end{aligned}\]<br>
+    <b>Question 1.b : densité et moments de \(M_n\)</b><br>
+    (i) Densité. \(F_{M_n}\) est continue sur \(\mathbb R\) et \(C^1\) par morceaux (seul point singulier : 0). Donc \(M_n\) est à densité, de densité \(F_{M_n}'\) (Prop. 3.11) :<br>
+    \[f_{M_n}(x)=n\,e^{-x}(1-e^{-x})^{n-1}\mathbf 1_{\mathbb R_+}(x).\]<br>
+    (ii) Moments. Soit \(k\ge1\). Comme \((1-e^{-x})^{n-1}\le1\), pour \(x\ge0\),<br>
+    \[0\le x^kf_{M_n}(x)\le n\,x^ke^{-x}\]<br>
+    Quand \(x\to+\infty\), \(n\,x^ke^{-x}=O\big(\frac1{1+x^2}\big)\) (croissances comparées). Donc \(\int_0^{+\infty}x^kf_{M_n}(x)\,dx\lt +\infty\) (comparaison de fonctions positives).<br>
+    Ainsi \(\mathbb E[|M_n|^k]\lt +\infty\) (Prop. 2.21 : formule de transfert, \(M_n\ge0\)) : \(M_n\) a des moments de tout ordre (Déf. 3.14).<br>
+    <b>Question 1.c : fonction caractéristique de \(M_n\)</b><br>
+    (i) Par transfert (Prop. 2.21, \(|e^{itx}|=1\)),<br>
+    \[\phi_{M_n}(t)=\int_0^{+\infty}n(1-e^{-x})^{n-1}e^{(it-1)x}dx\]<br>
+    (ii) On intègre par parties (\(n\ge2\)), avec<br>
+    \[\begin{aligned}u&=n(1-e^{-x})^{n-1}\\u'&=n(n-1)(1-e^{-x})^{n-2}e^{-x}\\v'&=e^{(it-1)x},\quad v=\frac{e^{(it-1)x}}{it-1}\end{aligned}\]<br>
+    On obtient<br>
+    \[\begin{aligned}&\phi_{M_n}(t)=\Big[n(1-e^{-x})^{n-1}\frac{e^{(it-1)x}}{it-1}\Big]_0^{+\infty}\\&+\frac{n(n-1)}{1-it}\int_0^{+\infty}(1-e^{-x})^{n-2}e^{(it-2)x}dx\end{aligned}\]<br>
+    Le crochet est nul <i>(ajout : en 0 car \((1-e^{0})^{n-1}=0\) pour \(n\ge2\) ; en \(+\infty\) car \(|e^{(it-1)x}|=e^{-x}\to0\) et \((1-e^{-x})^{n-1}\le1\))</i>.<br>
+    (iii) On recommence de même avec \(e^{(it-2)x}\), \(e^{(it-3)x}\), …, \(n-1\) fois en tout. L'étape générale est, pour \(m\ge1\) et \(j\ge1\) (même calcul, crochet nul pour les mêmes raisons) <i>(ajout)</i> :<br>
+    \[\begin{aligned}&\int_0^{+\infty}(1-e^{-x})^me^{(it-j)x}dx\\&=\frac m{j-it}\int_0^{+\infty}(1-e^{-x})^{m-1}e^{(it-(j+1))x}dx\end{aligned}\]<br>
+    (iv) On la prend pour \((m,j)=(n-1,1)\), puis \((n-2,2)\), …, jusqu'à \((1,n-1)\) :<br>
+    \[\begin{aligned}&\phi_{M_n}(t)\\&=\frac{n(n-1)\cdots1}{(1-it)\cdots(n-1-it)}\int_0^{+\infty}e^{(it-n)x}dx\\&=\frac{n!}{\prod_{k=1}^n(k-it)}\end{aligned}\]<br>
+    En effet \(\int_0^{+\infty}e^{(it-n)x}dx=\frac1{n-it}\) (primitive, \(|e^{(it-n)x}|=e^{-nx}\to0\)).<br>
+    <i>(ajout : pour \(n=1\), aucune intégration par parties, c'est directement \(\frac1{1-it}\).)</i><br>
+    <b>Question 1.d : \(\mathbb E[M_n]\)</b><br>
+    \(M_n\) est intégrable (1.b), donc \(\phi_{M_n}\) est dérivable et \(\phi_{M_n}'(0)=i\,\mathbb E[M_n]\) (Prop. 3.32 avec \(p=1\) ; hypothèse : moment d'ordre 1 ✓).<br>
+    On dérive un produit de \(n\) facteurs \((k-it)^{-1}\), dont la dérivée est \(\frac{i}{(k-it)^2}\) :<br>
+    \[\phi_{M_n}'(t)=\sum_{j=1}^n\frac{n!\,i}{(j-it)^2\prod_{k\neq j}(k-it)}\]<br>
+    En \(t=0\),<br>
+    \[\phi_{M_n}'(0)=\sum_{j=1}^n\frac{n!\,i}{j^2\cdot\frac{n!}{j}}=i\sum_{j=1}^n\frac1j\]<br>
+    Donc<br>
+    \[\mathbb E[M_n]=\sum_{j=1}^n\frac1j\]<br>
+    <b>Question 1.e : \(S_n\) et \(M_n\) ont la même loi</b><br>
+    Les \(X_k/k\) sont indépendantes (fonctions de variables indépendantes), donc \(\phi_{S_n}=\prod_k\phi_{X_k/k}\) (Cor. 4.32, appliqué \(n-1\) fois). De plus :<br>
+    – \(\phi_{X_k/k}(t)=\phi_{X_1}(t/k)\) (Prop. 3.26 (3) : \(\phi_{aX}(t)=\phi_X(at)\) ; même loi que \(X_1\)) ;<br>
+    – \(\phi_{X_1}(u)=\frac1{1-iu}\) (Prop. : f.c. de la loi exponentielle, ou 1.c avec \(n=1\)).<br>
+    <br>
+    Donc<br>
+    \[\begin{aligned}\phi_{S_n}(t)&=\prod_{k=1}^n\phi_{X_1}\Big(\frac tk\Big)=\prod_{k=1}^n\frac{1}{1-i\frac tk}\\&=\prod_{k=1}^n\frac{k}{k-it}=\frac{n!}{\prod_{k=1}^n(k-it)}\\&=\phi_{M_n}(t)\end{aligned}\]<br>
+    \(S_n\) et \(M_n\) ont la même fonction caractéristique, donc la même loi (Thm 3.28).<br>
+    <b>Question 1.f : espérance et variance de \(M_n\)</b><br>
+    (i) Même loi et intégrables, donc même espérance (l'espérance ne dépend que de la loi, Prop. 2.21). Par linéarité et \(\mathbb E[X_k]=1\),<br>
+    \[\begin{aligned}\mathbb E[M_n]&=\mathbb E[S_n]=\sum_k\frac1k\mathbb E[X_k]\\&=1+\frac12+\dots+\frac1n\end{aligned}\]<br>
+    (ii) Même loi et de carré intégrable (1.b), donc même variance. Par bilinéarité de la covariance (Prop. 4.36 ; Cor. 4.37) :<br>
+    \[\begin{aligned}\mathrm{Var}(M_n)&=\mathrm{Var}(S_n)\\&=\sum_{i=1}^n\sum_{j=1}^n\frac1{ij}\mathrm{Cov}(X_i,X_j)\\&=\sum_{i=1}^n\frac1{i^2}\end{aligned}\]<br>
+    En effet :<br>
+    – \(\mathrm{Cov}(X_i,X_j)=0\) pour \(i\neq j\) (Cor. 4.35 (3) : indépendance) ;<br>
+    – \(\mathrm{Cov}(X_i,X_i)=\mathrm{Var}(X_i)=1\) (Prop. 4.34 (1) ; variance de \(\mathcal E(1)\)).<br>
+    <b>Question 2.a : \(\mathbb P(I_n\le k)\)</b><br>
+    (i) Soit \(k\in\mathbb N\). \(I_n\ge k+1\iff\min_i[X_i]\ge k\iff\) tous les \([X_i]\ge k\). Et, pour \(k\) entier, \([x]\ge k\iff x\ge k\) (définition de la partie entière).<br>
+    (ii) Par probabilité du complémentaire (\(I_n\) entier), puis indépendance et \(\mathbb P(X_i\ge k)=\int_k^{+\infty}e^{-x}dx=e^{-k}\) <i>(ajout)</i> :<br>
+    \[\begin{aligned}\mathbb P(I_n\le k)&=1-\mathbb P(I_n\ge k+1)\\&=1-\mathbb P([X_1]\ge k,\dots,[X_n]\ge k)\\&=1-\mathbb P(X_1\ge k,\dots,X_n\ge k)\\&=1-e^{-kn}\end{aligned}\]<br>
+    <b>Question 2.b : loi de \(I_n\)</b><br>
+    Pour \(k\ge1\) (Cor. 3.8 : \(\mathbb P(]k-1,k])=F(k)-F(k-1)\), et \(I_n\) entier), avec \(p_n=1-e^{-n}\) :<br>
+    \[\begin{aligned}\mathbb P(I_n=k)&=\mathbb P(I_n\le k)-\mathbb P(I_n\le k-1)\\&=e^{-(k-1)n}-e^{-kn}\\&=(1-p_n)^{k-1}p_n\end{aligned}\]<br>
+    Donc \(I_n\) suit la loi géométrique de paramètre \(p_n\in]0,1[\) (Déf. 2.7).<br>
+    <b>Question 2.c : espérance et variance de \(I_n\)</b><br>
+    Ce sont celles de la loi géométrique :<br>
+    \[\mathbb E[I_n]=\frac1{p_n},\qquad\mathrm{Var}(I_n)=\frac{1-p_n}{p_n^2}\]<br>
+    C'est un résultat du cours, sans numéro dans le poly. Il vient des dérivées de la série géométrique (\(q=1-p\)) :<br>
+    \[\sum_{k\ge1}kq^{k-1}=\frac1{(1-q)^2}\]<br>
+    \[\sum_{k\ge2}k(k-1)q^{k-2}=\frac2{(1-q)^3}\]<br>
+    <br>
+    <b>Autre méthode pour 1.d :</b> par dérivée logarithmique (\(\phi_{M_n}\) ne s'annule pas),<br>
+    \[\frac{\phi_{M_n}'}{\phi_{M_n}}=\sum_k\frac{i}{k-it}\]<br>
+    puis \(\phi_{M_n}(0)=1\).<br>
     <br>
     <b>Piège :</b> en 1.c, dire pourquoi le terme de bord est nul (en 0 parce que l'exposant \(m\) de \((1-e^{-x})^m\) est \(\ge1\), en \(+\infty\) parce que \(|e^{(it-j)x}|=e^{-jx}\to0\)). En 1.e, citer que la fonction caractéristique détermine la loi. En 1.f, \(\mathrm{Var}(X_k/k)=\mathrm{Var}(X_k)/k^2\), pas \(/k\). En 2.a, passer par \(\mathbb P(I_n\gt k)\).<br>
     <br>
@@ -3786,17 +3974,33 @@
     Expliquer ce que cette fonction permet de simuler. Si \(k=1\), quelle est la loi de la variable obtenue en sortie ?<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> 1. le TLC dit que la moyenne centrée et réduite tend en loi vers une gaussienne. 2. La boucle répète des épreuves de Bernoulli(\(p\)) jusqu'au \(k\)-ième succès : <code>n</code> est le rang du \(k\)-ième succès (loi binomiale négative), et pour \(k=1\) c'est la loi géométrique de paramètre \(p\).<br>
+    <b>Idée clé :</b><br>
+    1. Le TLC dit que la moyenne centrée et réduite tend en loi vers une gaussienne.<br>
+    2. La boucle répète des épreuves de Bernoulli(\(p\)) jusqu'au \(k\)-ième succès : <code>n</code> est le rang du \(k\)-ième succès (loi binomiale négative), et pour \(k=1\) c'est la loi géométrique de paramètre \(p\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : le corrigé de l'examen 2024-25 ne traite pas l'exercice 1 ; vérifiée par Claude, à confirmer)<br>
-    <i>1. TLC (Thm 5.34).</i> Hypothèses : \((X_n)_{n\ge1}\) variables aléatoires réelles indépendantes, de même loi, ayant un moment d'ordre 2 ; \(\mu=\mathbb E[X_1]\), \(\sigma^2=\mathrm{var}(X_1)\), \(\bar X_n=\frac1n\sum_{i=1}^nX_i\). Conclusion : \(\sqrt n(\bar X_n-\mu)\xrightarrow{L}Z\), avec \(Z\) gaussienne centrée de variance \(\sigma^2\) (convergence en loi : Déf. 5.23).<br>
-    <i>2.</i><br>
-    2a. <code>rbinom(1,1,p)</code> renvoie un tirage de loi \(\mathcal B(1,p)\), c'est-à-dire de Bernoulli de paramètre \(p\) (Déf. 2.4) ; deux appels donnent des tirages indépendants. <code>x</code> contient les résultats des épreuves déjà faites, <code>n</code> leur nombre, <code>sum(x)</code> le nombre de succès.<br>
-    2b. La boucle <code>while(sum(x)&lt;k)</code> ajoute une épreuve tant que le nombre de succès est \(&lt;k\) : elle s'arrête exactement à l'épreuve qui donne le \(k\)-ième succès, et affiche son rang \(n\). Comme \(p\gt 0\), il y a presque sûrement une infinité de succès (Prop. 5.2 : Borel-Cantelli, épreuves indépendantes et \(\sum p=+\infty\)), donc elle s'arrête presque sûrement <i>(ajout)</i>.<br>
-    2c. La fonction simule donc \(T_k\), rang du \(k\)-ième succès dans une suite d'épreuves de Bernoulli(\(p\)) indépendantes. Pour \(n\ge k\), \(\{T_k=n\}\) = « \(k-1\) succès parmi les \(n-1\) premières épreuves, puis un succès à l'épreuve \(n\) » ; par indépendance (et la loi binomiale \(\mathcal B(n-1,p)\) pour le premier bloc, Déf. 2.5) :<br>
-    \[\mathbb P(T_k=n)=\binom{n-1}{k-1}p^{k-1}(1-p)^{n-k}\cdot p=\binom{n-1}{k-1}p^k(1-p)^{n-k}.\]<br>
+    <b>Question 1 : le TLC (Thm 5.34)</b><br>
+    Hypothèses : \((X_n)_{n\ge1}\) sont des variables aléatoires réelles<br>
+    – indépendantes ;<br>
+    – de même loi ;<br>
+    – ayant un moment d'ordre 2.<br>
+    <br>
+    On note \(\mu=\mathbb E[X_1]\), \(\sigma^2=\mathrm{var}(X_1)\) et \(\bar X_n=\frac1n\sum_{i=1}^nX_i\).<br>
+    Conclusion (convergence en loi : Déf. 5.23) :<br>
+    \[\sqrt n(\bar X_n-\mu)\xrightarrow{L}Z\]<br>
+    avec \(Z\) gaussienne centrée de variance \(\sigma^2\).<br>
+    <b>Question 2 : ce que simule la fonction</b><br>
+    2a. <code>rbinom(1,1,p)</code> renvoie un tirage de loi \(\mathcal B(1,p)\), c'est-à-dire de Bernoulli de paramètre \(p\) (Déf. 2.4). Deux appels donnent des tirages indépendants.<br>
+    – <code>x</code> contient les résultats des épreuves déjà faites ;<br>
+    – <code>n</code> est leur nombre ;<br>
+    – <code>sum(x)</code> est le nombre de succès.<br>
+    2b. La boucle <code>while(sum(x)&lt;k)</code> ajoute une épreuve tant que le nombre de succès est \(\lt k\). Elle s'arrête donc exactement à l'épreuve qui donne le \(k\)-ième succès, et affiche son rang \(n\).<br>
+    Comme \(p\gt 0\), il y a presque sûrement une infinité de succès (Prop. 5.2 : Borel-Cantelli, épreuves indépendantes et \(\sum p=+\infty\)), donc elle s'arrête presque sûrement <i>(ajout)</i>.<br>
+    2c. La fonction simule donc \(T_k\), rang du \(k\)-ième succès dans une suite d'épreuves de Bernoulli(\(p\)) indépendantes.<br>
+    Pour \(n\ge k\), \(\{T_k=n\}\) signifie « \(k-1\) succès parmi les \(n-1\) premières épreuves, puis un succès à l'épreuve \(n\) ». Par indépendance (et la loi binomiale \(\mathcal B(n-1,p)\) pour le premier bloc, Déf. 2.5) :<br>
+    \[\begin{aligned}\mathbb P(T_k=n)&=\binom{n-1}{k-1}p^{k-1}(1-p)^{n-k}\cdot p\\&=\binom{n-1}{k-1}p^k(1-p)^{n-k}\end{aligned}\]<br>
     C'est la loi binomiale négative (version qui compte les épreuves, pas les échecs).<br>
-    2d. Pour \(k=1\) : \(\mathbb P(T_1=n)=p(1-p)^{n-1}\) pour \(n\ge1\) : loi géométrique de paramètre \(p\) sur \(\mathbb N^*\) (Déf. 2.7).<br>
+    2d. Pour \(k=1\), \(\mathbb P(T_1=n)=p(1-p)^{n-1}\) pour \(n\ge1\). C'est la loi géométrique de paramètre \(p\) sur \(\mathbb N^*\) (Déf. 2.7).<br>
     <br>
     <b>Piège :</b> <code>rnbinom</code> de R compte les échecs avant le \(k\)-ième succès, soit \(T_k-k\) ; ne pas oublier \(\sigma^2\) dans la limite gaussienne et l'hypothèse de moment d'ordre 2.<br>
     <b>Coquilles / points d'attention :</b> énoncé du TLC donné d'après le cours appris le jour même ; R non maîtrisé d'après lui (verdict « presque » tranché par l'utilisateur) ; rédaction non relue.
@@ -3819,20 +4023,28 @@
     <b>Idée clé :</b> une densité est positive d'intégrale 1 (cela fixe \(c\)) ; la fonction de répartition s'obtient en intégrant \(f\) de \(-\infty\) à \(t\), zone par zone (\(t\lt -1\), \(-1\le t\le1\), \(t\gt 1\)).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    a) Une densité est positive et d'intégrale 1 (Déf. 2.13).<br>
+    <b>a) Constante \(c\)</b><br>
+    Une densité est positive et d'intégrale 1 (Déf. 2.13).<br>
     a1. Sur \([-1,1]\), \(1-x^2\ge0\), donc \(f\ge0\) exige \(c\ge0\).<br>
-    a2. \(\int_{-1}^{1}(1-x^2)\,dx=\big[x-\frac{x^3}3\big]_{-1}^1=2-\frac23=\frac43\), donc \(c\cdot\frac43=1\), \(c=\frac34\) (\(\gt 0\) : a1 est vérifié).<br>
-    b) \(F(t)=\mathbb P(X\le t)=\int_{-\infty}^tf(x)\,dx\) (Déf. 3.6 et Déf. 2.13), zone par zone :<br>
-    b1. \(t\lt -1\) : \(f=0\) sur \(]-\infty,t]\), \(F(t)=0\).<br>
-    b2. \(-1\le t\le1\) :<br>
-    \[F(t)=\frac34\Big[x-\frac{x^3}{3}\Big]_{-1}^{t}=\frac34\Big(t-\frac{t^3}{3}+\frac23\Big)=\frac{2+3t-t^3}{4}.\]<br>
-    b3. \(t\gt 1\) : \(F(t)=\int_{-1}^1f=1\).<br>
-    Vérifications : \(F(-1)=0\), \(F(1)=1\), \(F\) continue (Cor. 3.10) et croissante (Prop. 3.7).<br>
-    c) \(X\) est à densité, donc \(\mathbb P(X=t)=0\) pour tout \(t\) (Prop. 2.15) : les bornes ouvertes ou fermées ne changent rien (Cor. 2.16), et \(\mathbb P(a\lt X\le b)=F(b)-F(a)\) (Cor. 3.8).<br>
-    c1. \(\mathbb P(0\lt X\le\frac14)=F(\frac14)-F(0)=\frac{175}{256}-\frac12=\frac{47}{256}\) (\(F(\frac14)=\frac{2+\frac34-\frac1{64}}4=\frac{175}{256}\)).<br>
-    c2. \(\mathbb P(0\le X\le1)=F(1)-F(0)=1-\frac12=\frac12\) (cohérent avec la parité de \(f\)).<br>
-    c3. \(f\) est paire, donc \(F(-t)=1-F(t)\) (changement de variable \(x\mapsto-x\)). Avec \(F(\frac12)=\frac{2+\frac32-\frac18}4=\frac{27}{32}\) :<br>
-    \[\mathbb P(|X|\le\tfrac12)=F(\tfrac12)-F(-\tfrac12)=2F(\tfrac12)-1=\frac{27}{16}-1=\frac{11}{16}.\]<br>
+    a2. On calcule<br>
+    \[\begin{aligned}\int_{-1}^{1}(1-x^2)\,dx&=\Big[x-\frac{x^3}3\Big]_{-1}^1\\&=2-\frac23=\frac43\end{aligned}\]<br>
+    Donc \(c\cdot\frac43=1\), soit \(c=\frac34\) (\(\gt 0\) : a1 est vérifié).<br>
+    <b>b) Fonction de répartition</b><br>
+    \(F(t)=\mathbb P(X\le t)=\int_{-\infty}^tf(x)\,dx\) (Déf. 3.6 et Déf. 2.13), zone par zone.<br>
+    b1. Si \(t\lt -1\) : \(f=0\) sur \(]-\infty,t]\), donc \(F(t)=0\).<br>
+    b2. Si \(-1\le t\le1\) :<br>
+    \[\begin{aligned}F(t)&=\frac34\Big[x-\frac{x^3}{3}\Big]_{-1}^{t}\\&=\frac34\Big(t-\frac{t^3}{3}+\frac23\Big)\\&=\frac{2+3t-t^3}{4}\end{aligned}\]<br>
+    b3. Si \(t\gt 1\) : \(F(t)=\int_{-1}^1f=1\).<br>
+    b4. Vérifications : \(F(-1)=0\), \(F(1)=1\), \(F\) est continue (Cor. 3.10) et croissante (Prop. 3.7).<br>
+    <b>c) Probabilités</b><br>
+    \(X\) est à densité, donc \(\mathbb P(X=t)=0\) pour tout \(t\) (Prop. 2.15). Les bornes ouvertes ou fermées ne changent rien (Cor. 2.16), et \(\mathbb P(a\lt X\le b)=F(b)-F(a)\) (Cor. 3.8).<br>
+    c1. \(F(\frac14)=\frac{2+\frac34-\frac1{64}}4=\frac{175}{256}\), donc<br>
+    \[\begin{aligned}\mathbb P(0\lt X\le\tfrac14)&=F(\tfrac14)-F(0)\\&=\frac{175}{256}-\frac12=\frac{47}{256}\end{aligned}\]<br>
+    c2. De même,<br>
+    \[\begin{aligned}\mathbb P(0\le X\le1)&=F(1)-F(0)\\&=1-\frac12=\frac12\end{aligned}\]<br>
+    C'est cohérent avec la parité de \(f\).<br>
+    c3. \(f\) est paire, donc \(F(-t)=1-F(t)\) (changement de variable \(x\mapsto-x\)). Et \(F(\frac12)=\frac{2+\frac32-\frac18}4=\frac{27}{32}\). Donc<br>
+    \[\begin{aligned}\mathbb P(|X|\le\tfrac12)&=F(\tfrac12)-F(-\tfrac12)\\&=2F(\tfrac12)-1\\&=\frac{27}{16}-1=\frac{11}{16}\end{aligned}\]<br>
     <br>
     <b>Piège :</b> oublier la condition \(c\gt 0\) (la normalisation seule donne \(c=\frac34\) mais ne dit pas que \(f\ge0\)) ; oublier une des trois zones de \(F\).<br>
     <b>Coquilles / points d'attention :</b> rédaction non reçue (réussi déclaré) ; à vérifier sur la rédaction : \(c\gt 0\) en plus de la normalisation, \(F\) par cas, continuité de \(F\) donc \(\mathbb P(X=t)=0\), symétrie \(F(-t)=1-F(t)\).
@@ -3855,15 +4067,20 @@
     <b>Idée clé :</b> tout se lit sur la fonction de répartition \(F(x)=1-e^{-\lambda x}\) (\(x\ge0\)) ; pour le conditionnement, \(\{X\gt t+s\}\subset\{X\gt s\}\) donne un simple quotient.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1) \(X\) a pour densité \(\lambda e^{-\lambda x}\mathbf 1_{x\ge0}\) (définition de \(\mathcal E(\lambda)\)) ; on intègre la densité (Déf. 2.13).<br>
-    1a. \(\mathbb P(X\le2)=\int_0^2\lambda e^{-\lambda x}dx=\big[-e^{-\lambda x}\big]_0^2=1-e^{-2\lambda}\).<br>
-    1b. Pour \(s\ge0\) : \(\mathbb P(X\gt s)=\int_s^{+\infty}\lambda e^{-\lambda x}dx=e^{-\lambda s}\) (pour \(s\lt 0\), ce serait \(1\)).<br>
-    2a)<br>
-    – \(\mathbb P(X\gt s)=e^{-\lambda s}\gt 0\), donc la probabilité conditionnelle \(\mathbb P(A\mid B)=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}\) est définie.<br>
-    – \(t\ge0\), donc \(\{X\gt t+s\}\subset\{X\gt s\}\) et \(\{X\gt t+s\}\cap\{X\gt s\}=\{X\gt t+s\}\).<br>
-    – Avec 1b (\(t+s\ge0\), \(s\ge0\), \(t\ge0\)) :<br>
-    \[\mathbb P(X\gt t+s\mid X\gt s)=\frac{\mathbb P(X\gt t+s)}{\mathbb P(X\gt s)}=\frac{e^{-\lambda(t+s)}}{e^{-\lambda s}}=e^{-\lambda t}=\mathbb P(X\gt t).\]<br>
-    2b) \(\lambda=\frac16\), \(s=5\), \(t=2\). Par 2a puis 1b : \(\mathbb P(X\ge7\mid X\gt 5)=\mathbb P(X\gt 7\mid X\gt 5)=\mathbb P(X\gt 2)=e^{-2/6}=e^{-1/3}\approx0{,}72\) (« au moins » : \(\mathbb P(X=7)=0\), Prop. 2.15).<br>
+    <b>Question 1 : calculs avec la densité</b><br>
+    \(X\) a pour densité \(\lambda e^{-\lambda x}\mathbf 1_{x\ge0}\) (définition de \(\mathcal E(\lambda)\)). On intègre la densité (Déf. 2.13).<br>
+    1a. On obtient<br>
+    \[\begin{aligned}\mathbb P(X\le2)&=\int_0^2\lambda e^{-\lambda x}dx\\&=\big[-e^{-\lambda x}\big]_0^2=1-e^{-2\lambda}\end{aligned}\]<br>
+    1b. Pour \(s\ge0\) (pour \(s\lt 0\), ce serait \(1\)) :<br>
+    \[\mathbb P(X\gt s)=\int_s^{+\infty}\lambda e^{-\lambda x}dx=e^{-\lambda s}\]<br>
+    <b>Question 2a : absence de mémoire</b><br>
+    (i) \(\mathbb P(X\gt s)=e^{-\lambda s}\gt 0\), donc la probabilité conditionnelle \(\mathbb P(A\mid B)=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}\) est définie.<br>
+    (ii) \(t\ge0\), donc \(\{X\gt t+s\}\subset\{X\gt s\}\) et \(\{X\gt t+s\}\cap\{X\gt s\}=\{X\gt t+s\}\).<br>
+    (iii) Avec 1b (\(t+s\ge0\), \(s\ge0\), \(t\ge0\)) :<br>
+    \[\begin{aligned}\mathbb P(X\gt t+s\mid X\gt s)&=\frac{\mathbb P(X\gt t+s)}{\mathbb P(X\gt s)}\\&=\frac{e^{-\lambda(t+s)}}{e^{-\lambda s}}=e^{-\lambda t}\\&=\mathbb P(X\gt t)\end{aligned}\]<br>
+    <b>Question 2b : application numérique</b><br>
+    Ici \(\lambda=\frac16\), \(s=5\), \(t=2\). « Au moins 7 » revient à \(X\gt 7\), car \(\mathbb P(X=7)=0\) (Prop. 2.15). Par 2a puis 1b :<br>
+    \[\begin{aligned}\mathbb P(X\ge7\mid X\gt 5)&=\mathbb P(X\gt 7\mid X\gt 5)\\&=\mathbb P(X\gt 2)\\&=e^{-2/6}=e^{-1/3}\approx0{,}72\end{aligned}\]<br>
     <br>
     <b>Piège :</b> \(\mathbb P(X\gt s)=e^{-\lambda s}\) n'est vrai que pour \(s\ge0\) ; ne pas oublier l'inclusion \(\{X\gt t+s\}\subset\{X\gt s\}\) pour simplifier l'intersection.<br>
     <b>Coquilles / points d'attention :</b> rédaction non reçue (réussi déclaré) ; à vérifier : \(s\ge0\), \(\mathbb P(X\gt s)\gt 0\) avant de conditionner, l'inclusion d'événements.
@@ -3885,14 +4102,20 @@
     <b>Idée clé :</b> \(\exp\) est strictement croissante : \(\{V\le v\}=\{U\le\ln v-1\}\), donc \(F_V(v)=F_U(\ln v-1)\) pour \(v\gt 0\) ; la densité est la dérivée de \(F_V\) (sauf aux points de non-dérivabilité).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    a)<br>
-    a1. \(U\) a pour densité \(\frac12\mathbf 1_{[1,3]}\) (loi uniforme sur \([1,3]\)) ; \(F_U(u)=\int_{-\infty}^u\frac12\mathbf 1_{[1,3]}\) (Déf. 3.6) : \(F_U(u)=0\) si \(u\lt 1\), \(\frac{u-1}{2}\) si \(1\le u\le3\), \(1\) si \(u\gt 3\).<br>
+    <b>a) Fonction de répartition de \(V\)</b><br>
+    a1. \(U\) a pour densité \(\frac12\mathbf 1_{[1,3]}\) (loi uniforme sur \([1,3]\)). Comme \(F_U(u)=\int_{-\infty}^u\frac12\mathbf 1_{[1,3]}\) (Déf. 3.6),<br>
+    \[F_U(u)=\begin{cases}0&\text{si }u\lt 1\\\frac{u-1}{2}&\text{si }1\le u\le3\\1&\text{si }u\gt 3\end{cases}\]<br>
     a2. \(V\gt 0\), donc \(F_V(v)=0\) pour \(v\le0\).<br>
-    a3. Pour \(v\gt 0\) : \(\exp(1+U)\le v\iff 1+U\le\ln v\iff U\le\ln v-1\) (\(\exp\) strictement croissante, \(\ln\) sa réciproque), donc \(\{V\le v\}=\{U\le\ln v-1\}\) et \(F_V(v)=F_U(\ln v-1)\).<br>
-    a4. Avec a1 (\(1\le\ln v-1\le3\iff e^2\le v\le e^4\)) : \(F_V(v)=0\) si \(v\lt e^2\) ; \(F_V(v)=\frac{\ln v-2}{2}\) si \(e^2\le v\le e^4\) ; \(F_V(v)=1\) si \(v\gt e^4\).<br>
-    b) \(F_V\) est continue sur \(\mathbb R\) (\(\frac{\ln v-2}2\) vaut 0 en \(e^2\) et 1 en \(e^4\)) et \(C^1\) sauf en \(e^2\) et \(e^4\) : Prop. 3.11 (hypothèses : \(F_V\) continue ✓, \(C^1\) par morceaux ✓), \(V\) est à densité, de densité \(F_V'\) :<br>
+    a3. Soit \(v\gt 0\). \(\exp\) est strictement croissante et \(\ln\) est sa réciproque, donc<br>
+    \[\begin{aligned}\exp(1+U)\le v&\iff 1+U\le\ln v\\&\iff U\le\ln v-1\end{aligned}\]<br>
+    Donc \(\{V\le v\}=\{U\le\ln v-1\}\) et \(F_V(v)=F_U(\ln v-1)\).<br>
+    a4. Or \(1\le\ln v-1\le3\iff e^2\le v\le e^4\). Avec a1,<br>
+    \[F_V(v)=\begin{cases}0&\text{si }v\lt e^2\\\frac{\ln v-2}{2}&\text{si }e^2\le v\le e^4\\1&\text{si }v\gt e^4\end{cases}\]<br>
+    <b>b) Densité de \(V\)</b><br>
+    b1. \(F_V\) est continue sur \(\mathbb R\) (\(\frac{\ln v-2}2\) vaut 0 en \(e^2\) et 1 en \(e^4\)) et \(C^1\) sauf en \(e^2\) et \(e^4\).<br>
+    Prop. 3.11, hypothèses : \(F_V\) continue ✓, \(C^1\) par morceaux ✓. Donc \(V\) est à densité, de densité \(F_V'\) :<br>
     \[f_V(v)=\frac{1}{2v}\,\mathbf 1_{[e^2,e^4]}(v).\]<br>
-    Vérification : \(\int_{e^2}^{e^4}\frac{dv}{2v}=\frac{4-2}{2}=1\).<br>
+    b2. Vérification : \(\int_{e^2}^{e^4}\frac{dv}{2v}=\frac{4-2}{2}=1\).<br>
     <br>
     <b>Piège :</b> ne pas lire le support de \(V\) (\([e^2,e^4]\), pas \(\mathbb R_+^*\)) ; oublier le cas \(v\le0\) où \(\ln v\) n'existe pas.<br>
     <b>Coquilles / points d'attention :</b> rédaction non reçue (réussi déclaré) ; à vérifier : cas \(v\le0\), les trois zones, vérification que \(\int f_V=1\).
@@ -3914,17 +4137,21 @@
     <b>Idée clé :</b> \(x\mapsto\frac2{1+x}\) est <b>décroissante</b> : l'inégalité se retourne, et on obtient \(F_Y(y)=\mathbb P\big(X\ge\frac2y-1\big)=1-F_X\big(\frac2y-1\big)\), qui vaut directement une exponentielle.<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    a)<br>
-    a1. \(X\) a pour densité \(\lambda e^{-\lambda x}\mathbf 1_{x\ge0}\) ; en l'intégrant (Déf. 3.6, Déf. 2.13) : \(F_X(x)=1-e^{-\lambda x}\) pour \(x\ge0\), \(0\) sinon. En particulier \(\mathbb P(X\ge s)=e^{-\lambda s}\) pour \(s\ge0\) (Prop. 2.15 : \(\mathbb P(X=s)=0\)).<br>
-    a2. \(X\ge0\) p.s., donc \(1+X\ge1\) et \(Y\in\,]0,2]\). Pour \(y\le0\) : \(F_Y(y)=0\).<br>
-    a3. Pour \(y\gt 0\) : \(1+X\gt 0\), donc \(\frac2{1+X}\le y\iff 1+X\ge\frac2y\iff X\ge\frac2y-1\) (on multiplie par \(\frac{1+X}y\gt 0\)).<br>
-    a4. Pour \(y\ge2\) : \(\frac2y-1\le0\le X\), donc \(F_Y(y)=1\).<br>
-    a5. Pour \(0\lt y\lt 2\) : \(\frac2y-1\gt 0\) et, par a1,<br>
+    <b>a) Fonction de répartition de \(Y\)</b><br>
+    a1. \(X\) a pour densité \(\lambda e^{-\lambda x}\mathbf 1_{x\ge0}\). En l'intégrant (Déf. 3.6, Déf. 2.13), \(F_X(x)=1-e^{-\lambda x}\) pour \(x\ge0\), \(0\) sinon.<br>
+    En particulier \(\mathbb P(X\ge s)=e^{-\lambda s}\) pour \(s\ge0\) (Prop. 2.15 : \(\mathbb P(X=s)=0\)).<br>
+    a2. \(X\ge0\) p.s., donc \(1+X\ge1\) et \(Y\in\,]0,2]\). Donc, pour \(y\le0\), \(F_Y(y)=0\).<br>
+    a3. Soit \(y\gt 0\). Comme \(1+X\gt 0\), on peut multiplier par \(\frac{1+X}y\gt 0\) :<br>
+    \[\begin{aligned}\frac2{1+X}\le y&\iff 1+X\ge\frac2y\\&\iff X\ge\frac2y-1\end{aligned}\]<br>
+    a4. Si \(y\ge2\), \(\frac2y-1\le0\le X\), donc \(F_Y(y)=1\).<br>
+    a5. Si \(0\lt y\lt 2\), \(\frac2y-1\gt 0\) et, par a1,<br>
     \[F_Y(y)=\mathbb P\big(X\ge\tfrac2y-1\big)=e^{-\lambda\left(\frac2y-1\right)}.\]<br>
-    b) \(F_Y\) est continue (\(\to0\) en \(0^+\), vaut \(1\) en \(2\)) et \(C^1\) sauf en \(0\) et \(2\) : Prop. 3.11 (hypothèses : continue ✓, \(C^1\) par morceaux ✓), \(Y\) est à densité \(F_Y'\) (dérivée de \(-\lambda(\frac2y-1)\) : \(\frac{2\lambda}{y^2}\)) :<br>
+    <b>b) Densité de \(Y\)</b><br>
+    \(F_Y\) est continue (\(\to0\) en \(0^+\), vaut \(1\) en \(2\)) et \(C^1\) sauf en \(0\) et \(2\).<br>
+    Prop. 3.11, hypothèses : continue ✓, \(C^1\) par morceaux ✓. Donc \(Y\) est à densité \(F_Y'\). La dérivée de \(-\lambda(\frac2y-1)\) est \(\frac{2\lambda}{y^2}\), donc<br>
     \[f_Y(y)=\frac{2\lambda}{y^2}\,e^{-\lambda\left(\frac2y-1\right)}\,\mathbf 1_{]0,2[}(y).\]<br>
     <br>
-    <b>Piège :</b> oublier que l'application est décroissante (\(F_Y(y)=F_X(\frac2y-1)\) est faux ; comme \(X\) est à densité, c'est \(F_Y(y)=\mathbb P(X\ge\frac2y-1)=1-F_X(\frac2y-1)\)) ; oublier les cas \(y\le0\) et \(y\ge2\).<br>
+    <b>Piège :</b> oublier que l'application est décroissante (\(F_Y(y)=F_X(\frac2y-1)\) est faux ; comme \(X\) est à densité, c'est \(F_Y(y)=\mathbb P(X\ge\frac2y-1)\), soit \(1-F_X(\frac2y-1)\)) ; oublier les cas \(y\le0\) et \(y\ge2\).<br>
     <b>Coquilles / points d'attention :</b> rédaction non reçue (réussi déclaré) ; à vérifier : retournement de l'inégalité, \(\mathbb P(X\ge s)=e^{-\lambda s}\) sans « \(1-\) », support \(]0,2]\) de \(Y\).
   source: 'Énoncé : examen UVSQ 2023-24 (Probas_L3_Examen_Session_1_2324_v3), Ex 3. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
   chapitre: 'Chapitre 2 - Variables aléatoires réelles'
@@ -3945,20 +4172,29 @@
     <b>Idée clé :</b> on lit d'abord le support (borné ici : tout est intégrable) ; la parité simplifie ; pour \(W\), le transfert (\(W\ge0\)) donne une intégrale qui converge ou non selon le signe de \(\lambda-a\).<br>
     <br>
     <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-    1)<br>
+    <b>Question 1 : \(X\) et \(Y=|X|\)</b><br>
     1a. \(X\in[-1,1]\) p.s. est bornée : elle a des moments de tout ordre (\(|X|^n\le1\) est intégrable, Déf. 3.14).<br>
-    1b. \(x\mapsto xf(x)\) est impaire et intégrable sur \([-1,1]\), donc (transfert, Prop. 2.21) \(\mathbb E[X]=\int_{-1}^1xf(x)dx=0\).<br>
-    1c. Déf. 3.18 : \(\mathrm{Var}(X)=\mathbb E[X^2]-0^2=\frac34\int_{-1}^1x^2(1-x^2)dx=\frac34\cdot2\Big(\frac13-\frac15\Big)=\frac15\) (parité).<br>
-    1d. \(Y=|X|\) : transfert (Prop. 2.21) avec \(\psi=|\cdot|\ge0\), puis parité : \(\mathbb E[Y]=\frac34\cdot2\int_0^1x(1-x^2)dx=\frac32\Big(\frac12-\frac14\Big)=\frac38\).<br>
-    1e. \(\mathbb E[Y^2]=\mathbb E[X^2]=\frac15\) (\(|X|^2=X^2\)), donc<br>
+    1b. \(x\mapsto xf(x)\) est impaire et intégrable sur \([-1,1]\). Donc, par transfert (Prop. 2.21),<br>
+    \[\mathbb E[X]=\int_{-1}^1xf(x)dx=0\]<br>
+    1c. Variance (Déf. 3.18), par parité :<br>
+    \[\begin{aligned}\mathrm{Var}(X)&=\mathbb E[X^2]-0^2\\&=\frac34\int_{-1}^1x^2(1-x^2)dx\\&=\frac34\cdot2\Big(\frac13-\frac15\Big)=\frac15\end{aligned}\]<br>
+    1d. Espérance de \(Y=|X|\), par transfert (Prop. 2.21) avec \(\psi=|\cdot|\ge0\), puis parité :<br>
+    \[\begin{aligned}\mathbb E[Y]&=\frac34\cdot2\int_0^1x(1-x^2)dx\\&=\frac32\Big(\frac12-\frac14\Big)=\frac38\end{aligned}\]<br>
+    1e. Variance de \(Y\). Comme \(|X|^2=X^2\), \(\mathbb E[Y^2]=\mathbb E[X^2]=\frac15\). Donc<br>
     \[\mathrm{Var}(Y)=\frac15-\frac9{64}=\frac{19}{320}\ (\ne\mathrm{Var}(X)).\]<br>
-    2a) Densité \(\lambda e^{-\lambda x}\mathbf 1_{x\ge0}\). \(Z\ge0\) : transfert (Prop. 2.21, cas positif) et intégration par parties (crochets nuls par croissances comparées) :<br>
-    \(\mathbb E[Z]=\int_0^{+\infty}x\lambda e^{-\lambda x}dx=\big[-xe^{-\lambda x}\big]_0^{+\infty}+\int_0^{+\infty}e^{-\lambda x}dx=\frac1\lambda\), \(\mathbb E[Z^2]=\int_0^{+\infty}x^2\lambda e^{-\lambda x}dx=\big[-x^2e^{-\lambda x}\big]_0^{+\infty}+\int_0^{+\infty}2xe^{-\lambda x}dx=\frac2\lambda\mathbb E[Z]=\frac2{\lambda^2}\), donc \(\mathrm{Var}(Z)=\frac2{\lambda^2}-\frac1{\lambda^2}=\frac1{\lambda^2}\) (Déf. 3.18).<br>
-    2b)<br>
-    – \(W\ge0\), donc l'espérance existe dans \([0,+\infty]\) et, par transfert (Prop. 2.21, \(\psi(x)=e^{ax}\ge0\)) : \(\mathbb E[W]=\int_0^{+\infty}e^{ax}\lambda e^{-\lambda x}dx=\lambda\int_0^{+\infty}e^{-(\lambda-a)x}dx\).<br>
-    – Si \(a\lt \lambda\) : intégrale convergente, \(\mathbb E[W]=\dfrac{\lambda}{\lambda-a}\).<br>
-    – Si \(a\ge\lambda\) : l'intégrande est \(\ge\lambda\gt 0\) sur \([0,+\infty[\), donc \(\mathbb E[W]=+\infty\).<br>
-    Espérance finie si et seulement si \(a\lt \lambda\).<br>
+    <b>Question 2a : espérance et variance de \(Z\)</b><br>
+    (i) La densité est \(\lambda e^{-\lambda x}\mathbf 1_{x\ge0}\), et \(Z\ge0\). Par transfert (Prop. 2.21, cas positif) et intégration par parties (crochets nuls par croissances comparées) :<br>
+    \[\begin{aligned}\mathbb E[Z]&=\int_0^{+\infty}x\lambda e^{-\lambda x}dx\\&=\big[-xe^{-\lambda x}\big]_0^{+\infty}+\int_0^{+\infty}e^{-\lambda x}dx=\frac1\lambda\end{aligned}\]<br>
+    (ii) De même<br>
+    \[\begin{aligned}\mathbb E[Z^2]&=\int_0^{+\infty}x^2\lambda e^{-\lambda x}dx\\&=\big[-x^2e^{-\lambda x}\big]_0^{+\infty}+\int_0^{+\infty}2xe^{-\lambda x}dx\\&=\frac2\lambda\mathbb E[Z]=\frac2{\lambda^2}\end{aligned}\]<br>
+    (iii) Donc \(\mathrm{Var}(Z)=\frac2{\lambda^2}-\frac1{\lambda^2}=\frac1{\lambda^2}\) (Déf. 3.18).<br>
+    <b>Question 2b : espérance de \(W=e^{aZ}\)</b><br>
+    \(W\ge0\), donc l'espérance existe dans \([0,+\infty]\). Par transfert (Prop. 2.21, \(\psi(x)=e^{ax}\ge0\)),<br>
+    \[\begin{aligned}\mathbb E[W]&=\int_0^{+\infty}e^{ax}\lambda e^{-\lambda x}dx\\&=\lambda\int_0^{+\infty}e^{-(\lambda-a)x}dx\end{aligned}\]<br>
+    – Si \(a\lt \lambda\), l'intégrale converge et \(\mathbb E[W]=\dfrac{\lambda}{\lambda-a}\).<br>
+    – Si \(a\ge\lambda\), l'intégrande est \(\ge\lambda\gt 0\) sur \([0,+\infty[\), donc \(\mathbb E[W]=+\infty\).<br>
+    <br>
+    Conclusion : l'espérance est finie si et seulement si \(a\lt \lambda\).<br>
     <br>
     <b>Piège :</b> croire que \(\mathrm{Var}(|X|)=\mathrm{Var}(X)\) ; conclure \(\mathbb E[X]=0\) par parité sans vérifier l'intégrabilité ; oublier le cas limite \(a=\lambda\).<br>
     <b>Coquilles / points d'attention :</b> rédaction non reçue (réussi déclaré) ; à vérifier : intégrabilité avant la parité, cas \(a=\lambda\) traité à part, valeur \(\frac{19}{320}\).
@@ -3981,27 +4217,33 @@
     <b>Idée clé :</b> comme pour Markov, \(t\mathbf 1_{X\ge t}\le X\mathbf 1_{X\ge t}\) ; ensuite \(\mathbb E[X\mathbf 1_{X\ge t}]\to0\) par convergence dominée (dominée par \(|X|\) intégrable), pour toute suite \(t_n\to+\infty\) donc pour \(t\to+\infty\).<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    <i>1.</i><br>
-    1a. \(t>0\), donc \(X\mathbf 1_{X\ge t}\ge t\mathbf 1_{X\ge t}\ge0\) : variable positive, donc son espérance existe dans \([0,+\infty]\) (Déf. 2.20, cas positif).<br>
-    1b. Pour tout \(x\in\mathbb R\), \(t\mathbf 1_{x\ge t}\le x\mathbf 1_{x\ge t}\) (les deux sont nuls si \(x<t\) ; sinon \(t\le x\)). Donc \(t\mathbf 1_{X\ge t}\le X\mathbf 1_{X\ge t}\) sur tout \(\Omega\) : c'est la preuve de l'inégalité de Markov (Prop. 2.33).<br>
-    1c. Croissance de l'espérance (inégalité (2.1) du poly) et \(\mathbb P(A)=\mathbb E[\mathbf 1_A]\) :<br>
-    \[t\,\mathbb P(X\ge t)=\mathbb E[t\mathbf 1_{X\ge t}]\le\mathbb E[X\mathbf 1_{X\ge t}].\]<br>
-    <i>2.</i> Soit \((t_n)\) une suite qui tend vers \(+\infty\), et \(X_n=X\mathbf 1_{X\ge t_n}\).<br>
-    2a. Limite simple : \(X(\omega)\) est un réel fini, donc \(X(\omega)<t_n\) à partir d'un rang, et \(X_n(\omega)=0\) dès ce rang : \(X_n\to0\) en tout \(\omega\).<br>
+    <b>Question 1 : \(t\,\mathbb P(X\ge t)\le\mathbb E[X\mathbf 1_{X\ge t}]\)</b><br>
+    1a. \(t\gt 0\), donc \(X\mathbf 1_{X\ge t}\ge t\mathbf 1_{X\ge t}\ge0\). C'est une variable positive, donc son espérance existe dans \([0,+\infty]\) (Déf. 2.20, cas positif).<br>
+    1b. Pour tout \(x\in\mathbb R\), \(t\mathbf 1_{x\ge t}\le x\mathbf 1_{x\ge t}\) : les deux sont nuls si \(x\lt t\), et sinon \(t\le x\).<br>
+    Donc \(t\mathbf 1_{X\ge t}\le X\mathbf 1_{X\ge t}\) sur tout \(\Omega\) (c'est la preuve de l'inégalité de Markov, Prop. 2.33).<br>
+    1c. Par croissance de l'espérance (inégalité (2.1) du poly) et \(\mathbb P(A)=\mathbb E[\mathbf 1_A]\) :<br>
+    \[\begin{aligned}t\,\mathbb P(X\ge t)&=\mathbb E[t\mathbf 1_{X\ge t}]\\&\le\mathbb E[X\mathbf 1_{X\ge t}]\end{aligned}\]<br>
+    <b>Question 2 : \(\mathbb P(X\ge t)=o\big(\frac1t\big)\)</b><br>
+    Soit \((t_n)\) une suite qui tend vers \(+\infty\), et \(X_n=X\mathbf 1_{X\ge t_n}\).<br>
+    2a. Limite simple. \(X(\omega)\) est un réel fini, donc \(X(\omega)\lt t_n\) à partir d'un rang, et \(X_n(\omega)=0\) dès ce rang. Donc \(X_n\to0\) en tout \(\omega\).<br>
     2b. Convergence dominée (Thm 2.29), hypothèses :<br>
     – \(X_n\to0\) p.s. ✓ (2a) ;<br>
     – \(|X_n|\le|X|\) sur tout \(\Omega\) ✓ ;<br>
-    – \(\mathbb E|X|<+\infty\) ✓ (hypothèse de l'énoncé).<br>
+    – \(\mathbb E|X|\lt +\infty\) ✓ (hypothèse de l'énoncé).<br>
     Donc \(\mathbb E[X\mathbf 1_{X\ge t_n}]\to\mathbb E[0]=0\).<br>
-    2c. Par 1, \(0\le t_n\mathbb P(X\ge t_n)\le\mathbb E[X\mathbf 1_{X\ge t_n}]\to0\) : \(t_n\mathbb P(X\ge t_n)\to0\) (encadrement).<br>
-    2d. C'est vrai pour toute suite \(t_n\to+\infty\), donc \(t\,\mathbb P(X\ge t)\to0\) quand \(t\to+\infty\) (caractérisation séquentielle de la limite), c'est-à-dire \(\mathbb P(X\ge t)=o\big(\frac1t\big)\).<br>
-    <i>3.</i><br>
-    3a. \(-X\) est d'espérance finie, comme \(X\) (\(\mathbb E|-X|=\mathbb E|X|\)) : par 2, \(\mathbb P(-X\ge t)=o\big(\frac1t\big)\).<br>
-    3b. Pour \(t>0\), \(\{|X|\ge t\}=\{X\ge t\}\sqcup\{-X\ge t\}\) (réunion disjointe), donc par additivité<br>
-    \[\mathbb P(|X|\ge t)=\mathbb P(X\ge t)+\mathbb P(-X\ge t)=o\big(\tfrac1t\big).\]<br>
-    <i>4.</i><br>
-    4a. Pour \(t>0\), \(\mathbb P(|X|\ge t)=\mathbb P(|X|^n\ge t^n)\) (\(x\mapsto x^n\) strictement croissante sur \(\mathbb R_+\)).<br>
-    4b. \(Y=X^n\) est d'espérance finie (\(\mathbb E|Y|=\mathbb E|X|^n<+\infty\)) et \(|Y|=|X|^n\). Par 3 appliquée à \(Y\) en \(s=t^n\) (qui tend vers \(+\infty\) avec \(t\), composition des limites) : \(\mathbb P(|X|\ge t)=\mathbb P(|Y|\ge t^n)=o\big(t^{-n}\big)\).<br>
+    2c. Par la question 1 et par encadrement,<br>
+    \[0\le t_n\mathbb P(X\ge t_n)\le\mathbb E[X\mathbf 1_{X\ge t_n}]\to0\]<br>
+    Donc \(t_n\mathbb P(X\ge t_n)\to0\).<br>
+    2d. C'est vrai pour toute suite \(t_n\to+\infty\), donc \(t\,\mathbb P(X\ge t)\to0\) quand \(t\to+\infty\) (caractérisation séquentielle de la limite). C'est-à-dire \(\mathbb P(X\ge t)=o\big(\frac1t\big)\).<br>
+    <b>Question 3 : \(\mathbb P(|X|\ge t)=o\big(\frac1t\big)\)</b><br>
+    3a. \(-X\) est d'espérance finie, comme \(X\) (\(\mathbb E|-X|=\mathbb E|X|\)). Par la question 2, \(\mathbb P(-X\ge t)=o\big(\frac1t\big)\).<br>
+    3b. Pour \(t\gt 0\), \(\{|X|\ge t\}=\{X\ge t\}\sqcup\{-X\ge t\}\) (réunion disjointe). Par additivité,<br>
+    \[\begin{aligned}\mathbb P(|X|\ge t)&=\mathbb P(X\ge t)+\mathbb P(-X\ge t)\\&=o\big(\tfrac1t\big)\end{aligned}\]<br>
+    <b>Question 4 : \(\mathbb P(|X|\ge t)=o(t^{-n})\)</b><br>
+    4a. Pour \(t\gt 0\), \(\mathbb P(|X|\ge t)=\mathbb P(|X|^n\ge t^n)\) (\(x\mapsto x^n\) strictement croissante sur \(\mathbb R_+\)).<br>
+    4b. \(Y=X^n\) est d'espérance finie (\(\mathbb E|Y|=\mathbb E|X|^n\lt +\infty\)) et \(|Y|=|X|^n\).<br>
+    On applique la question 3 à \(Y\) en \(s=t^n\), qui tend vers \(+\infty\) avec \(t\) (composition des limites) :<br>
+    \[\mathbb P(|X|\ge t)=\mathbb P(|Y|\ge t^n)=o\big(t^{-n}\big)\]<br>
     <br>
     <b>Piège :</b> croire les événements \(\{X\ge t\}\) croissants en \(t\) (ils décroissent) ; passer de la suite à \(t\) sans citer la caractérisation séquentielle (ou la monotonie de \(t\mapsto\mathbb P(X\ge t)\)) ; conclure \(o(1/t)\) en 4. (trop faible : c'est \(o(t^{-n})\)) ; oublier la mesurabilité de \(|X|^n\).<br>
     <b>Coquilles / points d'attention :</b> exercice en <b>aide</b> (indices Q1 et Q2, corrections Q1, Q2, Q4 lues) ; Q3 trouvée seul avec \(Y=|X|\). Points : décroissance de \(\{X\ge t\}\) (corrigée à froid le 07/12), TCD puis caractérisation séquentielle, évaluation en \(s=t^n\).
@@ -4022,19 +4264,36 @@
     <b>Idée clé :</b> Markov sur \((X+c)^2\) (\(c\gt -t\) pour pouvoir élever au carré : \(X\ge t\Rightarrow X+c\ge t+c\gt 0\)), puis on optimise en \(c\) : \(c^*=\sigma^2/t\). Le cas d'égalité se réalise avec une loi à deux points.<br>
     <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    <i>1.</i> Soit \(t\gt 0\) et \(c\gt -t\).<br>
-    1a. \(\mathbb P(X\ge t)=\mathbb P(X+c\ge t+c)\le\frac{\mathbb E[(X+c)^2]}{(t+c)^2}\) : Cor. 2.34 (Markov), appliqué à la variable \(X+c\), au réel \(t+c\gt 0\) et à \(p=2\).<br>
-    1b. \(\mathbb E[(X+c)^2]=\mathbb E[X^2]+2c\,\mathbb E[X]+c^2=\sigma^2+c^2\) (linéarité ; \(\mathbb E[X]=0\) et \(\mathbb E[X^2]=\mathrm{var}(X)=\sigma^2\), hypothèses de l'énoncé). Donc \(\mathbb P(X\ge t)\le f(c):=\frac{\sigma^2+c^2}{(t+c)^2}\), pour tout \(c\gt -t\).<br>
-    1c. On minimise \(f\) sur \(]-t,+\infty[\) : \(f\) est \(C^1\) et strictement positive (pour \(\sigma&gt;0\)), et (dérivée logarithmique)<br>
-    \[\frac{f'(c)}{f(c)}=\frac{2c}{\sigma^2+c^2}-\frac2{t+c}=\frac{2(tc-\sigma^2)}{(\sigma^2+c^2)(t+c)}.\]<br>
-    Le signe est celui de \(tc-\sigma^2\) (car \(t+c\gt 0\)) : \(f\) décroît sur \(]-t,\frac{\sigma^2}t]\), croît ensuite ; minimum en \(c=\frac{\sigma^2}t\).<br>
-    1d. \(f\big(\frac{\sigma^2}t\big)=\frac{\sigma^2+\sigma^4/t^2}{(t+\sigma^2/t)^2}=\frac{\sigma^2(t^2+\sigma^2)/t^2}{(t^2+\sigma^2)^2/t^2}=\frac{\sigma^2}{\sigma^2+t^2}\) <i>(ajout : le corrigé écrit « \(=\cdots=\) »)</i>. D'où \(\mathbb P(X\ge t)\le\frac{\sigma^2}{\sigma^2+t^2}\).<br>
+    <b>Question 1 : inégalité de Cantelli</b><br>
+    Soit \(t\gt 0\) et \(c\gt -t\).<br>
+    1a. Markov (Cor. 2.34), appliqué à la variable \(X+c\), au réel \(t+c\gt 0\) et à \(p=2\) :<br>
+    \[\begin{aligned}\mathbb P(X\ge t)&=\mathbb P(X+c\ge t+c)\\&\le\frac{\mathbb E[(X+c)^2]}{(t+c)^2}\end{aligned}\]<br>
+    1b. Par linéarité, avec \(\mathbb E[X]=0\) et \(\mathbb E[X^2]=\mathrm{var}(X)=\sigma^2\) (hypothèses de l'énoncé),<br>
+    \[\begin{aligned}\mathbb E[(X+c)^2]&=\mathbb E[X^2]+2c\,\mathbb E[X]+c^2\\&=\sigma^2+c^2\end{aligned}\]<br>
+    Donc, pour tout \(c\gt -t\),<br>
+    \[\mathbb P(X\ge t)\le f(c):=\frac{\sigma^2+c^2}{(t+c)^2}\]<br>
+    1c. On minimise \(f\) sur \(]-t,+\infty[\). \(f\) est \(C^1\) et strictement positive (pour \(\sigma\gt 0\)). Par dérivée logarithmique,<br>
+    \[\begin{aligned}\frac{f'(c)}{f(c)}&=\frac{2c}{\sigma^2+c^2}-\frac2{t+c}\\&=\frac{2(tc-\sigma^2)}{(\sigma^2+c^2)(t+c)}\end{aligned}\]<br>
+    Comme \(t+c\gt 0\), le signe est celui de \(tc-\sigma^2\). Donc \(f\) décroît sur \(]-t,\frac{\sigma^2}t]\), puis croît : le minimum est en \(c=\frac{\sigma^2}t\).<br>
+    1d. Sa valeur <i>(ajout : le corrigé écrit « \(=\cdots=\) »)</i> :<br>
+    \[\begin{aligned}f\Big(\frac{\sigma^2}t\Big)&=\frac{\sigma^2+\sigma^4/t^2}{(t+\sigma^2/t)^2}\\&=\frac{\sigma^2(t^2+\sigma^2)/t^2}{(t^2+\sigma^2)^2/t^2}\\&=\frac{\sigma^2}{\sigma^2+t^2}\end{aligned}\]<br>
+    D'où \(\mathbb P(X\ge t)\le\frac{\sigma^2}{\sigma^2+t^2}\).<br>
     <i>(ajout : si \(\sigma=0\), \(X=0\) p.s. (Cor. 3.21) et \(\mathbb P(X\ge t)=0\) : l'inégalité reste vraie.)</i><br>
-    1e. Comparaison : Bienaymé-Tchebycheff (Prop. 3.22 ; hypothèse : \(X\) a un moment d'ordre 2 ✓, énoncé ; \(\mathbb E[X]=0\)) donne \(\mathbb P(X\ge t)\le\mathbb P(|X|\ge t)\le\frac{\sigma^2}{t^2}\), et \(\frac{\sigma^2}{\sigma^2+t^2}\le\frac{\sigma^2}{t^2}\) : Cantelli est meilleure, surtout pour \(t\) petit ou \(\sigma^2\) grand ; les deux bornes sont équivalentes pour \(t\) grand ou \(\sigma^2\) petit.<br>
-    <i>2.</i> Oui. Soit \(X\) à valeurs dans \(\{t,-\frac{\sigma^2}t\}\) avec \(\mathbb P(X=t)=\frac{\sigma^2}{\sigma^2+t^2}\), \(\mathbb P\big(X=-\frac{\sigma^2}t\big)=\frac{t^2}{\sigma^2+t^2}\) (poids positifs de somme 1).<br>
-    2a. <i>(ajout : le corrigé dit « on peut vérifier facilement »)</i> Centrée : \(\mathbb E[X]=\frac{t\sigma^2}{\sigma^2+t^2}-\frac{\sigma^2}t\cdot\frac{t^2}{\sigma^2+t^2}=0\) (transfert discret, Prop. 2.12).<br>
-    2b. Variance : \(\mathbb E[X^2]=\frac{t^2\sigma^2}{\sigma^2+t^2}+\frac{\sigma^4}{t^2}\cdot\frac{t^2}{\sigma^2+t^2}=\frac{\sigma^2(t^2+\sigma^2)}{\sigma^2+t^2}=\sigma^2\), donc \(\mathrm{var}(X)=\sigma^2\).<br>
-    2c. \(-\frac{\sigma^2}t\le0\lt t\), donc \(\mathbb P(X\ge t)=\mathbb P(X=t)=\frac{\sigma^2}{\sigma^2+t^2}\) : l'inégalité est optimale.<br>
+    1e. Comparaison avec Bienaymé-Tchebycheff (Prop. 3.22 ; hypothèse : \(X\) a un moment d'ordre 2 ✓, énoncé ; \(\mathbb E[X]=0\)), qui donne<br>
+    \[\mathbb P(X\ge t)\le\mathbb P(|X|\ge t)\le\frac{\sigma^2}{t^2}\]<br>
+    Or \(\frac{\sigma^2}{\sigma^2+t^2}\le\frac{\sigma^2}{t^2}\) : Cantelli est meilleure, surtout pour \(t\) petit ou \(\sigma^2\) grand. Les deux bornes sont équivalentes pour \(t\) grand ou \(\sigma^2\) petit.<br>
+    <b>Question 2 : l'inégalité est optimale</b><br>
+    Oui. Soit \(X\) à valeurs dans \(\{t,-\frac{\sigma^2}t\}\), avec (poids positifs de somme 1)<br>
+    \[\mathbb P(X=t)=\frac{\sigma^2}{\sigma^2+t^2}\]<br>
+    \[\mathbb P\Big(X=-\frac{\sigma^2}t\Big)=\frac{t^2}{\sigma^2+t^2}\]<br>
+    2a. \(X\) est centrée <i>(ajout : le corrigé dit « on peut vérifier facilement »)</i>. Par transfert discret (Prop. 2.12),<br>
+    \[\mathbb E[X]=\frac{t\sigma^2}{\sigma^2+t^2}-\frac{\sigma^2}t\cdot\frac{t^2}{\sigma^2+t^2}=0\]<br>
+    2b. Variance :<br>
+    \[\begin{aligned}\mathbb E[X^2]&=\frac{t^2\sigma^2}{\sigma^2+t^2}+\frac{\sigma^4}{t^2}\cdot\frac{t^2}{\sigma^2+t^2}\\&=\frac{\sigma^2(t^2+\sigma^2)}{\sigma^2+t^2}=\sigma^2\end{aligned}\]<br>
+    Donc \(\mathrm{var}(X)=\sigma^2\).<br>
+    2c. Comme \(-\frac{\sigma^2}t\le0\lt t\),<br>
+    \[\mathbb P(X\ge t)=\mathbb P(X=t)=\frac{\sigma^2}{\sigma^2+t^2}\]<br>
+    L'inégalité est donc optimale.<br>
     <br>
     <b>Piège :</b> prendre \(c\le-t\) (si \(c\lt -t\), \(t+c\lt 0\) et \(X\ge t\) ne donne plus \((X+c)^2\ge(t+c)^2\) ; si \(c=-t\), on diviserait par \((t+c)^2=0\)) ; oublier d'optimiser en \(c\) ; appliquer le résultat à \(-X\) donne \(\mathbb P(|X|\ge t)\le\frac{2\sigma^2}{\sigma^2+t^2}\), moins bon que Tchebycheff dès que \(t\gt \sigma\) (si \(t\le\sigma\), les deux bornes dépassent 1 et n'apprennent rien).<br>
     <b>Coquilles / points d'attention :</b> exercice en <b>aide</b> (indices Q1 et Q2, corrections lues) ; points (\(u\) désigne ici le \(c\) de la correction) : \(u\ge0\) (ou \(t+u\gt 0\)) pour élever au carré, optimisation en \(u^*=\sigma^2/t\), loi à deux points de la Q2.
@@ -4054,23 +4313,38 @@
     3. En déduire que la loi de \(Y\) est une combinaison linéaire d'une loi à densité et d'une mesure de Dirac.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> écrire \(\{Y\le t\}\), puis couper l'intégrale en \(a\) : la partie \(x\ge a\) devient une masse \(1-a\) au point \(a\).<br><br>
+    <b>Idée clé :</b> écrire \(\{Y\le t\}\), puis couper l'intégrale en \(a\) : la partie \(x\ge a\) devient une masse \(1-a\) au point \(a\).<br>
+    <br>
     <b>Arguments à écrire absolument :</b><br>
     • \(1=\mathbf 1_{\{a\le X\}}+\mathbf 1_{\{X\lt a\}}\) : on sépare avec des indicatrices, jamais « \(\mathbb E[f(Y)]=f(a)\) si \(a\le X\) » (le corrigé insiste : cela n'a aucun sens).<br>
     • \(f\) bornée : \(\mathbb E[f(Y)]\) existe, et le transfert s'applique à la densité de \(X\) (pas de \(Y\), qui n'en a pas).<br>
     • Les fonctions continues bornées caractérisent la loi (fonctions tests).<br>
-    • Poids : \(a+(1-a)=1\).<br><br>
+    • Poids : \(a+(1-a)=1\).<br>
+    <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    <i>1.</i> Soit \(t\in\mathbb R\).<br>
-    1a. \(t\lt 0\) : \(F_Y(t)=0\) (\(Y\ge0\) p.s., car \(X\in[0,1]\) et \(a\gt 0\)).<br>
-    1b. \(0\le t\lt a\) : \(\{\min(X,a)\le t\}=\{X\le t\}\) (car \(a\gt t\)), donc \(F_Y(t)=t\) (Déf. 3.6 ; loi uniforme).<br>
-    1c. \(t\ge a\) : \(Y\le a\le t\), donc \(F_Y(t)=1\).<br>
-    Tracé : \(0\), puis la droite \(t\) sur \([0,a[\), un saut de \(a\) à \(1\) en \(a\) (hauteur \(1-a\)), puis \(1\). Le corrigé lit déjà ici le résultat du 3 : un saut \(1-a\) en \(a\) et une dérivée égale à \(1\) sur \(]0,a[\).<br>
-    <i>2.</i> \(\mathbf 1_{\{a\le X\}}+\mathbf 1_{\{X\lt a\}}=1\), donc par linéarité (\(f\) bornée, tout est intégrable) \[\mathbb E[f(Y)]=\mathbb E[f(\min(X,a))\mathbf 1_{\{a\le X\}}]+\mathbb E[f(\min(X,a))\mathbf 1_{\{X\lt a\}}].\]<br>
-    2a. \(\min(X,a)=a\) sur \(\{a\le X\}\) et \(=X\) sur \(\{X\lt a\}\) : \[\mathbb E[f(Y)]=f(a)\,\mathbb P(a\le X)+\mathbb E[f(X)\mathbf 1_{\{X\lt a\}}]=(1-a)\,f(a)+\int_0^a f(x)\,dx\] (\(\mathbb P(X\ge a)=1-a\), loi uniforme ; Prop. 2.21 : transfert avec \(\psi(x)=f(x)\mathbf 1_{x\lt a}\), bornée).<br>
+    <b>Question 1 : fonction de répartition de \(Y\)</b><br>
+    Soit \(t\in\mathbb R\).<br>
+    1a. Si \(t\lt 0\) : \(F_Y(t)=0\), car \(Y\ge0\) p.s. (\(X\in[0,1]\) et \(a\gt 0\)).<br>
+    1b. Si \(0\le t\lt a\) : \(\{\min(X,a)\le t\}=\{X\le t\}\) (car \(a\gt t\)), donc \(F_Y(t)=t\) (Déf. 3.6 ; loi uniforme).<br>
+    1c. Si \(t\ge a\) : \(Y\le a\le t\), donc \(F_Y(t)=1\).<br>
+    1d. Tracé :<br>
+    – \(0\) avant \(0\) ;<br>
+    – puis la droite \(t\) sur \([0,a[\) ;<br>
+    – un saut de \(a\) à \(1\) en \(a\) (hauteur \(1-a\)), puis \(1\).<br>
+    <br>
+    Le corrigé lit déjà ici le résultat du 3 : un saut \(1-a\) en \(a\) et une dérivée égale à \(1\) sur \(]0,a[\).<br>
+    <b>Question 2 : calcul de \(\mathbb E[f(Y)]\)</b><br>
+    2a. On a \(\mathbf 1_{\{a\le X\}}+\mathbf 1_{\{X\lt a\}}=1\). Donc, par linéarité (\(f\) bornée, tout est intégrable),<br>
+    \[\begin{aligned}\mathbb E[f(Y)]&=\mathbb E[f(\min(X,a))\mathbf 1_{\{a\le X\}}]\\&\quad+\mathbb E[f(\min(X,a))\mathbf 1_{\{X\lt a\}}]\end{aligned}\]<br>
+    2b. \(\min(X,a)=a\) sur \(\{a\le X\}\) et \(=X\) sur \(\{X\lt a\}\). Avec \(\mathbb P(X\ge a)=1-a\) (loi uniforme) et le transfert (Prop. 2.21, avec \(\psi(x)=f(x)\mathbf 1_{x\lt a}\), bornée),<br>
+    \[\begin{aligned}\mathbb E[f(Y)]&=f(a)\,\mathbb P(a\le X)+\mathbb E[f(X)\mathbf 1_{\{X\lt a\}}]\\&=(1-a)\,f(a)+\int_0^a f(x)\,dx\end{aligned}\]<br>
     <b>Autre écriture du 2 :</b> \(\mathbb E[f(\min(X,a))]=\int_0^1f(\min(x,a))\,dx\) (Prop. 2.21), puis Chasles en \(a\).<br>
-    <i>3.</i> \[\mathbb E[f(Y)]=a\int_{\mathbb R}f(x)\,\frac{\mathbf 1_{[0,a]}(x)}{a}\,dx+(1-a)\int_{\mathbb R}f\,d\delta_a\] (réécriture, \(\int f\,d\delta_a=f(a)\)).<br>
-    3a. Vrai pour toute \(f\) continue bornée, donc \[P_Y=a\,\mathcal U([0,a])+(1-a)\,\delta_a\] (fonctions tests continues bornées, poly §3.2).<br><br>
+    <b>Question 3 : loi de \(Y\)</b><br>
+    3a. On réécrit le résultat du 2, avec \(\int f\,d\delta_a=f(a)\) :<br>
+    \[\begin{aligned}\mathbb E[f(Y)]&=a\int_{\mathbb R}f(x)\,\frac{\mathbf 1_{[0,a]}(x)}{a}\,dx\\&\quad+(1-a)\int_{\mathbb R}f\,d\delta_a\end{aligned}\]<br>
+    3b. C'est vrai pour toute \(f\) continue bornée. Donc (fonctions tests continues bornées, poly §3.2)<br>
+    \[P_Y=a\,\mathcal U([0,a])+(1-a)\,\delta_a\]<br>
+    <br>
     <b>Piège :</b> la fonction de répartition saute en \(a\) : \(Y\) n'a pas de densité, car \(\mathbb P(Y=a)=1-a\gt 0\) (Prop. 2.15). Ne pas dériver \(F_Y\) sur \(\mathbb R\).<br>
     <b>Coquilles / points d'attention :</b> Q3 non réussie : savoir lire \(\mathbb E[f(Y)]\) comme « densité + masse de Dirac ». Q2 : faite avec un indice.
   source: 'Énoncé : TD4 Paris Cité, p.1 (Ex 2). Corrigé officiel : proba/td/td4-corrige.pdf p.1 (Ex 2).'
@@ -4089,22 +4363,33 @@
     2. \(X\) a pour fonction de répartition \(F\) et \(Y=e^{-bX}\). Calculer la fonction de répartition de \(Y\) et sa loi.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> vérifier les trois conditions du Thm 3.12, puis ramener \(\{Y\le y\}\) à un événement sur \(X\).<br><br>
+    <b>Idée clé :</b> vérifier les trois conditions du Thm 3.12, puis ramener \(\{Y\le y\}\) à un événement sur \(X\).<br>
+    <br>
     <b>Arguments à écrire absolument :</b><br>
     • Thm 3.12 : croissante, limites \(0\) et \(1\), continue à droite : les trois à écrire.<br>
     • Densité : \(F\) continue et \(C^1\) (Prop. 3.11).<br>
-    • Cas \(y\le0\) traité à part, car \(Y\gt 0\) ; l'inégalité se retourne quand on divise par \(-b\).<br><br>
+    • Cas \(y\le0\) traité à part, car \(Y\gt 0\) ; l'inégalité se retourne quand on divise par \(-b\).<br>
+    <br>
     <b>Correction :</b> (méthode du corrigé officiel, calculs détaillés en ajout)<br>
-    <i>1.</i> \(F\) est définie et \(C^1\) sur \(\mathbb R\) (\(1+e^{-bx}\gt 0\)), donc continue à droite.<br>
-    1a. \[F'(x)=\frac{b\,e^{-bx}}{(1+e^{-bx})^2}\gt 0\] (dérivée d'un quotient, \(b\gt 0\)), donc \(F\) croissante.<br>
-    1b. En \(-\infty\), \(e^{-bx}\to+\infty\) donc \(F\to0\) ; en \(+\infty\), \(e^{-bx}\to0\) donc \(F\to1\) (\(b\gt 0\)).<br>
-    1c. \(F\) est une fonction de répartition (Thm 3.12 : croissante ✓, limites ✓, continue à droite ✓).<br>
+    <b>Question 1 : \(F\) est une fonction de répartition</b><br>
+    \(F\) est définie et \(C^1\) sur \(\mathbb R\) (\(1+e^{-bx}\gt 0\)), donc continue à droite.<br>
+    1a. \(F\) est croissante : par dérivée d'un quotient (\(b\gt 0\)),<br>
+    \[F'(x)=\frac{b\,e^{-bx}}{(1+e^{-bx})^2}\gt 0\]<br>
+    1b. Limites (\(b\gt 0\)) :<br>
+    – en \(-\infty\), \(e^{-bx}\to+\infty\), donc \(F\to0\) ;<br>
+    – en \(+\infty\), \(e^{-bx}\to0\), donc \(F\to1\).<br>
+    1c. Donc \(F\) est une fonction de répartition (Thm 3.12 : croissante ✓, limites ✓, continue à droite ✓).<br>
     1d. Elle est continue et \(C^1\), donc la loi a pour densité \(f=F'\) (Prop. 3.11).<br>
-    <i>2.</i> \(Y\gt 0\), donc \(F_Y(y)=0\) si \(y\le0\) (une exponentielle est strictement positive).<br>
-    2a. Pour \(y\gt 0\) : \[\{e^{-bX}\le y\}=\{-bX\le\ln y\}=\Big\{X\ge-\tfrac{\ln y}{b}\Big\}\] (\(\ln\) croissante ; division par \(-b\lt 0\)).<br>
-    2b. \(\mathbb P(X\ge x_0)=1-F(x_0)\) (Cor. 3.8, \(F\) continue donc limite à gauche \(=F(x_0)\)).<br>
-    2c. \(F(-\ln y/b)=\dfrac{1}{1+y}\), donc \[F_Y(y)=1-\frac{1}{1+y}=\frac{y}{1+y}\]<br>
-    2d. \(F_Y\) est continue sur \(\mathbb R\) (valeur \(0\) en \(0\)) et \(C^1\) par morceaux, donc \(Y\) a pour densité \[f_Y(y)=\frac{1}{(1+y)^2}\,\mathbf 1_{]0,+\infty[}(y)\] (Prop. 3.11).<br><br>
+    <b>Question 2 : loi de \(Y=e^{-bX}\)</b><br>
+    \(Y\gt 0\) (une exponentielle est strictement positive), donc \(F_Y(y)=0\) si \(y\le0\).<br>
+    2a. Soit \(y\gt 0\). \(\ln\) est croissante, et on divise par \(-b\lt 0\) :<br>
+    \[\begin{aligned}\{e^{-bX}\le y\}&=\{-bX\le\ln y\}\\&=\Big\{X\ge-\tfrac{\ln y}{b}\Big\}\end{aligned}\]<br>
+    2b. Or \(\mathbb P(X\ge x_0)=1-F(x_0)\) (Cor. 3.8, \(F\) continue donc limite à gauche \(=F(x_0)\)).<br>
+    2c. Comme \(F(-\ln y/b)=\dfrac{1}{1+y}\),<br>
+    \[F_Y(y)=1-\frac{1}{1+y}=\frac{y}{1+y}\]<br>
+    2d. \(F_Y\) est continue sur \(\mathbb R\) (valeur \(0\) en \(0\)) et \(C^1\) par morceaux. Donc \(Y\) a pour densité (Prop. 3.11)<br>
+    \[f_Y(y)=\frac{1}{(1+y)^2}\,\mathbf 1_{]0,+\infty[}(y)\]<br>
+    <br>
     <b>Piège :</b> oublier le cas \(y\le0\) ou le changement de sens de l'inégalité.<br>
     <b>Coquilles / points d'attention :</b> Non relevées : rédaction non montrée.
   source: 'Énoncé : TD4 Paris Cité, p.1 (Ex 1). Corrigé officiel : proba/td/td4-corrige.pdf p.1 (Ex 1).'
@@ -4123,20 +4408,36 @@
     2. Même question pour \(X\) géométrique de paramètre \(p\in]0,1[\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> transfert discret : les termes \(k\lt n\) sont nuls et \(\dfrac{k!}{(k-n)!}\) simplifie ; en géométrique, c'est la dérivée \(n\)-ième de \(\sum x^k\).<br><br>
+    <b>Idée clé :</b> transfert discret : les termes \(k\lt n\) sont nuls et \(\dfrac{k!}{(k-n)!}\) simplifie ; en géométrique, c'est la dérivée \(n\)-ième de \(\sum x^k\).<br>
+    <br>
     <b>Arguments à écrire absolument :</b><br>
     • Existence des moments : \(\sum k^n\,\mathbb P(X=k)\) converge (critère de Riemann ou règle de d'Alembert).<br>
     • Transfert pour une fonction positive (Prop. 2.12).<br>
-    • Dérivation terme à terme d'une série entière à l'intérieur du disque (\(q\lt 1\)).<br><br>
+    • Dérivation terme à terme d'une série entière à l'intérieur du disque (\(q\lt 1\)).<br>
+    <br>
     <b>Correction :</b> (méthode du corrigé officiel)<br>
-    <i>1.</i> Moments : \(X\ge0\), donc \(\mathbb E[X^n]=e^{-\lambda}\sum_kk^n\lambda^k/k!\in[0,+\infty]\) (Prop. 2.12). Par la formule de Stirling, \(k^2\cdot k^n\frac{\lambda^k}{k!}\to0\), donc la série converge (critère de Riemann) : \(X\) a un moment d'ordre \(n\) pour tout \(n\) (Déf. 3.14). Plus court <i>(ajout)</i> : d'Alembert, rapport \(\big(\tfrac{k+1}{k}\big)^n\tfrac{\lambda}{k+1}\to0\lt 1\).<br>
+    <b>Question 1 : loi de Poisson</b><br>
+    1a. Existence des moments. \(X\ge0\), donc (Prop. 2.12)<br>
+    \[\mathbb E[X^n]=e^{-\lambda}\sum_kk^n\frac{\lambda^k}{k!}\in[0,+\infty]\]<br>
+    Par la formule de Stirling, \(k^2\cdot k^n\frac{\lambda^k}{k!}\to0\), donc la série converge (critère de Riemann). Ainsi \(X\) a un moment d'ordre \(n\) pour tout \(n\) (Déf. 3.14).<br>
+    Plus court <i>(ajout)</i> : d'Alembert, rapport \(\big(\tfrac{k+1}{k}\big)^n\tfrac{\lambda}{k+1}\to0\lt 1\).<br>
     Un moment factoriel est une combinaison linéaire de moments ordinaires, donc il existe.<br>
-    1a. \[m_{(n)}=\sum_{k\ge n}\frac{k!}{(k-n)!}\,e^{-\lambda}\frac{\lambda^k}{k!}\] (Prop. 2.12 : transfert, termes positifs ; nuls pour \(k\lt n\)).<br>
-    1b. \[m_{(n)}=e^{-\lambda}\lambda^n\sum_{j\ge0}\frac{\lambda^j}{j!}=\lambda^n\] (changement d'indice \(j=k-n\) ; série de l'exponentielle).<br>
-    <i>2.</i> Avec \(q=1-p\), \(\mathbb P(X=k)=p\,q^{k-1}\) pour \(k\ge1\) (Déf. 2.7). Moments : \(k^2\cdot k^np\,q^{k-1}\to0\) (croissances comparées, \(0\lt q\lt 1\)), donc \(\sum k^n\,\mathbb P(X=k)\) converge (critère de Riemann). <i>(ajout : ou d'Alembert, rapport \(\to q\lt 1\))</i><br>
-    2a. \[S(x)=\sum_{k\ge0}x^k=\frac1{1-x}\ (|x|\lt 1),\qquad S^{(n)}(x)=\sum_{k\ge n}\frac{k!}{(k-n)!}x^{k-n}=\frac{n!}{(1-x)^{n+1}}\] (série entière dérivable terme à terme).<br>
-    2b. \[m_{(n)}=p\,q^{n-1}\sum_{k\ge n}\frac{k!}{(k-n)!}q^{k-n}=\frac{n!\,q^{n-1}}{p^n}\] (Prop. 2.12, puis 2a en \(x=q\) et \(1-q=p\)).<br>
-    <b>Autre méthode :</b> \(m_{(n)}=\lim_{s\to1^-}G_X^{(n)}(s)\) : la limite à gauche en \(1\) vient de la convergence monotone des termes positifs (le rayon est \(\ge1\)). Poisson : \(G(s)=e^{\lambda(s-1)}\).<br><br>
+    1b. Par transfert (Prop. 2.12 ; termes positifs, nuls pour \(k\lt n\)),<br>
+    \[m_{(n)}=\sum_{k\ge n}\frac{k!}{(k-n)!}\,e^{-\lambda}\frac{\lambda^k}{k!}\]<br>
+    1c. On simplifie par \(k!\) et on pose \(j=k-n\) (série de l'exponentielle) :<br>
+    \[m_{(n)}=e^{-\lambda}\lambda^n\sum_{j\ge0}\frac{\lambda^j}{j!}=\lambda^n\]<br>
+    <b>Question 2 : loi géométrique</b><br>
+    On pose \(q=1-p\), donc \(\mathbb P(X=k)=p\,q^{k-1}\) pour \(k\ge1\) (Déf. 2.7).<br>
+    <br>
+    2a. Existence des moments. \(k^2\cdot k^np\,q^{k-1}\to0\) (croissances comparées, \(0\lt q\lt 1\)), donc \(\sum k^n\,\mathbb P(X=k)\) converge (critère de Riemann). <i>(ajout : ou d'Alembert, rapport \(\to q\lt 1\))</i><br>
+    2b. Pour \(|x|\lt 1\), on dérive terme à terme la série entière :<br>
+    \[S(x)=\sum_{k\ge0}x^k=\frac1{1-x}\]<br>
+    \[\begin{aligned}S^{(n)}(x)&=\sum_{k\ge n}\frac{k!}{(k-n)!}x^{k-n}\\&=\frac{n!}{(1-x)^{n+1}}\end{aligned}\]<br>
+    2c. Par transfert (Prop. 2.12), puis 2b en \(x=q\) et \(1-q=p\),<br>
+    \[\begin{aligned}m_{(n)}&=p\,q^{n-1}\sum_{k\ge n}\frac{k!}{(k-n)!}q^{k-n}\\&=\frac{n!\,q^{n-1}}{p^n}\end{aligned}\]<br>
+    <b>Autre méthode :</b> \(m_{(n)}=\lim_{s\to1^-}G_X^{(n)}(s)\). La limite à gauche en \(1\) vient de la convergence monotone des termes positifs (le rayon est \(\ge1\)).<br>
+    Pour Poisson, \(G(s)=e^{\lambda(s-1)}\).<br>
+    <br>
     <b>Piège :</b> sommer à partir de \(k=0\) sans voir que les termes \(k\lt n\) sont nuls ; en \(s=1\), écrire \(G^{(n)}(1)\) sans justifier la limite.<br>
     <b>Coquilles / points d'attention :</b> Passage par la fonction génératrice : écrire la limite en \(1^-\) et sa raison.
   source: 'Énoncé : TD4 Paris Cité, p.2 (Ex 7). Corrigé officiel : proba/td/td4-corrige.pdf p.2-4, où cet exercice porte le numéro 5.'
@@ -4158,19 +4459,33 @@
     2b. Loi de \(\lfloor T\rfloor\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> intégrales de Riemann en \(+\infty\), puis tout ramener à la fonction de répartition de \(T\).<br><br>
+    <b>Idée clé :</b> intégrales de Riemann en \(+\infty\), puis tout ramener à la fonction de répartition de \(T\).<br>
+    <br>
     <b>Arguments à écrire absolument :</b><br>
     • \(\int_1^\infty x^{-\beta}dx\) converge si et seulement si \(\beta\gt 1\).<br>
     • \(T\) à densité : \(F_T\) continue, donc \(\mathbb P(T\ge t)=1-F_T(t)\).<br>
-    • Une partie entière donne une loi discrète : calculer \(\mathbb P(\lfloor T\rfloor=n)\) pour chaque \(n\).<br><br>
+    • Une partie entière donne une loi discrète : calculer \(\mathbb P(\lfloor T\rfloor=n)\) pour chaque \(n\).<br>
+    <br>
     <b>Correction :</b><br>
-    <i>1a.</i> \(f_\alpha\ge0\) ; \(\int_1^\infty x^{-\alpha}dx\) converge ssi \(\alpha\gt 1\), et vaut \(\dfrac1{\alpha-1}\) (Riemann). Donc densité ssi \(\alpha\gt 1\), avec \(k=\alpha-1\) (Prop. 3.3 : positive, d'intégrale 1).<br>
-    <i>1b.</i> On suppose \(\alpha\gt 1\) (sinon \(Z\) n'existe pas). \[\mathbb E[Z^2]=\int_1^\infty(\alpha-1)\,x^{2-\alpha}dx\] (Prop. 2.21 : transfert, \(x^2\ge0\)).<br>
-    Fini ssi \(\alpha-2\gt 1\), soit \(\alpha\gt 3\), et alors \(\mathbb E[Z^2]=\dfrac{\alpha-1}{\alpha-3}\) (Riemann).<br>
-    <i>2a.</i> \(F_T(t)=0\) si \(t\lt 1\) ; \(F_T(t)=\int_1^t x^{-2}dx=1-\dfrac1t\) si \(t\ge1\) (Déf. 3.6).<br>
-    \(U=1/T\in]0,1]\) p.s. Pour \(0\lt u\lt 1\) : \[\mathbb P(1/T\le u)=\mathbb P(T\ge 1/u)=1-F_T(1/u)=u\] (inverse décroissante sur \(\mathbb R_+^*\) ; \(F_T\) continue, Cor. 3.10).<br>
-    \(F_U=0\) sur \(]-\infty,0]\) et \(1\) sur \([1,\infty[\). Donc \(U\) suit la loi uniforme sur \([0,1]\), de densité \(\mathbf 1_{[0,1]}\) (Thm 3.13 ; Prop. 3.11).<br>
-    <i>2b.</i> \(\lfloor T\rfloor\in\mathbb N^*\) (\(T\ge1\) p.s.). Pour \(n\ge1\) : \[\mathbb P(\lfloor T\rfloor=n)=\mathbb P(n\le T\lt n+1)=F_T(n+1)-F_T(n)=\frac1{n(n+1)}\] (Cor. 3.8, \(F_T\) continue). La somme vaut \(1\) (télescopage) ✓.<br><br>
+    <b>Question 1a : \(f_\alpha\) est une densité</b><br>
+    \(f_\alpha\ge0\). De plus \(\int_1^\infty x^{-\alpha}dx\) converge ssi \(\alpha\gt 1\), et vaut alors \(\dfrac1{\alpha-1}\) (Riemann).<br>
+    Donc c'est une densité ssi \(\alpha\gt 1\), avec \(k=\alpha-1\) (Prop. 3.3 : positive, d'intégrale 1).<br>
+    <b>Question 1b : \(\mathbb E[Z^2]\)</b><br>
+    On suppose \(\alpha\gt 1\) (sinon \(Z\) n'existe pas). Par transfert (Prop. 2.21, \(x^2\ge0\)),<br>
+    \[\mathbb E[Z^2]=\int_1^\infty(\alpha-1)\,x^{2-\alpha}dx\]<br>
+    C'est fini ssi \(\alpha-2\gt 1\), soit \(\alpha\gt 3\), et alors \(\mathbb E[Z^2]=\dfrac{\alpha-1}{\alpha-3}\) (Riemann).<br>
+    <b>Question 2a : loi de \(U=1/T\)</b><br>
+    (i) Fonction de répartition de \(T\) (Déf. 3.6) :<br>
+    – si \(t\lt 1\), \(F_T(t)=0\) ;<br>
+    – si \(t\ge1\), \(F_T(t)=\int_1^t x^{-2}dx=1-\dfrac1t\).<br>
+    (ii) \(U=1/T\in]0,1]\) p.s. Soit \(0\lt u\lt 1\). L'inverse est décroissante sur \(\mathbb R_+^*\) et \(F_T\) est continue (Cor. 3.10), donc<br>
+    \[\begin{aligned}\mathbb P(1/T\le u)&=\mathbb P(T\ge 1/u)\\&=1-F_T(1/u)=u\end{aligned}\]<br>
+    (iii) \(F_U=0\) sur \(]-\infty,0]\) et \(1\) sur \([1,\infty[\). Donc \(U\) suit la loi uniforme sur \([0,1]\), de densité \(\mathbf 1_{[0,1]}\) (Thm 3.13 ; Prop. 3.11).<br>
+    <b>Question 2b : loi de \(\lfloor T\rfloor\)</b><br>
+    \(\lfloor T\rfloor\in\mathbb N^*\) (\(T\ge1\) p.s.). Pour \(n\ge1\) (Cor. 3.8, \(F_T\) continue),<br>
+    \[\begin{aligned}\mathbb P(\lfloor T\rfloor=n)&=\mathbb P(n\le T\lt n+1)\\&=F_T(n+1)-F_T(n)\\&=\frac1{n(n+1)}\end{aligned}\]<br>
+    La somme vaut \(1\) (télescopage) ✓.<br>
+    <br>
     <b>Piège :</b> \(\mathbb E[Z^2]\) exige \(\alpha\gt 3\), pas seulement \(\alpha\gt 1\). L'énoncé écrit « densité de \(T\) » en 2a : c'est celle de \(1/T\) (coquille probable).<br>
     <b>Coquilles / points d'attention :</b> Non relevées : rédaction non montrée.
   source: 'Énoncé : UVSQ, MA631 CCR 2024, Ex 2. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
@@ -4189,16 +4504,25 @@
     2. Déterminer \(n_0\) tel que \(\mathbb P(5\lt Y_n\lt 15)\ge0{,}95\) pour tout \(n\ge n_0\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> centrer l'intervalle sur l'espérance, puis passer au complémentaire.<br><br>
+    <b>Idée clé :</b> centrer l'intervalle sur l'espérance, puis passer au complémentaire.<br>
+    <br>
     <b>Arguments à écrire absolument :</b><br>
     • \(\{5\lt Y_n\lt 15\}=\{|Y_n-\mathbb E Y_n|\lt 5\}\).<br>
     • Moment d'ordre 2 : la variance est donnée, hypothèse de la Prop. 3.22 ✓.<br>
-    • Complémentaire : \(\ge5\), pas \(\gt 5\).<br><br>
+    • Complémentaire : \(\ge5\), pas \(\gt 5\).<br>
+    <br>
     <b>Correction :</b><br>
-    <i>1.</i> \(\{5\lt Y_n\lt 15\}=\{|Y_n-10|\lt 5\}\) (\(10\) est le centre de l'intervalle).<br>
-    1a. \[\mathbb P(|Y_n-10|\ge5)\le\frac{10/n}{25}=\frac{2}{5n}\] (Prop. 3.22 : Bienaymé-Tchebychev, moment d'ordre 2 ✓).<br>
-    1b. \[\mathbb P(5\lt Y_n\lt 15)\ge1-\frac{2}{5n}\] (complémentaire).<br>
-    <i>2.</i> Il suffit que \(1-\dfrac{2}{5n}\ge0{,}95\), soit \(\dfrac2{5n}\le0{,}05=\dfrac1{20}\), soit \(n\ge\dfrac{40}5=8\). On prend \(n_0=8\) (la minoration croît avec \(n\)).<br><br>
+    <b>Question 1 : minoration</b><br>
+    On a \(\{5\lt Y_n\lt 15\}=\{|Y_n-10|\lt 5\}\) (\(10\) est le centre de l'intervalle).<br>
+    1a. Par Bienaymé-Tchebychev (Prop. 3.22, moment d'ordre 2 ✓),<br>
+    \[\mathbb P(|Y_n-10|\ge5)\le\frac{10/n}{25}=\frac{2}{5n}\]<br>
+    1b. On passe au complémentaire :<br>
+    \[\mathbb P(5\lt Y_n\lt 15)\ge1-\frac{2}{5n}\]<br>
+    <b>Question 2 : choix de \(n_0\)</b><br>
+    Il suffit que \(1-\dfrac{2}{5n}\ge0{,}95\), c'est-à-dire<br>
+    \[\dfrac2{5n}\le0{,}05=\dfrac1{20},\quad\text{soit }n\ge\dfrac{40}5=8\]<br>
+    On prend \(n_0=8\) (la minoration croît avec \(n\)).<br>
+    <br>
     <b>Piège :</b> on obtient un \(n_0\) suffisant, pas forcément le plus petit.<br>
     <b>Coquilles / points d'attention :</b> Aucune relevée (réussi en 5 minutes).
   source: 'Énoncé : UVSQ, MA631 TD4 2023, Ex 11. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
@@ -4219,18 +4543,30 @@
     4. \(Z\) indépendante de \(X\), de même loi : \(\varphi_U\) pour \(U=X-Z\). \(U\) est-elle symétrique ?<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> les constantes sortent par linéarité ; le signe moins conjugue ; l'indépendance sépare l'espérance.<br><br>
+    <b>Idée clé :</b> les constantes sortent par linéarité ; le signe moins conjugue ; l'indépendance sépare l'espérance.<br>
+    <br>
     <b>Arguments à écrire absolument :</b><br>
     • Existence : \(|e^{itx}|=1\), fonction bornée.<br>
     • Même loi \(\Rightarrow\) même fonction caractéristique ; la réciproque est le Thm 3.28.<br>
-    • Q4 : indépendance de \(X\) et \(Z\) écrite avant de séparer.<br><br>
+    • Q4 : indépendance de \(X\) et \(Z\) écrite avant de séparer.<br>
+    <br>
     <b>Correction :</b><br>
-    <i>1.</i> \[\varphi_Y(t)=\mathbb E[e^{itaX}e^{itb}]=e^{itb}\,\varphi_X(at)\] (linéarité : \(e^{itb}\) est une constante ; Prop. 3.26 (3)).<br>
-    <i>2.</i> \[\varphi_{-X}(t)=\mathbb E[\cos tX]-i\,\mathbb E[\sin tX]=\overline{\varphi_X(t)}\] (Déf. 3.25 ; \(\cos\) paire, \(\sin\) impaire).<br>
-    <i>3.</i> \(-X\) et \(X\) ont même loi, donc \(\varphi_{-X}=\varphi_X\) (transfert ; Thm 3.28). Avec 2 : \(\varphi_X=\overline{\varphi_X}\), donc \(\varphi_X\) est réelle.<br>
-    <i>4.</i> \[\varphi_U(t)=\mathbb E[e^{itX}]\,\mathbb E[e^{-itZ}]\] (\(e^{itX}\) et \(e^{-itZ}\) indépendantes, Prop. 4.11 ; bornées, donc l'espérance du produit est le produit des espérances, Remarque 4.16).<br>
-    4a. \(\varphi_U(t)=\varphi_X(t)\,\overline{\varphi_X(t)}=|\varphi_X(t)|^2\) (\(Z\) de même loi que \(X\), puis 2).<br>
-    4b. \(\varphi_{-U}=\overline{\varphi_U}=\varphi_U\) (réelle), donc \(-U\) a la même loi que \(U\) (Thm 3.28) : \(U\) est symétrique.<br><br>
+    <b>Question 1 : \(Y=aX+b\)</b><br>
+    Par linéarité, car \(e^{itb}\) est une constante (Prop. 3.26 (3)),<br>
+    \[\varphi_Y(t)=\mathbb E[e^{itaX}e^{itb}]=e^{itb}\,\varphi_X(at)\]<br>
+    <b>Question 2 : \(\varphi_{-X}=\overline{\varphi_X}\)</b><br>
+    Par la Déf. 3.25, comme \(\cos\) est paire et \(\sin\) impaire,<br>
+    \[\varphi_{-X}(t)=\mathbb E[\cos tX]-i\,\mathbb E[\sin tX]=\overline{\varphi_X(t)}\]<br>
+    <b>Question 3 : si \(X\) est symétrique, \(\varphi_X\) est réelle</b><br>
+    \(-X\) et \(X\) ont même loi, donc \(\varphi_{-X}=\varphi_X\) (transfert ; Thm 3.28).<br>
+    Avec la question 2, \(\varphi_X=\overline{\varphi_X}\) : \(\varphi_X\) est réelle.<br>
+    <b>Question 4 : \(U=X-Z\)</b><br>
+    4a. \(e^{itX}\) et \(e^{-itZ}\) sont indépendantes (Prop. 4.11) et bornées, donc l'espérance du produit est le produit des espérances (Remarque 4.16) :<br>
+    \[\varphi_U(t)=\mathbb E[e^{itX}]\,\mathbb E[e^{-itZ}]\]<br>
+    4b. Or \(Z\) est de même loi que \(X\). Par la question 2,<br>
+    \[\varphi_U(t)=\varphi_X(t)\,\overline{\varphi_X(t)}=|\varphi_X(t)|^2\]<br>
+    4c. \(\varphi_{-U}=\overline{\varphi_U}=\varphi_U\) (réelle), donc \(-U\) a la même loi que \(U\) (Thm 3.28) : \(U\) est symétrique.<br>
+    <br>
     <b>Piège :</b> \(\varphi_X\) réelle ne se déduit pas de « \(X\) paire » : la symétrie porte sur la loi, pas sur les valeurs.<br>
     <b>Coquilles / points d'attention :</b> Q1 : ne pas se perdre dans la théorie : une seule intégrale, \(e^{itb}\) sort par linéarité.
   source: 'Énoncé : UVSQ, MA631 TD6 2023, Ex 3. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
@@ -4251,24 +4587,54 @@
     7. \(\mathcal N(m,\sigma^2)\) : en déduire la loi de \(X_7+X_7'\), \(X_7'\sim\mathcal N(m',\sigma'^2)\) indépendante de \(X_7\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> transfert (somme ou intégrale) ; pour Cauchy l'inversion ; pour Gamma le prolongement analytique ; pour les sommes, le produit des fonctions caractéristiques.<br><br>
+    <b>Idée clé :</b> transfert (somme ou intégrale) ; pour Cauchy l'inversion ; pour Gamma le prolongement analytique ; pour les sommes, le produit des fonctions caractéristiques.<br>
+    <br>
     <b>Arguments à écrire absolument :</b><br>
     • Cauchy : \(\varphi_{X_3}\) intégrable ✓ et densité continue ✓ avant d'inverser (Thm 3.31).<br>
     • Gamma : deux fonctions analytiques égales sur un intervalle réel sont égales sur tout le demi-plan.<br>
-    • Sommes : indépendance, produit, puis unicité (Thm 3.28).<br><br>
+    • Sommes : indépendance, produit, puis unicité (Thm 3.28).<br>
+    <br>
     <b>Correction :</b><br>
-    <i>1.</i> \(\varphi(t)=\mathbb P(X=0)e^{0}+\mathbb P(X=1)e^{it}=1-p+pe^{it}\) (Prop. 2.12 : transfert discret).<br>
-    <i>2.</i> Pour \(t\ne0\) : \[\varphi(t)=\frac{1}{b-a}\int_a^b e^{itx}dx=\frac{e^{itb}-e^{ita}}{it(b-a)}\] (Prop. 2.21) ; \(\varphi(0)=1\) (Prop. 3.26).<br>
-    <i>3.</i> \[\varphi(t)=\frac12\int_{-\infty}^0 e^{(1+it)x}dx+\frac12\int_0^{+\infty}e^{(-1+it)x}dx=\frac12\Big(\frac1{1+it}+\frac1{1-it}\Big)=\frac1{1+t^2}\] (Prop. 2.21 ; termes de bord nuls car \(|e^{(-1+it)x}|=e^{-x}\to0\)).<br>
-    <i>4.</i> \(\varphi_{X_3}\) est intégrable ✓ et la densité de \(X_3\) continue ✓, donc \[\tfrac12e^{-|x|}=\frac1{2\pi}\int_{\mathbb R}\frac{e^{-itx}}{1+t^2}\,dt\] (Thm 3.31 : inversion).<br>
-    4a. On remplace \(x\) par \(-u\) : \(\varphi_{X_4}(u)=\displaystyle\int_{\mathbb R}\frac{e^{iut}}{\pi(1+t^2)}dt=e^{-|u|}\).<br>
-    <i>5.</i> Pour \(u\lt \lambda\), avec \(y=(\lambda-u)x\) : \[\mathbb E[e^{uX}]=\int_0^\infty\frac{\lambda^a}{\Gamma(a)}x^{a-1}e^{-(\lambda-u)x}dx=\Big(\frac{\lambda}{\lambda-u}\Big)^a\] (Prop. 2.21 ; définition de \(\Gamma\)).<br>
-    5a. \(L_X(z)=\mathbb E[e^{zX}]\) est analytique sur \(\{\mathrm{Re}\,z\lt \lambda\}\) (holomorphie sous l'intégrale : \(z\mapsto e^{zx}\) est holomorphe et, pour \(\mathrm{Re}\,z\le u_0\lt \lambda\), \(|e^{zx}|\le e^{u_0x}\), d'espérance finie par 5) <i>(ajout)</i>, comme \(z\mapsto(\lambda/(\lambda-z))^a\) (branche principale : \(\mathrm{Re}(\lambda-z)\gt 0\)). Elles coïncident sur \(]-\infty,\lambda[\), donc partout (prolongement analytique).<br>
-    5b. En \(z=it\) : \[\varphi(t)=\Big(\frac{\lambda}{\lambda-it}\Big)^a\]<br>
-    <i>6.</i> \(\mathcal E(\lambda)=\Gamma(1,\lambda)\). Par indépendance : \[\varphi_{S_n}(t)=\Big(\frac{\lambda}{\lambda-it}\Big)^n\] (Cor. 4.32 : fonction caractéristique d'une somme, appliqué \(n-1\) fois ; 5b avec \(a=1\)). C'est celle de \(\Gamma(n,\lambda)\) (5b avec \(a=n\)), donc \(S_n\sim\Gamma(n,\lambda)\) (Thm 3.28).<br>
-    <i>7.</i> Pour \(N\sim\mathcal N(0,1)\) : \(\varphi(t)=\mathbb E[\cos tN]\) (\(\mathbb E[\sin tN]=0\) : fonction impaire), et \(\varphi'(t)=-\mathbb E[N\sin tN]=-t\,\varphi(t)\) (dérivation sous l'intégrale, domination par \(|x|\), intégrable contre la densité gaussienne \(g\) ; puis IPP avec \(-xg(x)=g'(x)\) : \(\int\sin(tx)g'(x)dx=0-t\int\cos(tx)g(x)dx\)). Avec \(\varphi(0)=1\) : \(\varphi(t)=e^{-t^2/2}\).<br>
-    7a. \(X_7=m+\sigma N\), donc \(\varphi_{X_7}(t)=e^{imt-\sigma^2t^2/2}\) (Prop. 3.26 (3)).<br>
-    7b. Par indépendance, \[\varphi_{X_7+X_7'}(t)=e^{i(m+m')t-(\sigma^2+\sigma'^2)t^2/2}\] donc \(X_7+X_7'\sim\mathcal N(m+m',\sigma^2+\sigma'^2)\) (Cor. 4.32 ; Thm 3.28).<br><br>
+    <b>Question 1 : Bernoulli</b><br>
+    Par transfert discret (Prop. 2.12),<br>
+    \[\begin{aligned}\varphi(t)&=\mathbb P(X=0)e^{0}+\mathbb P(X=1)e^{it}\\&=1-p+pe^{it}\end{aligned}\]<br>
+    <b>Question 2 : loi uniforme sur \([a,b]\)</b><br>
+    Pour \(t\ne0\) (Prop. 2.21),<br>
+    \[\varphi(t)=\frac{1}{b-a}\int_a^b e^{itx}dx=\frac{e^{itb}-e^{ita}}{it(b-a)}\]<br>
+    et \(\varphi(0)=1\) (Prop. 3.26).<br>
+    <b>Question 3 : densité \(\frac12e^{-|x|}\)</b><br>
+    On coupe en 0 (Prop. 2.21). Les termes de bord sont nuls, car \(|e^{(-1+it)x}|=e^{-x}\to0\) :<br>
+    \[\begin{aligned}\varphi(t)&=\frac12\int_{-\infty}^0 e^{(1+it)x}dx\\&\quad+\frac12\int_0^{+\infty}e^{(-1+it)x}dx\\&=\frac12\Big(\frac1{1+it}+\frac1{1-it}\Big)=\frac1{1+t^2}\end{aligned}\]<br>
+    <b>Question 4 : loi de Cauchy</b><br>
+    4a. \(\varphi_{X_3}\) est intégrable ✓ et la densité de \(X_3\) est continue ✓. Par inversion (Thm 3.31),<br>
+    \[\tfrac12e^{-|x|}=\frac1{2\pi}\int_{\mathbb R}\frac{e^{-itx}}{1+t^2}\,dt\]<br>
+    4b. On remplace \(x\) par \(-u\) :<br>
+    \[\varphi_{X_4}(u)=\int_{\mathbb R}\frac{e^{iut}}{\pi(1+t^2)}dt=e^{-|u|}\]<br>
+    <b>Question 5 : loi \(\Gamma(a,\lambda)\)</b><br>
+    5a. Cas réel. Pour \(u\lt \lambda\), avec \(y=(\lambda-u)x\) (Prop. 2.21 ; définition de \(\Gamma\)),<br>
+    \[\begin{aligned}\mathbb E[e^{uX}]&=\int_0^\infty\frac{\lambda^a}{\Gamma(a)}x^{a-1}e^{-(\lambda-u)x}dx\\&=\Big(\frac{\lambda}{\lambda-u}\Big)^a\end{aligned}\]<br>
+    5b. Prolongement. Sur le demi-plan \(\{\mathrm{Re}\,z\lt \lambda\}\), deux fonctions sont analytiques :<br>
+    – \(L_X(z)=\mathbb E[e^{zX}]\), par holomorphie sous l'intégrale : \(z\mapsto e^{zx}\) est holomorphe et, pour \(\mathrm{Re}\,z\le u_0\lt \lambda\), \(|e^{zx}|\le e^{u_0x}\), d'espérance finie par 5a <i>(ajout)</i> ;<br>
+    – \(z\mapsto(\lambda/(\lambda-z))^a\) (branche principale : \(\mathrm{Re}(\lambda-z)\gt 0\)).<br>
+    Elles coïncident sur \(]-\infty,\lambda[\), donc partout (prolongement analytique).<br>
+    5c. En \(z=it\) :<br>
+    \[\varphi(t)=\Big(\frac{\lambda}{\lambda-it}\Big)^a\]<br>
+    <b>Question 6 : somme d'exponentielles</b><br>
+    6a. \(\mathcal E(\lambda)=\Gamma(1,\lambda)\). Par indépendance (Cor. 4.32 : fonction caractéristique d'une somme, appliqué \(n-1\) fois ; 5c avec \(a=1\)),<br>
+    \[\varphi_{S_n}(t)=\Big(\frac{\lambda}{\lambda-it}\Big)^n\]<br>
+    6b. C'est celle de \(\Gamma(n,\lambda)\) (5c avec \(a=n\)), donc \(S_n\sim\Gamma(n,\lambda)\) (Thm 3.28).<br>
+    <b>Question 7 : lois normales</b><br>
+    7a. Cas \(N\sim\mathcal N(0,1)\), de densité \(g\). On a \(\mathbb E[\sin tN]=0\) (fonction impaire), donc \(\varphi(t)=\mathbb E[\cos tN]\).<br>
+    7b. On dérive sous l'intégrale (domination par \(|x|\), intégrable contre la densité gaussienne \(g\)) :<br>
+    \[\varphi'(t)=-\mathbb E[N\sin tN]\]<br>
+    Puis on intègre par parties, avec \(-xg(x)=g'(x)\) :<br>
+    \[\begin{aligned}\varphi'(t)&=\int\sin(tx)g'(x)dx\\&=0-t\int\cos(tx)g(x)dx=-t\,\varphi(t)\end{aligned}\]<br>
+    Avec \(\varphi(0)=1\), on obtient \(\varphi(t)=e^{-t^2/2}\).<br>
+    7c. \(X_7=m+\sigma N\), donc \(\varphi_{X_7}(t)=e^{imt-\sigma^2t^2/2}\) (Prop. 3.26 (3)).<br>
+    7d. Par indépendance (Cor. 4.32),<br>
+    \[\varphi_{X_7+X_7'}(t)=e^{i(m+m')t-(\sigma^2+\sigma'^2)t^2/2}\]<br>
+    Donc \(X_7+X_7'\sim\mathcal N(m+m',\sigma^2+\sigma'^2)\) (Thm 3.28).<br>
+    <br>
     <b>Piège :</b> Gamma : remplacer directement \(u\) par \(it\) dans le changement de variable réel n'est pas justifié.<br>
     <b>Coquilles / points d'attention :</b> Pour \(X\) à valeurs dans \(\mathbb N\) : \(\varphi_X(t)=G_X(e^{it})\), car \(|e^{it}|=1\) et \(\sum\mathbb P(X=k)z^k\) converge absolument sur le disque unité <b>fermé</b> \(|z|\le1\) (majorée par \(\sum\mathbb P(X=k)=1\)). Dire « dans le rayon de convergence » (\(R\ge1\)) ne suffit pas : \(e^{it}\) est au bord si \(R=1\). Bernoulli : support fini, immédiat. Q5 à Q7 : « presque ».
   source: 'Énoncé : UVSQ, MA631 TD6 2023, Ex 4. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
@@ -4289,21 +4655,36 @@
     c) \(Z_n\) uniforme sur \([-n,n]\) : convergence en loi ?<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> loi des grands nombres et TCL pour \(S_n\) ; théorème de Lévy pour les convergences en loi.<br><br>
+    <b>Idée clé :</b> loi des grands nombres et TCL pour \(S_n\) ; théorème de Lévy pour les convergences en loi.<br>
+    <br>
     <b>Arguments à écrire absolument :</b><br>
     • LGN forte : i.i.d. et \(\mathbb E|X_1|\lt \infty\). TCL : i.i.d. et moment d'ordre 2.<br>
     • \(\mathrm{Var}(X_1)=4^2/12=4/3\).<br>
-    • Non-convergence : la limite des \(\varphi_{Z_n}\) n'est pas continue en \(0\).<br><br>
+    • Non-convergence : la limite des \(\varphi_{Z_n}\) n'est pas continue en \(0\).<br>
+    <br>
     <b>Correction :</b><br>
-    <i>1a.</i> Les \(X_n\) sont i.i.d. et bornées, \(\mathbb E[X_1]=0\) : \(S_n/n\to0\) p.s. (Prop. 5.21 : loi forte des grands nombres).<br>
-    Donc en probabilité (Prop. 5.11) et en loi (Prop. 5.27).<br>
-    \(L^2\) : \[\mathbb E\Big[\Big(\frac{S_n}{n}\Big)^2\Big]=\frac{\mathrm{Var}(X_1)}{n}=\frac{4}{3n}\to0\] (indépendance, moyenne nulle). Donc aussi dans \(L^1\) (Cor. 2.38 : \(\mathbb E|W|\le\sqrt{\mathbb E W^2}\)).<br>
-    <i>1b.</i> \(S_n/\sqrt n\to\mathcal N(0,\tfrac43)\) en loi (Thm 5.34 : TCL, i.i.d. ✓, moment d'ordre 2 ✓, moyenne nulle).<br>
-    <i>2a.</i> \[\varphi(t)=\frac{e^{itb}-e^{ita}}{it(b-a)}\ (t\ne0),\quad\varphi(0)=1\] (Prop. 2.21 : transfert).<br>
-    <i>2b.</i> Longueur \(1+2/n\) : \[\varphi_{Y_n}(t)=\frac{e^{it(2+1/n)}-e^{it(1-1/n)}}{it(1+2/n)}\ (t\ne0)\] et \(\varphi_{Y_n}(0)=1\).<br>
-    Pour tout \(t\), \(\varphi_{Y_n}(t)\) tend vers la fonction caractéristique de \(\mathcal U([1,2])\) (continuité de l'exponentielle). Donc \(Y_n\to\mathcal U([1,2])\) en loi (Thm 5.33 : Lévy).<br>
-    <i>2c.</i> \(\varphi_{Z_n}(t)=\dfrac{\sin nt}{nt}\) si \(t\ne0\) (2a), \(1\) en \(0\) : limite simple \(\mathbf 1_{\{0\}}(t)\).<br>
-    Si \(Z_n\) convergeait en loi vers \(Z\), on aurait \(\varphi_{Z_n}\to\varphi_Z\) en tout point (Thm 5.33), donc \(\varphi_Z=\mathbf 1_{\{0\}}\). Or une fonction caractéristique est continue (Prop. 3.26 (4)) et \(\mathbf 1_{\{0\}}\) ne l'est pas en \(0\) : contradiction, pas de convergence en loi.<br><br>
+    <b>Question 1a : convergence de \(S_n/n\)</b><br>
+    (i) Presque sûrement. Les \(X_n\) sont i.i.d. et bornées, et \(\mathbb E[X_1]=0\), donc \(S_n/n\to0\) p.s. (Prop. 5.21 : loi forte des grands nombres).<br>
+    (ii) Donc aussi en probabilité (Prop. 5.11) et en loi (Prop. 5.27).<br>
+    (iii) Dans \(L^2\). Par indépendance et moyenne nulle,<br>
+    \[\mathbb E\Big[\Big(\frac{S_n}{n}\Big)^2\Big]=\frac{\mathrm{Var}(X_1)}{n}=\frac{4}{3n}\to0\]<br>
+    Donc aussi dans \(L^1\) (Cor. 2.38 : \(\mathbb E|W|\le\sqrt{\mathbb E W^2}\)).<br>
+    <b>Question 1b : convergence de \(S_n/\sqrt n\)</b><br>
+    \(S_n/\sqrt n\to\mathcal N(0,\tfrac43)\) en loi (Thm 5.34 : TCL, i.i.d. ✓, moment d'ordre 2 ✓, moyenne nulle).<br>
+    <b>Question 2a : loi uniforme sur \([a,b]\)</b><br>
+    Par transfert (Prop. 2.21), \(\varphi(0)=1\) et, pour \(t\ne0\),<br>
+    \[\varphi(t)=\frac{e^{itb}-e^{ita}}{it(b-a)}\]<br>
+    <b>Question 2b : convergence de \(Y_n\)</b><br>
+    L'intervalle a pour longueur \(1+2/n\). Donc \(\varphi_{Y_n}(0)=1\) et, pour \(t\ne0\),<br>
+    \[\varphi_{Y_n}(t)=\frac{e^{it(2+1/n)}-e^{it(1-1/n)}}{it(1+2/n)}\]<br>
+    Pour tout \(t\), \(\varphi_{Y_n}(t)\) tend vers la fonction caractéristique de \(\mathcal U([1,2])\) (continuité de l'exponentielle).<br>
+    Donc \(Y_n\to\mathcal U([1,2])\) en loi (Thm 5.33 : Lévy).<br>
+    <b>Question 2c : \(Z_n\) ne converge pas en loi</b><br>
+    (i) Limite des fonctions caractéristiques. \(\varphi_{Z_n}(t)=\dfrac{\sin nt}{nt}\) si \(t\ne0\) (2a), et \(1\) en \(0\). La limite simple est \(\mathbf 1_{\{0\}}(t)\).<br>
+    (ii) Supposons que \(Z_n\) converge en loi vers \(Z\). On aurait \(\varphi_{Z_n}\to\varphi_Z\) en tout point (Thm 5.33), donc \(\varphi_Z=\mathbf 1_{\{0\}}\).<br>
+    Or une fonction caractéristique est continue (Prop. 3.26 (4)) et \(\mathbf 1_{\{0\}}\) ne l'est pas en \(0\) : contradiction.<br>
+    Il n'y a donc pas de convergence en loi.<br>
+    <br>
     <b>Piège :</b> convergence simple des \(\varphi_n\) ne suffit pas à elle seule : la limite doit être une fonction caractéristique.<br>
     <b>Coquilles / points d'attention :</b> Non relevées : rédaction non montrée.
   source: 'Énoncé : UVSQ, MA631 examen session 1 2024-25, Ex 6. Pas de corrigé officiel : vérifiée par Claude, à confirmer.'
@@ -4326,12 +4707,17 @@
     <b>Idée clé :</b> monotonie pour majorer ; \(\mathbb P(A\cap B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cup B)\) avec \(\mathbb P(A\cup B)\le1\) pour minorer.<br>
     <br>
     <b>Correction :</b><br>
-    <i>1.</i> \(A\cap B\subset B\), donc \(\mathbb P(A\cap B)\le\mathbb P(B)=\frac13\) (monotonie).<br>
-    \(\mathbb P(A\cap B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cup B)\) (formule de la réunion) \(\ge\frac34+\frac13-1=\frac1{12}\) (car \(\mathbb P(A\cup B)\le1\)).<br>
-    <i>2.</i> Dans les deux exemples, \(A\) a 9 éléments et \(B\) en a 4 : \(\mathbb P(A)=\frac9{12}=\frac34\) et \(\mathbb P(B)=\frac4{12}=\frac13\) ✓ <i>(ajout)</i>.<br>
-    \(A=\{1,\dots,9\}\), \(B=\{1,2,3,4\}\) : \(\mathbb P(A\cap B)=\frac4{12}=\frac13\) (probabilité uniforme).<br>
-    \(A=\{1,\dots,9\}\), \(B=\{9,10,11,12\}\) : \(\mathbb P(A\cap B)=\frac1{12}\) (probabilité uniforme).<br>
-    <i>3.</i> \(\mathbb P(A\cup B)\ge\mathbb P(A)=\frac34\) (monotonie) et \(\mathbb P(A\cup B)\le1\). On ne peut pas faire mieux : \(B\subset A\) donne \(\frac34\), le second exemple donne \(1\) <i>(ajout)</i>.<br>
+    <b>Question 1 : encadrement de \(\mathbb P(A\cap B)\)</b><br>
+    1a. Majoration. \(A\cap B\subset B\), donc \(\mathbb P(A\cap B)\le\mathbb P(B)=\frac13\) (monotonie).<br>
+    1b. Minoration. Par la formule de la réunion, puis \(\mathbb P(A\cup B)\le1\),<br>
+    \[\begin{aligned}\mathbb P(A\cap B)&=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cup B)\\&\ge\frac34+\frac13-1=\frac1{12}\end{aligned}\]<br>
+    <b>Question 2 : les bornes sont atteintes</b><br>
+    On prend la probabilité uniforme sur \(\{1,\dots,12\}\). Dans les deux exemples, \(A\) a 9 éléments et \(B\) en a 4 : \(\mathbb P(A)=\frac9{12}=\frac34\) et \(\mathbb P(B)=\frac4{12}=\frac13\) ✓ <i>(ajout)</i>.<br>
+    – Borne haute : \(A=\{1,\dots,9\}\), \(B=\{1,2,3,4\}\). Alors \(\mathbb P(A\cap B)=\frac4{12}=\frac13\) (probabilité uniforme).<br>
+    – Borne basse : \(A=\{1,\dots,9\}\), \(B=\{9,10,11,12\}\). Alors \(\mathbb P(A\cap B)=\frac1{12}\) (probabilité uniforme).<br>
+    <b>Question 3 : encadrement de \(\mathbb P(A\cup B)\)</b><br>
+    \(\mathbb P(A\cup B)\ge\mathbb P(A)=\frac34\) (monotonie) et \(\mathbb P(A\cup B)\le1\).<br>
+    On ne peut pas faire mieux : \(B\subset A\) donne \(\frac34\), le second exemple donne \(1\) <i>(ajout)</i>.<br>
     <br>
     <b>Piège :</b> « atteindre les bornes » demande un exemple pour chacune.<br>
     <b>Coquilles / points d'attention :</b> en Q1, pas besoin de raisonner par l'absurde.
@@ -4350,11 +4736,19 @@
     <b>Idée clé :</b> analyse-synthèse : exprimer \(\mathbb P(\{a\}),\mathbb P(\{b\}),\mathbb P(\{c\})\) avec \(x,y\), puis imposer qu'elles soient positives et de somme 1.<br>
     <br>
     <b>Correction :</b><br>
-    <i>Analyse.</i> \(1=\mathbb P(\{a,b\}\cup\{b,c\})=x+y-\mathbb P(\{b\})\) (formule de la réunion, \(\{a,b\}\cap\{b,c\}=\{b\}\)), donc \(q=\mathbb P(\{b\})=x+y-1\).<br>
-    Nécessairement \(x,y,q\in[0,1]\) (ce sont des probabilités), ce qui équivaut à \(x\le1\), \(y\le1\), \(x+y\ge1\).<br>
-    <i>Synthèse.</i> Supposons ces trois conditions. Posons \(q=x+y-1\), \(p=x-q=1-y\), \(r=y-q=1-x\). Alors \(p,q,r\ge0\) (conditions) et \(p+q+r=1\) (calcul).<br>
-    \(\mathbb P(\{a\})=p\), \(\mathbb P(\{b\})=q\), \(\mathbb P(\{c\})=r\) définit donc une probabilité sur \(\Omega\) fini (masses positives de somme 1), et \(\mathbb P(\{a,b\})=p+q=x\), \(\mathbb P(\{b,c\})=q+r=y\).<br>
-    <b>Conclusion :</b> elle existe si et seulement si \(x\le1\), \(y\le1\) et \(x+y\ge1\).<br>
+    <b>Analyse</b><br>
+    On note \(q=\mathbb P(\{b\})\). Comme \(\{a,b\}\cap\{b,c\}=\{b\}\), la formule de la réunion donne<br>
+    \[1=\mathbb P(\{a,b\}\cup\{b,c\})=x+y-q\]<br>
+    Donc \(q=x+y-1\).<br>
+    Nécessairement \(x,y,q\in[0,1]\) (ce sont des probabilités). Cela équivaut à \(x\le1\), \(y\le1\), \(x+y\ge1\).<br>
+    <b>Synthèse</b><br>
+    Supposons ces trois conditions. On pose<br>
+    \[\begin{aligned}q&=x+y-1\\p&=x-q=1-y\\r&=y-q=1-x\end{aligned}\]<br>
+    Alors \(p,q,r\ge0\) (conditions) et \(p+q+r=1\) (calcul).<br>
+    Donc \(\mathbb P(\{a\})=p\), \(\mathbb P(\{b\})=q\), \(\mathbb P(\{c\})=r\) définit une probabilité sur \(\Omega\) fini (masses positives de somme 1).<br>
+    De plus \(\mathbb P(\{a,b\})=p+q=x\) et \(\mathbb P(\{b,c\})=q+r=y\) : elle convient.<br>
+    <b>Conclusion</b><br>
+    Une telle probabilité existe si et seulement si \(x\le1\), \(y\le1\) et \(x+y\ge1\).<br>
     <br>
     <b>Piège :</b> oublier la synthèse (les conditions trouvées doivent être suffisantes).<br>
     <b>Coquilles / points d'attention :</b> exprimer d'abord les trois probabilités des singletons en fonction de \(x\) et \(y\).
@@ -4375,12 +4769,23 @@
     <b>Idée clé :</b> \(\mathbb P(A\cup B)\le1\) donne le cas \(n=2\) ; la récurrence l'applique à \(A_1\cap\dots\cap A_n\) et \(A_{n+1}\).<br>
     <br>
     <b>Correction :</b><br>
-    <i>1.</i> \(\mathbb P(A\cap B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cup B)\) (formule de la réunion) et \(\mathbb P(A\cup B)\le1\).<br>
-    <i>2.</i> \(H_n\) : l'inégalité est vraie pour tous événements \(A_1,\dots,A_n\). \(H_1\) est évidente, \(H_2\) est la question 1.<br>
-    Supposons \(H_n\), \(n\ge2\). Par \(H_2\) appliquée à \(A_1\cap\dots\cap A_n\) et \(A_{n+1}\) :<br>
-    \[\mathbb P(A_1\cap\dots\cap A_{n+1})\ge\mathbb P(A_1\cap\dots\cap A_n)+\mathbb P(A_{n+1})-1.\]<br>
-    Par \(H_n\), le membre de droite est au moins \(\sum_{i=1}^{n+1}\mathbb P(A_i)-n\), ce qui est \(H_{n+1}\).<br>
-    <i>3.</i> \(\Omega\) = l'ensemble des <b>joueurs</b>, avec la probabilité uniforme. \(A_1\) = joueurs ayant marqué à la 1re tentative, \(A_2\) = à la 2de. Alors (question 1) \(\mathbb P(A_1\cap A_2)\ge0{,}72+0{,}65-1=0{,}37\).<br>
+    <b>Question 1 : cas de deux événements</b><br>
+    Par la formule de la réunion, puis \(\mathbb P(A\cup B)\le1\),<br>
+    \[\begin{aligned}\mathbb P(A\cap B)&=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cup B)\\&\ge\mathbb P(A)+\mathbb P(B)-1\end{aligned}\]<br>
+    <b>Question 2 : récurrence</b><br>
+    On note \(H_n\) : « l'inégalité est vraie pour tous événements \(A_1,\dots,A_n\) ».<br>
+    <br>
+    Initialisation. \(H_1\) est évidente, \(H_2\) est la question 1.<br>
+    Hérédité. Supposons \(H_n\), \(n\ge2\). Par \(H_2\) appliquée à \(A_1\cap\dots\cap A_n\) et \(A_{n+1}\) :<br>
+    \[\begin{aligned}&\mathbb P(A_1\cap\dots\cap A_{n+1})\\&\ge\mathbb P(A_1\cap\dots\cap A_n)+\mathbb P(A_{n+1})-1\end{aligned}\]<br>
+    Par \(H_n\), le membre de droite est au moins \(\sum_{i=1}^{n+1}\mathbb P(A_i)-n\). C'est \(H_{n+1}\).<br>
+    <b>Question 3 : les joueurs</b><br>
+    \(\Omega\) est l'ensemble des <b>joueurs</b>, avec la probabilité uniforme.<br>
+    – \(A_1\) : joueurs ayant marqué à la 1re tentative.<br>
+    – \(A_2\) : joueurs ayant marqué à la 2de.<br>
+    <br>
+    Alors, par la question 1,<br>
+    \[\mathbb P(A_1\cap A_2)\ge0{,}72+0{,}65-1=0{,}37\]<br>
     <br>
     <b>Piège :</b> les tentatives ne sont pas les issues : une issue est un joueur, « marquer à la 1re » est un événement.<br>
     <b>Coquilles / points d'attention :</b> univers faux à la Q3 (confusion tentative, événements, issues) ; rédiger la récurrence de la Q2 et ne pas sauter la Q1.
@@ -4398,16 +4803,25 @@
     \[\mathbb P\Big(\bigcup_{i=1}^nA_i\Big)\le\sum_i\mathbb P(A_i)-\sum_{i\lt j}\mathbb P(A_i\cap A_j)+\sum_{i\lt j\lt k}\mathbb P(A_i\cap A_j\cap A_k)\]<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
-    <b>Idée clé :</b> récurrence avec \(\mathbb P(U\cup A_{n+1})=\mathbb P(U)+\mathbb P(A_{n+1})-\mathbb P\big(\bigcup_{i\le n}(A_i\cap A_{n+1})\big)\), \(U=\bigcup_{i\le n}A_i\) ; la 2e inégalité utilise la 1re.<br>
+    <b>Idée clé :</b> récurrence avec \(U=\bigcup_{i\le n}A_i\) et<br>
+    \[\begin{aligned}\mathbb P(U\cup A_{n+1})&=\mathbb P(U)+\mathbb P(A_{n+1})\\&\quad-\mathbb P\Big(\bigcup_{i\le n}(A_i\cap A_{n+1})\Big)\end{aligned}\]<br>
+    La 2e inégalité utilise la 1re.<br>
     <br>
     <b>Correction :</b><br>
-    <i>Égalité de départ.</i> \(\mathbb P(U\cup A_{n+1})=\mathbb P(U)+\mathbb P(A_{n+1})-\mathbb P(U\cap A_{n+1})\) (formule de la réunion) et \(U\cap A_{n+1}=\bigcup_{i\le n}(A_i\cap A_{n+1})\) (distributivité).<br>
-    <i>1re inégalité.</i> Pour \(n=2\) c'est une égalité. Supposons-la au rang \(n\). On a \(\mathbb P\big(\bigcup_{i\le n}(A_i\cap A_{n+1})\big)\le\sum_{i\le n}\mathbb P(A_i\cap A_{n+1})\) (sous-additivité). Donc<br>
-    \[\mathbb P\Big(\bigcup_{i\le n+1}A_i\Big)\ge\mathbb P(U)+\mathbb P(A_{n+1})-\sum_{i\le n}\mathbb P(A_i\cap A_{n+1}),\]<br>
-    et l'hypothèse de récurrence minore \(\mathbb P(U)\) : c'est le rang \(n+1\).<br>
-    <i>2e inégalité.</i> Pour \(n=2\) la somme triple est vide : égalité. Supposons-la au rang \(n\). La <b>1re inégalité</b>, appliquée aux \(A_i\cap A_{n+1}\), donne<br>
-    \[\mathbb P\Big(\bigcup_{i\le n}(A_i\cap A_{n+1})\Big)\ge\sum_{i\le n}\mathbb P(A_i\cap A_{n+1})-\sum_{i\lt j\le n}\mathbb P(A_i\cap A_j\cap A_{n+1}).\]<br>
-    On reporte dans l'égalité de départ (signe moins : l'inégalité se retourne), puis on majore \(\mathbb P(U)\) par l'hypothèse de récurrence.<br>
+    <b>Égalité de départ</b><br>
+    On note \(U=\bigcup_{i\le n}A_i\). Par la formule de la réunion,<br>
+    \[\mathbb P(U\cup A_{n+1})=\mathbb P(U)+\mathbb P(A_{n+1})-\mathbb P(U\cap A_{n+1})\]<br>
+    Et \(U\cap A_{n+1}=\bigcup_{i\le n}(A_i\cap A_{n+1})\) (distributivité).<br>
+    <b>Première inégalité</b><br>
+    Pour \(n=2\), c'est une égalité. Supposons-la au rang \(n\). Par sous-additivité,<br>
+    \[\mathbb P\Big(\bigcup_{i\le n}(A_i\cap A_{n+1})\Big)\le\sum_{i\le n}\mathbb P(A_i\cap A_{n+1})\]<br>
+    Donc, par l'égalité de départ,<br>
+    \[\begin{aligned}\mathbb P\Big(\bigcup_{i\le n+1}A_i\Big)&\ge\mathbb P(U)+\mathbb P(A_{n+1})\\&\quad-\sum_{i\le n}\mathbb P(A_i\cap A_{n+1})\end{aligned}\]<br>
+    L'hypothèse de récurrence minore \(\mathbb P(U)\) : on obtient le rang \(n+1\).<br>
+    <b>Deuxième inégalité</b><br>
+    Pour \(n=2\), la somme triple est vide : égalité. Supposons-la au rang \(n\). La <b>1re inégalité</b>, appliquée aux \(A_i\cap A_{n+1}\), donne<br>
+    \[\begin{aligned}&\mathbb P\Big(\bigcup_{i\le n}(A_i\cap A_{n+1})\Big)\\&\ge\sum_{i\le n}\mathbb P(A_i\cap A_{n+1})\\&\quad-\sum_{i\lt j\le n}\mathbb P(A_i\cap A_j\cap A_{n+1})\end{aligned}\]<br>
+    On reporte dans l'égalité de départ (signe moins : l'inégalité se retourne). Puis on majore \(\mathbb P(U)\) par l'hypothèse de récurrence : on obtient le rang \(n+1\).<br>
     <br>
     <b>Piège :</b> pour la majoration, il faut <b>minorer</b> le terme soustrait.<br>
     <b>Coquilles / points d'attention :</b> aucune relevée (rédaction non vue).
@@ -4429,8 +4843,15 @@
     <b>Idée clé :</b> binomiale \(\mathcal B(324,\frac1{365})\), \(n\) grand et \(p\) petit : Poisson de paramètre \(np\).<br>
     <br>
     <b>Correction :</b><br>
-    <i>1.</i> On suppose les anniversaires indépendants et uniformes sur 365 jours (hypothèses de modélisation). Alors \(X\) suit \(\mathcal B(324,\frac1{365})\) (nombre de succès). On l'approche par \(\mathcal P(\lambda)\) avec \(\lambda=\frac{324}{365}\simeq0{,}888\) (\(n\) grand, \(p\) petit ; Exemple après la Prop. 5.29 : \(\mathcal B(n,\frac\lambda n)\) converge en loi vers \(\mathcal P(\lambda)\)).<br>
-    <i>2.</i> \(\mathbb P(X=0)\approx e^{-\lambda}\simeq0{,}41\) (loi de Poisson). « Il y en a un autre » : \(\mathbb P(X\ge1)\approx1-0{,}41=0{,}59\) <i>(ajout ; le corrigé : « plus d'une chance sur deux »)</i>. Si on lit « exactement un autre » : \(\mathbb P(X=1)\approx\lambda e^{-\lambda}\simeq0{,}37\) <i>(ajout)</i>.<br>
+    <b>Question 1 : loi de \(X\) et approximation</b><br>
+    1a. On suppose les anniversaires indépendants et uniformes sur 365 jours (hypothèses de modélisation). Alors \(X\) suit \(\mathcal B(324,\frac1{365})\) (nombre de succès).<br>
+    1b. Comme \(n\) est grand et \(p\) petit, on l'approche par \(\mathcal P(\lambda)\), avec<br>
+    \[\lambda=\frac{324}{365}\simeq0{,}888\]<br>
+    (Exemple après la Prop. 5.29 : \(\mathcal B(n,\frac\lambda n)\) converge en loi vers \(\mathcal P(\lambda)\)).<br>
+    <b>Question 2 : probabilité demandée</b><br>
+    2a. \(\mathbb P(X=0)\approx e^{-\lambda}\simeq0{,}41\) (loi de Poisson).<br>
+    2b. « Il y en a un autre » : \(\mathbb P(X\ge1)\approx1-0{,}41=0{,}59\) <i>(ajout ; le corrigé : « plus d'une chance sur deux »)</i>.<br>
+    2c. Si on lit « exactement un autre » : \(\mathbb P(X=1)\approx\lambda e^{-\lambda}\simeq0{,}37\) <i>(ajout)</i>.<br>
     <br>
     <b>Piège :</b> ne pas confondre avec le paradoxe des anniversaires (deux personnes quelconques). Le corrigé officiel est faux sur ce point : il juge l'approximation contestable et dit qu'un calcul exact donne une probabilité très proche de 1, ce qui est vrai pour le paradoxe des anniversaires, pas pour \(X\) ; en fait \((\frac{364}{365})^{324}\simeq0{,}411\), elle est bonne <i>(ajout)</i>.<br>
     <b>Coquilles / points d'attention :</b> aucune relevée (rédaction non vue).
@@ -4453,12 +4874,29 @@
     <b>Idée clé :</b> fonction test \(\mathbb E(f(\cdot))\) et changement de variable, branche par branche ; intégration par parties pour les moments.<br>
     <br>
     <b>Correction :</b> \(f\) désigne une fonction régulière bornée.<br>
-    <i>1.</i> \(a=0\) : la variable vaut \(b\). \(a\ne0\) : \(y=ax+b\) est une bijection de \(\mathbb R\) (croissante si \(a\gt0\), décroissante si \(a\lt0\) : les bornes s'inversent, d'où \(|a|\)). Donc \(\mathbb E f(aX+b)=\int_{\mathbb R}f(y)\,\frac{e^{-(y-b)^2/(2a^2)}}{\sqrt{2\pi a^2}}dy\) (transfert et changement de variable) : loi \(\mathcal N(b,a^2)\).<br>
-    <i>2.</i> Tous les moments existent (\(|x|^ke^{-x^2/2}\) intégrable). \(\mathbb E X=0\), \(\mathbb E X^2=1\), et par parties \(\mathbb E X^{n+1}=n\,\mathbb E X^{n-1}\). Donc les moments impairs sont nuls et \(\mathbb E X^{2p}=(2p-1)(2p-3)\cdots1=\frac{(2p)!}{2^pp!}\) (on divise \((2p)!\) par les pairs \(2^pp!\)).<br>
-    <i>3.</i> \(y=e^{x+1}\) est une bijection de \(\mathbb R\) sur \(]0,+\infty[\), \(x=\ln y-1\), \(dx=\frac{dy}y\). Densité (loi <b>log-normale</b>) : \(\frac{1}{y\sqrt{2\pi}}e^{-(\ln y-1)^2/2}\mathbf 1_{y\gt0}\).<br>
-    \(\mathbb E Y=\frac1{\sqrt{2\pi}}\int e^{x+1-x^2/2}dx=e^{3/2}\frac1{\sqrt{2\pi}}\int e^{-(x-1)^2/2}dx=e^{3/2}\) (forme canonique ; le corrigé écrit \((x-2)^2\), coquille).<br>
-    <i>4.</i> \(x\mapsto x^2+2x\) décroît strictement de \(]-\infty,-1]\) sur \([-1,+\infty[\) (réciproque \(-\sqrt{y+1}-1\)) et croît strictement sur \([-1,+\infty[\) (réciproque \(\sqrt{y+1}-1\)). On coupe l'intégrale en \(-1\) et on change de variable sur chaque morceau, \(|x'(y)|=\frac1{2\sqrt{y+1}}\). Densité :<br>
-    \[\frac{e^{-(\sqrt{y+1}+1)^2/2}+e^{-(\sqrt{y+1}-1)^2/2}}{2\sqrt{2\pi}\sqrt{y+1}}\,\mathbf 1_{]-1,+\infty[}(y).\]<br>
+    <b>Question 1 : loi de \(aX+b\)</b><br>
+    1a. Si \(a=0\), la variable vaut \(b\).<br>
+    1b. Si \(a\ne0\), \(y=ax+b\) est une bijection de \(\mathbb R\), croissante si \(a\gt0\), décroissante si \(a\lt0\) (les bornes s'inversent, d'où \(|a|\)). Par transfert et changement de variable,<br>
+    \[\mathbb E f(aX+b)=\int_{\mathbb R}f(y)\,\frac{e^{-(y-b)^2/(2a^2)}}{\sqrt{2\pi a^2}}dy\]<br>
+    C'est la loi \(\mathcal N(b,a^2)\).<br>
+    <b>Question 2 : moments de \(X\)</b><br>
+    2a. Tous les moments existent, car \(|x|^ke^{-x^2/2}\) est intégrable.<br>
+    2b. \(\mathbb E X=0\), \(\mathbb E X^2=1\) et, par parties, \(\mathbb E X^{n+1}=n\,\mathbb E X^{n-1}\).<br>
+    2c. Donc les moments impairs sont nuls. Pour les pairs, on divise \((2p)!\) par les pairs \(2^pp!\) :<br>
+    \[\begin{aligned}\mathbb E X^{2p}&=(2p-1)(2p-3)\cdots1\\&=\frac{(2p)!}{2^pp!}\end{aligned}\]<br>
+    <b>Question 3 : loi de \(Y=e^{X+1}\)</b><br>
+    3a. \(y=e^{x+1}\) est une bijection de \(\mathbb R\) sur \(]0,+\infty[\), avec \(x=\ln y-1\) et \(dx=\frac{dy}y\). Donc \(Y\) a pour densité (loi <b>log-normale</b>)<br>
+    \[\frac{1}{y\sqrt{2\pi}}e^{-(\ln y-1)^2/2}\mathbf 1_{y\gt0}\]<br>
+    3b. Espérance, par forme canonique :<br>
+    \[\begin{aligned}\mathbb E Y&=\frac1{\sqrt{2\pi}}\int e^{x+1-x^2/2}dx\\&=e^{3/2}\frac1{\sqrt{2\pi}}\int e^{-(x-1)^2/2}dx=e^{3/2}\end{aligned}\]<br>
+    (Le corrigé écrit \((x-2)^2\), coquille.)<br>
+    <b>Question 4 : loi de \(X^2+2X\)</b><br>
+    4a. La fonction \(x\mapsto x^2+2x\)<br>
+    – décroît strictement de \(]-\infty,-1]\) sur \([-1,+\infty[\), de réciproque \(-\sqrt{y+1}-1\) ;<br>
+    – croît strictement sur \([-1,+\infty[\), de réciproque \(\sqrt{y+1}-1\).<br>
+    <br>
+    4b. On coupe l'intégrale en \(-1\) et on change de variable sur chaque morceau, avec \(|x'(y)|=\frac1{2\sqrt{y+1}}\). La densité est, pour \(y\gt-1\) (et 0 sinon),<br>
+    \[\frac{e^{-(\sqrt{y+1}+1)^2/2}+e^{-(\sqrt{y+1}-1)^2/2}}{2\sqrt{2\pi}\sqrt{y+1}}\]<br>
     <br>
     <b>Piège :</b> \(e^{\text{normale}}\) est log-normale, pas gamma ; en Q4 deux antécédents, donc deux termes.<br>
     <b>Coquilles / points d'attention :</b> valeur absolue \(|a|\) quand \(a\lt0\) ; passer des moments à \(\frac{(2p)!}{2^pp!}\).
@@ -4481,11 +4919,28 @@
     <b>Arguments à écrire absolument :</b> \(\mathbb P(X=0)=0\) pour définir \(\frac1X\) ; le support d'une loi à densité est fermé ; celui d'une loi discrète est la liste des valeurs prises avec probabilité positive.<br>
     <br>
     <b>Correction :</b><br>
-    <i>1.</i> La densité \(\lambda e^{-\lambda x}\mathbf 1_{x\gt0}\) est continue et strictement positive sur \(]0,+\infty[\), nulle avant. Donc \(]0,+\infty[\) est dans le support (Prop. 2.18 (3)), \(0\) aussi (support fermé, Prop. 2.18 (1)), aucun \(x\lt0\) n'y est (Déf. 2.17). Support \([0,+\infty[\).<br>
-    <i>2.</i> \(\mathbb P(X=0)=0\) (Prop. 2.15), donc \(\frac1X\) est définie p.s. L'image de \(]0,+\infty[\) par \(x\mapsto\frac1x\) est \(]0,+\infty[\). Pour \(0\lt a\lt b\), \(\mathbb P(a\lt\frac1X\lt b)=\mathbb P(\frac1b\lt X\lt\frac1a)\gt0\) : tout point de \(]0,+\infty[\) est dans le support (Déf. 2.17) <i>(ajout)</i>. On ferme : support \([0,+\infty[\) (Prop. 2.18 (1)).<br>
-    <i>3.</i> \(x\mapsto\frac1{1+x}\) est une bijection décroissante de \([0,+\infty[\) sur \(]0,1]\). Même raison qu'en 2 pour les points de \(]0,1]\), puis on ferme : support \([0,1]\) (Prop. 2.18 (1)).<br>
-    <i>4.</i> \(\mathbb P(\lfloor X\rfloor=n)=\mathbb P(n\le X\lt n+1)\gt0\) pour tout \(n\in\mathbb N\) <i>(ajout)</i>. Support \(\mathbb N\) (Déf. 2.2 : masses positives).<br>
-    <i>5.</i> La variable est discrète, de valeurs \(\frac1{1+k}\) avec la probabilité \(\mathbb P(\lfloor X\rfloor=k)\gt0\). Support \(\{\frac1{1+k},\ k\in\mathbb N\}\) (Déf. 2.2).<br>
+    <b>Question 1 : support de \(X\)</b><br>
+    La densité \(\lambda e^{-\lambda x}\mathbf 1_{x\gt0}\) est continue et strictement positive sur \(]0,+\infty[\), nulle avant. Donc :<br>
+    – \(]0,+\infty[\) est dans le support (Prop. 2.18 (3)) ;<br>
+    – \(0\) aussi (support fermé, Prop. 2.18 (1)) ;<br>
+    – aucun \(x\lt0\) n'y est (Déf. 2.17).<br>
+    <br>
+    Conclusion : le support est \([0,+\infty[\).<br>
+    <b>Question 2 : support de \(\frac1X\)</b><br>
+    2a. \(\mathbb P(X=0)=0\) (Prop. 2.15), donc \(\frac1X\) est définie p.s. L'image de \(]0,+\infty[\) par \(x\mapsto\frac1x\) est \(]0,+\infty[\).<br>
+    2b. Pour \(0\lt a\lt b\),<br>
+    \[\mathbb P\Big(a\lt\frac1X\lt b\Big)=\mathbb P\Big(\frac1b\lt X\lt\frac1a\Big)\gt0\]<br>
+    Donc tout point de \(]0,+\infty[\) est dans le support (Déf. 2.17) <i>(ajout)</i>.<br>
+    2c. On ferme : le support est \([0,+\infty[\) (Prop. 2.18 (1)).<br>
+    <b>Question 3 : support de \(\frac1{1+X}\)</b><br>
+    \(x\mapsto\frac1{1+x}\) est une bijection décroissante de \([0,+\infty[\) sur \(]0,1]\). La raison de la question 2 vaut encore pour les points de \(]0,1]\).<br>
+    On ferme : le support est \([0,1]\) (Prop. 2.18 (1)).<br>
+    <b>Question 4 : support de \(\lfloor X\rfloor\)</b><br>
+    Pour tout \(n\in\mathbb N\), \(\mathbb P(\lfloor X\rfloor=n)=\mathbb P(n\le X\lt n+1)\gt0\) <i>(ajout)</i>.<br>
+    Le support est \(\mathbb N\) (Déf. 2.2 : masses positives).<br>
+    <b>Question 5 : support de \(\frac1{1+\lfloor X\rfloor}\)</b><br>
+    La variable est discrète. Elle prend les valeurs \(\frac1{1+k}\), avec la probabilité \(\mathbb P(\lfloor X\rfloor=k)\gt0\).<br>
+    Le support est \(\{\frac1{1+k},\ k\in\mathbb N\}\) (Déf. 2.2).<br>
     <br>
     <b>Piège :</b> en 5, ce n'est pas un intervalle, et \(0\) n'en fait pas partie (loi discrète : pas de fermeture, Déf. 2.2).<br>
     <b>Coquilles / points d'attention :</b> \(\frac1{1+X}\) reste entre \(0\) et \(1\) (on inverse \(1+X\ge1\)) ; \(\lfloor X\rfloor\) prend la valeur \(0\) : \(\mathbb N\) et non \(\mathbb N^*\) ; une variable discrète n'a pas un intervalle pour support.
@@ -4508,11 +4963,23 @@
     <b>Arguments à écrire absolument :</b> \(\mathbb P(X=0)=0\) ; support d'une loi à densité fermé (Prop. 2.18) ; loi discrète pour les parties entières.<br>
     <br>
     <b>Correction</b> <i>(le corrigé donne seulement les réponses ; justifications ajoutées)</i> :<br>
-    <i>1.</i> La densité gaussienne est strictement positive sur \(\mathbb R\). \(S=\mathbb R\) (Prop. 2.18 (3)).<br>
-    <i>2.</i> \(\mathbb P(X=0)=0\) (Prop. 2.15). \(\frac1{X^2}\gt0\) p.s. et, pour \(0\lt a\lt b\), \(\mathbb P(a\lt\frac1{X^2}\lt b)\ge\mathbb P(\frac1{\sqrt b}\lt X\lt\frac1{\sqrt a})\gt0\) : tout point de \(]0,+\infty[\) est dans \(S\) (Déf. 2.17). \(S=[0,+\infty[\) (Prop. 2.18 (1) : \(0\) entre par fermeture).<br>
-    <i>3.</i> \(\arctan\) est une bijection croissante de \(\mathbb R\) sur \(]-\frac\pi2,\frac\pi2[\), donc \(\mathbb P(a\lt\arctan X\lt b)=\mathbb P(\tan a\lt X\lt\tan b)\gt0\) pour \(-\frac\pi2\lt a\lt b\lt\frac\pi2\) (Déf. 2.17). On ferme : \(S=[-\frac\pi2,\frac\pi2]\) (Prop. 2.18 (1)).<br>
-    <i>4.</i> \(\mathbb P(\lfloor X\rfloor=n)=\mathbb P(n\le X\lt n+1)\gt0\) pour tout \(n\in\mathbb Z\). \(S=\mathbb Z\) (Déf. 2.2).<br>
-    <i>5.</i> La variable prend la valeur \(\arctan n\) avec la même probabilité (\(\arctan\) injective). \(S=\arctan(\mathbb Z)\) (Déf. 2.2).<br>
+    <b>Question 1 : support de \(X\)</b><br>
+    La densité gaussienne est strictement positive sur \(\mathbb R\), donc \(S=\mathbb R\) (Prop. 2.18 (3)).<br>
+    <b>Question 2 : support de \(\frac1{X^2}\)</b><br>
+    2a. \(\mathbb P(X=0)=0\) (Prop. 2.15), donc la variable est définie p.s., et \(\frac1{X^2}\gt0\) p.s.<br>
+    2b. Pour \(0\lt a\lt b\),<br>
+    \[\begin{aligned}\mathbb P\Big(a\lt\frac1{X^2}\lt b\Big)&\ge\mathbb P\Big(\frac1{\sqrt b}\lt X\lt\frac1{\sqrt a}\Big)\\&\gt0\end{aligned}\]<br>
+    Donc tout point de \(]0,+\infty[\) est dans \(S\) (Déf. 2.17).<br>
+    2c. On ferme : \(S=[0,+\infty[\) (Prop. 2.18 (1) : \(0\) entre par fermeture).<br>
+    <b>Question 3 : support de \(\arctan X\)</b><br>
+    3a. \(\arctan\) est une bijection croissante de \(\mathbb R\) sur \(]-\frac\pi2,\frac\pi2[\). Donc, pour \(-\frac\pi2\lt a\lt b\lt\frac\pi2\),<br>
+    \[\begin{aligned}&\mathbb P(a\lt\arctan X\lt b)\\&=\mathbb P(\tan a\lt X\lt\tan b)\gt0\end{aligned}\]<br>
+    Tout point de \(]-\frac\pi2,\frac\pi2[\) est dans \(S\) (Déf. 2.17).<br>
+    3b. On ferme : \(S=[-\frac\pi2,\frac\pi2]\) (Prop. 2.18 (1)).<br>
+    <b>Question 4 : support de \(\lfloor X\rfloor\)</b><br>
+    Pour tout \(n\in\mathbb Z\), \(\mathbb P(\lfloor X\rfloor=n)=\mathbb P(n\le X\lt n+1)\gt0\). Donc \(S=\mathbb Z\) (Déf. 2.2).<br>
+    <b>Question 5 : support de \(\arctan\lfloor X\rfloor\)</b><br>
+    La variable prend la valeur \(\arctan n\) avec la même probabilité (\(\arctan\) injective). Donc \(S=\arctan(\mathbb Z)\) (Déf. 2.2).<br>
     <br>
     <b>Piège :</b> \(0\) (en 2) et \(\pm\frac\pi2\) (en 3) ne sont jamais atteints mais sont dans le support ; en 5 en revanche, pas de fermeture (loi discrète).<br>
     <b>Coquilles / points d'attention :</b> bornes oubliées : écrire les crochets fermés pour le support d'une loi à densité.
@@ -4536,18 +5003,47 @@
     <b>Arguments à écrire absolument :</b> la variable est définie p.s. ; bijection sur chaque morceau ; \(|dx|\) du changement de variable ; \(f\) continue bornée quelconque.<br>
     <br>
     <b>Correction :</b> \(f\) continue bornée.<br>
-    <i>1a.</i> \(Y=\frac1X\), définie p.s. car \(\mathbb P(X=0)=0\) (Prop. 2.15). \(u=\frac1x\) est une bijection décroissante de \(]-\infty,0[\) sur lui-même et de \(]0,+\infty[\) sur lui-même, avec \(|dx|=\frac{du}{u^2}\) et \(\frac1{\pi(1+1/u^2)}=\frac{u^2}{\pi(1+u^2)}\). Donc \(\mathbb E f(Y)=\int_{\mathbb R}f(u)\frac{du}{\pi(1+u^2)}\) (transfert Prop. 2.21). \(Y\) est de Cauchy (Prop. 2.22).<br>
-    <i>1b.</i> \(Z=\frac{1+X}{1-X}\) (\(\mathbb P(X=1)=0\)). \(u=\frac{1+x}{1-x}\) envoie \(]-\infty,1[\) sur \(]-1,+\infty[\) et \(]1,+\infty[\) sur \(]-\infty,-1[\), en croissant ; \(x=\frac{u-1}{u+1}\), \(dx=\frac{2\,du}{(u+1)^2}\). Or \(1+x^2=\frac{2(1+u^2)}{(u+1)^2}\) <i>(ajout)</i>, donc \(\frac{dx}{\pi(1+x^2)}=\frac{(u+1)^2}{2\pi(1+u^2)}\cdot\frac{2\,du}{(u+1)^2}=\frac{du}{\pi(1+u^2)}\). Les deux morceaux recouvrent \(\mathbb R\) (sauf \(-1\)) : \(\mathbb E f(Z)=\int_{\mathbb R}f(u)\frac{du}{\pi(1+u^2)}\). \(Z\) est de Cauchy (Prop. 2.22).<br>
-    <i>1c.</i> \(T=X^2\). Parité : \(\mathbb E f(T)=2\int_0^{+\infty}f(x^2)\frac{dx}{\pi(1+x^2)}\). Avec \(u=x^2\), \(dx=\frac{du}{2\sqrt u}\) :<br>
+    <b>Question 1a : \(Y=\frac1X\)</b><br>
+    \(Y\) est définie p.s. car \(\mathbb P(X=0)=0\) (Prop. 2.15).<br>
+    <br>
+    (i) \(u=\frac1x\) est une bijection décroissante de \(]-\infty,0[\) sur lui-même et de \(]0,+\infty[\) sur lui-même, avec \(|dx|=\frac{du}{u^2}\).<br>
+    (ii) De plus \(\frac1{\pi(1+1/u^2)}=\frac{u^2}{\pi(1+u^2)}\). Donc (transfert Prop. 2.21)<br>
+    \[\mathbb E f(Y)=\int_{\mathbb R}f(u)\frac{du}{\pi(1+u^2)}\]<br>
+    Conclusion : \(Y\) est de Cauchy (Prop. 2.22).<br>
+    <b>Question 1b : \(Z=\frac{1+X}{1-X}\)</b><br>
+    \(Z\) est définie p.s. car \(\mathbb P(X=1)=0\).<br>
+    <br>
+    (i) \(u=\frac{1+x}{1-x}\) est croissante sur chaque morceau :<br>
+    – elle envoie \(]-\infty,1[\) sur \(]-1,+\infty[\) ;<br>
+    – elle envoie \(]1,+\infty[\) sur \(]-\infty,-1[\).<br>
+    On a \(x=\frac{u-1}{u+1}\) et \(dx=\frac{2\,du}{(u+1)^2}\).<br>
+    <br>
+    (ii) Or \(1+x^2=\frac{2(1+u^2)}{(u+1)^2}\) <i>(ajout)</i>, donc<br>
+    \[\begin{aligned}\frac{dx}{\pi(1+x^2)}&=\frac{(u+1)^2}{2\pi(1+u^2)}\cdot\frac{2\,du}{(u+1)^2}\\&=\frac{du}{\pi(1+u^2)}\end{aligned}\]<br>
+    (iii) Les deux morceaux recouvrent \(\mathbb R\) (sauf \(-1\)) :<br>
+    \[\mathbb E f(Z)=\int_{\mathbb R}f(u)\frac{du}{\pi(1+u^2)}\]<br>
+    Conclusion : \(Z\) est de Cauchy (Prop. 2.22).<br>
+    <b>Question 1c : \(T=X^2\)</b><br>
+    Par parité,<br>
+    \[\mathbb E f(T)=2\int_0^{+\infty}f(x^2)\frac{dx}{\pi(1+x^2)}\]<br>
+    Avec \(u=x^2\), \(dx=\frac{du}{2\sqrt u}\) :<br>
     \[\mathbb E f(T)=\int_0^{+\infty}f(u)\,\frac{du}{\pi(1+u)\sqrt u}.\]<br>
-    Densité \(\frac1{\pi(1+u)\sqrt u}\mathbf 1_{u\gt0}\) (Prop. 2.22).<br>
-    <i>1d.</i> \(S=\frac{1-X^2}{1+X^2}\). Parité : intégrale sur \(\mathbb R_+\), doublée. \(u=\frac{1-x^2}{1+x^2}\) décroît de \(1\) à \(-1\) ; \(x=\sqrt{\frac{1-u}{1+u}}\), \(1+x^2=\frac2{1+u}\), \(|dx|=\sqrt{\frac{1+u}{1-u}}\frac{du}{(1+u)^2}\) <i>(ajout)</i>. Donc<br>
-    \[\mathbb E f(S)=2\int_{-1}^1f(u)\,\frac{1+u}{2\pi}\sqrt{\frac{1+u}{1-u}}\,\frac{du}{(1+u)^2}=\int_{-1}^1f(u)\,\frac{du}{\pi\sqrt{(1-u)(1+u)}}.\]<br>
-    Loi de l'arcsinus sur \([-1,1]\) (Prop. 2.22).<br>
-    <i>2.</i> <i>(Non traitée par le corrigé : vérifiée par Claude, à confirmer.)</i><br>
-    \(\frac1X\) et \(Z\) : loi de Cauchy, \(\frac{|u|}{\pi(1+u^2)}\sim\frac1{\pi|u|}\) non intégrable en \(\pm\infty\) (Riemann). Ni variable positive, ni \(\mathbb E|\cdot|\lt+\infty\) : <b>pas d'espérance</b>, ni finie ni infinie (Déf. 2.20).<br>
-    \(T\ge0\) : \(\mathbb E T=\int_0^{+\infty}\frac{\sqrt u}{\pi(1+u)}du=+\infty\) (équivalent \(\frac1{\pi\sqrt u}\), Riemann).<br>
-    \(S\) : \(|S|\le1\), donc \(\mathbb E|S|\le1\) et l'espérance est finie (Déf. 2.20) ; elle vaut \(0\) (densité paire).<br>
+    \(T\) a donc pour densité \(\frac1{\pi(1+u)\sqrt u}\mathbf 1_{u\gt0}\) (Prop. 2.22).<br>
+    <b>Question 1d : \(S=\frac{1-X^2}{1+X^2}\)</b><br>
+    (i) Par parité, on intègre sur \(\mathbb R_+\) et on double. \(u=\frac{1-x^2}{1+x^2}\) décroît de \(1\) à \(-1\).<br>
+    (ii) On a <i>(ajout)</i><br>
+    \[x=\sqrt{\frac{1-u}{1+u}},\qquad1+x^2=\frac2{1+u}\]<br>
+    \[|dx|=\sqrt{\frac{1+u}{1-u}}\,\frac{du}{(1+u)^2}\]<br>
+    (iii) Donc<br>
+    \[\begin{aligned}&\mathbb E f(S)\\&=2\int_{-1}^1f(u)\,\frac{1+u}{2\pi}\sqrt{\frac{1+u}{1-u}}\,\frac{du}{(1+u)^2}\\&=\int_{-1}^1f(u)\,\frac{du}{\pi\sqrt{(1-u)(1+u)}}\end{aligned}\]<br>
+    Conclusion : \(S\) suit la loi de l'arcsinus sur \([-1,1]\) (Prop. 2.22).<br>
+    <b>Question 2 : espérances</b><br>
+    <i>(Non traitée par le corrigé : vérifiée par Claude, à confirmer.)</i><br>
+    2a. \(\frac1X\) et \(Z\) suivent la loi de Cauchy. Or \(\frac{|u|}{\pi(1+u^2)}\sim\frac1{\pi|u|}\) n'est pas intégrable en \(\pm\infty\) (Riemann).<br>
+    Ni variable positive, ni \(\mathbb E|\cdot|\lt+\infty\) : <b>pas d'espérance</b>, ni finie ni infinie (Déf. 2.20).<br>
+    2b. \(T\ge0\), et (équivalent \(\frac1{\pi\sqrt u}\), Riemann)<br>
+    \[\mathbb E T=\int_0^{+\infty}\frac{\sqrt u}{\pi(1+u)}du=+\infty\]<br>
+    2c. \(|S|\le1\), donc \(\mathbb E|S|\le1\) et l'espérance est finie (Déf. 2.20). Elle vaut \(0\) (densité paire).<br>
     <br>
     <b>Piège :</b> « pas d'espérance » (Cauchy, variable de signe quelconque) n'est pas « espérance \(+\infty\) » (variable positive).<br>
     <b>Coquilles / points d'attention :</b> en 1b le facteur \(\frac2{(u+1)^2}\) dépend de \(u\), ce n'est pas \(2\) ; en 1c deux antécédents \(\pm\sqrt u\) qui s'ajoutent, d'où le facteur \(2\) devant \(\frac{du}{2\sqrt u}\) ; en 1d, quand \(x\to\infty\), \(S\to-1\) et non \(0\).
@@ -4569,17 +5065,37 @@
     <b>Arguments à écrire absolument :</b> \(Y\) définie p.s. ; \(\lfloor\frac1x\rfloor=k\iff x\in\,]\frac1{k+1},\frac1k]\) ; échange somme et intégrale justifié ; conclusion par la fonction muette.<br>
     <br>
     <b>Correction :</b> \(f\) continue bornée.<br>
-    <i>1.</i> \(\mathbb P(X=0)=0\) (Prop. 2.15), donc \(Y\) est définie p.s. <i>(ajout)</i>. Pour \(x\in\,]0,1]\) et \(k\ge1\) : \(\lfloor\frac1x\rfloor=k\iff\frac1{k+1}\lt x\le\frac1k\).<br>
-    <i>2.</i> Transfert (Prop. 2.21) et découpage de \(]0,1]\) :<br>
-    \[\mathbb E f(Y)=\sum_{k\ge1}\int_{1/(k+1)}^{1/k}f\Big(\frac1x-k\Big)\frac{dx}{\ln2\,(1+x)}.\]<br>
+    <b>Étape 1 : découpage</b><br>
+    \(\mathbb P(X=0)=0\) (Prop. 2.15), donc \(Y\) est définie p.s. <i>(ajout)</i>.<br>
+    Pour \(x\in\,]0,1]\) et \(k\ge1\),<br>
+    \[\Big\lfloor\frac1x\Big\rfloor=k\iff\frac1{k+1}\lt x\le\frac1k\]<br>
+    <b>Étape 2 : transfert</b><br>
+    Par transfert (Prop. 2.21) et découpage de \(]0,1]\) :<br>
+    \[\mathbb E f(Y)=\sum_{k\ge1}\int_{1/(k+1)}^{1/k}f\Big(\frac1x-k\Big)\frac{dx}{\ln2\,(1+x)}\]<br>
     (Thm 2.31 : la somme des intégrales des valeurs absolues est au plus \(\sup|f|\).) <i>(ajout)</i><br>
-    <i>3.</i> \(u=\frac1x-k\), \(x=\frac1{u+k}\), \(dx=-\frac{du}{(u+k)^2}\), \(u\) va de \(1\) à \(0\), et \(\frac1{1+x}=\frac{u+k}{u+k+1}\). Le terme vaut<br>
-    \[\frac1{\ln2}\int_0^1\frac{f(u)\,du}{(u+k)(u+k+1)}.\]<br>
+    <b>Étape 3 : changement de variable</b><br>
+    On pose \(u=\frac1x-k\), soit \(x=\frac1{u+k}\) et \(dx=-\frac{du}{(u+k)^2}\). \(u\) va de \(1\) à \(0\), et \(\frac1{1+x}=\frac{u+k}{u+k+1}\). Le terme vaut<br>
+    \[\frac1{\ln2}\int_0^1\frac{f(u)\,du}{(u+k)(u+k+1)}\]<br>
     <i>(corrigé officiel : le facteur \(f(u)\) est oublié sur cette ligne)</i><br>
-    <i>4.</i> \(\frac1{(u+k)(u+k+1)}=\frac1{u+k}-\frac1{u+k+1}\), donc la somme est télescopique et vaut \(\frac1{u+1}\). Échange somme et intégrale permis : \(\sup|f|\sum_k\frac1{(u+k)(u+k+1)}\le\sup|f|\), donc intégrable sur \([0,1]\) (Thm 2.31, avec une variable uniforme sur \([0,1]\)) <i>(ajout)</i>.<br>
-    <i>5.</i> \(\mathbb E f(Y)=\int_0^1f(u)\frac{du}{\ln2\,(1+u)}\) : \(Y\) a la densité de \(X\) (Prop. 2.22).<br>
+    <b>Étape 4 : somme télescopique</b><br>
+    4a. On décompose<br>
+    \[\frac1{(u+k)(u+k+1)}=\frac1{u+k}-\frac1{u+k+1}\]<br>
+    Donc la somme sur \(k\ge1\) est télescopique et vaut \(\frac1{u+1}\).<br>
+    4b. L'échange somme et intégrale est permis : \(\sup|f|\sum_k\frac1{(u+k)(u+k+1)}\le\sup|f|\), donc intégrable sur \([0,1]\) (Thm 2.31, avec une variable uniforme sur \([0,1]\)) <i>(ajout)</i>.<br>
+    <b>Étape 5 : conclusion</b><br>
+    \[\mathbb E f(Y)=\int_0^1f(u)\frac{du}{\ln2\,(1+u)}\]<br>
+    Donc \(Y\) a la densité de \(X\) (Prop. 2.22).<br>
     <br>
-    <b>Autre méthode (fonction de répartition) :</b> \(F_X(x)=\frac{\ln(1+x)}{\ln2}\) sur \([0,1]\). \(T=\frac1X\) : \(F_T(t)=\mathbb P(X\ge\frac1t)=1-\frac{\ln(1+1/t)}{\ln2}\) pour \(t\ge1\). Pour \(x\in[0,1[\), on découpe selon \(\lfloor T\rfloor=k\) (probabilités totales) :<br>\[\mathbb P(Y\le x)=\sum_{k\ge1}\mathbb P(k\le T\le k+x)=\sum_{k\ge1}\big(F_T(k+x)-F_T(k)\big).\]<br>Chaque terme vaut \(\frac1{\ln2}\Big(\ln\frac{k+1}k-\ln\frac{k+x+1}{k+x}\Big)\). La somme jusqu'à \(N\) télescope :<br>\[\frac1{\ln2}\ln\frac{(N+1)(1+x)}{N+1+x}\xrightarrow[N\to+\infty]{}\frac{\ln(1+x)}{\ln2}=F_X(x).\]<br>Même fonction de répartition, donc même loi (Thm 3.13).<br>
+    <b>Autre méthode (fonction de répartition) :</b><br>
+    (i) On a \(F_X(x)=\frac{\ln(1+x)}{\ln2}\) sur \([0,1]\). On pose \(T=\frac1X\). Pour \(t\ge1\),<br>
+    \[F_T(t)=\mathbb P\Big(X\ge\frac1t\Big)=1-\frac{\ln(1+1/t)}{\ln2}\]<br>
+    (ii) Pour \(x\in[0,1[\), on découpe selon \(\lfloor T\rfloor=k\) (probabilités totales) :<br>
+    \[\begin{aligned}\mathbb P(Y\le x)&=\sum_{k\ge1}\mathbb P(k\le T\le k+x)\\&=\sum_{k\ge1}\big(F_T(k+x)-F_T(k)\big)\end{aligned}\]<br>
+    (iii) Chaque terme vaut<br>
+    \[\frac1{\ln2}\Big(\ln\frac{k+1}k-\ln\frac{k+x+1}{k+x}\Big)\]<br>
+    La somme jusqu'à \(N\) télescope :<br>
+    \[\begin{aligned}\frac1{\ln2}\ln\frac{(N+1)(1+x)}{N+1+x}&\xrightarrow[N\to+\infty]{}\frac{\ln(1+x)}{\ln2}\\&\quad=F_X(x)\end{aligned}\]<br>
+    (iv) Même fonction de répartition, donc même loi (Thm 3.13).<br>
     <br>
     <b>Piège :</b> le terme \(k\) des probabilités totales est la probabilité de l'<b>intersection</b> : \(\mathbb P(Y\le x,\lfloor T\rfloor=k)=\mathbb P(k\le T\le k+x)\), et non \(\mathbb P(T\le k+x)\,\mathbb P(\lfloor T\rfloor=k)\) (ces événements ne sont pas indépendants).<br>
     <b>Coquilles / points d'attention :</b> \(Y\) est la partie fractionnaire ; le support de \(\frac1X\) est \([1,+\infty[\) ; \(F_X(1/t)\) fait apparaître \(\ln(1+1/t)\), pas \(\ln(1+t)\) ; la borne est \(k+x\), pas \(x+1\).
@@ -4603,12 +5119,22 @@
     <b>Arguments à écrire absolument :</b> termes <b>positifs</b>, donc échange permis (Thm 2.31 ; le corrigé dit « convergence monotone », c'est le même théorème).<br>
     <br>
     <b>Correction :</b><br>
-    <i>1a.</i> \(X=\sum_{k=1}^{X}1=\sum_{k\ge1}\mathbf 1_{X\ge k}\) p.s. (\(X\) entier). Espérance et échange (Thm 2.31 : positif) : \(\mathbb E[X]=\sum_{k\ge1}\mathbb P(X\ge k)\).<br>
-    <i>1b.</i> Depuis la droite : \(\sum_{n\ge1}2n\,\mathbb P(X\gt n)=\mathbb E\big[\sum_{n\ge1}2n\,\mathbf 1_{X\gt n}\big]\) (Thm 2.31 : positif) \(=\mathbb E\big[2\sum_{n=1}^{X-1}n\big]=\mathbb E[X(X-1)]\) (somme des entiers de \(1\) à \(X-1\) ; pour \(X=0\) ou \(1\), les deux membres sont nuls).<br>
-    Si \(\mathbb E[X]\lt+\infty\), c'est \(\mathbb E[X^2]-\mathbb E[X]\) (linéarité) ; sinon cette différence n'a pas de sens <i>(ajout)</i>.<br>
-    <i>2.</i> \(F_X(n)=\mathbb E[\mathbf 1_{X\le n}]\), donc \(\sum_{n\ge0}e^{-n}F_X(n)=\mathbb E\big[\sum_{n\ge0}e^{-n}\mathbf 1_{X\le n}\big]\) (Thm 2.31 : positif) \(=\mathbb E\big[\sum_{n\ge X}e^{-n}\big]=\mathbb E\Big[\frac{e^{-X}}{1-e^{-1}}\Big]\) (série géométrique de raison \(e^{-1}\lt1\), qui commence à \(n=X\)). Donc \(\varphi(x)=\frac{e^{-x}}{1-1/e}\).<br>
+    <b>Question 1a : \(\mathbb E[X]=\sum_{k\ge1}\mathbb P(X\ge k)\)</b><br>
+    \(X\) est à valeurs entières, donc, p.s.,<br>
+    \[X=\sum_{k=1}^{X}1=\sum_{k\ge1}\mathbf 1_{X\ge k}\]<br>
+    On prend l'espérance et on échange avec la somme (Thm 2.31 : positif) :<br>
+    \[\mathbb E[X]=\sum_{k\ge1}\mathbb P(X\ge k)\]<br>
+    <b>Question 1b : \(\sum_{n\ge1}2n\,\mathbb P(X\gt n)\)</b><br>
+    (i) On part de la droite. Par échange (Thm 2.31 : positif), puis somme des entiers de \(1\) à \(X-1\) (pour \(X=0\) ou \(1\), les deux membres sont nuls) :<br>
+    \[\begin{aligned}\sum_{n\ge1}2n\,\mathbb P(X\gt n)&=\mathbb E\Big[\sum_{n\ge1}2n\,\mathbf 1_{X\gt n}\Big]\\&=\mathbb E\Big[2\sum_{n=1}^{X-1}n\Big]\\&=\mathbb E[X(X-1)]\end{aligned}\]<br>
+    (ii) Si \(\mathbb E[X]\lt+\infty\), c'est \(\mathbb E[X^2]-\mathbb E[X]\) (linéarité). Sinon cette différence n'a pas de sens <i>(ajout)</i>.<br>
+    <b>Question 2 : \(\sum_{n\ge0}e^{-n}F_X(n)\)</b><br>
+    On a \(F_X(n)=\mathbb E[\mathbf 1_{X\le n}]\). Par échange (Thm 2.31 : positif), puis série géométrique de raison \(e^{-1}\lt1\), qui commence à \(n=X\) :<br>
+    \[\begin{aligned}\sum_{n\ge0}e^{-n}F_X(n)&=\mathbb E\Big[\sum_{n\ge0}e^{-n}\mathbf 1_{X\le n}\Big]\\&=\mathbb E\Big[\sum_{n\ge X}e^{-n}\Big]\\&=\mathbb E\Big[\frac{e^{-X}}{1-e^{-1}}\Big]\end{aligned}\]<br>
+    Donc \(\varphi(x)=\frac{e^{-x}}{1-1/e}\).<br>
     <br>
-    <b>Autre méthode :</b> \(\sum_{n\ge1}\sum_{k\ge n}p_k\) porte sur les couples \(1\le n\le k\) ; à \(k\) fixé, \(n\) va de \(1\) à \(k\) : \(\sum_kk\,p_k\), avec \(p_k=\mathbb P(X=k)\).<br>
+    <b>Autre méthode :</b> \(\sum_{n\ge1}\sum_{k\ge n}p_k\), avec \(p_k=\mathbb P(X=k)\), porte sur les couples \(1\le n\le k\).<br>
+    À \(k\) fixé, \(n\) va de \(1\) à \(k\) : on obtient \(\sum_kk\,p_k\).<br>
     <br>
     <b>Piège :</b> \(X\ge n\) dans la première somme, \(X\gt n\) (donc \(n\le X-1\)) dans la seconde.<br>
     <b>Coquilles / points d'attention :</b> intervertir une double somme en relisant le domaine dans l'autre sens ; les bornes de la somme extérieure ne dépendent jamais de l'indice de la somme intérieure ; ne pas oublier le facteur \(2\).
@@ -4633,9 +5159,20 @@
     <b>Arguments à écrire absolument :</b> la <b>fonction</b> intégrée est positive, donc Fubini permet l'échange.<br>
     <br>
     <b>Correction :</b><br>
-    <i>1.</i> \(X\ge0\), donc \(X=\int_0^X1\,dt=\int_0^{+\infty}\mathbf 1_{X\gt t}\,dt\). Espérance et échange (Fubini, fonction positive : théorème cité au ch. 4 du poly, utilisé tel quel par le corrigé) : \(\mathbb E[X]=\int_0^{+\infty}\mathbb E[\mathbf 1_{X\gt t}]\,dt=\int_0^{+\infty}\mathbb P(X\gt t)\,dt\).<br>
-    <i>2.</i> On applique 1 à \(X^p\ge0\) : \(\mathbb E[X^p]=\int_0^{+\infty}\mathbb P(X^p\gt t)\,dt\). Changement de variable \(t=u^p\) (croissant), \(dt=pu^{p-1}du\), et \(\mathbb P(X^p\gt u^p)=\mathbb P(X\gt u)\) (stricte croissance de \(u\mapsto u^p\)). Donc \(\mathbb E[X^p]=\int_0^{+\infty}pu^{p-1}\mathbb P(X\gt u)\,du\).<br>
-    <i>3.</i> \(F_X(t)=\mathbb E[\mathbf 1_{X\le t}]\) et \(\mathbf 1_{X\le t}=1\) quand \(t\ge X\) : \(\int_0^{+\infty}\frac{\mathbb E[\mathbf 1_{X\le t}]}{1+t^2}dt=\mathbb E\Big[\int_X^{+\infty}\frac{dt}{1+t^2}\Big]\) (Fubini, fonction positive) \(=\frac\pi2-\mathbb E[\arctan X]\). Donc \(\varphi(x)=\frac\pi2-\arctan x\), continue et bornée.<br>
+    <b>Question 1 : \(\mathbb E[X]=\int_0^{+\infty}\mathbb P(X\gt t)\,dt\)</b><br>
+    \(X\ge0\), donc<br>
+    \[X=\int_0^X1\,dt=\int_0^{+\infty}\mathbf 1_{X\gt t}\,dt\]<br>
+    On prend l'espérance et on échange (Fubini, fonction positive : théorème cité au ch. 4 du poly, utilisé tel quel par le corrigé) :<br>
+    \[\begin{aligned}\mathbb E[X]&=\int_0^{+\infty}\mathbb E[\mathbf 1_{X\gt t}]\,dt\\&=\int_0^{+\infty}\mathbb P(X\gt t)\,dt\end{aligned}\]<br>
+    <b>Question 2 : \(\mathbb E[X^p]\)</b><br>
+    2a. On applique la question 1 à \(X^p\ge0\) :<br>
+    \[\mathbb E[X^p]=\int_0^{+\infty}\mathbb P(X^p\gt t)\,dt\]<br>
+    2b. On change de variable : \(t=u^p\) (croissant), \(dt=pu^{p-1}du\). De plus \(\mathbb P(X^p\gt u^p)=\mathbb P(X\gt u)\) (stricte croissance de \(u\mapsto u^p\)). Donc<br>
+    \[\mathbb E[X^p]=\int_0^{+\infty}pu^{p-1}\mathbb P(X\gt u)\,du\]<br>
+    <b>Question 3 : \(\int_0^{+\infty}\frac{F_X(t)}{1+t^2}dt\)</b><br>
+    On a \(F_X(t)=\mathbb E[\mathbf 1_{X\le t}]\), et \(\mathbf 1_{X\le t}=1\) quand \(t\ge X\). Par Fubini (fonction positive),<br>
+    \[\begin{aligned}\int_0^{+\infty}\frac{\mathbb E[\mathbf 1_{X\le t}]}{1+t^2}dt&=\mathbb E\Big[\int_X^{+\infty}\frac{dt}{1+t^2}\Big]\\&=\frac\pi2-\mathbb E[\arctan X]\end{aligned}\]<br>
+    Donc \(\varphi(x)=\frac\pi2-\arctan x\), continue et bornée.<br>
     <br>
     <b>Autre méthode pour 2 :</b> \(X^p=\int_0^{+\infty}pt^{p-1}\mathbf 1_{X\gt t}\,dt\), puis comme en 1.<br>
     <br>

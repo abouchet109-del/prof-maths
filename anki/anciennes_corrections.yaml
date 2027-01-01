@@ -1,47 +1,78 @@
 # Corrections des anciennes cartes d'exercices au programme (voir state/anciens_exercices.yaml), demandées le 01/01/2027.
-# <id de la note> : un verso, ou la liste des cartes du harness dont il reprend la correction (même exercice).
-# Mises dans Anki le 01/01/2027, au verso, au-dessus des anciennes captures d'écran ; ce fichier en garde le texte. Rien ne le relit automatiquement.
+# <id de la note> : un verso, ou la liste des cartes du harness dont il reprend la correction (même exercice ; une ligne
+# qui n'est pas un id de carte est un titre, affiché tel quel).
+# Mises dans Anki le 01/01/2027, au verso, au-dessus des anciennes captures d'écran ; ce fichier en garde le texte,
+# mis en page par `tools/mise_en_forme.py anciennes` (qui n'écrit rien dans Anki).
 
 # ---------------------------------------------------------------- Mesure
 1785918770785: |-
   <b>Idée clé :</b> « dénombrable » veut dire ici <b>au plus dénombrable</b> : fini, ou en bijection avec \(\mathbb N\). Pour le prouver, il suffit d'une <b>injection</b> vers un ensemble dénombrable (question 1).<br>
   <br>
   <b>Correction :</b> (questions 3 et 4 : méthode du corrigé officiel du TD1 de Paris Cité, Ex 7)<br>
-  <i>1. Injection vers un dénombrable.</i><br>
+  <b>Question 1 : injection vers un dénombrable</b><br>
+  On suppose \(\Psi:E\to F\) injective et \(F\) dénombrable.<br>
   1a. \(F\) est dénombrable : il existe une injection \(\varphi:F\to\mathbb N\) (une bijection si \(F\) est infini, une numérotation si \(F\) est fini).<br>
   1b. \(\theta=\varphi\circ\Psi:E\to\mathbb N\) est injective (composée de deux injections). Donc \(E\) est en bijection avec \(P=\theta(E)\subset\mathbb N\).<br>
-  1c. Toute partie \(P\) de \(\mathbb N\) est finie ou en bijection avec \(\mathbb N\). En effet, si \(P\) est infinie, on range ses éléments dans l'ordre : \(p_0=\min P\), puis \(p_{k+1}=\min\big(P\setminus\{p_0,\dots,p_k\}\big)\) (toute partie non vide de \(\mathbb N\) a un minimum). La suite \((p_k)\) est strictement croissante, donc \(k\mapsto p_k\) est injective et \(p_k\ge k\).<br>
-  1d. Elle est surjective sur \(P\) : si \(m\in P\) n'était aucun des \(p_k\), \(m\) serait dans \(P\setminus\{p_0,\dots,p_k\}\) pour tout \(k\), donc \(m\ge p_{k+1}\ge k+1\) pour tout \(k\) : impossible.<br>
-  1e. Donc \(P\), et avec lui \(E\), est fini ou en bijection avec \(\mathbb N\) : \(E\) est dénombrable.<br>
-  <i>2. Ensemble fini.</i> Si \(E=\{e_1,\dots,e_n\}\) (éléments distincts), \(e_i\mapsto i\) est une injection de \(E\) dans \(\mathbb N\), donc \(E\) est dénombrable (question 1). Si \(E=\emptyset\), c'est l'application vide.<br>
-  <i>3. \(\mathbb Z\).</i> Soit \(\varphi:\mathbb Z\to\mathbb N\), \(\varphi(n)=2n\) si \(n\ge0\) et \(\varphi(n)=-2n-1\) si \(n\lt0\). Elle est injective : les \(n\ge0\) ont une image paire et les \(n\lt0\) une image impaire, donc deux entiers de même image ont le même signe ; et dans chaque cas la formule est injective. Donc \(\mathbb Z\) est dénombrable.<br>
-  <i>4. \(\mathbb N^2\) et \(\mathbb Q\).</i><br>
-  4a. Soit \(\psi:\mathbb N^2\to\mathbb N\), \(\psi(i,j)=2^i(2j+1)\). Supposons \(\psi(i,j)=\psi(k,l)\). Si \(i\lt k\), on divise par \(2^i\) : \(2j+1=2^{k-i}(2l+1)\), un impair égal à un pair, impossible ; de même si \(k\lt i\). Donc \(i=k\), puis \(2j+1=2l+1\) et \(j=l\). \(\psi\) est injective : \(\mathbb N^2\) est dénombrable.<br>
-  4b. Tout \(r\in\mathbb Q\) s'écrit de façon unique \(r=\frac pq\) avec \(p\in\mathbb Z\), \(q\in\mathbb N^*\), \(\mathrm{pgcd}(p,q)=1\). L'application \(r\mapsto(p,q)\) est injective (\(r\) se retrouve par \(\frac pq\)).<br>
-  4c. \((p,q)\mapsto(\varphi(p),q)\) est injective de \(\mathbb Z\times\mathbb N^*\) dans \(\mathbb N^2\) (question 3). Par composition, on a une injection de \(\mathbb Q\) dans \(\mathbb N^2\), dénombrable (4a) : \(\mathbb Q\) est dénombrable (question 1).<br>
-  <i>5. Points isolés de \(A\).</i> Soit \(I\) l'ensemble des points isolés de \(A\).<br>
-  5a. Pour chaque \(x\in I\), il existe \(r_x\gt0\) avec \(]x-r_x,x+r_x[\,\cap A=\{x\}\) (définition d'un point isolé). On pose \(J_x=\,]x-\frac{r_x}2,x+\frac{r_x}2[\).<br>
-  5b. Les \(J_x\) sont deux à deux disjoints : si \(z\in J_x\cap J_y\) avec \(x\ne y\), alors \(|x-y|\le|x-z|+|z-y|\lt\frac{r_x+r_y}2\le\max(r_x,r_y)\). Si ce maximum est \(r_x\), alors \(y\in\,]x-r_x,x+r_x[\,\cap A=\{x\}\), donc \(y=x\) : contradiction (même chose si c'est \(r_y\)).<br>
+  1c. Montrons que toute partie \(P\) de \(\mathbb N\) est finie ou en bijection avec \(\mathbb N\). Si \(P\) est infinie, on range ses éléments dans l'ordre (toute partie non vide de \(\mathbb N\) a un minimum) :<br>
+  \[p_0=\min P\]<br>
+  \[p_{k+1}=\min\big(P\setminus\{p_0,\dots,p_k\}\big)\]<br>
+  La suite \((p_k)\) est strictement croissante, donc \(k\mapsto p_k\) est injective et \(p_k\ge k\).<br>
+  1d. Cette application est surjective sur \(P\). En effet, supposons que \(m\in P\) ne soit aucun des \(p_k\).<br>
+  Alors \(m\in P\setminus\{p_0,\dots,p_k\}\) pour tout \(k\), donc \(m\ge p_{k+1}\ge k+1\) pour tout \(k\) : impossible.<br>
+  1e. Conclusion : \(P\), et avec lui \(E\), est fini ou en bijection avec \(\mathbb N\). Donc \(E\) est dénombrable.<br>
+  <b>Question 2 : ensemble fini</b><br>
+  Soit \(E=\{e_1,\dots,e_n\}\) (éléments distincts). L'application \(e_i\mapsto i\) est une injection de \(E\) dans \(\mathbb N\), donc \(E\) est dénombrable (question 1).<br>
+  Si \(E=\emptyset\), c'est l'application vide.<br>
+  <b>Question 3 : \(\mathbb Z\) est dénombrable</b><br>
+  On définit \(\varphi:\mathbb Z\to\mathbb N\) par<br>
+  \[\varphi(n)=\begin{cases}2n&\text{si }n\ge0\\-2n-1&\text{si }n\lt0\end{cases}\]<br>
+  Elle est injective :<br>
+  – les \(n\ge0\) ont une image paire et les \(n\lt0\) une image impaire, donc deux entiers de même image ont le même signe ;<br>
+  – dans chaque cas, la formule est injective.<br>
+  <br>
+  Donc \(\mathbb Z\) est dénombrable (question 1).<br>
+  <b>Question 4 : \(\mathbb N^2\) et \(\mathbb Q\) sont dénombrables</b><br>
+  4a. \(\mathbb N^2\). Soit \(\psi:\mathbb N^2\to\mathbb N\), \(\psi(i,j)=2^i(2j+1)\). Supposons \(\psi(i,j)=\psi(k,l)\).<br>
+  – Si \(i\lt k\), on divise par \(2^i\) : \(2j+1=2^{k-i}(2l+1)\). Un impair serait égal à un pair : impossible.<br>
+  – De même si \(k\lt i\).<br>
+  Donc \(i=k\), puis \(2j+1=2l+1\) et \(j=l\). Ainsi \(\psi\) est injective : \(\mathbb N^2\) est dénombrable (question 1).<br>
+  4b. Écriture d'un rationnel. Tout \(r\in\mathbb Q\) s'écrit de façon unique \(r=\frac pq\) avec \(p\in\mathbb Z\), \(q\in\mathbb N^*\), \(\mathrm{pgcd}(p,q)=1\).<br>
+  L'application \(r\mapsto(p,q)\) est injective (\(r\) se retrouve par \(\frac pq\)).<br>
+  4c. \(\mathbb Q\). L'application \((p,q)\mapsto(\varphi(p),q)\) est injective de \(\mathbb Z\times\mathbb N^*\) dans \(\mathbb N^2\) (question 3).<br>
+  Par composition, on a une injection de \(\mathbb Q\) dans \(\mathbb N^2\), dénombrable (4a). Donc \(\mathbb Q\) est dénombrable (question 1).<br>
+  <b>Question 5 : les points isolés de \(A\)</b><br>
+  Soit \(I\) l'ensemble des points isolés de \(A\). On cherche une injection de \(I\) dans \(\mathbb Q\).<br>
+  5a. Pour chaque \(x\in I\), il existe \(r_x\gt0\) avec \(]x-r_x,x+r_x[\,\cap A=\{x\}\) (définition d'un point isolé). On pose<br>
+  \[J_x=\,\Big]x-\frac{r_x}2,x+\frac{r_x}2\Big[\]<br>
+  5b. Les \(J_x\) sont deux à deux disjoints. En effet, supposons \(z\in J_x\cap J_y\) avec \(x\ne y\). Alors<br>
+  \[\begin{aligned}|x-y|&\le|x-z|+|z-y|\\&\lt\frac{r_x+r_y}2\le\max(r_x,r_y)\end{aligned}\]<br>
+  Si ce maximum est \(r_x\), alors \(y\in\,]x-r_x,x+r_x[\,\cap A=\{x\}\), donc \(y=x\) : contradiction (même chose si c'est \(r_y\)).<br>
   5c. \(\mathbb Q\) est dense dans \(\mathbb R\) : on choisit un rationnel \(q_x\in J_x\) pour chaque \(x\in I\).<br>
-  5d. \(x\mapsto q_x\) est injective : si \(q_x=q_y\), ce rationnel est dans \(J_x\cap J_y\), donc \(x=y\) (5b). C'est une injection de \(I\) dans \(\mathbb Q\), dénombrable (question 4) : \(I\) est dénombrable (question 1).<br>
+  5d. \(x\mapsto q_x\) est injective : si \(q_x=q_y\), ce rationnel est dans \(J_x\cap J_y\), donc \(x=y\) (5b).<br>
+  5e. Conclusion : c'est une injection de \(I\) dans \(\mathbb Q\), dénombrable (question 4). Donc \(I\) est dénombrable (question 1).<br>
   <br>
   <b>Piège :</b> en 5, prendre la <b>moitié</b> du rayon : les intervalles \(]x-r_x,x+r_x[\) peuvent se couper, et deux points pourraient recevoir le même rationnel. L'hypothèse \(A\subset\,]0,1[\) ne sert pas. Dans le TD de Paris Cité, « dénombrable » veut dire en bijection avec \(\mathbb N\) : il faut alors ajouter que l'ensemble est infini.
 1785918784142: |-
   <b>Idée clé :</b> une indicatrice ne vaut que 0 ou 1 : l'intersection donne le <b>produit</b>, le complémentaire donne \(1-\mathbf 1_A\). Tout le reste s'en déduit.<br>
   <br>
   <b>Correction :</b> (mêmes formules que le corrigé officiel du TD1 de Paris Cité, Ex 3)<br>
-  1. <b>Intersection :</b> \(\mathbf 1_{A\cap B}=\mathbf 1_A\mathbf 1_B\) (un produit de nombres valant 0 ou 1 vaut 1 si et seulement si les deux valent 1).<br>
-  2. <b>Complémentaire :</b> \(\mathbf 1_{A^c}=1-\mathbf 1_A\) (\(x\in A^c\iff x\notin A\)).<br>
-  3. <b>Réunion :</b> \((A\cup B)^c=A^c\cap B^c\) (Prop. 0.3 : lois de Morgan), donc avec 1 et 2<br>
-  \[\mathbf 1_{A\cup B}=1-(1-\mathbf 1_A)(1-\mathbf 1_B)=\mathbf 1_A+\mathbf 1_B-\mathbf 1_A\mathbf 1_B.\]<br>
-  4. <b>Différence :</b> \(A\setminus B=A\cap B^c\), donc \(\mathbf 1_{A\setminus B}=\mathbf 1_A(1-\mathbf 1_B)=\mathbf 1_A-\mathbf 1_A\mathbf 1_B\) (étapes 1 et 2).<br>
-  5. <b>Réunion de trois :</b> \((A\cup B\cup C)^c=A^c\cap B^c\cap C^c\), donc \(\mathbf 1_{A\cup B\cup C}=1-(1-\mathbf 1_A)(1-\mathbf 1_B)(1-\mathbf 1_C)\), soit en développant<br>
-  \[\mathbf 1_A+\mathbf 1_B+\mathbf 1_C-\mathbf 1_A\mathbf 1_B-\mathbf 1_A\mathbf 1_C-\mathbf 1_B\mathbf 1_C+\mathbf 1_A\mathbf 1_B\mathbf 1_C.\]<br>
-  6. <b>Différence symétrique :</b> \(A\Delta B=(A\setminus B)\cup(B\setminus A)\), réunion <b>disjointe</b>, donc l'indicatrice est la somme (étape 3, le produit est nul) :<br>
-  \[\mathbf 1_{A\Delta B}=(\mathbf 1_A-\mathbf 1_A\mathbf 1_B)+(\mathbf 1_B-\mathbf 1_A\mathbf 1_B)=\mathbf 1_A+\mathbf 1_B-2\,\mathbf 1_A\mathbf 1_B.\]<br>
+  1. <b>Intersection.</b> Un produit de nombres valant 0 ou 1 vaut 1 si et seulement si les deux valent 1. Donc<br>
+  \[\mathbf 1_{A\cap B}=\mathbf 1_A\mathbf 1_B\]<br>
+  2. <b>Complémentaire.</b> Comme \(x\in A^c\iff x\notin A\),<br>
+  \[\mathbf 1_{A^c}=1-\mathbf 1_A\]<br>
+  3. <b>Réunion.</b> \((A\cup B)^c=A^c\cap B^c\) (Prop. 0.3 : lois de Morgan). Donc, avec 1 et 2,<br>
+  \[\begin{aligned}\mathbf 1_{A\cup B}&=1-(1-\mathbf 1_A)(1-\mathbf 1_B)\\&=\mathbf 1_A+\mathbf 1_B-\mathbf 1_A\mathbf 1_B\end{aligned}\]<br>
+  4. <b>Différence.</b> \(A\setminus B=A\cap B^c\). Donc (étapes 1 et 2)<br>
+  \[\begin{aligned}\mathbf 1_{A\setminus B}&=\mathbf 1_A(1-\mathbf 1_B)\\&=\mathbf 1_A-\mathbf 1_A\mathbf 1_B\end{aligned}\]<br>
+  5. <b>Réunion de trois.</b> \((A\cup B\cup C)^c=A^c\cap B^c\cap C^c\), donc<br>
+  \[\mathbf 1_{A\cup B\cup C}=1-(1-\mathbf 1_A)(1-\mathbf 1_B)(1-\mathbf 1_C)\]<br>
+  En développant,<br>
+  \[\begin{aligned}\mathbf 1_{A\cup B\cup C}&=\mathbf 1_A+\mathbf 1_B+\mathbf 1_C\\&\quad-\mathbf 1_A\mathbf 1_B-\mathbf 1_A\mathbf 1_C-\mathbf 1_B\mathbf 1_C\\&\quad+\mathbf 1_A\mathbf 1_B\mathbf 1_C\end{aligned}\]<br>
+  6. <b>Différence symétrique.</b> \(A\Delta B=(A\setminus B)\cup(B\setminus A)\) est une réunion <b>disjointe</b>, donc l'indicatrice est la somme (étape 3, le produit est nul) :<br>
+  \[\begin{aligned}\mathbf 1_{A\Delta B}&=(\mathbf 1_A-\mathbf 1_A\mathbf 1_B)+(\mathbf 1_B-\mathbf 1_A\mathbf 1_B)\\&=\mathbf 1_A+\mathbf 1_B-2\,\mathbf 1_A\mathbf 1_B\end{aligned}\]<br>
   C'est aussi \((\mathbf 1_A-\mathbf 1_B)^2=|\mathbf 1_A-\mathbf 1_B|\) (car \(\mathbf 1_A^2=\mathbf 1_A\)).<br>
   <br>
-  <b>Autre méthode :</b> un tableau avec les quatre cas \(A\cap B\), \(A\cap B^c\), \(A^c\cap B\), \(A^c\cap B^c\) : on vérifie chaque égalité case par case.<br>
+  <b>Autre méthode :</b> on fait un tableau avec les quatre cas \(A\cap B\), \(A\cap B^c\), \(A^c\cap B\), \(A^c\cap B^c\), et on vérifie chaque égalité case par case.<br>
   <br>
   <b>Piège :</b> \(\mathbf 1_A+\mathbf 1_B\) n'est pas \(\mathbf 1_{A\cup B}\) : la somme vaut 2 sur \(A\cap B\). Elle convient seulement si \(A\cap B=\emptyset\).
 1785918792481: |-
@@ -49,97 +80,154 @@
   <br>
   <b>Correction :</b> (dernière question : méthode du corrigé officiel du TD1 de Paris Cité, Ex 2)<br>
   Soit \(x\in X\).<br>
-  1. \(x\in f^{-1}(B\cup C)\iff f(x)\in B\) ou \(f(x)\in C\iff x\in f^{-1}(B)\) ou \(x\in f^{-1}(C)\iff x\in f^{-1}(B)\cup f^{-1}(C)\).<br>
-  2. \(x\in f^{-1}(B\cap C)\iff f(x)\in B\) et \(f(x)\in C\iff x\in f^{-1}(B)\cap f^{-1}(C)\).<br>
-  3. \(x\in f^{-1}(B\setminus C)\iff f(x)\in B\) et \(f(x)\notin C\iff x\in f^{-1}(B)\) et \(x\notin f^{-1}(C)\iff x\in f^{-1}(B)\setminus f^{-1}(C)\).<br>
-  <i>4. \(f\) surjective \(\iff\forall B\in\mathcal P(Y),\ f(f^{-1}(B))=B\).</i><br>
-  4a. \(f(f^{-1}(B))\subset B\), <b>toujours</b> : si \(y\in f(f^{-1}(B))\), il existe \(x\in f^{-1}(B)\) avec \(y=f(x)\) (définition de l'image directe), et \(f(x)\in B\) (définition de l'image réciproque), donc \(y\in B\).<br>
-  4b. \(\Rightarrow\) : on suppose \(f\) surjective. Soit \(y\in B\). Il existe \(x\in X\) avec \(f(x)=y\) (surjectivité). Comme \(f(x)=y\in B\), \(x\in f^{-1}(B)\), donc \(y=f(x)\in f(f^{-1}(B))\). Ainsi \(B\subset f(f^{-1}(B))\), et avec 4a, égalité.<br>
-  4c. \(\Leftarrow\) : on suppose l'égalité pour tout \(B\). Soit \(y\in Y\) ; on prend \(B=\{y\}\). Alors \(f(f^{-1}(\{y\}))=\{y\}\ne\emptyset\), donc \(f^{-1}(\{y\})\ne\emptyset\) (l'image de \(\emptyset\) est \(\emptyset\)). Un \(x\in f^{-1}(\{y\})\) vérifie \(f(x)=y\) : \(f\) est surjective.<br>
+  1. <b>Réunion.</b><br>
+  \[\begin{aligned}&x\in f^{-1}(B\cup C)\\&\iff f(x)\in B\text{ ou }f(x)\in C\\&\iff x\in f^{-1}(B)\text{ ou }x\in f^{-1}(C)\\&\iff x\in f^{-1}(B)\cup f^{-1}(C)\end{aligned}\]<br>
+  2. <b>Intersection.</b><br>
+  \[\begin{aligned}&x\in f^{-1}(B\cap C)\\&\iff f(x)\in B\text{ et }f(x)\in C\\&\iff x\in f^{-1}(B)\cap f^{-1}(C)\end{aligned}\]<br>
+  3. <b>Différence.</b><br>
+  \[\begin{aligned}&x\in f^{-1}(B\setminus C)\\&\iff f(x)\in B\text{ et }f(x)\notin C\\&\iff x\in f^{-1}(B)\text{ et }x\notin f^{-1}(C)\\&\iff x\in f^{-1}(B)\setminus f^{-1}(C)\end{aligned}\]<br>
+  <b>Question 4 : \(f\) surjective \(\iff\forall B\in\mathcal P(Y),\ f(f^{-1}(B))=B\)</b><br>
+  4a. L'inclusion \(f(f^{-1}(B))\subset B\) est <b>toujours</b> vraie. Soit \(y\in f(f^{-1}(B))\).<br>
+  Il existe \(x\in f^{-1}(B)\) avec \(y=f(x)\) (définition de l'image directe). Or \(f(x)\in B\) (définition de l'image réciproque). Donc \(y\in B\).<br>
+  4b. (⇒) On suppose \(f\) surjective. Soit \(y\in B\). Il existe \(x\in X\) avec \(f(x)=y\) (surjectivité).<br>
+  Comme \(f(x)=y\in B\), on a \(x\in f^{-1}(B)\), donc \(y=f(x)\in f(f^{-1}(B))\).<br>
+  Ainsi \(B\subset f(f^{-1}(B))\), et avec 4a, égalité.<br>
+  4c. (⇐) On suppose l'égalité pour tout \(B\). Soit \(y\in Y\) ; on prend \(B=\{y\}\).<br>
+  Alors \(f(f^{-1}(\{y\}))=\{y\}\ne\emptyset\), donc \(f^{-1}(\{y\})\ne\emptyset\) (l'image de \(\emptyset\) est \(\emptyset\)).<br>
+  Un \(x\in f^{-1}(\{y\})\) vérifie \(f(x)=y\) : \(f\) est surjective.<br>
   <br>
   <b>Piège :</b> l'image réciproque respecte tout, pas l'image <b>directe</b> : en général \(f(A\cap A')\) est seulement inclus dans \(f(A)\cap f(A')\) (égalité si \(f\) est injective). Dans 4b, dire où sert la surjectivité ; en 4c, le bon choix est un singleton.
 1785918801163: |-
   <b>Idée clé :</b> vérifier les trois axiomes (Déf. 1.1) en revenant à un \(A\in\mathcal T\) : l'image réciproque commute avec le complémentaire et avec les réunions.<br>
   <br>
   <b>Correction :</b> (pas de corrigé officiel ; résultat du poly, Lemme 1.9 ; vérifiée par Claude, à confirmer)<br>
-  1. <b>Ensemble vide :</b> \(\emptyset\in\mathcal T\) (\(\mathcal T\) est une tribu) et \(f^{-1}(\emptyset)=\emptyset\) (Prop. 0.1, point 1), donc \(\emptyset\in f^{-1}(\mathcal T)\).<br>
-  2. <b>Complémentaire :</b> soit \(B\in f^{-1}(\mathcal T)\). Il existe \(A\in\mathcal T\) avec \(B=f^{-1}(A)\) (définition de \(f^{-1}(\mathcal T)\)). Alors<br>
+  1. <b>Ensemble vide.</b> \(\emptyset\in\mathcal T\) (\(\mathcal T\) est une tribu) et \(f^{-1}(\emptyset)=\emptyset\) (Prop. 0.1, point 1). Donc \(\emptyset\in f^{-1}(\mathcal T)\).<br>
+  2. <b>Complémentaire.</b> Soit \(B\in f^{-1}(\mathcal T)\). Il existe \(A\in\mathcal T\) avec \(B=f^{-1}(A)\) (définition de \(f^{-1}(\mathcal T)\)). Alors (Prop. 0.1, point 4)<br>
   \[X\setminus B=X\setminus f^{-1}(A)=f^{-1}(Y\setminus A)\]<br>
-  (Prop. 0.1, point 4), et \(Y\setminus A\in\mathcal T\) (tribu sur \(Y\)). Donc \(X\setminus B\in f^{-1}(\mathcal T)\).<br>
-  3. <b>Réunion dénombrable :</b> soit \((B_n)_{n\in\mathbb N}\) une suite d'éléments de \(f^{-1}(\mathcal T)\). Pour chaque \(n\), il existe \(A_n\in\mathcal T\) avec \(B_n=f^{-1}(A_n)\). Alors<br>
-  \[\bigcup_{n\in\mathbb N}B_n=\bigcup_{n\in\mathbb N}f^{-1}(A_n)=f^{-1}\Big(\bigcup_{n\in\mathbb N}A_n\Big)\]<br>
-  (Prop. 0.1, point 3), et \(\bigcup_nA_n\in\mathcal T\) (tribu). Donc \(\bigcup_nB_n\in f^{-1}(\mathcal T)\).<br>
-  4. Les trois axiomes de la Déf. 1.1 sont vérifiés : \(f^{-1}(\mathcal T)\) est une tribu sur \(X\).<br>
+  Or \(Y\setminus A\in\mathcal T\) (tribu sur \(Y\)). Donc \(X\setminus B\in f^{-1}(\mathcal T)\).<br>
+  3. <b>Réunion dénombrable.</b> Soit \((B_n)_{n\in\mathbb N}\) une suite d'éléments de \(f^{-1}(\mathcal T)\). Pour chaque \(n\), il existe \(A_n\in\mathcal T\) avec \(B_n=f^{-1}(A_n)\). Alors (Prop. 0.1, point 3)<br>
+  \[\begin{aligned}\bigcup_{n\in\mathbb N}B_n&=\bigcup_{n\in\mathbb N}f^{-1}(A_n)\\&=f^{-1}\Big(\bigcup_{n\in\mathbb N}A_n\Big)\end{aligned}\]<br>
+  Or \(\bigcup_nA_n\in\mathcal T\) (tribu). Donc \(\bigcup_nB_n\in f^{-1}(\mathcal T)\).<br>
+  4. <b>Conclusion.</b> Les trois axiomes de la Déf. 1.1 sont vérifiés : \(f^{-1}(\mathcal T)\) est une tribu sur \(X\).<br>
   <br>
   <b>Piège :</b> le premier complémentaire est pris dans \(X\), le second dans \(Y\). La famille des images <b>directes</b> \(\{f(A)\}\) n'est pas une tribu en général : avec \(X=\{a\}\), \(Y=\{c,d\}\), \(f(a)=c\), on obtient \(\{\emptyset,\{c\}\}\), qui ne contient pas \(Y\).
 1785918814924: |-
   <b>Idée clé :</b> « dénombrable » veut dire <b>au plus dénombrable</b>. Une réunion dénombrable d'ensembles dénombrables est dénombrable, et une partie d'un ensemble dénombrable l'est aussi.<br>
   <br>
   <b>Correction :</b> (question 1 : méthode du corrigé officiel du TD2 de Paris Cité, Ex 3 ; question 2 vérifiée par Claude, à confirmer)<br>
-  <i>1. \(\mathcal T\) est une tribu</i> (Déf. 1.1).<br>
+  <b>Question 1 : \(\mathcal T\) est une tribu</b><br>
+  On vérifie les trois axiomes (Déf. 1.1).<br>
   1a. \(\emptyset\) est fini, donc \(\emptyset\in\mathcal T\).<br>
-  1b. Si \(A\in\mathcal T\), \(A^c\in\mathcal T\) : la condition « \(A\) ou \(A^c\) est dénombrable » ne change pas quand on échange \(A\) et \(A^c\), car \((A^c)^c=A\).<br>
-  1c. Soit \((A_n)_{n\in\mathbb N}\) une suite de \(\mathcal T\). Si tous les \(A_n\) sont dénombrables, \(\bigcup_nA_n\) l'est (réunion dénombrable d'ensembles dénombrables, TD1). Sinon, un \(A_{n_0}\) n'est pas dénombrable, donc \(A_{n_0}^c\) l'est (car \(A_{n_0}\in\mathcal T\)), et \(\big(\bigcup_nA_n\big)^c=\bigcap_nA_n^c\subset A_{n_0}^c\) (Prop. 0.3) est dénombrable. Dans les deux cas \(\bigcup_nA_n\in\mathcal T\).<br>
-  <i>\(\mathcal T=\sigma(\mathcal F)\), où \(\mathcal F\) est l'ensemble des parties finies de \(X\).</i><br>
-  1d. \(\sigma(\mathcal F)\subset\mathcal T\) : toute partie finie est dénombrable, donc \(\mathcal F\subset\mathcal T\) ; \(\mathcal T\) est une tribu (1a à 1c) et \(\sigma(\mathcal F)\) est la plus petite qui contient \(\mathcal F\) (Prop. 1.4).<br>
-  1e. \(\mathcal T\subset\sigma(\mathcal F)\) : soit \(A\in\mathcal T\). Si \(A\) est dénombrable et non vide, \(A=\bigcup_{n\in\mathbb N}\{a_n\}\) (énumération, avec répétitions si \(A\) est fini), réunion dénombrable de parties finies, donc \(A\in\sigma(\mathcal F)\) ; et \(\emptyset\in\sigma(\mathcal F)\). Sinon \(A^c\) est dénombrable, donc \(A^c\in\sigma(\mathcal F)\), puis \(A\in\sigma(\mathcal F)\) (complémentaire).<br>
-  <i>2. \(\mu\) est une mesure</i> (Déf. 1.18). <b>Hors programme de l'examen : à sauter pour l'instant.</b><br>
-  2a. \(\mu\) est à valeurs dans \(\{0,1\}\subset[0,+\infty]\), et \(\mu(\emptyset)=0\) (\(\emptyset\) est dénombrable).<br>
-  2b. Soit \((A_n)\) une suite de \(\mathcal T\), deux à deux disjoints. <b>Cas 1 :</b> tous dénombrables. Leur réunion l'est aussi, donc \(\mu\big(\bigcup_nA_n\big)=0=\sum_n\mu(A_n)\).<br>
-  2c. <b>Cas 2 :</b> un \(A_{n_0}\) n'est pas dénombrable. Alors \(\bigcup_nA_n\supset A_{n_0}\) n'est pas dénombrable : \(\mu\big(\bigcup_nA_n\big)=1\). Et \(A_{n_0}^c\) est dénombrable (car \(A_{n_0}\in\mathcal T\)) ; pour \(n\ne n_0\), \(A_n\subset A_{n_0}^c\) (disjoints), donc \(A_n\) est dénombrable et \(\mu(A_n)=0\). Donc \(\sum_n\mu(A_n)=\mu(A_{n_0})=1\).<br>
-  2d. \(\mu\) est \(\sigma\)-additive dans les deux cas : c'est une mesure. L'hypothèse « \(X\) non dénombrable » donne \(\mu(X)=1\) ; sinon \(\mu\) serait la mesure nulle.<br>
+  1b. Complémentaire. La condition « \(A\) ou \(A^c\) est dénombrable » ne change pas quand on échange \(A\) et \(A^c\), car \((A^c)^c=A\). Donc, si \(A\in\mathcal T\), \(A^c\in\mathcal T\).<br>
+  1c. Réunion dénombrable. Soit \((A_n)_{n\in\mathbb N}\) une suite de \(\mathcal T\).<br>
+  – Si tous les \(A_n\) sont dénombrables, \(\bigcup_nA_n\) l'est (réunion dénombrable d'ensembles dénombrables, TD1).<br>
+  – Sinon, un \(A_{n_0}\) n'est pas dénombrable, donc \(A_{n_0}^c\) l'est (car \(A_{n_0}\in\mathcal T\)). Or (Prop. 0.3)<br>
+  \[\Big(\bigcup_nA_n\Big)^c=\bigcap_nA_n^c\subset A_{n_0}^c\]<br>
+  Ce complémentaire est donc dénombrable.<br>
+  Dans les deux cas \(\bigcup_nA_n\in\mathcal T\).<br>
+  <b>Question 1 (suite) : \(\mathcal T=\sigma(\mathcal F)\)</b><br>
+  On note \(\mathcal F\) l'ensemble des parties finies de \(X\). On procède par double inclusion.<br>
+  1d. \(\sigma(\mathcal F)\subset\mathcal T\). Toute partie finie est dénombrable, donc \(\mathcal F\subset\mathcal T\).<br>
+  Or \(\mathcal T\) est une tribu (1a à 1c), et \(\sigma(\mathcal F)\) est la plus petite qui contient \(\mathcal F\) (Prop. 1.4).<br>
+  1e. \(\mathcal T\subset\sigma(\mathcal F)\). Soit \(A\in\mathcal T\).<br>
+  – Si \(A=\emptyset\), \(\emptyset\in\sigma(\mathcal F)\).<br>
+  – Si \(A\) est dénombrable et non vide, \(A=\bigcup_{n\in\mathbb N}\{a_n\}\) (énumération, avec répétitions si \(A\) est fini). C'est une réunion dénombrable de parties finies, donc \(A\in\sigma(\mathcal F)\).<br>
+  – Sinon \(A^c\) est dénombrable, donc \(A^c\in\sigma(\mathcal F)\), puis \(A\in\sigma(\mathcal F)\) (complémentaire).<br>
+  <b>Question 2 : \(\mu\) est une mesure</b><br>
+  (Déf. 1.18) <b>Hors programme de l'examen : à sauter pour l'instant.</b><br>
+  2a. \(\mu\) est à valeurs dans \(\{0,1\}\subset[0,+\infty]\), et \(\mu(\emptyset)=0\) (\(\emptyset\) est dénombrable). Il reste la \(\sigma\)-additivité : soit \((A_n)\) une suite de \(\mathcal T\), deux à deux disjoints.<br>
+  2b. <b>Cas 1 :</b> tous les \(A_n\) sont dénombrables. Leur réunion l'est aussi, donc<br>
+  \[\mu\Big(\bigcup_nA_n\Big)=0=\sum_n\mu(A_n)\]<br>
+  2c. <b>Cas 2 :</b> un \(A_{n_0}\) n'est pas dénombrable.<br>
+  – \(\bigcup_nA_n\supset A_{n_0}\) n'est pas dénombrable, donc \(\mu\big(\bigcup_nA_n\big)=1\).<br>
+  – \(A_{n_0}^c\) est dénombrable (car \(A_{n_0}\in\mathcal T\)). Pour \(n\ne n_0\), \(A_n\subset A_{n_0}^c\) (disjoints), donc \(A_n\) est dénombrable et \(\mu(A_n)=0\).<br>
+  Donc \(\sum_n\mu(A_n)=\mu(A_{n_0})=1\), et il y a égalité.<br>
+  2d. Conclusion : \(\mu\) est \(\sigma\)-additive dans les deux cas, c'est une mesure.<br>
+  L'hypothèse « \(X\) non dénombrable » donne \(\mu(X)=1\) ; sinon \(\mu\) serait la mesure nulle.<br>
   <br>
   <b>Piège :</b> en 1c, ne pas dire « tous les \(A_n^c\) sont dénombrables » : un seul suffit. En 1e, la réunion doit être <b>dénombrable</b> : écrire \(A=\bigcup_{a\in A}\{a\}\) sans énumérer \(A\) ne suffit pas.
 1785941237100: |-
   <b>Idée clé :</b> \(a_n=\sup_{k\ge n}u_k\) décroît, donc sa limite \(L=\limsup u_n\) existe toujours dans \(\overline{\mathbb R}\). Elle majore toutes les valeurs d'adhérence, et on construit une suite extraite qui tend vers elle.<br>
   <br>
   <b>Correction :</b> (question 2 : méthode du corrigé officiel du TD1 de Paris Cité, Ex 5 ; le reste vérifié par Claude, à confirmer)<br>
-  <i>1. \(L=\limsup u_n\) est la plus grande valeur d'adhérence dans \(\overline{\mathbb R}\)</i> (Prop. 0.2).<br>
-  1a. \(a_n=\sup_{k\ge n}u_k\) est décroissante (on prend le sup sur un ensemble de plus en plus petit), donc converge dans \(\overline{\mathbb R}\) vers \(L=\inf_na_n\).<br>
-  1b. <b>\(L\) majore les valeurs d'adhérence.</b> Si \(u_{\varphi(j)}\to\ell\) (\(\varphi\) strictement croissante), alors \(\varphi(j)\ge j\), donc \(u_{\varphi(j)}\le a_j\). À la limite, \(\ell\le L\).<br>
-  1c. <b>\(L\) est une valeur d'adhérence, cas \(L\in\mathbb R\).</b> On construit \(\varphi(1)\lt\varphi(2)\lt\dots\) avec \(|u_{\varphi(j)}-L|\lt\frac1j\). On part de \(\varphi(0)=0\), et on suppose \(\varphi(j-1)\) choisi. Comme \(a_n\to L\) et \(a_n\ge L\), il existe \(N\gt\varphi(j-1)\) avec \(L\le a_N\lt L+\frac1j\). Par définition du sup, il existe \(k\ge N\) avec \(u_k\gt a_N-\frac1j\ge L-\frac1j\). De plus \(u_k\le a_N\lt L+\frac1j\). On pose \(\varphi(j)=k\). Donc \(u_{\varphi(j)}\to L\).<br>
-  1d. <b>Cas \(L=+\infty\).</b> \(a_n\ge L\), donc \(a_n=+\infty\) pour tout \(n\) : pour tout \(j\), il existe \(k\gt\varphi(j-1)\) avec \(u_k\ge j\). On pose \(\varphi(j)=k\), et \(u_{\varphi(j)}\to+\infty\). <b>Cas \(L=-\infty\) :</b> \(u_n\le a_n\to-\infty\), donc \(u_n\to-\infty\).<br>
-  1e. <b>Limite inférieure :</b> \(\liminf u_n=-\limsup(-u_n)\), et les valeurs d'adhérence de \((-u_n)\) sont les opposées de celles de \((u_n)\). Donc \(\liminf u_n\) est la plus petite valeur d'adhérence.<br>
-  <i>2. \(\liminf u_n=\limsup u_n=\ell\iff u_n\to\ell\).</i><br>
-  2a. \(\Rightarrow\) : on pose \(w_n=\inf_{k\ge n}u_k\). Pour tout \(n\), \(w_n\le u_n\le a_n\), et \(w_n\to\ell\), \(a_n\to\ell\), donc \(u_n\to\ell\) (encadrement, vrai aussi si \(\ell=\pm\infty\)).<br>
-  2b. \(\Leftarrow\) : si \(u_n\to\ell\), toute suite extraite tend vers \(\ell\), donc \(\ell\) est la seule valeur d'adhérence. La plus petite et la plus grande sont égales à \(\ell\) (question 1).<br>
-  <i>3. \(\limsup(u_n+v_n)\le\limsup u_n+\limsup v_n\).</i><br>
+  <b>Question 1 : \(L=\limsup u_n\) est la plus grande valeur d'adhérence</b><br>
+  Le résultat est vrai dans \(\overline{\mathbb R}\) (Prop. 0.2).<br>
+  1a. <b>\(L\) existe.</b> \(a_n=\sup_{k\ge n}u_k\) est décroissante (on prend le sup sur un ensemble de plus en plus petit). Elle converge donc dans \(\overline{\mathbb R}\) vers \(L=\inf_na_n\).<br>
+  1b. <b>\(L\) majore les valeurs d'adhérence.</b> Supposons \(u_{\varphi(j)}\to\ell\) (\(\varphi\) strictement croissante). Alors \(\varphi(j)\ge j\), donc \(u_{\varphi(j)}\le a_j\). À la limite, \(\ell\le L\).<br>
+  1c. <b>\(L\) est une valeur d'adhérence, cas \(L\in\mathbb R\).</b> On construit \(\varphi(1)\lt\varphi(2)\lt\dots\) avec \(|u_{\varphi(j)}-L|\lt\frac1j\). On part de \(\varphi(0)=0\), et on suppose \(\varphi(j-1)\) choisi.<br>
+  – Comme \(a_n\to L\) et \(a_n\ge L\), il existe \(N\gt\varphi(j-1)\) avec \(L\le a_N\lt L+\frac1j\).<br>
+  – Par définition du sup, il existe \(k\ge N\) avec \(u_k\gt a_N-\frac1j\ge L-\frac1j\).<br>
+  – De plus \(u_k\le a_N\lt L+\frac1j\).<br>
+  On pose \(\varphi(j)=k\). Donc \(u_{\varphi(j)}\to L\).<br>
+  1d. <b>Cas \(L=+\infty\).</b> \(a_n\ge L\), donc \(a_n=+\infty\) pour tout \(n\). Ainsi, pour tout \(j\), il existe \(k\gt\varphi(j-1)\) avec \(u_k\ge j\). On pose \(\varphi(j)=k\), et \(u_{\varphi(j)}\to+\infty\).<br>
+  1e. <b>Cas \(L=-\infty\).</b> \(u_n\le a_n\to-\infty\), donc \(u_n\to-\infty\).<br>
+  1f. <b>Limite inférieure.</b> \(\liminf u_n=-\limsup(-u_n)\), et les valeurs d'adhérence de \((-u_n)\) sont les opposées de celles de \((u_n)\). Donc \(\liminf u_n\) est la plus petite valeur d'adhérence.<br>
+  <b>Question 2 : \(\liminf u_n=\limsup u_n=\ell\iff u_n\to\ell\)</b><br>
+  (⇒) On pose \(w_n=\inf_{k\ge n}u_k\). Pour tout \(n\), \(w_n\le u_n\le a_n\). Or \(w_n\to\ell\) et \(a_n\to\ell\), donc \(u_n\to\ell\) (encadrement, vrai aussi si \(\ell=\pm\infty\)).<br>
+  (⇐) Si \(u_n\to\ell\), toute suite extraite tend vers \(\ell\), donc \(\ell\) est la seule valeur d'adhérence. La plus petite et la plus grande sont égales à \(\ell\) (question 1).<br>
+  <b>Question 3 : \(\limsup\) d'une somme</b><br>
+  On montre que<br>
+  \[\limsup(u_n+v_n)\le\limsup u_n+\limsup v_n\]<br>
   3a. On pose \(a_n=\sup_{k\ge n}u_k\) et \(b_n=\sup_{k\ge n}v_k\). Leurs limites sont réelles (hypothèse), donc \(a_n\) et \(b_n\) sont réels à partir d'un rang \(n_0\).<br>
-  3b. Pour \(n\ge n_0\) et \(k\ge n\), \(u_k+v_k\le a_n+b_n\), et \(a_n+b_n\) ne dépend pas de \(k\). En passant au sup sur \(k\ge n\) : \(\sup_{k\ge n}(u_k+v_k)\le a_n+b_n\).<br>
+  3b. Pour \(n\ge n_0\) et \(k\ge n\), \(u_k+v_k\le a_n+b_n\), et \(a_n+b_n\) ne dépend pas de \(k\). On passe au sup sur \(k\ge n\) :<br>
+  \[\sup_{k\ge n}(u_k+v_k)\le a_n+b_n\]<br>
   3c. On fait tendre \(n\) vers \(+\infty\) (somme de deux limites réelles) : c'est l'inégalité voulue.<br>
-  3d. <b>Inégalité stricte :</b> \(u_n=(-1)^n\), \(v_n=(-1)^{n+1}\). \(u_n+v_n=0\), donc \(\limsup(u_n+v_n)=0\), alors que \(\limsup u_n+\limsup v_n=1+1=2\).<br>
-  <i>4. \(\limsup f_n\) et \(\liminf f_n\) sont mesurables</i> (Prop. 1.14, point 2). <b>Hors programme de l'examen : à sauter pour l'instant.</b><br>
-  4a. Il suffit de vérifier les ensembles \(\{h\gt c\}\), \(c\in\mathbb R\), car les \(]c,+\infty]\) engendrent \(\mathcal B(\overline{\mathbb R})\) (Prop. 1.8) ; les \([c,+\infty]\) conviennent aussi.<br>
-  4b. \(g_n=\sup_{k\ge n}f_k\) est mesurable : \(\{g_n\gt c\}=\bigcup_{k\ge n}\{f_k\gt c\}\in\mathcal T\) (un sup dépasse \(c\) si et seulement si un des termes dépasse \(c\) ; réunion dénombrable).<br>
-  4c. \(\limsup f_n=\inf_ng_n\) est mesurable : \(\{\inf_ng_n\ge c\}=\bigcap_n\{g_n\ge c\}\in\mathcal T\) (intersection dénombrable). Et \(\liminf f_n=-\limsup(-f_n)\).<br>
+  3d. <b>Inégalité stricte possible.</b> On prend \(u_n=(-1)^n\) et \(v_n=(-1)^{n+1}\).<br>
+  – \(u_n+v_n=0\), donc \(\limsup(u_n+v_n)=0\).<br>
+  – Mais \(\limsup u_n+\limsup v_n=1+1=2\).<br>
+  <b>Question 4 : \(\limsup f_n\) et \(\liminf f_n\) sont mesurables</b><br>
+  (Prop. 1.14, point 2) <b>Hors programme de l'examen : à sauter pour l'instant.</b><br>
+  4a. Il suffit de vérifier les ensembles \(\{h\gt c\}\), \(c\in\mathbb R\), car les \(]c,+\infty]\) engendrent \(\mathcal B(\overline{\mathbb R})\) (Prop. 1.8). Les \([c,+\infty]\) conviennent aussi.<br>
+  4b. \(g_n=\sup_{k\ge n}f_k\) est mesurable. Un sup dépasse \(c\) si et seulement si un des termes dépasse \(c\), donc (réunion dénombrable)<br>
+  \[\{g_n\gt c\}=\bigcup_{k\ge n}\{f_k\gt c\}\in\mathcal T\]<br>
+  4c. \(\limsup f_n=\inf_ng_n\) est mesurable (intersection dénombrable) :<br>
+  \[\{\inf_ng_n\ge c\}=\bigcap_n\{g_n\ge c\}\in\mathcal T\]<br>
+  4d. Enfin \(\liminf f_n=-\limsup(-f_n)\) est mesurable aussi.<br>
   <br>
   <b>Piège :</b> \(\limsup u_n\) n'est pas \(\sup u_n\) : pour \(u_n=\frac1{n+1}\), le sup vaut 1 et la limsup 0. En 3, il n'y a pas égalité en général, car les deux suites n'atteignent pas leurs grandes valeurs aux mêmes indices.
-
 # ---------------------------------------------------------------- Topologie
 1786455425863: |-
   <b>Idée clé :</b> la <b>concavité du logarithme</b>, avec les poids \(\frac1p\) et \(\frac1q\), de somme 1.<br>
   <br>
   <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-  1. <b>Cas \(a=0\) ou \(b=0\) :</b> le membre de gauche est nul et celui de droite est positif. C'est vrai.<br>
-  2. <b>Cas \(a\gt0\) et \(b\gt0\).</b> \(\ln\) est concave sur \(]0,+\infty[\) (\(\ln''(t)=-\frac1{t^2}\lt0\)). De plus \(\frac1p,\frac1q\in\,]0,1[\) (car \(p,q\gt1\)) et \(\frac1p+\frac1q=1\) (hypothèse). On applique la concavité aux réels \(a^p\gt0\) et \(b^q\gt0\) :<br>
-  \[\ln\Big(\frac1p\,a^p+\frac1q\,b^q\Big)\ge\frac1p\ln(a^p)+\frac1q\ln(b^q).\]<br>
-  3. Le membre de droite vaut \(\frac1p\cdot p\ln a+\frac1q\cdot q\ln b=\ln a+\ln b=\ln(ab)\).<br>
-  4. L'exponentielle est croissante : \(\frac{a^p}p+\frac{b^q}q\ge ab\).<br>
+  1. <b>Cas \(a=0\) ou \(b=0\).</b> Le membre de gauche est nul et celui de droite est positif. C'est vrai.<br>
+  2. <b>Cas \(a\gt0\) et \(b\gt0\).</b> On vérifie les hypothèses de la concavité :<br>
+  – \(\ln\) est concave sur \(]0,+\infty[\) (\(\ln''(t)=-\frac1{t^2}\lt0\)) ;<br>
+  – \(\frac1p,\frac1q\in\,]0,1[\) (car \(p,q\gt1\)) ;<br>
+  – \(\frac1p+\frac1q=1\) (hypothèse).<br>
+  On l'applique aux réels \(a^p\gt0\) et \(b^q\gt0\) :<br>
+  \[\ln\Big(\frac{a^p}p+\frac{b^q}q\Big)\ge\frac1p\ln(a^p)+\frac1q\ln(b^q)\]<br>
+  3. On calcule le membre de droite :<br>
+  \[\frac1p\cdot p\ln a+\frac1q\cdot q\ln b=\ln a+\ln b=\ln(ab)\]<br>
+  4. L'exponentielle est croissante, donc<br>
+  \[\frac{a^p}p+\frac{b^q}q\ge ab\]<br>
   <br>
-  <b>Autre méthode (étude de fonction) :</b> \(b\gt0\) fixé, \(h(a)=\frac{a^p}p+\frac{b^q}q-ab\) sur \([0,+\infty[\). \(h'(a)=a^{p-1}-b\) est négatif puis positif, nul en \(a_0=b^{1/(p-1)}\) : \(h\) a son minimum en \(a_0\). Comme \(q=\frac p{p-1}\), \(a_0^p=b^q\) et \(a_0b=b^{\frac1{p-1}+1}=b^q\), donc \(h(a_0)=b^q\big(\frac1p+\frac1q-1\big)=0\) et \(h\ge0\).<br>
+  <b>Autre méthode (étude de fonction) :</b><br>
+  (i) On fixe \(b\gt0\) et on pose, sur \([0,+\infty[\),<br>
+  \[h(a)=\frac{a^p}p+\frac{b^q}q-ab\]<br>
+  (ii) \(h'(a)=a^{p-1}-b\) est négatif puis positif, nul en \(a_0=b^{1/(p-1)}\). Donc \(h\) a son minimum en \(a_0\).<br>
+  (iii) Comme \(q=\frac p{p-1}\), \(a_0^p=b^q\) et \(a_0b=b^{\frac1{p-1}+1}=b^q\). Donc<br>
+  \[h(a_0)=b^q\Big(\frac1p+\frac1q-1\Big)=0\]<br>
+  Ainsi \(h\ge0\).<br>
   <br>
   <b>Piège :</b> traiter à part \(a=0\) ou \(b=0\) (\(\ln0\) n'existe pas). Dire que \(\frac1p+\frac1q=1\) : c'est ce qui permet d'utiliser la concavité. Égalité si et seulement si \(a^p=b^q\) (\(\ln\) strictement concave). Cette inégalité sert à démontrer Hölder (question 2).
 1786455937930: |-
   <b>Idée clé :</b> on <b>normalise</b> les deux vecteurs pour se ramener à des sommes égales à 1, puis on applique Young à chaque coordonnée et on additionne.<br>
   <br>
   <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-  1. <b>Cas \(x=0\) ou \(y=0\) :</b> les deux membres valent 0. C'est vrai.<br>
-  2. <b>Cas \(x\ne0\) et \(y\ne0\).</b> Une coordonnée de \(x\) est non nulle, donc \(\|x\|_p\gt0\) ; de même \(\|y\|_q\gt0\). On pose, pour \(1\le i\le n\),<br>
+  1. <b>Cas \(x=0\) ou \(y=0\).</b> Les deux membres valent 0. C'est vrai.<br>
+  2. <b>Cas \(x\ne0\) et \(y\ne0\) : on normalise.</b> Une coordonnée de \(x\) est non nulle, donc \(\|x\|_p\gt0\) ; de même \(\|y\|_q\gt0\). On pose, pour \(1\le i\le n\),<br>
   \[a_i=\frac{|x_i|}{\|x\|_p}\ge0,\qquad b_i=\frac{|y_i|}{\|y\|_q}\ge0.\]<br>
-  3. \(\sum_{i=1}^na_i^p=\frac{\sum_i|x_i|^p}{\|x\|_p^p}=1\) (car \(\|x\|_p^p=\sum_i|x_i|^p\)), et de même \(\sum_{i=1}^nb_i^q=1\).<br>
-  4. Young (question 1 ; \(p,q\gt1\) ✓, \(\frac1p+\frac1q=1\) ✓, \(a_i,b_i\ge0\) ✓) donne \(a_ib_i\le\frac{a_i^p}p+\frac{b_i^q}q\) pour chaque \(i\). On additionne :<br>
-  \[\sum_{i=1}^na_ib_i\le\frac1p\sum_{i=1}^na_i^p+\frac1q\sum_{i=1}^nb_i^q=\frac1p+\frac1q=1.\]<br>
-  5. Or \(\sum_ia_ib_i=\frac{\sum_i|x_iy_i|}{\|x\|_p\|y\|_q}\). On multiplie par \(\|x\|_p\|y\|_q\gt0\) :<br>
+  3. Les sommes valent 1. Comme \(\|x\|_p^p=\sum_i|x_i|^p\),<br>
+  \[\sum_{i=1}^na_i^p=\frac{\sum_i|x_i|^p}{\|x\|_p^p}=1\]<br>
+  De même \(\sum_{i=1}^nb_i^q=1\).<br>
+  4. On applique Young à chaque \(i\) (question 1 ; \(p,q\gt1\) ✓, \(\frac1p+\frac1q=1\) ✓, \(a_i,b_i\ge0\) ✓) :<br>
+  \[a_ib_i\le\frac{a_i^p}p+\frac{b_i^q}q\]<br>
+  On additionne :<br>
+  \[\begin{aligned}\sum_{i=1}^na_ib_i&\le\frac1p\sum_{i=1}^na_i^p+\frac1q\sum_{i=1}^nb_i^q\\&=\frac1p+\frac1q=1\end{aligned}\]<br>
+  5. Or<br>
+  \[\sum_ia_ib_i=\frac{\sum_i|x_iy_i|}{\|x\|_p\|y\|_q}\]<br>
+  On multiplie par \(\|x\|_p\|y\|_q\gt0\) :<br>
   \[\sum_{i=1}^n|x_iy_i|\le\|x\|_p\,\|y\|_q.\]<br>
   <br>
   <b>Piège :</b> ne pas appliquer Young directement aux \(|x_i|,|y_i|\) : on obtient seulement \(\frac{\|x\|_p^p}p+\frac{\|y\|_q^q}q\), qui est plus grand. Traiter \(x=0\) ou \(y=0\) avant de diviser. Pour \(p=q=2\), c'est Cauchy-Schwarz. Hölder sert à démontrer Minkowski (question 3).
@@ -147,32 +235,43 @@
   <b>Idée clé :</b> on écrit \(|x_i+y_i|^p=|x_i+y_i|\cdot|x_i+y_i|^{p-1}\), on coupe le premier facteur avec l'inégalité triangulaire, puis on applique Hölder aux deux sommes.<br>
   <br>
   <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-  1. <b>Cas \(p=1\) :</b> \(|x_i+y_i|\le|x_i|+|y_i|\) pour chaque \(i\), et on additionne.<br>
-  2. <b>Cas \(p\gt1\).</b> On pose \(q=\frac p{p-1}\) : \(q\gt1\) et \(\frac1p+\frac1q=\frac1p+\frac{p-1}p=1\). On note \(S=\|x+y\|_p\). Si \(S=0\), l'inégalité est vraie, car le membre de droite est positif. On suppose donc \(S\gt0\).<br>
-  3. Inégalité triangulaire dans \(\mathbb R\) :<br>
-  \[S^p=\sum_{i=1}^n|x_i+y_i|\,|x_i+y_i|^{p-1}\le\sum_{i=1}^n|x_i|\,|x_i+y_i|^{p-1}+\sum_{i=1}^n|y_i|\,|x_i+y_i|^{p-1}.\]<br>
-  4. Hölder (question 2), avec \(x\) et le vecteur de coordonnées \(|x_i+y_i|^{p-1}\) :<br>
-  \[\sum_{i=1}^n|x_i|\,|x_i+y_i|^{p-1}\le\|x\|_p\Big(\sum_{i=1}^n|x_i+y_i|^{(p-1)q}\Big)^{1/q}=\|x\|_p\,S^{p/q}=\|x\|_p\,S^{p-1},\]<br>
-  car \((p-1)q=p\), \(\sum_i|x_i+y_i|^p=S^p\) et \(\frac pq=p-1\). De même, la seconde somme est majorée par \(\|y\|_p\,S^{p-1}\).<br>
-  5. Donc \(S^p\le(\|x\|_p+\|y\|_p)\,S^{p-1}\). On divise par \(S^{p-1}\gt0\) : \(\|x+y\|_p\le\|x\|_p+\|y\|_p\).<br>
+  1. <b>Cas \(p=1\).</b> \(|x_i+y_i|\le|x_i|+|y_i|\) pour chaque \(i\), et on additionne.<br>
+  2. <b>Cas \(p\gt1\).</b> On pose \(q=\frac p{p-1}\). Alors \(q\gt1\) et \(\frac1p+\frac1q=\frac1p+\frac{p-1}p=1\).<br>
+  On note \(S=\|x+y\|_p\). Si \(S=0\), l'inégalité est vraie, car le membre de droite est positif. On suppose donc \(S\gt0\).<br>
+  3. On coupe avec l'inégalité triangulaire dans \(\mathbb R\) :<br>
+  \[\begin{aligned}S^p&=\sum_{i=1}^n|x_i+y_i|\,|x_i+y_i|^{p-1}\\&\le\sum_{i=1}^n|x_i|\,|x_i+y_i|^{p-1}\\&\quad+\sum_{i=1}^n|y_i|\,|x_i+y_i|^{p-1}\end{aligned}\]<br>
+  4. On applique Hölder (question 2) à \(x\) et au vecteur de coordonnées \(|x_i+y_i|^{p-1}\). Comme \((p-1)q=p\), \(\sum_i|x_i+y_i|^p=S^p\) et \(\frac pq=p-1\),<br>
+  \[\begin{aligned}&\sum_{i=1}^n|x_i|\,|x_i+y_i|^{p-1}\\&\le\|x\|_p\Big(\sum_{i=1}^n|x_i+y_i|^{(p-1)q}\Big)^{1/q}\\&=\|x\|_p\,S^{p/q}=\|x\|_p\,S^{p-1}\end{aligned}\]<br>
+  De même, la seconde somme est majorée par \(\|y\|_p\,S^{p-1}\).<br>
+  5. Donc \(S^p\le(\|x\|_p+\|y\|_p)\,S^{p-1}\). On divise par \(S^{p-1}\gt0\) :<br>
+  \[\|x+y\|_p\le\|x\|_p+\|y\|_p\]<br>
   <br>
-  <b>À quoi ça sert :</b> c'est l'inégalité triangulaire de la distance \(d_p\) (poly, ch. 1, p. 3) : avec les vecteurs \(x-y\) et \(y-z\), de somme \(x-z\), on obtient \(d_p(x,z)\le d_p(x,y)+d_p(y,z)\).<br>
+  <b>À quoi ça sert :</b> C'est l'inégalité triangulaire de la distance \(d_p\) (poly, ch. 1, p. 3). Avec les vecteurs \(x-y\) et \(y-z\), de somme \(x-z\), on obtient<br>
+  \[d_p(x,z)\le d_p(x,y)+d_p(y,z)\]<br>
   <br>
-  <b>Piège :</b> diviser par \(S^{p-1}\) seulement si \(S\gt0\) ; traiter \(p=1\) à part (\(q\) n'existe pas). Pour \(p\lt1\), c'est faux : \(x=(1,0)\), \(y=(0,1)\) donnent \(\|x+y\|_p=2^{1/p}\gt2=\|x\|_p+\|y\|_p\).
+  <b>Piège :</b> diviser par \(S^{p-1}\) seulement si \(S\gt0\) ; traiter \(p=1\) à part (\(q\) n'existe pas). Pour \(p\lt1\), c'est faux : \(x=(1,0)\), \(y=(0,1)\) donnent \(\|x+y\|_p=2^{1/p}\gt2\), alors que \(\|x\|_p+\|y\|_p=2\).
 1786468772705: |-
   <b>Idée clé :</b> on note \(G=\bigcup_{n\ge1}F_n\). Son adhérence est \(F=G\cup A\) : \(F\) est un fermé qui contient \(G\), et chaque point de \(A\) est limite d'une suite de \(G\).<br>
   <br>
   <b>Correction :</b> (pas de corrigé officiel : vérifiée par Claude, à confirmer)<br>
-  1. <b>\(\overline G\subset F\).</b> \(G\subset F\), et \(F\) est fermé (question 2). Or \(\overline G\) est le plus petit fermé contenant \(G\) (Cor. 1 (v)), donc \(\overline G\subset F\).<br>
-  <i>Rappel de la question 2 :</i> \(F=K\times[0,1]\) avec \(K=\{0\}\cup\{\frac1n:n\ge1\}\). \(K\) est fermé, car \(\mathbb R\setminus K=\,]-\infty,0[\,\cup\,]1,+\infty[\,\cup\bigcup_{n\ge1}]\frac1{n+1},\frac1n[\) est une réunion d'ouverts. Si une suite \((x_j,y_j)\) de \(F\) tend vers \((x,y)\), alors \(x_j\to x\) et \(y_j\to y\), donc \(x\in K\) et \(y\in[0,1]\) (fermés, Prop. 22 (ii)) : \((x,y)\in F\).<br>
-  2. <b>\(G\subset\overline G\)</b> : toujours vrai.<br>
-  3. <b>\(A\subset\overline G\).</b> Soit \((0,y)\in A\), avec \(y\in[0,1]\). Pour \(n\ge1\), \(p_n=(\frac1n,y)\in F_n\subset G\), et \(d(p_n,(0,y))=\frac1n\to0\). Donc \((0,y)\) est limite d'une suite de \(G\) : \((0,y)\in\overline G\) (Prop. 22 (i)).<br>
-  4. Avec 2 et 3, \(F=G\cup A\subset\overline G\). Avec 1 :<br>
-  \[\overline{\bigcup_{n\in\mathbb N^*}F_n}=F=\Big(\bigcup_{n\in\mathbb N^*}F_n\Big)\cup\big(\{0\}\times[0,1]\big).\]<br>
+  1. <b>\(\overline G\subset F\).</b> On a \(G\subset F\), et \(F\) est fermé (question 2). Or \(\overline G\) est le plus petit fermé contenant \(G\) (Cor. 1 (v)). Donc \(\overline G\subset F\).<br>
+  <i>Rappel de la question 2 (\(F\) est fermé) :</i> \(F=K\times[0,1]\) avec \(K=\{0\}\cup\{\frac1n:n\ge1\}\).<br>
+  – \(K\) est fermé, car son complémentaire est une réunion d'ouverts :<br>
+  \[\mathbb R\setminus K=\,]-\infty,0[\,\cup\,]1,+\infty[\,\cup\bigcup_{n\ge1}\Big]\frac1{n+1},\frac1n\Big[\]<br>
+  – Si une suite \((x_j,y_j)\) de \(F\) tend vers \((x,y)\), alors \(x_j\to x\) et \(y_j\to y\). Donc \(x\in K\) et \(y\in[0,1]\) (fermés, Prop. 22 (ii)) : \((x,y)\in F\).<br>
+  2. <b>\(G\subset\overline G\).</b> C'est toujours vrai.<br>
+  3. <b>\(A\subset\overline G\).</b> Soit \((0,y)\in A\), avec \(y\in[0,1]\). Pour \(n\ge1\), on pose \(p_n=(\frac1n,y)\in F_n\subset G\).<br>
+  Alors \(d(p_n,(0,y))=\frac1n\to0\). Donc \((0,y)\) est limite d'une suite de \(G\) : \((0,y)\in\overline G\) (Prop. 22 (i)).<br>
+  4. <b>Conclusion.</b> Avec 2 et 3, \(F=G\cup A\subset\overline G\). Avec 1, \(\overline G=F\), c'est-à-dire<br>
+  \[\begin{aligned}\overline{\bigcup_{n\in\mathbb N^*}F_n}&=F\\&=\Big(\bigcup_{n\in\mathbb N^*}F_n\Big)\cup\big(\{0\}\times[0,1]\big)\end{aligned}\]<br>
   <br>
   <b>Piège :</b> l'adhérence d'une réunion <b>infinie</b> n'est pas la réunion des adhérences : chaque \(F_n\) est fermé, mais \(G\) ne l'est pas (\((0,0)\in\overline G\) et \((0,0)\notin G\)). La règle \(\overline{A\cup B}=\overline A\cup\overline B\) (Cor. 1 (iii)) ne vaut que pour un nombre fini d'ensembles.
 1786468179968: [ex-topo-uvsq-td1-ex09q2]
-1786488698389: [ex-topo-uvsq-td1-ex15q1, ex-topo-uvsq-td1-ex15q2]
+1786488698389:
+  - 'Question 1 (\(F\) : les \(f\) nulles en 0 et en 1)'
+  - ex-topo-uvsq-td1-ex15q1
+  - 'Question 2 (\(P\) : les \(f\) strictement positives)'
+  - ex-topo-uvsq-td1-ex15q2
 1786531243500: [ex-topo-uvsq-td2-ex01q1]
 1786560456614: [ex-topo-uvsq-td2-ex10q1]
 1786629418328: [ex-topo-uvsq-td3-ex01q1]

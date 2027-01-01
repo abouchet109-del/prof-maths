@@ -199,8 +199,29 @@ Une carte par exercice **nouveau** (première tentative), réussi ou pas (règle
   recto: |-
     <b>Exo topo-td1-ex06 : <titre></b><br> énoncé condensé, avec toutes les hypothèses et tous les symboles<br>
     <b>Méthode ? Étape clé ?</b>
-  verso: |-
-    <b>Idée clé :</b> une ligne<br><br><b>Correction :</b><br>1. une étape, avec sa justification<br>2. étape suivante<br>\[ formule longue en bloc \]<br>3. …<br><br><b>Piège :</b> le piège de l'exercice<br> <b>Coquilles / points d'attention :</b> ses erreurs d'inattention et les endroits où sa rédaction prend un risque
+  verso: |-                        # une ligne par `<br>` ; une ligne `<br>` seule = ligne vide
+    <b>Idée clé :</b> une ligne<br>
+    <br>
+    <b>Arguments à écrire absolument :</b><br>
+    • premier argument<br>
+    • deuxième argument<br>
+    <br>
+    <b>Correction :</b> (méthode du corrigé officiel)<br>
+    <b>Question 1 : ce que la question demande</b><br>
+    1a. Une idée, en une ou deux phrases, avec sa raison (Prop. 1.12 : σ-additivité de \(\mu\)). Donc<br>
+    \[\begin{aligned}\mu(A)&=\mu(B)+\mu(A\setminus B)\\&\ge\mu(B)\end{aligned}\]<br>
+    1b. (⊂) Première inclusion.<br>
+    1c. (⊃) Seconde inclusion.<br>
+    <b>Question 2 : …</b><br>
+    2a. Théorème utilisé, puis ses hypothèses :<br>
+    – \(f_n\) mesurables ✓ ;<br>
+    – \(f_n\) positives ✓.<br>
+    Conclusion : …<br>
+    <br>
+    <b>Autre méthode :</b> …<br>
+    <br>
+    <b>Piège :</b> le piège de l'exercice<br>
+    <b>Coquilles / points d'attention :</b> ses erreurs d'inattention et les endroits où sa rédaction prend un risque
   source: 'Énoncé : fichier p.N (Ex k). Corrigé officiel : fichier p.N.'   # ou « Pas de corrigé officiel : vérifiée par Claude, à confirmer »
   chapitre: 'Chapitre 1 - Espace métrique'     # exactement le chapitre des cartes de cours ; l'export ajoute `::Exercices`
   priorite: 1
@@ -211,13 +232,20 @@ Règles :
 - **Quand :** tout exercice fait pour la première fois, `reussi` compris ; `non_fait` seulement s'il a été travaillé et le corrigé vu. Une reprise ratée : compléter la carte existante (ou la créer).
 - **Coquilles / points d'attention :** tiré de la correction rapide de sa rédaction : coquilles, oublis de justification, notations risquées, même quand ce ne sont pas des pièges de l'exercice. « Aucune » si la rédaction était propre.
 - **Verso :** l'idée clé en une ligne (courte), puis la correction complète, fidèle au corrigé officiel, puis le piège éventuel. Depuis le 02/12/2026, la correction se lit seule : une étape par ligne (numérotée), chacune justifiée (hypothèse ou résultat utilisé), formules longues en bloc `\[ ... \]`, jamais de chaîne d'égalités sur plusieurs lignes dans un paragraphe ; aucune étape sautée. `Piège` et `Coquilles / points d'attention` ne changent pas. La référence du corrigé (fichier, page) est dans `source`.
+- **Lisible comme le corrigé d'un prof (règle du 01/01/2027, demande de l'utilisateur) :**
+  - un titre `<b>Question n : …</b>` par question, seul sur sa ligne ; puis une étape par idée (`1a.`, `1b.`, ou `(i)`, `(⇒)`, `(⇐)`, `(⊂)`, `(⊃)`) ; les deux sens d'une équivalence et les deux inclusions sont toujours séparés ;
+  - des phrases courtes et complètes, pas de style télégraphique (« \(f\) continue, donc… » plutôt que « \(f\) cont. : … ») ; la dernière phrase donne la conclusion ;
+  - dès qu'un calcul a deux signes `=`, `≤` ou `⟺`, il va en bloc `\[ … \]`, aligné avec `\begin{aligned}`, un signe par ligne. Largeur d'un téléphone : environ 330 px, soit une quarantaine de caractères affichés ; si le premier membre est long, le mettre seul sur sa ligne (`&A\\&=…`). Une fonction par cas : `\begin{cases}` ;
+  - les énumérations (cas, hypothèses) en tirets `–` ; une ligne vide fait sortir du tiret ou de l'étape.
+- **La présentation vient du code** : `tools/mise_en_forme.py` transforme ce texte à l'export (`anki.py` l'appelle pour les cartes qui ont le tag `exercice`, pas pour les cartes de cours) : texte aligné à gauche, encadrés « Idée clé », « Piège » et « Coquilles », titres, retraits, références en petit. Aucun style à écrire dans `cartes.yaml`. Toute carte nouvelle se regarde rendue, en 900 px et en 390 px, avant d'être donnée à relire.
+- **Anciennes cartes** : même écriture dans `anki/anciennes_corrections.yaml` ; `python -I tools/mise_en_forme.py anciennes` donne le HTML prêt à poser, par id de note.
 - **Justesse à 100 % :** le verso vient du corrigé officiel (page du PDF ouverte), sinon d'une solution résolue et vérifiée étape par étape, avec la mention « vérifiée par Claude, à confirmer ».
 - **Arguments importants en tête (règle du 10/12/2026) :** après l'idée clé, chaque carte d'exercice liste sous « Arguments à écrire absolument » les justifications qui comptent (hypothèses du théorème utilisé, intégrabilité, indépendance…).
 - **Le corrigé officiel suivi pas à pas (règle du 07/12/2026) :** la correction reprend **la méthode du corrigé officiel, dans son ordre et avec ses étapes**, sans en changer l'argument. Les étapes qu'il saute sont complétées, chacune marquée *(ajout)*. Une autre méthode (plus simple, plus proche du cours) ne remplace jamais la sienne : elle vient après, sous **Autre méthode :**, en quelques lignes. Un corrigé officiel faux est corrigé à l'endroit précis, avec *(corrigé officiel faux ici : …)*.
 - **Chaque étape dit pourquoi elle est valide (règle du 07/12/2026) :** à la fin de l'étape, entre parenthèses, le résultat utilisé, nommé comme sur les cartes de cours, avec son numéro dans le poly quand il en a un (« (Prop. 1.12 : σ-additivité de μ) », « (Déf. de la tribu : stabilité par complémentaire) », « (hypothèse : f mesurable) »). Quand l'étape applique un théorème, ses hypothèses sont listées et chacune est vérifiée (« convergence monotone : f_n mesurables ✓, positives ✓, croissantes ✓ »). Aucun « donc » sans sa raison, aucun « clairement ».
 - **Rangement :** sous-paquet `tg::Maths::L3 Paris Cité::<matière>::<chapitre>::Exercices` (le nom du chapitre est celui des cartes de cours). Le tag `exercice` reste sur la carte. `check.py` refuse un chapitre que les cartes de cours n'utilisent pas.
 - **Déjà une carte ?** Ne pas en créer une seconde. Si l'erreur du jour est nouvelle, compléter le verso, puis `python -I tools/anki.py --reexporter <id>`. (`state/a_revoir.yaml` ne sert plus depuis le 26/12/2026 : paquets du jour.)
-- **Plan :** elles sont dans « Exercices du jour » (module Anki). Seulement celles au programme (`avancement_cours.yaml`, 01/01/2027) ; les anciennes cartes, faites avant le harness, y sont reliées par `state/anciens_exercices.yaml` (`<id de la note>: <id de l'exercice>`). Les 16 au programme ont une correction rédigée, posée dans Anki au-dessus des captures ; son texte est dans `anki/anciennes_corrections.yaml`, que rien ne relit. Programme ou module changé : `anki_connect.py installer-module`, puis relancer Anki. Sans `paquets_du_jour`, `tools/plan.py` donne ces cartes **à part** des cartes de cours, dans la recherche « exercices à revoir » de `NOW.md`, avec leur propre plafond (`exercices_par_jour` de `dispo.yaml`, 10 par défaut), pour un paquet filtré séparé (depuis le 09/11/2026). Elles ne prennent rien au plafond `cartes_par_jour` du cours, et la recherche « tout le sujet du jour » ne les contient pas.
+- **Plan :** elles sont dans « Exercices du jour » (module Anki). Seulement celles au programme (`avancement_cours.yaml`, 01/01/2027) ; les anciennes cartes, faites avant le harness, y sont reliées par `state/anciens_exercices.yaml` (`<id de la note>: <id de l'exercice>`). Les 16 au programme ont une correction rédigée, posée dans Anki au-dessus des captures ; son texte est dans `anki/anciennes_corrections.yaml` (mis en forme par `tools/mise_en_forme.py anciennes`, jamais importé tout seul). Programme ou module changé : `anki_connect.py installer-module`, puis relancer Anki. Sans `paquets_du_jour`, `tools/plan.py` donne ces cartes **à part** des cartes de cours, dans la recherche « exercices à revoir » de `NOW.md`, avec leur propre plafond (`exercices_par_jour` de `dispo.yaml`, 10 par défaut), pour un paquet filtré séparé (depuis le 09/11/2026). Elles ne prennent rien au plafond `cartes_par_jour` du cours, et la recherche « tout le sujet du jour » ne les contient pas.
 
 ## Modèle de compréhension (`state/comprehension.yaml`)
 

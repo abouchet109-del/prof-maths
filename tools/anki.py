@@ -33,6 +33,9 @@ from pathlib import Path
 import genanki
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mise_en_forme import correction  # noqa: E402
+
 RACINE = Path(__file__).resolve().parents[1]
 MODEL_ID = 1830000001
 MODEL_NAME = "Prof-maths (v1)"
@@ -80,6 +83,11 @@ BALISE = re.compile(r"<(?!/?(?:br|b|i|u|em|strong|code|pre|sup|sub|div|span|ul|o
 def html(texte: str) -> str:
     """Un « < » mathématique (u_n<1) serait lu comme une balise et masquerait la suite."""
     return BALISE.sub("&lt;", texte)
+
+
+def verso(carte: dict) -> str:
+    """Le verso tel qu'il part dans Anki : une correction d'exercice est mise en page, une carte de cours reste telle quelle."""
+    return correction(carte["verso"]) if "exercice" in (carte.get("tags") or []) else carte["verso"]
 
 
 def etiquette(texte: str) -> str:
@@ -162,7 +170,7 @@ def main() -> int:
         decks.setdefault(nom, genanki.Deck(deck_id(nom), nom))
         tags = ["prof-maths", c["matiere"], f"priorite-{c.get('priorite') or 3}",
                 *[etiquette(t) for t in c.get("tags") or []]]
-        decks[nom].add_note(genanki.Note(model=m, fields=[c["id"], html(c["recto"]), html(c["verso"]), html(c["source"])],
+        decks[nom].add_note(genanki.Note(model=m, fields=[c["id"], html(c["recto"]), html(verso(c)), html(c["source"])],
                                          tags=tags, guid=genanki.guid_for(GUID_NAMESPACE, c["id"])))
     for nom, d in sorted(decks.items()):
         print(f"  {len(d.notes):4} {nom}")
