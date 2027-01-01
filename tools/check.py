@@ -417,6 +417,9 @@ def verifier(racine=E.RACINE) -> list[str]:
         for cle, m, sc in departs:
             if m in E.MATIERES and sc and (m, sc) not in connus:
                 erreurs.append(f"state/dispo.yaml : {cle} : sous-chapitre inconnu pour {m} ({sc})")
+        for i in dispo.get("en_dernier") or []:                       # 01/01/2027
+            if i not in exos or exos[i].get("annale_prioritaire"):
+                erreurs.append(f"state/dispo.yaml : en_dernier : exercice inconnu ou annale ({i})")
         for cle in ("tous_les_td", "bonus_vitaux"):                    # 23/12/2026
             if not isinstance(dispo.get(cle, False), bool):
                 erreurs.append(f"state/dispo.yaml : {cle} : true ou false attendu")

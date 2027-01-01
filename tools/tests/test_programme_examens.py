@@ -47,6 +47,16 @@ def test_bonus_seulement_quand_le_programme_est_vu():
     assert P.bilan(c, D(2026, 11, 24), p["exos"], p["etats"])["total"] == 0        # hors charge
 
 
+def test_exercices_laisses_en_dernier():
+    """01/01/2027 (demande de l'utilisateur) : les moins utiles pour les annales, après tout le programme, avant le bonus."""
+    c = monde(en_dernier=["exo"], minutes_exercices_jour=60)
+    assert {x["id"]: x for x in c["exercices"]}["exo"]["importance"] == "exotique"          # ni objectif ni charge
+    p = P.plan_jour(c, D(2026, 11, 24))
+    assert [(e["id"], g) for e, g in p["items"]] == [("vital", "bloc"), ("exo", "bonus"), ("dehors-vital", "bonus")]
+    vu = P.plan_jour(monde([T.res("2026-11-23", "exo")], en_dernier=["exo"], minutes_exercices_jour=60), D(2026, 11, 24))
+    assert T.ids(vu) == ["vital", "dehors-vital"]
+
+
 def test_date_cible_calibre_puis_repli():
     dispo = {"minutes_exercices_jour": 10}
     c = monde(**dispo)

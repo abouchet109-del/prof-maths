@@ -38,6 +38,8 @@ exceptions:
   - {type: quota, du: 2026-12-27, au: 2027-01-10, minutes_exercices_jour: 150, plafond: true, raison: "journée type"}
   # 31/12/2026 (demande de l'utilisateur) : 9 exercices ce jour-là, soit 270 min (aucune séance les 29 et 30/12). Après la ligne ci-dessus : la dernière exception qui couvre la date gagne.
   - {type: quota, du: 2026-12-31, au: 2026-12-31, minutes_exercices_jour: 270, plafond: true, raison: "9 exercices, à ta demande"}
+  # 01/01/2027 (demande de l'utilisateur) : 3 h d'exercices par jour au lieu de 2 h 30 ; le 07/01, jour d'examen, garde ses 3 h en tout.
+  - {type: quota, du: 2027-01-01, au: 2027-01-10, minutes_exercices_jour: 180, plafond: true, raison: "3 h d'exercices"}
   # 15/12/2026 : veille d'examen = aucun exercice nouveau pour ces matières ; si toutes les matières encore actives
   # ce jour-là y sont, capacité 0 (comme un jour off pour les exercices). Section « Veille d'examen » de NOW.md.
   - {type: veille, date: 2027-01-06, matieres: [topologie]}          # les autres matières continuent
@@ -67,6 +69,11 @@ cartes_apres_fin:
 # 23/12/2026 (demande de l'utilisateur) : 1. tous les TD de Paris Cité au programme, même secondaires ou exotiques, et les
 # annales au programme ; 2. ensuite seulement, en bonus, les vitaux hors programme, autant que possible.
 tous_les_td: true
+# 01/01/2027 (demande de l'utilisateur) : ce qui ne tient pas avant les examens doit être ce qui sert le moins pour les annales. Ces
+# exercices passent après tout le reste, dans cet ordre (le plus utile d'abord) ; rien n'est supprimé (`plan.bonus_restants`).
+# Raisons (fiches `exercices.yaml`) : au-delà des annales ; Chernoff, hors annales ; TD 2 de mesure après l'ex. 6, où s'arrête le
+# programme annoncé par le prof ; log-normale, jamais en annale ; tribu infinie dénombrable, hors des sujets.
+en_dernier: [mod-td2-ex09, pro-td3-ex05, mes-td2-ex07, mes-td2-ex09, pro-td4-ex08, mes-td2-ex10]
 bonus_vitaux: true               # le bonus et les cartes hors programme (cartes_apres_fin) attendent que tout le programme soit vu
 # Échéance commune de tout le programme (23/12/2026). Vide depuis le 26/12/2026 (demande de l'utilisateur) : chaque matière va
 # jusqu'à la veille de son examen (`fin_par_matiere`) ; avant : [2027-01-06].
@@ -74,7 +81,7 @@ fin_programme: []
 # 26/12/2026 : sa journée type, en minutes, affichée dans NOW.md et par `reprise.py bord` (Anki sans les démos, travaillées dans le
 # cours ; reprises d'exercices : à sa charge, avec les cartes d'exercices).
 paquets_du_jour: true            # 26/12/2026 : le module Anki trie seul (anki/module_vertes) : NOW.md ne donne plus de recherche à copier
-journee: {des: 2026-12-27, anki: 45, cours: 75, exercices: 150, reprises: 90}
+journee: {des: 2026-12-27, anki: 45, cours: 75, exercices: 180, reprises: 90}   # exercices : 180 depuis le 01/01/2027 (avant : 150)
 # 23/12/2026 : reprise de cours allongée chaque jour (à la place des 30 min, même méthode : skill seance), sur le programme seulement ;
 # `apres` : notions par jour quand il n'y a pas d'échéance (ni `par_examen`, ni `fin_programme`).
 # 26/12/2026 (demande de l'utilisateur) : `par_examen` : le cours de chaque matière est étalé jusqu'à son examen, la veille
@@ -98,3 +105,4 @@ matieres_du_jour:                # 17/12/2026 : ce jour-là, le bloc (et son com
   2026-12-25: [topologie, mesure, proba]   # demande de l’utilisateur : pas de modélisation aujourd’hui
   2026-12-27: [topologie, mesure, proba]   # demande de l’utilisateur : pas d’exercices de modélisation aujourd’hui (le cours, lui, reste)
   2026-12-31: [topologie, mesure, proba]   # demande de l’utilisateur : mod-td2-ex07 et ex09 remplacés par mes-td1-ex05 et ex01, à la fin
+  2027-01-01: [topologie]   # demande de l’utilisateur : que de la topologie aujourd’hui

@@ -80,10 +80,10 @@ def td_au_programme(ctx) -> dict:
     plan (objectif, charge, bloc). Les fichiers ne changent pas ; `importance_fiche` garde la valeur d'origine."""
     if not (ctx.get("dispo") or {}).get("tous_les_td"):
         return ctx
-    lim = ctx.get("avancement") or {}
+    lim, dernier = ctx.get("avancement") or {}, set(ctx["dispo"].get("en_dernier") or [])      # 01/01/2027 : voir bonus_restants
 
     def promu(e):
-        return (e.get("type_source") == "td" and any(s.get("etab") == "paris-cite" for s in e.get("sources") or [])
+        return (e["id"] not in dernier and e.get("type_source") == "td" and any(s.get("etab") == "paris-cite" for s in e.get("sources") or [])
                 and E.categorie(e) in ("secondaire", "exotique")
                 and _dans_limite(e.get("sous_chapitre"), lim.get(e.get("matiere"))))
     ids = {e["id"] for e in ctx["exercices"] if promu(e)}
@@ -112,7 +112,9 @@ def journee_type(dispo, d: dt.date) -> str:
 def bonus_restants(ctx, exos, etats, d: dt.date) -> list[dict]:
     """23/12/2026 (`dispo.bonus_vitaux: true`) : exercices `vital` hors programme (au-delà de la limite de cours,
     annales comprises) jamais vus, des matières pas encore examinées. Hors objectif et charge. Ordre : les matières
-    mélangées en proportion de ce qui reste, et dans chacune l'ordre du poly (celui des cartes)."""
+    mélangées en proportion de ce qui reste, et dans chacune l'ordre du poly (celui des cartes).
+    Avant eux, les exercices au programme de `dispo.en_dernier` (01/01/2027, demande de l'utilisateur : les moins utiles pour
+    les annales, à ne faire que s'il reste du temps), dans l'ordre de la liste."""
     if not (ctx.get("dispo") or {}).get("bonus_vitaux"):
         return []
     lim, res = ctx.get("avancement") or {}, []
@@ -124,7 +126,11 @@ def bonus_restants(ctx, exos, etats, d: dt.date) -> list[dict]:
                      and e["id"] not in ids_en_plus(ctx)),
                     key=lambda e: (E.cle_sc(e.get("sous_chapitre")), e["ordre"]))
         res += [((k + 0.5) / len(es), E.MATIERES.index(m), e) for k, e in enumerate(es)]
-    return [e for *_, e in sorted(res, key=lambda t: t[:2])]
+    par_id = {e["id"]: e for e in exos}
+    dernier = [par_id[i] for i in ctx["dispo"].get("en_dernier") or [] if i in par_id and etats[i]["etat"] == "jamais"
+               and E.fin_matiere(ctx["dispo"], par_id[i]["matiere"]) >= d]
+    vus = {e["id"] for e in dernier}
+    return dernier + [e for *_, e in sorted(res, key=lambda t: t[:2]) if e["id"] not in vus]
 
 
 def charger_doublons(racine=E.RACINE) -> set[str]:
@@ -1820,6 +1826,11 @@ def echeance(ctx, plan) -> list[str]:
         lignes.append(ligne)
     bonus = bonus_restants(ctx, plan["exos"], plan["etats"], plan["date"])
     if bonus:
+        der = [e for e in bonus if e["id"] in set(ctx["dispo"].get("en_dernier") or [])]
+        if der:
+            lignes.append(f"- En dernier, s'il reste du temps (les moins utiles pour les annales, hors charge) : {len(der)} exercices, "
+                          f"{sum(e['temps_min'] for e in der)} min.")
+        bonus = bonus[len(der):]
         lignes.append(f"- Bonus (vitaux hors programme, après tout le reste, hors charge) : {len(bonus)} exercices, "
                       f"{sum(e['temps_min'] for e in bonus)} min.")
     if b["marge"] < 0:
@@ -2045,7 +2056,7 @@ def rediger(ctx, plan, cartes) -> list[str]:
                              ("Examen blanc", "blanc"), ("Application hors limite de cours (vitaux, hors annales)", "application"),
                              ("Annale", "annale"), ("Bloc", "bloc"), (comp, "complément"),
                              ("Annales, après le bloc (il termine les vitaux et importants)", "suite"),
-                             ("Bonus : vitaux hors programme (tout le programme est vu)", "bonus"),
+                             ("Bonus : d'abord les exercices laissés en dernier, puis les vitaux hors programme", "bonus"),
                              ("Reprises (en fin de séance)", "reprise"),
                              ("Reprises en plus : toutes les autres à revoir, hors budget, à la toute fin", "plus")):
             groupe = [(e, g) for e, g in affiches if g.split(" ")[0] == genre]
