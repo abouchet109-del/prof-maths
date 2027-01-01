@@ -4036,7 +4036,7 @@
     2b. Variance : \(\mathbb E[X^2]=\frac{t^2\sigma^2}{\sigma^2+t^2}+\frac{\sigma^4}{t^2}\cdot\frac{t^2}{\sigma^2+t^2}=\frac{\sigma^2(t^2+\sigma^2)}{\sigma^2+t^2}=\sigma^2\), donc \(\mathrm{var}(X)=\sigma^2\).<br>
     2c. \(-\frac{\sigma^2}t\le0\lt t\), donc \(\mathbb P(X\ge t)=\mathbb P(X=t)=\frac{\sigma^2}{\sigma^2+t^2}\) : l'inégalité est optimale.<br>
     <br>
-    <b>Piège :</b> prendre \(c\le-t\) (alors \(t+c\le0\) et \(X\ge t\) ne donne plus \((X+c)^2\ge(t+c)^2\)) ; oublier d'optimiser en \(c\) ; appliquer le résultat à \(-X\) donne \(\mathbb P(|X|\ge t)\le\frac{2\sigma^2}{\sigma^2+t^2}\), moins bon que Tchebycheff dès que \(t\gt \sigma\) (si \(t\le\sigma\), les deux bornes dépassent 1 et n'apprennent rien).<br>
+    <b>Piège :</b> prendre \(c\le-t\) (si \(c\lt -t\), \(t+c\lt 0\) et \(X\ge t\) ne donne plus \((X+c)^2\ge(t+c)^2\) ; si \(c=-t\), on diviserait par \((t+c)^2=0\)) ; oublier d'optimiser en \(c\) ; appliquer le résultat à \(-X\) donne \(\mathbb P(|X|\ge t)\le\frac{2\sigma^2}{\sigma^2+t^2}\), moins bon que Tchebycheff dès que \(t\gt \sigma\) (si \(t\le\sigma\), les deux bornes dépassent 1 et n'apprennent rien).<br>
     <b>Coquilles / points d'attention :</b> exercice en <b>aide</b> (indices Q1 et Q2, corrections lues) ; points (\(u\) désigne ici le \(c\) de la correction) : \(u\ge0\) (ou \(t+u\gt 0\)) pour élever au carré, optimisation en \(u^*=\sigma^2/t\), loi à deux points de la Q2.
   source: 'Énoncé : TD3 Paris Cité, p.2 (Ex 4). Corrigé officiel : proba/td/td3-corrige.pdf, p.5-6 (exercice supplémentaire).'
   chapitre: 'Chapitre 3 - Caractériser une loi'

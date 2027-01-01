@@ -1,0 +1,46 @@
+# Anciennes cartes d'exercices d'Anki (captures des TD de l'UVSQ, étiquette AoutLicenceMath, faites avant le harness), 01/01/2027.
+# <id de la note> : <exercice du harness>. L'exercice donne le sous-chapitre, donc « au programme » ou non (`anki_connect.exos_hors`) ;
+# hors programme, la carte n'est pas dans « Exercices du jour » et reste dans son paquet. Lu sur les images, une par une.
+# Règle : au programme si tout ce qui sert à le résoudre y est ; « ~ » : relié à l'exercice du même programme, pas au même énoncé.
+
+# Mesure
+1785918770785: mes-td1-ex07                  # ~ ensembles dénombrables
+1785918784142: mes-td1-ex03                  # ~ indicatrices de A∩B, A∪B, AΔB...
+1785918792481: mes-td1-ex02                  # ~ images réciproques
+1785918801163: mes-uvsq-chap-1-ex-1          # ~ f⁻¹(T) est une tribu : les trois axiomes et les images réciproques suffisent (1.1, pas 1.3)
+1785918814924: mes-uvsq-chap-1-ex-7          # tribu des dénombrables (la question 2, sur la mesure, est hors programme)
+1785941237100: mes-td1-ex05                  # ~ limsup et liminf de suites réelles (la question 4, fonctions mesurables, est hors programme)
+1785918836412: mes-td3-ex02                  # ~ fonction croissante mesurable
+1785941224398: mes-uvsq-chap-2-td2-ex8
+1785942583434: mes-uvsq-chap-2-td2-ex9
+1786010615337: mes-uvsq-chap-3-td3-ex1
+1786010625465: mes-uvsq-chap-3-td3-ex3
+1786021593931: mes-uvsq-chap-4-td4-ex5-1     # ~ Fubini, contre-exemple
+1786023834449: mes-uvsq-chap-4-td4-ex5-1     # ~ intégrabilité de (x+y)^-α en dimension 2
+
+# Topologie
+1786455425863: topo-uvsq-td1-ex02q1          # Young
+1786455937930: topo-uvsq-td1-ex02q3          # ~ Hölder dans R^n : sert à démontrer Minkowski (distance d_p, 1.3)
+1786457053663: topo-uvsq-td1-ex02q3          # Minkowski
+1786457182889: topo-uvsq-td1-ex02q4
+1786459490834: topo-uvsq-td1-ex04
+1786468179968: topo-uvsq-td1-ex09q2
+1786468772705: topo-uvsq-td1-ex09q3
+1786488698389: topo-uvsq-td1-ex15q1          # questions 1 et 2
+1786531243500: topo-uvsq-td2-ex01q1
+1786532502435: topo-uvsq-td2-ex01q2
+1786533194751: topo-uvsq-td2-ex01q3
+1786533874793: topo-uvsq-td2-ex02
+1786534668349: topo-uvsq-td2-ex03
+1786541565024: topo-uvsq-td2-ex05q1
+1786542197534: topo-uvsq-td2-ex05q2
+1786542827962: topo-uvsq-td2-ex05q3
+1786543953147: topo-uvsq-td2-ex04q1
+1786545158719: topo-uvsq-td2-ex07
+1786559487973: topo-uvsq-td2-ex09
+1786560456614: topo-uvsq-td2-ex10q1
+1786561153357: topo-uvsq-td2-ex10q2
+1786562230905: topo-uvsq-td2-ex11
+1786629418328: topo-uvsq-td3-ex01q1
+1786630422554: topo-uvsq-td3-ex01q2
+1786531895169: topo-uvsq-td2-ex05q3          # ~ définition de la compacité séquentielle (3.2)

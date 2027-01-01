@@ -2,7 +2,8 @@
 
 - « Vertes du jour » : cours, vertes et cartes en apprentissage, par matière puis par chapitre ;
 - « Exercices du jour » : tous les exercices, par matière puis par état (31/12/2026, demande de l'utilisateur ; avant : par
-  état puis par matière) : bleus, à revoir (en apprentissage), verts, plus tard (déjà vus, pas encore dus).
+  état puis par matière) : bleus, à revoir (en apprentissage), verts, plus tard (déjà vus, pas encore dus) ; seulement ceux
+  au programme des examens (01/01/2027, demande de l'utilisateur) : les autres restent dans leur paquet d'origine.
 
 27/12/2026 (demandes de l'utilisateur) : les démos, travaillées pendant le cours, restent dans leur chapitre ; les cartes
 de cours en apprentissage sont dans le paquet de leur chapitre (plus de paquet à part) ; un chapitre entamé par le
@@ -24,7 +25,7 @@ RACINES = (VERTES, EXERCICES, ROUGES)        # ROUGES : ancien paquet à part, e
 BASE = "tg::Maths::L3 Paris Cité"
 MATIERES = {"Topologie": "Topologie", "Modélisation": "Modélisation", "Mesure et intégration": "Mesure",
             "Probabilités 5": "Probabilités"}
-VERSION = 4                                  # à augmenter si les paquets changent : ils sont refaits le jour même
+VERSION = 5                                  # à augmenter si les paquets changent : ils sont refaits le jour même
 CLE_JOUR = "prof_maths_vertes_jour"          # dans la collection, donc synchronisé : un seul PC construit chaque jour
 # Paquets verts faits à la main le 23/12 : vidés (jamais supprimés), sinon ils retiennent leurs cartes.
 ANCIENS = re.compile(r"\d\d-\d\d - (vertes .+|exos verts)")
@@ -44,8 +45,13 @@ def _q(nom):
     return '"deck:' + re.sub(r'([\\"*_])', r"\\\1", nom) + '"'
 
 
+def sauf(notes):
+    return f" -nid:{','.join(map(str, notes))}" if notes else ""
+
+
 def programme():
-    """{"examens": {matière: "AAAA-MM-JJ"}, "hors": {"matière::chapitre": "tout" ou [ids de notes]}}, vide sans le fichier."""
+    """{"examens": {matière: "AAAA-MM-JJ"}, "hors": {"matière::chapitre": "tout" ou [ids de notes]}, "exos_hors": [ids de
+    notes]}, vide sans le fichier."""
     f = Path(__file__).with_name("programme.json")
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
@@ -55,6 +61,7 @@ def voulus(noms, prog=None, jour=None):
     carte dans deux paquets."""
     prog, jour, res = prog or {}, str(jour or dt.date.today()), {}
     examens, hors = prog.get("examens") or {}, prog.get("hors") or {}
+    sans = sauf(prog.get("exos_hors"))
     passees = {m for m in MATIERES if examens.get(m, "9999") <= jour}         # le jour de l'examen : déjà la suivante
     ordre = sorted(MATIERES, key=lambda m: (m in passees, examens.get(m, "9999")))
     for rang, m in enumerate(ordre, 1):
@@ -69,7 +76,7 @@ def voulus(noms, prog=None, jour=None):
                 notes = f"nid:{','.join(map(str, h))}"
                 res[f"{VERTES}::{nom}::{chap}"] = [f"{cours} -{notes}", f"{cours} {notes}"]
         for sous, etat in ETATS:
-            res[f"{EXERCICES}::{nom}::{sous}"] = [f"{_q(f'{BASE}::{m}')} {etat} {EXO}"]
+            res[f"{EXERCICES}::{nom}::{sous}"] = [f"{_q(f'{BASE}::{m}')} {etat} {EXO}{sans}"]
     return res
 
 

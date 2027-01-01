@@ -705,11 +705,33 @@ def programme_anki(ctx, infos) -> dict:
             "hors": {k: v for k, v in res.items() if v}}
 
 
+def exos_hors(ctx, infos, anciens) -> tuple[list[int], list[int]]:
+    """01/01/2027 (demande de l'utilisateur : « seulement ceux qui sont au programme ») : notes d'exercices hors programme, et
+    notes sans fiche (gardées dans les paquets). `anciens` : `state/anciens_exercices.yaml`, pour les cartes d'avant le harness."""
+    import plan as P
+    exos, lim = {e["id"]: e for e in ctx["exercices"]}, ctx.get("avancement") or {}
+    par_id, plus = {c["id"]: c.get("exercice") for c in ctx["cartes"]}, P.ids_en_plus(ctx)
+    hors, inconnus = set(), set()
+    for c in infos:
+        i = par_id.get((c["fields"].get("Id") or {}).get("value", "").strip()) or anciens.get(c["note"])
+        if i not in exos:
+            inconnus.add(c["note"])
+        elif i not in plus and not P._dans_limite(exos[i].get("sous_chapitre"), lim.get(exos[i]["matiere"])):
+            hors.add(c["note"])
+    return sorted(hors), sorted(inconnus)
+
+
+def dossier_module() -> Path:
+    return Path(os.environ["APPDATA"]) / "Anki2" / "addons21" / "prof_maths_vertes"
+
+
 def vertes() -> int:
     """Compte les paquets du jour ; code 1 si une carte de L3 qui devrait y être n'y est pas (module absent ou pas passé)."""
     racines = ("Vertes du jour", "Exercices du jour")
     dedans = "(" + " or ".join(f'"deck:{r}"' for r in racines) + ")"
-    cartes = f'"deck:tg::Maths::L3 Paris Cité" -is:suspended ((is:due -({module_vertes().DEMO} -tag:exercice)) or (is:new tag:exercice))'
+    f, V = dossier_module() / "programme.json", module_vertes()
+    hors = V.sauf((json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}).get("exos_hors"))
+    cartes = f'"deck:tg::Maths::L3 Paris Cité" -is:suspended ((is:due -({V.DEMO} -tag:exercice)) or (is:new tag:exercice)){hors}'
     par = defaultdict(Counter)
     for c in appel("cardsInfo", cards=appel("findCards", query=dedans)):
         racine, *reste = c["deckName"].split("::")
@@ -726,10 +748,9 @@ def vertes() -> int:
 
 
 def installer_module(racine=RACINE) -> int:
-    base = Path(os.environ["APPDATA"]) / "Anki2" / "addons21"
-    if not base.is_dir():
-        raise SystemExit(f"Dossier des modules Anki introuvable : {base}")
-    cible_module = base / "prof_maths_vertes"
+    cible_module = dossier_module()
+    if not cible_module.parent.is_dir():
+        raise SystemExit(f"Dossier des modules Anki introuvable : {cible_module.parent}")
     cible_module.mkdir(exist_ok=True)
     for f in ("__init__.py", "vertes.py"):
         shutil.copyfile(racine / "anki" / "module_vertes" / f, cible_module / f)
@@ -739,9 +760,15 @@ def installer_module(racine=RACINE) -> int:
                       if d.startswith("tg::Maths::L3 Paris Cité::") and d.count("::") >= 4}):      # prêtées à un paquet du jour
         ids = appel("findCards", query=f'"deck:tg::Maths::L3 Paris Cité::{ch}" -tag:exercice')
         infos += [{**c, "chapitre": ch} for c in appel("cardsInfo", cards=ids)]
-    data = programme_anki(P.contexte(), infos)
+    ctx, V = P.contexte(), module_vertes()
+    data = programme_anki(ctx, infos)
+    exos = appel("cardsInfo", cards=appel("findCards", query=f'"deck:{V.BASE}" {V.EXO}'))
+    data["exos_hors"], inconnus = exos_hors(ctx, exos, E.charger_yaml(racine / "state" / "anciens_exercices.yaml", {}) or {})
     (cible_module / "programme.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    print("Programme :", data["examens"], "; chapitres hors examen :", len(data["hors"]))
+    print("Programme :", data["examens"], "; chapitres hors examen :", len(data["hors"]),
+          "; exercices hors programme :", len(data["exos_hors"]))
+    if inconnus:
+        print(f"{len(inconnus)} cartes d'exercices sans fiche, gardées dans les paquets (à relier dans state/anciens_exercices.yaml) :", *inconnus)
     print(f"Module installé : {cible_module}. Relancer Anki.")
     return 0
 
