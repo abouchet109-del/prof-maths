@@ -1872,7 +1872,7 @@
   recto: |-
     <b>Exo mes-td4-ex06 : Vrai ou faux sur la mesure de Lebesgue</b><br>
     Sur \(\mathbb R\), tribu borélienne, mesure de Lebesgue \(\lambda\) : vrai ou faux ? Justifier.<br>
-    1. \(A\) dense \(\Rightarrow\lambda(A\cap]0,1])\gt 0\). 2. \(U\) ouvert non vide \(\Rightarrow\lambda(U)\gt 0\). 3. \(K\) compact \(\Rightarrow\) mesurable et \(\lambda(K)\lt +\infty\). 4. \(A\) mesurable, \(\lambda(A)\lt +\infty\Rightarrow\) il existe un compact \(K\supset A\). 5. \(A\) mesurable, \(\lambda(A)\gt 0\Rightarrow\) il existe un ouvert non vide \(\subset A\). 6. \(A\) mesurable, \(\lambda(A)=0\Rightarrow A\) fermé. 7. \(\mathcal B(\mathbb R)=\sigma(\mathcal C)\), \(m_1,m_2\) mesures sur \((\mathbb R,\mathcal B(\mathbb R))\) égales sur \(\mathcal C\) \(\Rightarrow m_1=m_2\).<br>
+    1. \(A\) dense \(\Rightarrow\lambda(A\cap]0,1])\gt 0\).<br>2. \(U\) ouvert non vide \(\Rightarrow\lambda(U)\gt 0\).<br>3. \(K\) compact \(\Rightarrow\) mesurable et \(\lambda(K)\lt +\infty\).<br>4. \(A\) mesurable, \(\lambda(A)\lt +\infty\Rightarrow\) il existe un compact \(K\supset A\).<br>5. \(A\) mesurable, \(\lambda(A)\gt 0\Rightarrow\) il existe un ouvert non vide \(\subset A\).<br>6. \(A\) mesurable, \(\lambda(A)=0\Rightarrow A\) fermé.<br>7. \(\mathcal B(\mathbb R)=\sigma(\mathcal C)\), \(m_1,m_2\) mesures sur \((\mathbb R,\mathcal B(\mathbb R))\) égales sur \(\mathcal C\) \(\Rightarrow m_1=m_2\).<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
     <b>Idée clé :</b> « vrai » demande une preuve (croissance de \(\lambda\), un ouvert contient un intervalle, compact = fermé borné) ; « faux » demande un contre-exemple <i>mesurable</i> dont on calcule la mesure (\(\mathbb Q\), \(\mathbb N\), \([0,1]\setminus\mathbb Q\)).<br>
