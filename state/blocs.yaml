@@ -93,3 +93,6 @@
 '2027-01-01':
   matiere: topologie
   sous_chapitre: Chapitre 2 - Espace complet > 2.5 Théorème de Baire
+'2027-01-02':
+  matiere: mesure
+  sous_chapitre: Chapitre 0 - Préliminaires > Limite supérieure, limite inférieure
