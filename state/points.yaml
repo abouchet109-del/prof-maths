@@ -235,3 +235,49 @@
   cree: '2027-01-01'
   statut: ouvert
   essais: []
+- id: pt-029
+  exercice: topo-td3-ex10
+  matiere: topologie
+  point: 'Continue + propriété vraie pour chaque x à partir d''un rang : poser les fermés F_n (intersection sur p ≥ n), puis Baire'
+  cree: '2027-01-02'
+  statut: ouvert
+  essais: []
+- id: pt-030
+  exercice: topo-td3-ex10
+  matiere: topologie
+  point: 'Après Baire, un intervalle ]a,b[ : ses dilatés p]a,b[ se chevauchent et couvrent tout à partir d''un point'
+  cree: '2027-01-02'
+  statut: ouvert
+  essais: []
+- id: pt-031
+  exercice: topo-td3-ex08
+  matiere: topologie
+  question: Q2
+  point: 'Contraction en x à t fixé : intercaler f(s,x_t) pour changer une seule variable à la fois'
+  cree: '2027-01-02'
+  statut: ouvert
+  essais: []
+- id: pt-032
+  exercice: topo-partiel2022-23-ex02
+  matiere: topologie
+  question: Q3
+  point: 'Montrer inf f = 0 pour f(x) = lim d(x,u_n) : évaluer en u_k, k fixé, faire n→∞, puis k grand'
+  cree: '2027-01-02'
+  statut: ouvert
+  essais: []
+- id: pt-033
+  exercice: topo-partiel2022-23-ex02
+  matiere: topologie
+  question: Q4
+  point: 'Fonction continue non bornée sur X non complet : g = 1/f, avec f > 0 et inf f = 0'
+  cree: '2027-01-02'
+  statut: ouvert
+  essais: []
+- id: pt-034
+  exercice: topo-td1-ex12
+  matiere: topologie
+  question: Q2
+  point: 'Réciproque de P⇒Q : Q⇒P (la contraposée non Q⇒non P est toujours vraie) ; la casser avec Q vrai, P faux'
+  cree: '2027-01-02'
+  statut: ouvert
+  essais: []

@@ -277,10 +277,10 @@ notions:
       statut: ouverte
     - date: 2026-12-08
       texte: pour montrer « fermé », part sur la complétude (Cauchy) au lieu de la caractérisation séquentielle
-      statut: ouverte
+      statut: reparee
     - date: 2026-12-12
       texte: énonce la caractérisation séquentielle des fermés de façon circulaire
-      statut: ouverte
+      statut: reparee
     - date: '2026-12-25'
       texte: 'démo de l''adhérence : n''exige pas u_n dans A, et demande un élément différent de x (c''est le point d''accumulation)'
       statut: ouverte
@@ -303,15 +303,16 @@ notions:
       verdict: partiel
       extrait: 'démo adhérence→suite : u_n dans B(x,1/n), convergence par la définition ; idée juste mais oublie u_n dans A, ajoute « différent de x »'
     - date: '2026-12-26'
-      source: annexe
-      verdict: partiel
-      extrait: 'En passant : donne sans aide la caractérisation séquentielle de l''adhérence.'
-    - date: '2026-12-26'
       source: exercice
       exercice: topo-td3-ex04
       verdict: partiel
       extrait: 'L dans F_N : invoque l''intersection fermée alors que x_n n''y est pas ; après corrigé, réexplique juste avec N fixé'
-    maj: '2026-12-26'
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-td1-ex12
+      verdict: juste
+      extrait: 'Q3 seul : prouve A fermé par suites, x dans A∪B, x dans adh A donc pas dans B ; dit « point d''accumulation »'
+    maj: '2027-01-01'
   topo-n-0028:
     niveau: fragile
     vision: 'dense = adhérence égale à tout l''espace ; il a l''intuition du « mince filet » du bord qui se rattrape par l''adhérence ; a retrouvé seul : dense dans X <=> int(complémentaire) vide, à condition de préciser l''espace ambiant X ; dense <=> rencontre tout ouvert non vide'
@@ -332,11 +333,6 @@ notions:
       texte: 'énonce « A dense dans X => int A vide » (faux : R est dense dans R et son intérieur est R) ; le juste est A dense <=> int(A^c) vide (Prop. 9) ; il applique ensuite juste à Q et R\Q'
       statut: ouverte
     preuves:
-    - date: 2026-11-08
-      source: exercice
-      exercice: topo-td1-ex13
-      extrait: retrouve int(A^c)=X\adh(A) seul ; la suite de la preuve est confuse, preuve en 2 lignes donnée
-      verdict: partiel
     - date: 2026-11-09
       source: exercice
       extrait: 'A U int(A^c) dense : structure finale juste mais fin faite avec la correction'
@@ -359,7 +355,12 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'boules et séparable justes ; A dense : dit int A vide puis int(X\A), bien réexpliqué ; g non nulle : conclut que g ne s''annule jamais'
-    maj: '2026-12-28'
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-partiel2021-22-ex02
+      verdict: juste
+      extrait: 'seul : A dense donc tout x de X est limite d''une suite de A, puis continuité'
+    maj: '2027-01-01'
   topo-n-0023:
     niveau: fragile
     vision: 'int(A^c) = X \ adhérence(A) : complémentaire de l''adhérence = intérieur du complémentaire'
@@ -385,10 +386,6 @@ notions:
       source: cours
       extrait: 'à froid : int(R\Q) = R \ adh(Q) = vide, puis int(Q) vide par densité des irrationnels ; chemin confus à l''oral'
       verdict: juste
-    - date: '2026-12-27'
-      source: annexe
-      verdict: juste
-      extrait: int(Q) = R privé de l'adhérence des irrationnels = vide
     - date: '2026-12-28'
       source: annexe
       verdict: juste
@@ -397,7 +394,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: deux formules (après reprise) ; preuve par intersection des fermés et De Morgan juste ; bloque sur A inclus dans F => F^c inclus dans A^c
-    maj: '2026-12-28'
+    - date: '2027-01-01'
+      source: annexe
+      verdict: juste
+      extrait: 'R privé de x dense ssi l''intérieur de {x} est vide : vrai dans R, pas dans tout espace métrique'
+    maj: '2027-01-01'
   topo-n-0003:
     niveau: tenue
     vision: stabilité par intersection finie seulement ; l'intersection des ]-1/n,1/n[ vaut {0}, qui n'est pas ouvert
@@ -2200,13 +2201,16 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'Déf. topo/uniforme justes, Lipschitz par identités ; min(d,1) : sens d vers delta juste, retour bloqué (alpha cherché dans les d(x,y))'
-    maj: '2026-12-27'
+    maj: '2027-01-01'
   topo-n-0035:
     niveau: fragile
     vision: même topologie = tout ouvert de l'une est ouvert de l'autre ; ce ne sont pas les mêmes boules
     liens: []
     liens_manquants: []
-    confusions: []
+    confusions:
+    - date: '2027-01-01'
+      texte: 'topologiquement équivalentes (rayon qui dépend de x) ≠ uniformément : les suites de Cauchy ne sont pas conservées (|x-y| et |ln x - ln y| avec 1/n)'
+      statut: ouverte
     preuves:
     - date: 2026-12-08
       source: cours
@@ -2216,7 +2220,11 @@ notions:
       source: cours
       extrait: s'étonne que les boules diffèrent, puis voit seul que c'est le caractère ouvert qui est partagé
       verdict: juste
-    maj: 2026-12-08
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: Même topologie, mêmes suites convergentes justes ; a donné la condition uniforme et « mêmes suites de Cauchy » ; 1/n dite convergente dans ]0,inf[
+    maj: '2027-01-01'
   topo-n-0036:
     niveau: fragile
     vision: 'Lipschitz => uniforme : on prend alpha = eps/2 avec d_1 <= 2 d_inf'
@@ -2247,7 +2255,11 @@ notions:
       source: annexe
       verdict: juste
       extrait: Une suite extraite qui diverge prouve que la suite ne converge pas
-    maj: '2026-12-27'
+    - date: '2027-01-01'
+      source: annexe
+      verdict: juste
+      extrait: si une suite converge vers x, toutes ses sous-suites convergent vers x
+    maj: '2027-01-01'
   topo-n-0044:
     niveau: tenue
     vision: des « étages » où la suite revient tout le temps ; on extrait la partie qui intéresse
@@ -2291,7 +2303,7 @@ notions:
       source: cours
       verdict: juste
       extrait: 'Déf. avec quantificateurs (n1>=N précisé après une question) ; 5,1,5,2,5,3 : 5 seule valeur d''adhérence et pas de convergence'
-    maj: '2026-12-27'
+    maj: '2027-01-01'
   topo-n-0040:
     niveau: fragile
     vision: 'converger : la distance à la limite tend vers 0, et cela dépend de la distance choisie (X^n pour d_1 et d_inf)'
@@ -2306,21 +2318,25 @@ notions:
       verdict: juste
     maj: 2026-12-08
   topo-n-0033:
-    niveau: inconnue
+    niveau: tenue
     vision: avait pensé que la distance produit donnait « 2 fois la valeur absolue » (raisonne comme si X = R)
     liens: []
     liens_manquants: []
     confusions:
     - date: 2026-12-08
       texte: raisonne dans X métrique quelconque comme dans R (valeur absolue, continuité des polynômes)
-      statut: ouverte
+      statut: reparee
     preuves:
     - date: 2026-12-08
       source: exercice
       exercice: topo-td2-ex06
       extrait: 'Q2 : continuité de d par « les polynômes sont continus » ; voit ensuite que cela ne vaut que sur R'
       verdict: faux
-    maj: 2026-12-08
+    - date: '2027-01-01'
+      source: cours
+      verdict: juste
+      extrait: 'produit fini : d1+d2, inégalités triangulaires sommées, pas de valeurs absolues ; dénombrable : la somme peut diverger, on prend 2^-k d/(1+d)'
+    maj: '2027-01-01'
   mesure-n-0080:
     niveau: fragile
     vision: f_*μ = ν impose μ(f⁻¹(B)) = ν(B) ; exister = fabriquer μ par cette formule puis vérifier que c'est une mesure
@@ -2604,11 +2620,11 @@ notions:
       statut: ouverte
   topo-n-0048:
     niveau: fragile
-    vision: 'ε-α : α dépend de ε et du point, contrairement à l''uniforme.'
+    vision: 'f continue : u_n tend vers x donne f(u_n) tend vers f(x) dans l''espace d''arrivée.'
     confusions:
     - date: 2026-12-12
       texte: met les suites dans l'espace d'arrivée dans la caractérisation séquentielle de la continuité
-      statut: ouverte
+      statut: reparee
     preuves:
     - date: 2026-12-12
       source: cours
@@ -2618,7 +2634,12 @@ notions:
       source: cours
       extrait: 'caractérisation séquentielle : met les suites dans l''espace d''arrivée ; corrigé'
       verdict: faux
-    maj: 2026-12-12
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-partiel2021-22-ex02
+      verdict: juste
+      extrait: 'seul et juste : u_n vers x dans X, f(u_n) et g(u_n) dans Y, unicité de la limite'
+    maj: '2027-01-01'
   topo-n-0050:
     niveau: fragile
     vision: 'Uniforme : le même α pour tous les points.'
@@ -2647,7 +2668,12 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'Déf. UC juste ; Cauchy conservé : brouillé puis juste (alpha vient de f, Cauchy appliqué avec alpha) ; isométrie non testée'
-    maj: '2026-12-27'
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-partiel2022-23-ex02
+      verdict: partiel
+      extrait: 'Q2 : 2e inégalité triangulaire seul ; demande si la limite passe dans la valeur absolue ; 1-lipschitz donné'
+    maj: '2027-01-01'
   topo-n-0051:
     niveau: fragile
     vision: Lipschitzienne ⇒ uniformément continue avec α = ε/C.
@@ -2661,10 +2687,6 @@ notions:
     niveau: fragile
     vision: « De Cauchy » ne dépend que des distances entre les termes.
     preuves:
-    - date: 2026-12-12
-      source: cours
-      extrait: définition d'une suite de Cauchy juste à froid
-      verdict: juste
     - date: 2026-12-12
       source: cours
       extrait: 'Cauchy non convergente : 1/n dans R privé de 0, après un coup de pouce sur l''espace'
@@ -2683,13 +2705,25 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'Convergente donc de Cauchy : juste (inégalité triangulaire) ; 1/n dans ]0,1[ : dit pas de Cauchy car limite hors de l''espace'
-    maj: '2026-12-27'
+    - date: '2027-01-01'
+      source: cours
+      verdict: juste
+      extrait: Déf juste ; 1/n de Cauchy dans ]0,1] et dans R, converge seulement dans R ; ]0,1] non complet car non fermé
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-partiel2022-23-ex02
+      verdict: partiel
+      extrait: 'Q1 seul juste (Cauchy de d(x,u_n)) ; Q3 : dit f(u_n)=lim d(u_n,u_n)=0, puis corrige k fixé'
+    maj: '2027-01-01'
     confusions:
     - date: '2026-12-26'
       texte: « convergente donc de Cauchy » demande une limite dans l'espace ; sinon revenir à la définition de Cauchy
-      statut: ouverte
+      statut: reparee
     - date: '2026-12-27'
       texte: 'croit qu''être de Cauchy dépend de l''espace : 1/n non Cauchy dans ]0,1[ car sa limite est dehors'
+      statut: reparee
+    - date: '2027-01-01'
+      texte: 'f(u_k) = lim_n d(u_k,u_n) : confond l''indice fixé k avec l''indice n qui tend vers l''infini'
       statut: ouverte
   topo-n-0056:
     niveau: fragile
@@ -2712,10 +2746,17 @@ notions:
       source: annexe
       verdict: juste
       extrait: 'td3 ex5 Q1 : suite de Cauchy stationnaire car points distants de plus de 1'
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: 'Déf et X={1/n} non complet justes ; X∪{0} : voulait que toute suite soit extraite de (1/n), pas de preuve complète'
     maj: '2027-01-01'
     confusions:
     - date: '2026-12-26'
       texte: 'non complet : il faut montrer que la suite de Cauchy ne converge vers aucun point de l''espace, pas qu''elle tend vers un point du dehors'
+      statut: ouverte
+    - date: '2027-01-01'
+      texte: 'X∪{0} complet : a supposé toute suite de X∪{0} extraite de (1/n) (fausse : suite constante) ; le plus court : fermé dans R complet'
       statut: ouverte
   topo-n-0060:
     niveau: fragile
@@ -2725,7 +2766,15 @@ notions:
       source: cours
       extrait: '« fermé d''un complet est complet » : bloqué au départ, juste après la première ligne donnée'
       verdict: partiel
-    maj: 2026-12-12
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: Complet ⇒ fermé toujours, plan par suites juste ; conclut x∈Y sans l'unicité de la limite, même relancé
+    maj: '2027-01-01'
+    confusions:
+    - date: '2027-01-01'
+      texte: 'complet ⇒ fermé : pour conclure x∈Y il faut l''unicité de la limite dans X (la suite a une limite x dans X et une limite dans Y)'
+      statut: ouverte
   topo-n-0063:
     niveau: fragile
     vision: La suite x^n montre que la convergence simple n'implique pas l'uniforme.
@@ -2738,7 +2787,15 @@ notions:
       source: annexe
       verdict: juste
       extrait: 'td3 ex6 : C([0,1]) complet pour d infini car R complet'
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: 'Y complet juste ; construction de f non trouvée à froid ; puis redit : Cauchy pour D => (f_n(x)) de Cauchy dans Y ; x^n pas de Cauchy pour D'
     maj: '2027-01-01'
+    confusions:
+    - date: '2027-01-01'
+      texte: 'complétude de B(X,Y) : figer x pour fabriquer f, puis D(f_n,f) -> 0 (oublié), puis f bornée/continue'
+      statut: ouverte
   topo-n-0065:
     niveau: fragile
     vision: Utilise d(f(a), f(b)) ≤ k d(a, b) une fois la définition donnée.
@@ -2755,6 +2812,10 @@ notions:
       source: annexe
       verdict: juste
       extrait: 'td3 ex6 Q1 : contre-exemple constant, Phi non contractante'
+    - date: '2027-01-01'
+      source: annexe
+      verdict: juste
+      extrait: 'définition d''une contractante : d(f(x),f(y)) <= k d(x,y) avec k dans [0,1['
     maj: '2027-01-01'
   topo-n-0067:
     niveau: fragile
@@ -2777,10 +2838,22 @@ notions:
       source: annexe
       verdict: partiel
       extrait: 'td3 ex6 Q3 juste (point fixe de Phi²) ; CC2 ex2 : conclut sans citer le théorème et confond F_y avec la réciproque'
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: Énoncé à froid complet (complet non vide, contractante k<1, unique point fixe), ]0,1] non complet ; n'a pas donné le plan de la preuve, l'a demandé
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-td3-ex08
+      verdict: partiel
+      extrait: 'Q1 seul : Picard appliqué à f_t ; « non vide » omis ; Q2 : contraction appliquée avec t et s différents'
     maj: '2027-01-01'
     confusions:
     - date: '2026-12-26'
       texte: 'énoncé de Picard : complet (pas compact), non vide, et point fixe unique ; déjà oublié le 12/12'
+      statut: reparee
+    - date: '2027-01-01'
+      texte: 'applique la contraction à f(t,x_t) et f(s,x_s) : l''hypothèse exige le même t (intercaler f(s,x_t))'
       statut: ouverte
   topo-n-0068:
     niveau: fragile
@@ -3072,7 +3145,7 @@ notions:
       source: cours
       verdict: juste
       extrait: 'à froid : fermé = complémentaire ouvert ; [0,1] U {3} fermé par le complémentaire, ou union finie de fermés (De Morgan)'
-    maj: '2026-12-27'
+    maj: '2027-01-01'
   topo-n-0027:
     niveau: fragile
     vision: 'en passant : boules épointées justes en métrique ; en topologique dit « il existe un voisinage » pour l''accumulation (c''est « tout »)'
@@ -3107,6 +3180,10 @@ notions:
       exercice: topo-td3-ex09
       verdict: partiel
       extrait: 'td3 ex9 : a dit que X privé de x n''est pas forcément ouvert (toujours ouvert ; dense seulement si x non isolé)'
+    - date: '2027-01-01'
+      source: annexe
+      verdict: partiel
+      extrait: 'point isolé : « il existe eps » juste, mais écrit B(x,eps)∩X = vide au lieu de {x}'
     maj: '2027-01-01'
   topo-n-0005:
     niveau: tenue
@@ -3211,7 +3288,11 @@ notions:
       source: cours
       verdict: juste
       extrait: définition de séparé juste ; r = d(x,y)/2 et boule en x ; fin non dite (boules disjointes) ; tenue à sa demande
-    maj: '2026-12-26'
+    - date: '2027-01-01'
+      source: annexe
+      verdict: juste
+      extrait: 'métrique donc séparé : deux ouverts disjoints, la suite ne peut se rapprocher que d''un seul point, donc limite unique'
+    maj: '2027-01-01'
   mesure-n-0006:
     niveau: tenue
     vision: 'suite 0,1,2 répétée : valeurs d''adhérence 0,1,2, limsup = 2 la plus grande, liminf = 0 la plus petite, justes à froid ; demande la preuve'
@@ -3283,7 +3364,7 @@ notions:
       extrait: 'Loi : A -> P(X^-1(A)), rôle de la mesurabilité compris après correction ; prenait A dans la tribu de départ.'
     maj: '2026-12-26'
   topo-n-0055:
-    niveau: fragile
+    niveau: tenue
     vision: après l'étape « une infinité de termes dans A », prouve lui-même en ε/2 + ε/2 que toute la suite converge
     liens: []
     liens_manquants: []
@@ -3294,7 +3375,11 @@ notions:
       exercice: topo-td3-ex01
       verdict: partiel
       extrait: après l'étape « une infinité de termes dans A », prouve lui-même en ε/2 + ε/2 que toute la suite converge
-    maj: '2026-12-26'
+    - date: '2027-01-01'
+      source: cours
+      verdict: juste
+      extrait: Cauchy + extraite vers l => converge vers l, par inégalité triangulaire eps/2 ; faux sans Cauchy (plusieurs valeurs d'adhérence)
+    maj: '2027-01-01'
   topo-n-0059:
     niveau: fragile
     vision: 'diamètre vers 0 et décroissance : en tire que x_n est de Cauchy ; preuve entière redite juste après le corrigé'
@@ -3307,7 +3392,11 @@ notions:
       exercice: topo-td3-ex04
       verdict: partiel
       extrait: 'diamètre vers 0 et décroissance : en tire que x_n est de Cauchy ; preuve entière redite juste après le corrigé'
-    maj: '2026-12-26'
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: Énoncé sans « non vides » et x = ∩F_n au lieu de {x} ; sur [n,+inf[ voit que diam→0 manque ; preuve pas faite, structure des deux sens floue
+    maj: '2027-01-01'
   topo-n-0032:
     niveau: fragile
     vision: 'Boule de Y = boule de X inter Y à froid ; ouvert métrique = trace : d''abord supposé, puis juste après relance (réunion de boules) ; réciproque juste'
@@ -3343,7 +3432,11 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'Convergente donc de Cauchy : juste (inégalité triangulaire) ; 1/n dans ]0,1[ : dit pas de Cauchy car limite hors de l''espace'
-    maj: '2026-12-27'
+    - date: '2027-01-01'
+      source: annexe
+      verdict: juste
+      extrait: 1/n converge dans R donc est de Cauchy
+    maj: '2027-01-01'
   topo-n-0057:
     niveau: fragile
     vision: 'Déf. juste ; R privé de 1 : suite et Cauchy justes, unicité de la limite oubliée ; argument complet ensuite juste sur ]0,1] avec 1/n'
@@ -3355,19 +3448,31 @@ notions:
       source: cours
       verdict: partiel
       extrait: 'Déf. juste ; R privé de 1 : suite et Cauchy justes, unicité de la limite oubliée ; argument complet ensuite juste sur ]0,1] avec 1/n'
-    maj: '2026-12-27'
+    - date: '2027-01-01'
+      source: annexe
+      verdict: juste
+      extrait: 'Q non complet : floor(10^n racine de 2)/10^n de Cauchy, limite irrationnelle'
+    maj: '2027-01-01'
   topo-n-0019:
-    niveau: tenue
+    niveau: fragile
     vision: 'Intérieur : dit intersection des ouverts, corrige seul en réunion (lapsus) avec un contre-exemple ; boules justes ; int(Q) vide par dualité'
     liens: []
     liens_manquants: []
-    confusions: []
+    confusions:
+    - date: '2027-01-01'
+      texte: ne voit pas que X est ouvert dans X, donc int X = X (cherche un argument avec les fermés)
+      statut: ouverte
     preuves:
     - date: '2026-12-27'
       source: cours
       verdict: juste
       extrait: 'Intérieur : dit intersection des ouverts, corrige seul en réunion (lapsus) avec un contre-exemple ; boules justes ; int(Q) vide par dualité'
-    maj: '2026-12-27'
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-partiel2022-23-ex04
+      verdict: partiel
+      extrait: 'int X = X non vu dans X ; td1 ex12 Q1 : indice pour écrire adh et int avec des boules'
+    maj: '2027-01-01'
   proba-n-0017:
     niveau: fragile
     vision: Écrit la loi à valeurs 0 ou 2 comme 2 fois une Bernoulli de paramètre 1/2
@@ -3656,6 +3761,15 @@ notions:
       source: annexe
       verdict: partiel
       extrait: 'td3 ex9 : Baire retrouvé après indice, puis bien utilisé (ouverts denses, famille dénombrable)'
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: Énoncé juste (complet, intersection dénombrable d'ouverts denses dense) ; R privé de x ouvert et dense après relance ; démo non donnée
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-td3-ex10
+      verdict: partiel
+      extrait: complétude de [1,+inf[ et contraposée de la version fermés retrouvées avec indices
     maj: '2027-01-01'
   topo-n-0069:
     niveau: fragile
@@ -3668,6 +3782,123 @@ notions:
       source: annexe
       verdict: juste
       extrait: 'td3 ex5 Q2 : inégalité stricte montrée sans constante plus petite que 1'
+    maj: '2027-01-01'
+  topo-n-0041:
+    niveau: fragile
+    vision: croyait toute suite à valeurs dans {1/n}∪{0} extraite de (1/n), puis voit que la constante 0 ne l'est pas
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2027-01-01'
+      source: annexe
+      verdict: partiel
+      extrait: croyait toute suite à valeurs dans {1/n}∪{0} extraite de (1/n), puis voit que la constante 0 ne l'est pas
+    maj: '2027-01-01'
+  topo-n-0066:
+    niveau: fragile
+    vision: 'R : non contractante car la constante est 1 (1 exclu), après hésitation ; sur [-M,M] : a répondu « strictement inférieur à 1 » puis bloqué'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2027-01-01'
+      texte: '|f''|<1 en chaque point ne suffit pas : contractante ssi sup |f''|<1 ; sur [-M,M] le max M/sqrt(1+M^2)<1 donne k, sur R le sup vaut 1'
+      statut: ouverte
+    preuves:
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: 'R : non contractante car la constante est 1 (1 exclu), après hésitation ; sur [-M,M] : a répondu « strictement inférieur à 1 » puis bloqué'
+    maj: '2027-01-01'
+  topo-n-0072:
+    niveau: fragile
+    vision: 'Version fermés non sue à froid ; après l''avoir vue, doute que les singletons soient d''intérieur vide ; isolé : quantificateur « il existe » juste'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2027-01-01'
+      texte: 'point isolé : écrit B(x,eps)∩X = vide au lieu de {x} ; Baire fermés : complet dénombrable non vide, donc un singleton d''intérieur non vide'
+      statut: ouverte
+    preuves:
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: 'Version fermés non sue à froid ; après l''avoir vue, doute que les singletons soient d''intérieur vide ; isolé : quantificateur « il existe » juste'
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-partiel2022-23-ex04
+      verdict: partiel
+      extrait: 'seul : X = réunion des adhérences, fermés d''intérieur vide, donc X d''intérieur vide ; bloque ensuite'
+    maj: '2027-01-01'
+  topo-n-0061:
+    niveau: fragile
+    vision: 'Énoncé et distance d1+d2 justes ; preuve : partait de « la suite est convergente », comprend après l''idée coordonnée par coordonnée'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: 'Énoncé et distance d1+d2 justes ; preuve : partait de « la suite est convergente », comprend après l''idée coordonnée par coordonnée'
+    maj: '2027-01-01'
+  topo-n-0064:
+    niveau: fragile
+    vision: Énoncé à froid sans « uniformément » ni « Y complet » ; idée par suites comprise ensuite ; Q non complet trouvé, avec suite vers racine de 2
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2027-01-01'
+      texte: 'prolongement : f uniformément continue (pas seulement continue : 1/x), Y complet, A dense'
+      statut: ouverte
+    preuves:
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: Énoncé à froid sans « uniformément » ni « Y complet » ; idée par suites comprise ensuite ; Q non complet trouvé, avec suite vers racine de 2
+    maj: '2027-01-01'
+  topo-n-0058:
+    niveau: tenue
+    vision: 'diamètre = sup des d(x,y) ; A=[0,1]∪{5} : diam A et adhérence 5, intérieur (0,1) diamètre 1'
+    liens: []
+    liens_manquants: []
+    confusions: []
+    preuves:
+    - date: '2027-01-01'
+      source: cours
+      verdict: juste
+      extrait: 'diamètre = sup des d(x,y) ; A=[0,1]∪{5} : diam A et adhérence 5, intérieur (0,1) diamètre 1'
+    maj: '2027-01-01'
+  topo-n-0037:
+    niveau: fragile
+    vision: phi(t)=t/(1+t) croissante (dérivée écrite fausse) ; fin de l'inégalité triangulaire et non-équivalence Lipschitz sur R non trouvées
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2027-01-01'
+      texte: 'd/(1+d) : phi croissante puis sous-additivité ; pas Lipschitz équivalente si d non bornée (d <= C delta impossible)'
+      statut: ouverte
+    preuves:
+    - date: '2027-01-01'
+      source: cours
+      verdict: partiel
+      extrait: phi(t)=t/(1+t) croissante (dérivée écrite fausse) ; fin de l'inégalité triangulaire et non-équivalence Lipschitz sur R non trouvées
+    maj: '2027-01-01'
+  topo-n-0073:
+    niveau: fragile
+    vision: 'Réunion de fermés = tout l''espace complet : l''un des F_N est d''intérieur non vide.'
+    liens: []
+    liens_manquants: []
+    confusions:
+    - date: '2027-01-01'
+      texte: 'F_n « pour tout p ≥ n » : le voit d''abord comme une réunion, c''est une intersection (donc fermé)'
+      statut: ouverte
+    preuves:
+    - date: '2027-01-01'
+      source: exercice
+      exercice: topo-td3-ex10
+      verdict: partiel
+      extrait: 'F_n fermés et réunion = [1,+inf[ avec indices ; Baire par contraposée : int F_N non vide ; dilatés lus en correction'
     maj: '2027-01-01'
 style:
 - 'confond stricte/large, sens des implications et inter/union (dit coquille orale, mais revient à l''écrit) : lui faire tester sur un chiffre ; écrit « inclus » pour « appartient » (∈/⊂), le dit « volontaire » : à reprendre à chaque occurrence'

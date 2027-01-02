@@ -1418,3 +1418,54 @@
     Q1: ouverte et non dense ; indexer par un ensemble dénombrable
     Q2: penser à Baire avec les complémentaires de points
     Q3: 'densité : c''est là que sert l''absence de point isolé'
+- date: 2027-01-01
+  exercice: topo-td3-ex10
+  resultat: aide
+  palier_aide: 4
+  note: 'séance de côté : Baire trouvé avec indices, fin lue en correction'
+- date: 2027-01-01
+  exercice: topo-td1-ex12
+  resultat: aide
+  palier_aide: 2
+  note: null
+  questions:
+    Q1: aide
+    Q2: aide
+    Q3: reussi
+  points:
+    Q1: 'indice : point x de adh A ∩ int B, avec des boules'
+    Q2: confond réciproque et contraposée ; A=R, B=Q trouvé ensuite
+- date: 2027-01-01
+  exercice: topo-td3-ex08
+  resultat: aide
+  palier_aide: 3
+  note: null
+  questions:
+    Q1: reussi
+    Q2: aide
+  points:
+    Q2: intercaler f(s,x_t) (contraction à t fixé) ; continuité de f
+- date: 2027-01-01
+  exercice: topo-partiel2022-23-ex02
+  resultat: aide
+  palier_aide: 4
+  note: null
+  questions:
+    Q1: reussi
+    Q2: aide
+    Q3: aide
+    Q4: aide
+  points:
+    Q2: passage à la limite dans la valeur absolue demandé
+    Q3: mêle les indices de f(u_k) ; inf = 0 lu en correction
+    Q4: g = 1/f après indice ; vérifier f > 0
+- date: 2027-01-01
+  exercice: topo-partiel2022-23-ex04
+  resultat: aide
+  palier_aide: 3
+  note: Baire appliqué seul ; bloqué sur int(X) = X, fin donnée
+- date: 2027-01-01
+  exercice: topo-partiel2021-22-ex02
+  resultat: reussi
+  palier_aide: 0
+  note: 'seul ; coquille : adhérence de A = X, unicité car Y métrique'

@@ -6408,3 +6408,262 @@
   chapitre: 'Chapitre 2 - Espace complet'
   priorite: 1
   tags: [exercice]
+- id: ex-topo-td1-ex12
+  exercice: topo-td1-ex12
+  notion: topo-n-0024
+  recto: |-
+    <b>Exo topo-td1-ex12 : adhérence et intérieur d'une intersection</b><br>
+    Soient \((X,d)\) un espace métrique et \(A,B\) deux parties de \(X\).<br>
+    1. Montrer que si \(\bar A\cap\mathring B\ne\emptyset\), alors \(A\cap B\ne\emptyset\).<br>
+    2. La réciproque est-elle toujours vraie ?<br>
+    3. On suppose \(\bar A\cap B=\emptyset\) et \(A\cup B\) fermé. Montrer que \(A\) est fermé.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> \(\mathring B\) est un voisinage de chacun de ses points, et un point adhérent à \(A\) a des points de \(A\) dans tous ses voisinages.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b><br>
+    • \(\mathring B\) est un ouvert, et \(\mathring B\subset B\) ;<br>
+    • pour la question 2, vérifier les deux conditions du contre-exemple ;<br>
+    • \(A\cup B\) fermé donne \(\overline{A\cup B}=A\cup B\).<br>
+    <br>
+    <b>Correction :</b><br>
+    <b>Question 1 : l'implication</b><br>
+    1a. Soit \(x\in\bar A\cap\mathring B\).<br>
+    1b. \(\mathring B\) est un ouvert qui contient \(x\), donc un voisinage de \(x\) (Prop. 7 : intérieur, plus grand ouvert).<br>
+    1c. Comme \(x\in\bar A\), ce voisinage rencontre \(A\) : \(\mathring B\cap A\ne\emptyset\) (Déf : point adhérent).<br>
+    1d. Or \(\mathring B\subset B\), donc \(A\cap B\ne\emptyset\).<br>
+    <b>Question 2 : la réciproque est fausse</b><br>
+    2a. Dans \(\mathbb R\), on prend \(A=B=\{0\}\). Alors \(A\cap B=\{0\}\ne\emptyset\).<br>
+    2b. Mais \(\mathring B=\emptyset\) : aucun intervalle ouvert n'est inclus dans \(\{0\}\). Donc \(\bar A\cap\mathring B=\emptyset\).<br>
+    <b>Question 3 : \(A\) est fermé</b><br>
+    3a. On a \(A\subset A\cup B\), donc \(\bar A\subset\overline{A\cup B}\) (Cor. 1 : croissance de l'adhérence).<br>
+    3b. Comme \(A\cup B\) est fermé, \(\bar A\subset A\cup B\) (hypothèse).<br>
+    3c. Or \(\bar A\cap B=\emptyset\), donc \(\bar A\subset A\) (hypothèse).<br>
+    3d. On a toujours \(A\subset\bar A\). Donc \(A=\bar A\), et \(A\) est fermé.<br>
+    <br>
+    <b>Autre méthode (question 2) :</b> \(A=\mathbb R\) et \(B=\mathbb Q\). Alors \(A\cap B=\mathbb Q\ne\emptyset\), et \(\mathring{\mathbb Q}=\emptyset\) (les irrationnels sont denses).<br>
+    <br>
+    <b>Autre méthode (question 3) :</b> soit \((u_n)\) une suite de \(A\) qui converge vers \(x\). Alors \(x\in A\cup B\) (fermé) et \(x\in\bar A\), donc \(x\notin B\). Ainsi \(x\in A\) (Prop. 22 : caractérisation séquentielle).<br>
+    <br>
+    <b>Piège :</b> c'est \(\mathring B\) qui sert de voisinage, pas \(B\).<br>
+    <b>Coquilles / points d'attention :</b> la réciproque de \(P\Rightarrow Q\) est \(Q\Rightarrow P\), pas la contraposée ; dire « point adhérent » et non « point d'accumulation » ; écrire « pour tout \(\varepsilon\) ».
+  source: 'Énoncé : matieres/topologie/exercices.yaml (TD 1, Ex 12). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.7, vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
+
+- id: ex-topo-td3-ex08
+  exercice: topo-td3-ex08
+  notion: topo-n-0067
+  recto: |-
+    <b>Exo topo-td3-ex08 : point fixe dépendant d'un paramètre</b><br>
+    \((X,d)\) est complet, \(\mathbb R\times X\) a la distance \(|t-s|+d(x,y)\), et \(f:\mathbb R\times X\to X\) est continue.<br>
+    Il existe \(C\in\,]0,1[\) tel que, pour tous \(t\), \(x\), \(y\) :<br>
+    \[d(f(t,x),f(t,y))\le C\,d(x,y).\]<br>
+    1. Montrer que pour tout \(t\), il existe un unique \(x_t\) tel que \(f(t,x_t)=x_t\).<br>
+    2. Montrer que<br>
+    \[\begin{aligned}&d(x_t,x_s)\\&\le\tfrac1{1-C}\,d(f(t,x_t),f(s,x_t))\end{aligned}\]<br>
+    et en déduire que \(t\mapsto x_t\) est continue.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> Picard à \(t\) fixé, puis on intercale \(f(s,x_t)\) et on passe le terme en \(C\) à gauche.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b><br>
+    • \(X\) complet non vide, \(x\mapsto f(t,x)\) contractante de \(X\) dans \(X\) ;<br>
+    • la contraction s'applique avec le même réel des deux côtés ;<br>
+    • \(1-C\gt 0\) ;<br>
+    • la continuité de \(f\).<br>
+    <br>
+    <b>Correction :</b> (on suppose \(X\) non vide)<br>
+    <b>Question 1 : existence et unicité de \(x_t\)</b><br>
+    1a. Soit \(t\in\mathbb R\) fixé. On pose \(f_t(x)=f(t,x)\).<br>
+    1b. Les hypothèses de Picard sont vraies :<br>
+    – \(X\) est complet et non vide ✓ ;<br>
+    – \(f_t\) va de \(X\) dans \(X\) ✓ ;<br>
+    – \(f_t\) est contractante de constante \(C\lt 1\) ✓.<br>
+    <br>
+    1c. Donc \(f_t\) a un unique point fixe \(x_t\) (Thm 2 : point fixe de Picard).<br>
+    <b>Question 2 : l'inégalité</b><br>
+    2a. Soient \(t,s\in\mathbb R\). On a \(x_t=f(t,x_t)\) et \(x_s=f(s,x_s)\).<br>
+    2b. On intercale \(f(s,x_t)\) (inégalité triangulaire) :<br>
+    \[\begin{aligned}&d(x_t,x_s)\\&\le d(f(t,x_t),f(s,x_t))\\&\quad+d(f(s,x_t),f(s,x_s))\end{aligned}\]<br>
+    2c. Dans le second terme, le réel est \(s\) des deux côtés. Il est donc au plus \(C\,d(x_t,x_s)\) (hypothèse).<br>
+    2d. On obtient :<br>
+    \[\begin{aligned}&(1-C)\,d(x_t,x_s)\\&\le d(f(t,x_t),f(s,x_t))\end{aligned}\]<br>
+    2e. On divise par \(1-C\), qui est strictement positif.<br>
+    <b>Question 2 (suite) : la continuité</b><br>
+    2f. On fixe \(t\) et on fait tendre \(s\) vers \(t\). La distance de \((s,x_t)\) à \((t,x_t)\) vaut \(|s-t|\), donc elle tend vers \(0\).<br>
+    2g. Comme \(f\) est continue, \(f(s,x_t)\) tend vers \(f(t,x_t)\) (hypothèse).<br>
+    2h. Le membre de droite de l'inégalité tend donc vers \(0\), et \(d(x_t,x_s)\) aussi (encadrement).<br>
+    Conclusion : \(t\mapsto x_t\) est continue en tout \(t\).<br>
+    <br>
+    <b>Piège :</b> intercaler \(f(s,x_t)\), où le point \(x_t\) ne bouge pas quand \(s\) varie.<br>
+    <b>Coquilles / points d'attention :</b> ne pas appliquer la contraction à \(f(t,x_t)\) et \(f(s,x_s)\) ; dire pourquoi on peut diviser ; citer la continuité de \(f\).
+  source: 'Énoncé : matieres/topologie/exercices.yaml (TD 3, Ex 8). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.21, vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+
+- id: ex-topo-td3-ex10
+  exercice: topo-td3-ex10
+  notion: topo-n-0073
+  recto: |-
+    <b>Exo topo-td3-ex10 : limite en \(+\infty\) à partir de suites</b><br>
+    Soit \(f:\mathbb R_+\to\mathbb R\) continue telle que, pour tout \(x\gt 0\), \(f(nx)\to0\) quand \(n\to\infty\).<br>
+    Pour \(\varepsilon\gt 0\) et \(n\in\mathbb N\), on pose<br>
+    \[\begin{aligned}F_n=\{x\ge1:{}&|f(px)|\le\varepsilon\\&\text{pour tout }p\ge n\}.\end{aligned}\]<br>
+    Montrer que \(f(x)\to0\) quand \(x\to+\infty\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> Baire donne un intervalle \(]a,b[\) inclus dans un \(F_N\). Ses dilatés \(]pa,pb[\) finissent par se chevaucher.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b><br>
+    • les \(F_n\) sont fermés (intersection de fermés) ;<br>
+    • leur réunion est \([1,+\infty[\) ;<br>
+    • \([1,+\infty[\) est complet et non vide ;<br>
+    • les dilatés se chevauchent.<br>
+    <br>
+    <b>Correction :</b> (on fixe \(\varepsilon\gt 0\))<br>
+    <b>Étape 1 : les \(F_n\) sont fermés</b><br>
+    1a. Pour \(p\) fixé, \(x\mapsto|f(px)|\) est continue sur \([1,+\infty[\) (composée de continues).<br>
+    1b. L'ensemble \(\{x\ge1:|f(px)|\le\varepsilon\}\) est donc fermé (image réciproque du fermé \([0,\varepsilon]\)).<br>
+    1c. \(F_n\) est l'intersection de ces ensembles pour \(p\ge n\). Il est fermé (intersection de fermés).<br>
+    <b>Étape 2 : la réunion des \(F_n\)</b><br>
+    2a. (⊂) Chaque \(F_n\) est inclus dans \([1,+\infty[\).<br>
+    2b. (⊃) Soit \(x\ge1\). Alors \(f(px)\to0\) quand \(p\to\infty\) (hypothèse). Il existe donc \(n\) tel que \(x\in F_n\).<br>
+    <b>Étape 3 : Baire</b><br>
+    3a. \([1,+\infty[\) est fermé dans \(\mathbb R\) complet, donc il est complet. Il est non vide.<br>
+    3b. Il est la réunion dénombrable des fermés \(F_n\). L'un d'eux, \(F_N\), est d'intérieur non vide (Cor. 4 : union dénombrable de fermés égale à \(X\)).<br>
+    3c. \(F_N\) contient donc un intervalle \(]a,b[\) avec \(1\le a\lt b\).<br>
+    3d. Pour tout \(p\ge N\) et tout \(y\in\,]pa,pb[\), on a \(|f(y)|\le\varepsilon\), car \(y/p\in F_N\).<br>
+    <b>Étape 4 : le chevauchement</b><br>
+    4a. On choisit un entier \(P\ge\max(N,1)\) avec \(P\gt \dfrac a{b-a}\).<br>
+    4b. Pour \(p\ge P\), on a \(p(b-a)\gt a\), donc \((p+1)a\lt pb\).<br>
+    4c. Soit \(y\gt Pa\), et \(p\) le plus grand entier tel que \(pa\lt y\). Alors \(p\ge P\).<br>
+    4d. De plus \(y\le(p+1)a\lt pb\). Donc \(y\in\,]pa,pb[\), et \(|f(y)|\le\varepsilon\) (étape 3).<br>
+    Conclusion : \(|f(y)|\le\varepsilon\) pour tout \(y\gt Pa\). Comme \(\varepsilon\) est quelconque, \(f\to0\) en \(+\infty\).<br>
+    <br>
+    <b>Piège :</b> sans le chevauchement, on ne contrôle \(f\) que sur des intervalles séparés.<br>
+    <b>Coquilles / points d'attention :</b> \(F_n\) (« pour tout \(p\ge n\) ») est une intersection, pas une réunion ; dire que \([1,+\infty[\) est complet avant Baire.
+  source: 'Énoncé : matieres/topologie/exercices.yaml (TD 3, Ex 10). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.23, vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+
+- id: ex-topo-partiel2022-23-ex02
+  exercice: topo-partiel2022-23-ex02
+  notion: topo-n-0053
+  recto: |-
+    <b>Exo topo-partiel2022-23-ex02 : Cauchy et limite des distances</b><br>
+    Soient \((X,d)\) un espace métrique et \((u_n)\) une suite de Cauchy de \(X\).<br>
+    1. Montrer que, pour tout \(x\), la suite \((d(x,u_n))\) est de Cauchy et converge.<br>
+    2. On pose \(f(x)=\lim d(x,u_n)\). Montrer que \(f\) est lipschitzienne.<br>
+    3. Montrer que \(\inf_Xf=0\). Quand est-elle atteinte ?<br>
+    4. En déduire que si \(X\) n'est pas complet, il existe \(g:X\to\mathbb R\) continue non bornée.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> la seconde inégalité triangulaire ; \(f\) mesure la distance à la « limite manquante ».<br>
+    <br>
+    <b>Arguments à écrire absolument :</b><br>
+    • \(\mathbb R\) est complet ;<br>
+    • dans la question 3, \(k\) est fixé et c'est \(n\) qui tend vers l'infini ;<br>
+    • \(f\gt 0\) avant d'écrire \(1/f\).<br>
+    <br>
+    <b>Correction :</b><br>
+    <b>Question 1 : \((d(x,u_n))\) converge</b><br>
+    1a. Soit \(x\in X\). Pour tous \(p,q\) (seconde inégalité triangulaire) :<br>
+    \[\begin{aligned}&|d(x,u_p)-d(x,u_q)|\\&\le d(u_p,u_q)\end{aligned}\]<br>
+    1b. Soit \(\varepsilon\gt 0\). Il existe \(N\) tel que \(d(u_p,u_q)\lt\varepsilon\) pour \(p,q\ge N\) (hypothèse : suite de Cauchy).<br>
+    1c. La suite réelle \((d(x,u_n))\) est donc de Cauchy. Elle converge, car \(\mathbb R\) est complet.<br>
+    <b>Question 2 : \(f\) est 1-lipschitzienne</b><br>
+    2a. Soient \(x,y\in X\). Pour tout \(n\) (seconde inégalité triangulaire) :<br>
+    \[\begin{aligned}&|d(x,u_n)-d(y,u_n)|\\&\le d(x,y)\end{aligned}\]<br>
+    2b. La valeur absolue est continue et les inégalités larges passent à la limite. Donc \(|f(x)-f(y)|\le d(x,y)\).<br>
+    <b>Question 3 : la borne inférieure</b><br>
+    3a. Pour tout \(x\), \(f(x)\ge0\) (limite de réels positifs). Donc \(0\) est un minorant.<br>
+    3b. Soit \(\varepsilon\gt 0\). Il existe \(N\) tel que \(d(u_N,u_n)\lt\varepsilon\) pour tout \(n\ge N\) (hypothèse : suite de Cauchy).<br>
+    3c. On fixe \(N\) et on fait tendre \(n\) vers l'infini : \(f(u_N)\le\varepsilon\).<br>
+    3d. Donc \(\inf_Xf=0\) (caractérisation de la borne inférieure).<br>
+    3e. (⇒) Si \(f(x)=0\), alors \(d(x,u_n)\to0\), donc \(u_n\to x\).<br>
+    3f. (⇐) Si \(u_n\to x\), alors \(d(x,u_n)\to0\), donc \(f(x)=0\).<br>
+    La borne est atteinte si et seulement si \((u_n)\) converge dans \(X\), et en sa limite.<br>
+    <b>Question 4 : une fonction non bornée</b><br>
+    4a. \(X\) n'est pas complet : on prend \((u_n)\) de Cauchy qui ne converge pas, et \(f\) associée.<br>
+    4b. La borne n'est pas atteinte, donc \(f\gt 0\) partout (question 3). On pose \(g=1/f\).<br>
+    4c. \(g\) est continue : \(f\) est continue (lipschitzienne) et ne s'annule pas.<br>
+    4d. Soit \(M\gt 0\). Comme \(\inf f=0\), il existe \(x\) avec \(f(x)\lt 1/M\). Alors \(g(x)\gt M\).<br>
+    Conclusion : \(g\) n'est pas bornée.<br>
+    <br>
+    <b>Piège :</b> \(f(u_N)\) n'est pas nul : c'est \(\lim_n d(u_N,u_n)\), avec \(N\) fixé.<br>
+    <b>Coquilles / points d'attention :</b> se donner \(\varepsilon\) avant \(N\) ; annoncer la constante de Lipschitz ; ne pas mélanger l'indice fixé et celui de la limite.
+  source: 'Énoncé : matieres/topologie/exercices.yaml (partiel 2022-23, Ex 2). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.29, vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+
+- id: ex-topo-partiel2022-23-ex04
+  exercice: topo-partiel2022-23-ex04
+  notion: topo-n-0072
+  recto: |-
+    <b>Exo topo-partiel2022-23-ex04 : Baire et ensembles rares</b><br>
+    Soit \((X,d)\) un espace métrique complet. Une partie \(R\) est <b>rare</b> si son adhérence est d'intérieur vide.<br>
+    Montrer, avec le théorème de Baire, que \(X\) n'est pas une réunion dénombrable d'ensembles rares.<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> le complémentaire de \(\overline R\) est un ouvert dense : on lui applique Baire.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b><br>
+    • \(X\) complet et non vide ;<br>
+    • la famille est dénombrable ;<br>
+    • on applique Baire aux adhérences, pas aux \(R_n\).<br>
+    <br>
+    <b>Correction :</b> (on suppose \(X\) non vide)<br>
+    <b>Par l'absurde</b><br>
+    1a. Supposons \(X=\bigcup_n R_n\) avec tous les \(R_n\) rares. On pose \(O_n=X\setminus\overline{R_n}\).<br>
+    1b. \(O_n\) est ouvert (complémentaire d'un fermé).<br>
+    1c. \(O_n\) est dense, car son adhérence est le complémentaire de l'intérieur de \(\overline{R_n}\), qui est vide (Prop. 9 : complémentaire de l'adhérence).<br>
+    <b>Conclusion par Baire</b><br>
+    2a. \(X\) est complet, donc \(\bigcap_nO_n\) est dense (Thm 3 : théorème de Baire). Comme \(X\ne\emptyset\), elle est non vide.<br>
+    2b. Or un point de \(\bigcap_nO_n\) n'est dans aucun \(\overline{R_n}\), donc dans aucun \(R_n\).<br>
+    2c. Il n'est donc pas dans \(X=\bigcup_nR_n\). Contradiction.<br>
+    <br>
+    <b>Autre méthode (fermés) :</b> \(X=\bigcup_n\overline{R_n}\), fermés d'intérieur vide. Donc \(X\) est d'intérieur vide (Cor. 3). Or \(X\) est ouvert dans \(X\) : son intérieur est \(X\ne\emptyset\). Contradiction.<br>
+    <br>
+    <b>Piège :</b> les \(R_n\) ne sont pas forcément fermés.<br>
+    <b>Coquilles / points d'attention :</b> l'intérieur de \(X\) dans \(X\) est \(X\), pas besoin de suites ni de fermés pour conclure ; préciser \(X\ne\emptyset\).
+  source: 'Énoncé : matieres/topologie/exercices.yaml (partiel 2022-23, Ex 4). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.30, vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 2 - Espace complet'
+  priorite: 1
+  tags: [exercice]
+
+- id: ex-topo-partiel2021-22-ex02
+  exercice: topo-partiel2021-22-ex02
+  notion: topo-n-0028
+  recto: |-
+    <b>Exo topo-partiel2021-22-ex02 : deux continues égales sur une partie dense</b><br>
+    Soient \(f,g\) continues d'un espace métrique \((X,d)\) dans un espace métrique \((Y,\delta)\).<br>
+    Montrer que si \(f=g\) sur \(A\) dense dans \(X\), alors \(f=g\) sur \(X\).<br>
+    <b>Méthode ? Étape clé ?</b>
+  verso: |-
+    <b>Idée clé :</b> on approche \(x\) par des points de \(A\) et on passe à la limite.<br>
+    <br>
+    <b>Arguments à écrire absolument :</b><br>
+    • \(\bar A=X\) ;<br>
+    • la continuité de \(f\) et de \(g\) ;<br>
+    • l'unicité de la limite dans \(Y\).<br>
+    <br>
+    <b>Correction :</b><br>
+    <b>Soit \(x\in X\)</b><br>
+    1a. Il existe une suite \((a_n)\) de \(A\) qui tend vers \(x\) (\(\bar A=X\) et Prop. 22 : caractérisation séquentielle de l'adhérence).<br>
+    1b. Alors \(f(a_n)\to f(x)\) et \(g(a_n)\to g(x)\) (Prop. 26 : continuité séquentielle).<br>
+    1c. Pour tout \(n\), \(f(a_n)=g(a_n)\) (hypothèse : \(a_n\in A\)).<br>
+    1d. Donc \(f(x)=g(x)\) (unicité de la limite dans \(Y\), métrique).<br>
+    <br>
+    <b>Autre méthode :</b> l'ensemble des \(x\) où \(\delta(f(x),g(x))=0\) est un fermé qui contient \(A\), donc il contient \(\bar A=X\).<br>
+    <br>
+    <b>Piège :</b> c'est l'unicité de la limite qui conclut : la citer.<br>
+    <b>Coquilles / points d'attention :</b> écrire « \(x\in X=\bar A\) » ; l'unicité vient de ce que \(Y\) est métrique.
+  source: 'Énoncé : matieres/topologie/exercices.yaml (partiel 2021-22, Ex 2). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.26, vérifiée par Claude, à confirmer.'
+  chapitre: 'Chapitre 1 - Espace métrique'
+  priorite: 1
+  tags: [exercice]
