@@ -47,6 +47,7 @@ exceptions:
   - {type: veille, date: 2027-01-11, matieres: [mesure]}             # jour de l'examen de modélisation : 3 h de révision
   - {type: veille, date: 2027-01-12, matieres: [proba]}              # jour de l'examen de mesure : 3 h de révision
 examens_blancs_dates: true       # 15/12/2026 : un examen blanc chronométré par matière (dernière année d'annale, copie de
+examen_blanc_des: {topologie: 2027-01-05}   # 02/01/2027 (demande de l'utilisateur) : examen blanc de topologie mardi, une fois tous ses anciens exercices refaits ; avant : dès le 03/01
 limite_examen_blanc: {proba: "Chapitre 3 - Caractériser une loi > 3.4.3 Variables aléatoires bornées"}   # 16/12/2026 : l'examen de proba ne porte que sur les ch. 1 à 3, même si la limite de cours va jusqu'au ch. 5 (pour la mesure)
                                  # l'examen final), entre J-4 et J-2 de son examen ; mesure : aucun (pas d'annale de Paris Cité)
 # 16/12/2026 : proba à partir du ch. 4, seuls les exercices `vital` (annales comprises) entrent dans l'objectif, la charge

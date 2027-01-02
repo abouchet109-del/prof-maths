@@ -244,8 +244,11 @@ def duree_blanc(m, es) -> int:
 
 
 def premier_jour_blanc(dispo, m) -> dt.date:
-    """Premier jour où l'examen blanc de `m` peut tomber : J-BLANC_DEBUT, repoussé après les jours d'examen."""
+    """Premier jour où l'examen blanc de `m` peut tomber : J-BLANC_DEBUT, ou la date plus tardive choisie par
+    l'utilisateur (dispo `examen_blanc_des`, 02/01/2027), repoussé après les jours d'examen."""
     d = E.examen_matiere(dispo, m) - dt.timedelta(BLANC_DEBUT)
+    if choix := (dispo.get("examen_blanc_des") or {}).get(m):
+        d = max(d, E.en_date(choix))
     while E.matieres_en_examen(dispo, d):
         d += dt.timedelta(1)
     return d
@@ -726,7 +729,7 @@ def plan_jour(ctx, d: dt.date, resultats=None, seance=False) -> dict:
         for m, es in blancs.items():
             examen = E.examen_matiere(ctx["dispo"], m)
             reste_m = [e for e in es if etats[e["id"]]["etat"] == "jamais"]
-            if m in veille or fins.get(m, d) < d or not reste_m or not (examen - dt.timedelta(BLANC_DEBUT) <= d < examen):
+            if m in veille or fins.get(m, d) < d or not reste_m or not (premier_jour_blanc(ctx["dispo"], m) <= d < examen):
                 continue
             prets.append((d > examen - dt.timedelta(BLANC_FIN), examen, E.MATIERES.index(m), m, reste_m))
         if prets:      # d'abord ceux dont la fenêtre J-4..J-2 est encore ouverte, l'examen le plus proche en premier

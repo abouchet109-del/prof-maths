@@ -162,6 +162,19 @@ def test_examen_blanc_pas_avant_j_moins_4_puis_en_tete_jusqu_a_ce_qu_il_soit_fai
     assert "t-exam" not in genres(P.plan_jour(ctx(exos, [], dispo=dispo_blanc()), D(2027, 1, 7)), "blanc")
 
 
+def test_examen_blanc_pas_avant_la_date_choisie():
+    # 02/01/2027 : il veut le blanc de topologie le 05/01 (J-2), après avoir refait ses anciens exercices
+    d = dispo_blanc(examen_blanc_des={"topologie": "2027-01-05"})
+    c = ctx(exos_blancs(), [], dispo=d)
+    for j in (3, 4):
+        p = P.plan_jour(c, D(2027, 1, j))
+        assert "t-exam" not in genres(p, "blanc") and "t-exam" not in genres(p, "annale"), j
+    assert genres(P.plan_jour(c, D(2027, 1, 5)), "blanc") == ["t-exam"]
+    # une date plus tôt que J-4 ne l'avance pas
+    tot = dispo_blanc(examen_blanc_des={"topologie": "2026-12-01"})
+    assert P.premier_jour_blanc(tot, "topologie") == D(2027, 1, 3)
+
+
 def test_examen_blanc_hors_fenetre_ne_passe_jamais_par_les_annales_ordinaires():
     exos = exos_blancs()
     c = ctx(exos, [], dispo=dispo_blanc())

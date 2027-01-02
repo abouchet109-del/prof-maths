@@ -206,6 +206,9 @@ def verifier(racine=E.RACINE) -> list[str]:
                 assert E.en_date(x["du"]) <= E.en_date(x["au"]), f"période inversée ({x['du']}..{x['au']})"
                 assert isinstance(x.get("plafond", False), bool), "exception quota : plafond : booléen attendu"
             assert isinstance(dispo.get("examens_blancs_dates", False), bool), "examens_blancs_dates : booléen attendu"
+            for m, j in (dispo.get("examen_blanc_des") or {}).items():       # 02/01/2027
+                assert m in E.MATIERES, f"examen_blanc_des : matière inconnue ({m})"
+                assert E.en_date(j) < E.examen_matiere(dispo, m), f"examen_blanc_des : {m} le {j}, pas avant son examen"
             for cle in ("limite_examen_blanc", "seulement_vitaux_des"):      # 16/12/2026
                 for m in dispo.get(cle) or {}:
                     assert m in E.MATIERES, f"{cle} : matière inconnue ({m})"
