@@ -6410,6 +6410,7 @@
   tags: [exercice]
 - id: ex-topo-td1-ex12
   exercice: topo-td1-ex12
+  relue: '2027-01-02'
   notion: topo-n-0024
   recto: |-
     <b>Exo topo-td1-ex12 : adhérence et intérieur d'une intersection</b><br>
@@ -6434,16 +6435,16 @@
     1d. Or \(\mathring B\subset B\), donc \(A\cap B\ne\emptyset\).<br>
     <b>Question 2 : la réciproque est fausse</b><br>
     2a. Dans \(\mathbb R\), on prend \(A=B=\{0\}\). Alors \(A\cap B=\{0\}\ne\emptyset\).<br>
-    2b. Mais \(\mathring B=\emptyset\) : aucun intervalle ouvert n'est inclus dans \(\{0\}\). Donc \(\bar A\cap\mathring B=\emptyset\).<br>
+    2b. Mais \(\mathring B=\emptyset\) : aucun intervalle ouvert non vide n'est inclus dans \(\{0\}\). Donc \(\bar A\cap\mathring B=\emptyset\).<br>
     <b>Question 3 : \(A\) est fermé</b><br>
     3a. On a \(A\subset A\cup B\), donc \(\bar A\subset\overline{A\cup B}\) (Cor. 1 : croissance de l'adhérence).<br>
     3b. Comme \(A\cup B\) est fermé, \(\bar A\subset A\cup B\) (hypothèse).<br>
     3c. Or \(\bar A\cap B=\emptyset\), donc \(\bar A\subset A\) (hypothèse).<br>
     3d. On a toujours \(A\subset\bar A\). Donc \(A=\bar A\), et \(A\) est fermé.<br>
     <br>
-    <b>Autre méthode (question 2) :</b> \(A=\mathbb R\) et \(B=\mathbb Q\). Alors \(A\cap B=\mathbb Q\ne\emptyset\), et \(\mathring{\mathbb Q}=\emptyset\) (les irrationnels sont denses).<br>
+    <b>Autre méthode (question 2) :</b> \(A=\mathbb R\) et \(B=\mathbb Q\). Alors \(A\cap B=\mathbb Q\ne\emptyset\), et \(\mathring{\mathbb Q}=\emptyset\) (les irrationnels sont denses). Donc \(\bar A\cap\mathring B=\emptyset\).<br>
     <br>
-    <b>Autre méthode (question 3) :</b> soit \((u_n)\) une suite de \(A\) qui converge vers \(x\). Alors \(x\in A\cup B\) (fermé) et \(x\in\bar A\), donc \(x\notin B\). Ainsi \(x\in A\) (Prop. 22 : caractérisation séquentielle).<br>
+    <b>Autre méthode (question 3) :</b> soit \((u_n)\) une suite de \(A\) qui converge vers \(x\). Alors \(x\in A\cup B\) (fermé) et \(x\in\bar A\), donc \(x\notin B\). Ainsi \(x\in A\), et \(A\) est fermé (Prop. 22 : caractérisation séquentielle).<br>
     <br>
     <b>Piège :</b> c'est \(\mathring B\) qui sert de voisinage, pas \(B\).<br>
     <b>Coquilles / points d'attention :</b> la réciproque de \(P\Rightarrow Q\) est \(Q\Rightarrow P\), pas la contraposée ; dire « point adhérent » et non « point d'accumulation » ; écrire « pour tout \(\varepsilon\) ».
@@ -6454,10 +6455,12 @@
 
 - id: ex-topo-td3-ex08
   exercice: topo-td3-ex08
+  relue: '2027-01-02'
   notion: topo-n-0067
   recto: |-
     <b>Exo topo-td3-ex08 : point fixe dépendant d'un paramètre</b><br>
-    \((X,d)\) est complet, \(\mathbb R\times X\) a la distance \(|t-s|+d(x,y)\), et \(f:\mathbb R\times X\to X\) est continue.<br>
+    Soit \((X,d)\) un espace métrique complet. Sur \(\mathbb R\times X\), la distance entre \((t,x)\) et \((s,y)\) est \(|t-s|+d(x,y)\).<br>
+    Soit \(f:\mathbb R\times X\to X\) continue.<br>
     Il existe \(C\in\,]0,1[\) tel que, pour tous \(t\), \(x\), \(y\) :<br>
     \[d(f(t,x),f(t,y))\le C\,d(x,y).\]<br>
     1. Montrer que pour tout \(t\), il existe un unique \(x_t\) tel que \(f(t,x_t)=x_t\).<br>
@@ -6487,8 +6490,8 @@
     2a. Soient \(t,s\in\mathbb R\). On a \(x_t=f(t,x_t)\) et \(x_s=f(s,x_s)\).<br>
     2b. On intercale \(f(s,x_t)\) (inégalité triangulaire) :<br>
     \[\begin{aligned}&d(x_t,x_s)\\&\le d(f(t,x_t),f(s,x_t))\\&\quad+d(f(s,x_t),f(s,x_s))\end{aligned}\]<br>
-    2c. Dans le second terme, le réel est \(s\) des deux côtés. Il est donc au plus \(C\,d(x_t,x_s)\) (hypothèse).<br>
-    2d. On obtient :<br>
+    2c. Dans le second terme, le réel est \(s\) des deux côtés. Ce terme est donc au plus \(C\,d(x_t,x_s)\) (hypothèse).<br>
+    2d. On passe ce terme à gauche :<br>
     \[\begin{aligned}&(1-C)\,d(x_t,x_s)\\&\le d(f(t,x_t),f(s,x_t))\end{aligned}\]<br>
     2e. On divise par \(1-C\), qui est strictement positif.<br>
     <b>Question 2 (suite) : la continuité</b><br>
@@ -6506,6 +6509,7 @@
 
 - id: ex-topo-td3-ex10
   exercice: topo-td3-ex10
+  relue: '2027-01-02'
   notion: topo-n-0073
   recto: |-
     <b>Exo topo-td3-ex10 : limite en \(+\infty\) à partir de suites</b><br>
@@ -6534,13 +6538,13 @@
     <b>Étape 3 : Baire</b><br>
     3a. \([1,+\infty[\) est fermé dans \(\mathbb R\) complet, donc il est complet. Il est non vide.<br>
     3b. Il est la réunion dénombrable des fermés \(F_n\). L'un d'eux, \(F_N\), est d'intérieur non vide (Cor. 4 : union dénombrable de fermés égale à \(X\)).<br>
-    3c. \(F_N\) contient donc un intervalle \(]a,b[\) avec \(1\le a\lt b\).<br>
-    3d. Pour tout \(p\ge N\) et tout \(y\in\,]pa,pb[\), on a \(|f(y)|\le\varepsilon\), car \(y/p\in F_N\).<br>
+    3c. \(F_N\) contient donc un intervalle \(]a,b[\) avec \(1\le a\lt b\) (c'est le cas de tout ouvert non vide de \([1,+\infty[\)).<br>
+    3d. Soient \(p\ge\max(N,1)\) et \(y\in\,]pa,pb[\). Alors \(y/p\in\,]a,b[\,\subset F_N\), donc \(|f(y)|=|f(p\cdot\tfrac yp)|\le\varepsilon\) (définition de \(F_N\)).<br>
     <b>Étape 4 : le chevauchement</b><br>
     4a. On choisit un entier \(P\ge\max(N,1)\) avec \(P\gt \dfrac a{b-a}\).<br>
     4b. Pour \(p\ge P\), on a \(p(b-a)\gt a\), donc \((p+1)a\lt pb\).<br>
-    4c. Soit \(y\gt Pa\), et \(p\) le plus grand entier tel que \(pa\lt y\). Alors \(p\ge P\).<br>
-    4d. De plus \(y\le(p+1)a\lt pb\). Donc \(y\in\,]pa,pb[\), et \(|f(y)|\le\varepsilon\) (étape 3).<br>
+    4c. Soit \(y\gt Pa\), et \(p\) le plus grand entier tel que \(pa\lt y\). Alors \(p\ge P\), car \(Pa\lt y\).<br>
+    4d. De plus \(y\le(p+1)a\) (\(p\) est le plus grand), et \((p+1)a\lt pb\) (étape 4b). Donc \(y\in\,]pa,pb[\), et \(|f(y)|\le\varepsilon\) (étape 3).<br>
     Conclusion : \(|f(y)|\le\varepsilon\) pour tout \(y\gt Pa\). Comme \(\varepsilon\) est quelconque, \(f\to0\) en \(+\infty\).<br>
     <br>
     <b>Piège :</b> sans le chevauchement, on ne contrôle \(f\) que sur des intervalles séparés.<br>
@@ -6552,13 +6556,14 @@
 
 - id: ex-topo-partiel2022-23-ex02
   exercice: topo-partiel2022-23-ex02
+  relue: '2027-01-02'
   notion: topo-n-0053
   recto: |-
     <b>Exo topo-partiel2022-23-ex02 : Cauchy et limite des distances</b><br>
     Soient \((X,d)\) un espace métrique et \((u_n)\) une suite de Cauchy de \(X\).<br>
     1. Montrer que, pour tout \(x\), la suite \((d(x,u_n))\) est de Cauchy et converge.<br>
     2. On pose \(f(x)=\lim d(x,u_n)\). Montrer que \(f\) est lipschitzienne.<br>
-    3. Montrer que \(\inf_Xf=0\). Quand est-elle atteinte ?<br>
+    3. Montrer que \(\inf_Xf=0\). Quand cette borne est-elle atteinte ?<br>
     4. En déduire que si \(X\) n'est pas complet, il existe \(g:X\to\mathbb R\) continue non bornée.<br>
     <b>Méthode ? Étape clé ?</b>
   verso: |-
@@ -6566,7 +6571,7 @@
     <br>
     <b>Arguments à écrire absolument :</b><br>
     • \(\mathbb R\) est complet ;<br>
-    • dans la question 3, \(k\) est fixé et c'est \(n\) qui tend vers l'infini ;<br>
+    • dans la question 3, \(N\) est fixé et c'est \(n\) qui tend vers l'infini ;<br>
     • \(f\gt 0\) avant d'écrire \(1/f\).<br>
     <br>
     <b>Correction :</b><br>
@@ -6586,7 +6591,7 @@
     3d. Donc \(\inf_Xf=0\) (caractérisation de la borne inférieure).<br>
     3e. (⇒) Si \(f(x)=0\), alors \(d(x,u_n)\to0\), donc \(u_n\to x\).<br>
     3f. (⇐) Si \(u_n\to x\), alors \(d(x,u_n)\to0\), donc \(f(x)=0\).<br>
-    La borne est atteinte si et seulement si \((u_n)\) converge dans \(X\), et en sa limite.<br>
+    Conclusion : la borne est atteinte si et seulement si \((u_n)\) converge dans \(X\), et seulement en sa limite.<br>
     <b>Question 4 : une fonction non bornée</b><br>
     4a. \(X\) n'est pas complet : on prend \((u_n)\) de Cauchy qui ne converge pas, et \(f\) associée.<br>
     4b. La borne n'est pas atteinte, donc \(f\gt 0\) partout (question 3). On pose \(g=1/f\).<br>
@@ -6594,7 +6599,7 @@
     4d. Soit \(M\gt 0\). Comme \(\inf f=0\), il existe \(x\) avec \(f(x)\lt 1/M\). Alors \(g(x)\gt M\).<br>
     Conclusion : \(g\) n'est pas bornée.<br>
     <br>
-    <b>Piège :</b> \(f(u_N)\) n'est pas nul : c'est \(\lim_n d(u_N,u_n)\), avec \(N\) fixé.<br>
+    <b>Piège :</b> \(f(u_N)\) n'est pas forcément nul : c'est \(\lim_n d(u_N,u_n)\), avec \(N\) fixé. On sait seulement qu'il est petit.<br>
     <b>Coquilles / points d'attention :</b> se donner \(\varepsilon\) avant \(N\) ; annoncer la constante de Lipschitz ; ne pas mélanger l'indice fixé et celui de la limite.
   source: 'Énoncé : matieres/topologie/exercices.yaml (partiel 2022-23, Ex 2). Pas de corrigé officiel : matieres/topologie/corriges.pdf p.29, vérifiée par Claude, à confirmer.'
   chapitre: 'Chapitre 2 - Espace complet'
@@ -6603,6 +6608,7 @@
 
 - id: ex-topo-partiel2022-23-ex04
   exercice: topo-partiel2022-23-ex04
+  relue: '2027-01-02'
   notion: topo-n-0072
   recto: |-
     <b>Exo topo-partiel2022-23-ex04 : Baire et ensembles rares</b><br>
@@ -6621,7 +6627,7 @@
     <b>Par l'absurde</b><br>
     1a. Supposons \(X=\bigcup_n R_n\) avec tous les \(R_n\) rares. On pose \(O_n=X\setminus\overline{R_n}\).<br>
     1b. \(O_n\) est ouvert (complémentaire d'un fermé).<br>
-    1c. \(O_n\) est dense, car son adhérence est le complémentaire de l'intérieur de \(\overline{R_n}\), qui est vide (Prop. 9 : complémentaire de l'adhérence).<br>
+    1c. \(O_n\) est dense : son adhérence est le complémentaire de l'intérieur de \(\overline{R_n}\) (Prop. 9 : complémentaire de l'intérieur). Cet intérieur est vide, car \(R_n\) est rare. Donc \(\overline{O_n}=X\).<br>
     <b>Conclusion par Baire</b><br>
     2a. \(X\) est complet, donc \(\bigcap_nO_n\) est dense (Thm 3 : théorème de Baire). Comme \(X\ne\emptyset\), elle est non vide.<br>
     2b. Or un point de \(\bigcap_nO_n\) n'est dans aucun \(\overline{R_n}\), donc dans aucun \(R_n\).<br>
@@ -6638,6 +6644,7 @@
 
 - id: ex-topo-partiel2021-22-ex02
   exercice: topo-partiel2021-22-ex02
+  relue: '2027-01-02'
   notion: topo-n-0028
   recto: |-
     <b>Exo topo-partiel2021-22-ex02 : deux continues égales sur une partie dense</b><br>
@@ -6659,7 +6666,7 @@
     1c. Pour tout \(n\), \(f(a_n)=g(a_n)\) (hypothèse : \(a_n\in A\)).<br>
     1d. Donc \(f(x)=g(x)\) (unicité de la limite dans \(Y\), métrique).<br>
     <br>
-    <b>Autre méthode :</b> l'ensemble des \(x\) où \(\delta(f(x),g(x))=0\) est un fermé qui contient \(A\), donc il contient \(\bar A=X\).<br>
+    <b>Autre méthode :</b> l'ensemble des \(x\) où \(\delta(f(x),g(x))=0\) est fermé : c'est l'image réciproque du fermé \(\{0\}\) par l'application continue \(x\mapsto\delta(f(x),g(x))\). Il contient \(A\), donc il contient \(\bar A=X\).<br>
     <br>
     <b>Piège :</b> c'est l'unicité de la limite qui conclut : la citer.<br>
     <b>Coquilles / points d'attention :</b> écrire « \(x\in X=\bar A\) » ; l'unicité vient de ce que \(Y\) est métrique.
