@@ -1357,3 +1357,14 @@
   essentiel: true
   requis_par:
   - pro-par2425-ex03
+- id: proba-n-0149
+  titre: Loi normale $\mathcal N(m,\sigma^2)$, densité, espérance, variance
+  type: definition
+  chapitre: Chapitre 2 - Variables aléatoires réelles
+  sous_chapitre: 2.3 Variables aléatoires à densité
+  enonce: Densité $\frac1{\sqrt{2\pi\sigma^2}}e^{-\frac{(x-m)^2}{2\sigma^2}}$ sur $\mathbb R$ ; moments de tout ordre ; $E=m$, $V=\sigma^2$ ; $F_X$ non calculable explicitement.
+  source:
+    etab: paris-cite
+    fichier: proba/cours/tableaux_lois.pdf
+    page: 2
+  essentiel: true

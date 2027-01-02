@@ -1,5 +1,6 @@
 """23/12/2026 : programme des examens d'abord (tous les TD), date cible, bonus et cartes hors programme ensuite,
 reprise du cours au programme chaque jour."""
+import argparse
 import datetime as dt
 import sys
 from pathlib import Path
@@ -11,6 +12,7 @@ import check as C  # noqa: E402
 import plan as P  # noqa: E402
 import pytest  # noqa: E402
 import reprise as R  # noqa: E402
+import resultat as RES  # noqa: E402
 import yaml  # noqa: E402
 import test_regles as T  # noqa: E402
 
@@ -332,3 +334,21 @@ def test_points_de_methode_sans_fin():
     L = "\n".join(R.lignes_points(c, d, sans_fin=True, nb=2, sauf=["pt-004", "pt-003"]))
     assert "pt-002" in L and "pt-001" in L and "pt-004" not in L
     assert "pt-004" in "\n".join(R.lignes_points(c, d, sans_fin=True, sauf=ids(c["points"])))      # reprend du début
+
+
+def test_retirer_un_exercice_jamais_commence_le_remet_au_plan(tmp_path, monkeypatch):
+    # 02/01/2027 : pro-td1-ex06, noté `non_fait` « pas commencé » le 07/11, passait pour vu et n'est jamais revenu
+    (tmp_path / "state").mkdir()
+    f = tmp_path / "state" / "resultats.yaml"
+    lignes = [{"date": "2026-11-07", "exercice": "exo", "resultat": "non_fait", "palier_aide": 0, "note": "pas commencé"},
+              {"date": "2026-11-07", "exercice": "vital", "resultat": "aide", "palier_aide": 2, "note": None}]
+    f.write_text(yaml.safe_dump(lignes, allow_unicode=True), encoding="utf-8")
+    monkeypatch.setattr(RES.E, "RACINE", tmp_path)
+    appel = lambda i: RES.retirer(argparse.Namespace(exercice=i, date="2026-11-07"))  # noqa: E731
+    assert appel("vital") == 1 and len(yaml.safe_load(f.read_text(encoding="utf-8"))) == 2      # travaillé : on n'y touche pas
+    assert appel("exo") == 0
+    reste = yaml.safe_load(f.read_text(encoding="utf-8"))
+    assert [r["exercice"] for r in reste] == ["vital"]
+    c = monde(lignes)
+    etats = lambda rs: P._etats(c["exercices"], rs, D(2026, 12, 1), True)["exo"]["etat"]  # noqa: E731
+    assert etats(lignes) == "maitrise" and etats(reste) == "jamais"

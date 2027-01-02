@@ -325,7 +325,7 @@ Ce qu'il a raté en exercice, qui est réutilisable et qui n'est pas dans le pol
 - `plan.points_du_jour` : 3 par jour d'office, encore ouverts, pas vus le jour même, matière pas encore examinée, le plus ancien d'abord. `NOW.md` les donne sous « Après le cours ».
 
 ## Résultat d'un exercice (`state/resultats.yaml`)
-`reussi` (seul), `aide` (réussi avec un indice), `presque` (pas loin avec l'aide), `non_fait` (ouvert, mais bloqué dès le début). Un exercice pas commencé n'a pas de ligne : il revient seul au prochain plan. Correspondance avec les tableurs : Réussi → `reussi`, Pas loin → `presque`, Loin et Non fait → `non_fait`.
+`reussi` (seul), `aide` (réussi avec un indice), `presque` (pas loin avec l'aide), `non_fait` (ouvert, mais bloqué dès le début). Un exercice pas commencé n'a pas de ligne : il revient seul au prochain plan (ligne saisie à tort : `resultat.py retirer <id> --date D`, sinon le plan le croit vu). Correspondance avec les tableurs : Réussi → `reussi`, Pas loin → `presque`, Loin et Non fait → `non_fait`.
 
 ```yaml
 - date: 2026-11-09

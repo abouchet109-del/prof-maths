@@ -2744,7 +2744,7 @@
   - preuve
   - hors_quota
 - id: proba-a-115-1
-  notion: proba-n-0107
+  notion: proba-n-0149
   recto: 'Prop. : densité, moments, fonction de répartition et fonction caractéristique de \(\mathcal N(m,\sigma^2)\)'
   verso: 'Soit \(X\sim\mathcal N(m,\sigma^2)\), \(m\in\mathbb R\), \(\sigma^2\gt0\). Son support est \(\mathbb R\) et sa densité est \(f_X(x)=\dfrac1{\sqrt{2\pi\sigma^2}}e^{-\frac{(x-m)^2}{2\sigma^2}}\), \(x\in\mathbb R\). \(X\) admet des moments de tout ordre ; \(E[X]=m\), \(V[X]=\sigma^2\) ; \(F_X\) n''est pas calculable explicitement ; \(\varphi_X(t)=\exp\left(imt-\dfrac{\sigma^2t^2}2\right)\) pour tout \(t\in\mathbb R\) (preuve : poly, p. 60-61).'
   source: Tableaux des lois usuelles (UPC), p. 2
@@ -2754,7 +2754,7 @@
   - propriete
   - hors_quota
 - id: proba-a-115-2
-  notion: proba-n-0107
+  notion: proba-n-0149
   recto: 'Preuve : la loi gaussienne a des moments de tout ordre<br>Montrer que : si \(X\sim\mathcal N(m,\sigma^2)\), alors \(X\) admet des moments de tous ordres.'
   verso: '<b>Cadre :</b> \(X\sim\mathcal{N}(m,\sigma^2)\), \(\sigma>0\). On montre \(E(|X|^n)<\infty\) pour tout \(n\ge1\).<br><br><b>Idée :</b> \(E(|X|^n)=\frac1{\sqrt{2\pi\sigma^2}}\int_{\mathbb{R}}|x|^ne^{-\frac{(x-m)^2}{2\sigma^2}}dx\), intégrale d''une fonction positive : il faut sa finitude.<br>Continuité sur les segments, et \(o(1/x^2)\) en \(\pm\infty\) (l''exponentielle de \(-x^2\) écrase toute puissance) : Riemann conclut.<br><br><b>Preuve détaillée :</b><br>1. Transfert : \(E(|X|^n)=\frac1{\sqrt{2\pi\sigma^2}}\int_{-\infty}^{+\infty}|x|^ne^{-\frac{(x-m)^2}{2\sigma^2}}dx\), bien défini dans \([0,+\infty]\).<br>2. \(f(x)=|x|^ne^{-\frac{(x-m)^2}{2\sigma^2}}\) est continue sur \(\mathbb{R}\), donc intégrable sur tout segment \([-A,A]\).<br>3. En \(\pm\infty\) : \(x^2f(x)=|x|^{n+2}e^{-\frac{(x-m)^2}{2\sigma^2}}\to0\) (croissance comparée : l''exposant est d''ordre \(-x^2/(2\sigma^2)\)), donc \(f(x)=o(1/x^2)\).<br>4. Par comparaison avec \(\frac1{x^2}\), intégrable en \(\pm\infty\) (Riemann), \(f\) est intégrable sur \(\mathbb{R}\) : \(E(|X|^n)<\infty\).'
   source: Tableaux des lois usuelles (UPC), p. 5
@@ -2764,7 +2764,7 @@
   - preuve
   - hors_quota
 - id: proba-a-115-3
-  notion: proba-n-0107
+  notion: proba-n-0149
   recto: 'Preuve : espérance et variance de \(\mathcal N(m,\sigma^2)\)<br>Montrer que : si \(Y\sim\mathcal N(m,\sigma^2)\), alors \(E(Y)=m\) et \(V(Y)=\sigma^2\).'
   verso: '<b>Cadre :</b> \(Y\sim\mathcal{N}(m,\sigma^2)\). On montre \(E(Y)=m\), \(V(Y)=\sigma^2\).<br><br><b>Idée :</b> \(Y=m+\sigma X\) avec \(X\sim\mathcal{N}(0,1)\) : il suffit de \(E(X)=0\) et \(V(X)=1\).<br>\(E(X)=0\) par imparité ; \(E(X^2)=1\) par une IPP (\(x\cdot xe^{-x^2/2}\)) qui ramène à l''intégrale de Gauss \(\int e^{-x^2/2}=\sqrt{2\pi}\).<br><br><b>Preuve détaillée :</b><br>1. Cours : \(Y\) a même loi que \(m+\sigma X\), \(X\sim\mathcal{N}(0,1)\). Linéarité : \(E(Y)=m+\sigma E(X)\) ; et \(V(Y)=\sigma^2V(X)\) (une constante ajoutée ne change pas la variance).<br>2. \(E(X)=\frac1{\sqrt{2\pi}}\int_{\mathbb{R}}xe^{-x^2/2}dx=0\) : l''intégrande est impair et intégrable (\(X\) a des moments de tout ordre).<br>3. \(E(X^2)=\frac1{\sqrt{2\pi}}\int_{\mathbb{R}}x\cdot xe^{-x^2/2}dx\). IPP avec \(u=x\), \(v=-e^{-x^2/2}\) :<br>\[E(X^2)=\frac1{\sqrt{2\pi}}\Big(\big[-xe^{-x^2/2}\big]_{-\infty}^{+\infty}+\int_{-\infty}^{+\infty}e^{-x^2/2}dx\Big).\]<br>4. Le crochet est nul (\(xe^{-x^2/2}\to0\) en \(\pm\infty\)), et \(\int_{\mathbb{R}}e^{-x^2/2}dx=\sqrt{2\pi}\) (intégrale de Gauss) : \(E(X^2)=1\).<br>5. \(V(X)=E(X^2)-E(X)^2=1\). Donc \(E(Y)=m\) et \(V(Y)=\sigma^2\).'
   source: Tableaux des lois usuelles (UPC), p. 5

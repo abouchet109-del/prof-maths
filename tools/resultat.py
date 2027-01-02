@@ -4,6 +4,8 @@
   resultat.py ajouter <id_exercice> --questions "Q1=reussi,Q2=presque" [--aide N] [--note "..."] [--date D]
       (résultat global : celui donné, sinon le moins bon des questions ; `reussi` seulement si toutes le sont)
       --point "Q2=ce qui a bloqué" (répétable) : affiché à la reprise ; --complet : la liste couvre tout l'exercice
+  resultat.py retirer <id_exercice> --date D
+      (seulement une ligne `non_fait`, palier 0, sans question : exercice jamais commencé ; il revient au plan)
   resultat.py profil [--matiere M]
 """
 from __future__ import annotations
@@ -81,6 +83,20 @@ def ajouter(args) -> int:
     with open(chemin, "w", encoding="utf-8") as f:
         yaml.safe_dump(resultats, f, allow_unicode=True, sort_keys=False, width=200)
     print(f"Ajouté : {args.exercice} {resultat} ({resultats[-1]['date']}).")
+    return 0
+
+
+def retirer(args) -> int:
+    """02/01/2027 : un exercice pas commencé n'a pas de ligne (règle du 09/11/2026) ; sinon le plan le croit vu."""
+    chemin, jour = E.RACINE / "state" / "resultats.yaml", E.en_date(args.date)
+    resultats = E.charger_yaml(chemin, [])
+    lignes = [r for r in resultats if r["exercice"] == args.exercice and E.en_date(r["date"]) == jour]
+    if not lignes or any(r["resultat"] != "non_fait" or r.get("palier_aide") or r.get("questions") for r in lignes):
+        print(f"{args.exercice}, {jour} : aucune ligne `non_fait` sans aide ni question à retirer.", file=sys.stderr)
+        return 1
+    with open(chemin, "w", encoding="utf-8") as f:
+        yaml.safe_dump([r for r in resultats if r not in lignes], f, allow_unicode=True, sort_keys=False, width=200)
+    print(f"Retiré : {args.exercice} ({jour}), jamais commencé : il revient au plan.")
     return 0
 
 
@@ -164,10 +180,13 @@ def main():
     a.add_argument("--aide", type=int, default=0, choices=range(5), help="palier d'aide 0..4")
     a.add_argument("--note", default=None)
     a.add_argument("--date", default=None, help="AAAA-MM-JJ (défaut : aujourd'hui)")
+    rt = sp.add_parser("retirer", help="retire la ligne d'un exercice jamais commencé")
+    rt.add_argument("exercice")
+    rt.add_argument("--date", required=True, help="AAAA-MM-JJ")
     pr = sp.add_parser("profil", help="maîtrise par sous-chapitre, méthode, notion")
     pr.add_argument("--matiere", default=None)
     args = p.parse_args()
-    sys.exit(ajouter(args) if args.cmd == "ajouter" else profil(args))
+    sys.exit({"ajouter": ajouter, "retirer": retirer, "profil": profil}[args.cmd](args))
 
 
 if __name__ == "__main__":
